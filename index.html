@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4b942">
-<title>나이트 웨이터 &amp; 푸싱·이벤트 안내 (Project by 저기)</title>
+<title>나이트 푸싱 안내 (Project by 저기)</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#222;background:#f6f6f4}
 *{box-sizing:border-box}
@@ -79,7 +79,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 </style>
 </head>
 <body>
-<h1>🌙 나이트 제휴 &amp; 푸싱 안내<span class="maker-sub">(Project by 저기)</span> <button type="button" class="share-emoji-btn" onclick="nightApp.sharePage()" title="공유하기" aria-label="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>공유</span></button></h1>
+<h1>🌙 나이트 푸싱 안내<span class="maker-sub">(Project by 저기)</span> <button type="button" class="share-emoji-btn" onclick="nightApp.sharePage()" title="공유하기" aria-label="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>공유</span></button></h1>
 
 <section class="panel">
   <div class="panel-head">
@@ -577,18 +577,32 @@ window.nightApp = (function () {
 
   function sharePage() {
     var shareUrl = window.location.href;
-    var shareTitle = "나이트 제휴 & 푸싱 안내 (Project by 저기)";
-    if (navigator.share) {
-      navigator.share({
-        title: shareTitle,
-        url: shareUrl
-      }).catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        copyAddress(shareUrl);
-      });
-    } else {
-      copyAddress(shareUrl);
+    var shareText = "🌙 나이트 푸싱 안내\n" + shareUrl;
+    var kakaoScheme = "kakaotalk://send?text=" + encodeURIComponent(shareText);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).catch(function () {});
     }
+
+    var start = Date.now();
+    window.location.href = kakaoScheme;
+
+    setTimeout(function () {
+      if (Date.now() - start < 1600 && document.visibilityState === "visible") {
+        if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+          navigator.share({
+            title: "나이트 푸싱 안내 (Project by 저기)",
+            text: shareText,
+            url: shareUrl
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            showToast("링크가 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
+          });
+        } else {
+          showToast("링크가 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
+        }
+      }
+    }, 1000);
   }
 
   function clearSearch() {
