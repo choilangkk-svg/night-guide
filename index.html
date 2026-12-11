@@ -107,9 +107,9 @@ window.nightApp = (function () {
       ],
       pushing: "평일 11시 이전 / 금·토 1시 30분 이전",
       events: "수·목 여성 화장품 및 현금 이벤트 / 남성 양주 이벤트",
-      holiday: "",
-      parking: "",
-      address: ""
+      holiday: "연중 무휴",
+      parking: "시간 제한 없이 무료",
+      address: "서울 중랑구 망우로 326 (지번: 상봉동 91-1)"
     },
     {
       id: "sillim-grandprix",
@@ -119,11 +119,11 @@ window.nightApp = (function () {
         { name: "엄지", phone: "010-6851-9949", kakao: "https://open.kakao.com/o/sYwKhE5g" },
         { name: "오십원", phone: "010-4831-7971", kakao: "" }
       ],
-      pushing: "수·목: 11시 이전 2인 이상 방문 시 교통비 지급 (룰렛 2~5만)\n일·화·수·목: 11시 이전 여성(1인 가능) 방문 시 하이볼 무제한\n일~토: 시간 상관없이 올푸싱 가능 (1인 포함)",
-      events: "",
-      holiday: "",
-      parking: "",
-      address: ""
+      pushing: "일·화·수·목: 11시 이전 여성(1인 가능) 방문 시 하이볼 무제한\n일~토: 시간 상관없이 올푸싱 가능 (1인 포함)",
+      events: "수요일 11시 전 여성 2분 이상 입장 시 교통비 꽝 없는 룰렛\n목요일 가위바위보 랜덤박스 (우승자 10명 증정: 술, 올리브영 기프트카드, 현금)",
+      holiday: "매주 월요일 휴무",
+      parking: "4시간까지 등록 가능",
+      address: "서울특별시 관악구 신림로 340"
     },
     {
       id: "cheongdam-h2o",
@@ -147,10 +147,21 @@ window.nightApp = (function () {
         { name: "박카스", phone: "010-7608-0929", kakao: "" }
       ],
       pushing: "평일·주말 시간 제한 없음\n혼자 방문해도 항시 기본 무료",
-      events: "",
+      events: "목요일 이벤트",
       holiday: "매주 월요일 휴무",
-      parking: "",
-      address: ""
+      parking: "지하 주차장이 있으나 자리가 협소하여 근처 공영 주차장 추천",
+      address: "인천 계양구 도두리로 14"
+    },
+    {
+      id: "ilsan-shampoo",
+      region: "경기",
+      name: "일산 샴푸나이트",
+      waiters: [],
+      pushing: "여성 푸싱 무료",
+      events: "수·목요일 이벤트 (로또 200만원, 풍선)",
+      holiday: "매주 일요일 휴무",
+      parking: "지하 주차장 5시간",
+      address: "경기 고양시 일산동구 마두동 805-1"
     },
     {
       id: "suwon-chancedome",
@@ -272,7 +283,7 @@ window.nightApp = (function () {
         if (w.name) list.push(w.name);
       });
     });
-    ["청담", "성남", "안산", "수원", "인천", "신림", "상봉", "푸싱", "무료", "주차", "휴무"].forEach(function (k) {
+    ["청담", "성남", "안산", "수원", "인천", "신림", "상봉", "일산", "푸싱", "무료", "주차", "휴무"].forEach(function (k) {
       list.push(k);
     });
     var seen = {};
