@@ -579,35 +579,24 @@ window.nightApp = (function () {
   function sharePage() {
     var shareUrl = window.location.href;
     var shareText = "🌙 나이트 푸싱 안내\n" + shareUrl;
-    var isAndroid = /android/i.test(navigator.userAgent || "");
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(shareUrl).catch(function () {});
-    }
-
-    // Call navigator.share synchronously inside user gesture if available on mobile/HTTPS,
-    // or use kakaotalk:// / intent:// scheme for KakaoTalk.
-    if (isAndroid) {
-      var intentUrl = "intent://send?text=" + encodeURIComponent(shareText) + "#Intent;scheme=kakaotalk;package=com.kakao.talk;end";
-      window.location.href = intentUrl;
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      navigator.share({
+        text: shareText
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareText).catch(function () {});
+        }
+        showToast("공유 내용이 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
+      });
       return;
     }
 
-    var kakaoScheme = "kakaotalk://send?text=" + encodeURIComponent(shareText);
-    var start = Date.now();
-    window.location.href = kakaoScheme;
-
-    setTimeout(function () {
-      if (Date.now() - start < 1600 && document.visibilityState === "visible") {
-        if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-          navigator.share({
-            title: "나이트 푸싱 안내 (Project by 저기)",
-            text: shareText,
-            url: shareUrl
-          }).catch(function () {});
-        }
-      }
-    }, 800);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareText).catch(function () {});
+    }
+    showToast("공유 내용이 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
   }
 
   function clearSearch() {
