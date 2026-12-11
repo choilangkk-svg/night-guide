@@ -54,11 +54,14 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 
 .waiter-btns{display:flex;align-items:stretch;gap:6px;flex-shrink:0}
 
-.kakao-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:36px;padding:0 12px;border-radius:10px;background:#fee500;border:1px solid #e5cf00;color:#191919;font:inherit;font-size:12.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
+.kakao-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;min-width:74px;padding:0 12px;border-radius:10px;background:#fee500;border:1px solid #e5cf00;color:#191919;font:inherit;font-size:12.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
 .kakao-btn:active{transform:scale(0.98)}
 
-.call-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:36px;padding:0 12px;border-radius:10px;background:#fff4d6;border:1px solid #e5a51d;color:#6e4400;font:inherit;font-size:12.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
+.call-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;min-width:86px;padding:0 12px;border-radius:10px;background:#fff4d6;border:1px solid #e5a51d;color:#6e4400;font:inherit;font-size:12.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
 .call-btn:active{transform:scale(0.98)}
+
+.btn-ico{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;font-size:13.5px;line-height:1;flex-shrink:0;transform:translateY(-0.5px)}
+.btn-txt{display:inline-block;line-height:1;letter-spacing:-0.01em}
 
 .info-grid{display:grid;gap:8px}
 .info-box{background:#fafaf8;border:1px solid #eae8e1;border-radius:12px;padding:10px 12px}
@@ -503,7 +506,7 @@ window.nightApp = (function () {
             kakaoLink.className = "kakao-btn";
             kakaoLink.href = w.kakao;
             kakaoLink.setAttribute("aria-label", v.name + " " + w.name + " 카카오톡 오픈채팅");
-            kakaoLink.textContent = "💬 카톡";
+            kakaoLink.innerHTML = '<span class="btn-ico" aria-hidden="true">💬</span><span class="btn-txt">카톡</span>';
             kakaoLink.onclick = (function (venueName, waiterName, url) {
               return function (ev) {
                 if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
@@ -521,7 +524,7 @@ window.nightApp = (function () {
           callLink.className = "call-btn";
           callLink.href = "tel:" + telDigits;
           callLink.setAttribute("aria-label", v.name + " " + w.name + " 전화걸기");
-          callLink.textContent = "📞 전화걸기";
+          callLink.innerHTML = '<span class="btn-ico" aria-hidden="true">📞</span><span class="btn-txt">전화걸기</span>';
           callLink.onclick = (function (venueName, waiterName, phone, telHref) {
               return function (ev) {
                 if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
