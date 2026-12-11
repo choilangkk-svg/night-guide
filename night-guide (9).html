@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4b942">
+<title>나이트 웨이터 &amp; 푸싱·이벤트 안내 (Project by 저기)</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#222;background:#f6f6f4}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;max-width:560px;margin:auto;padding-bottom:44px}
+h1{font-size:21px;margin:6px 0 12px;line-height:1.35;display:flex;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+.maker-sub{font-size:12px;font-weight:600;color:#666}
+
+.panel{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #00000008}
+.panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
+.panel-head label{margin-bottom:0}
+
+.cafe-link{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:10px;background:#fff2d1;border:1px solid #e5a51d;color:#7a4e00;font-size:12px;font-weight:750;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.cafe-link:hover{background:#ffe7a8}
+
+.search-box{display:flex;gap:6px;margin-bottom:10px}
+.search-box input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit;font-size:14px;background:#fff;color:#222}
+.search-box input:focus{outline:none;border-color:#e5a51d;background:#fffdf8}
+.clear-btn{padding:0 12px;border:1px solid #dcdcd6;border-radius:10px;background:#f4f4f2;color:#555;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+
+.suggest-box{margin-bottom:10px;padding:9px 11px;border-radius:12px;background:#fffdf5;border:1px dashed #e5c36b;display:none}
+.suggest-label{font-size:12px;font-weight:750;color:#8a5600;margin-bottom:6px}
+.suggest-list{display:flex;flex-wrap:wrap;gap:6px}
+.suggest-chip{padding:5px 10px;border-radius:999px;border:1px solid #e5a51d;background:#fff2d1;color:#6e4400;font:inherit;font-size:12px;font-weight:750;cursor:pointer;touch-action:manipulation}
+.suggest-chip:hover{background:#ffe6a3}
+
+.filter-row{display:flex;flex-wrap:wrap;gap:6px}
+.filter-chip{padding:6px 11px;border-radius:999px;border:1px solid #dcdcd6;background:#f7f7f5;color:#555;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.filter-chip.on{background:#fff2d1;border-color:#e5a51d;color:#7a4e00}
+
+.venue-card{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #00000008}
+.venue-top{margin-bottom:12px}
+.region-badge{display:inline-block;font-size:11px;font-weight:750;padding:3px 8px;border-radius:6px;background:#f2f2ef;color:#555;margin-bottom:5px}
+.venue-name{font-size:18px;font-weight:800;color:#191919;margin:0;line-height:1.3}
+
+.waiter-list{display:grid;gap:7px;margin-bottom:12px}
+.waiter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fffdf7;border:1px solid #f0dfb4;border-radius:12px;padding:9px 12px;flex-wrap:wrap}
+.waiter-info{min-width:0;flex:1}
+.waiter-name{font-size:14px;font-weight:800;color:#5c3b00}
+.waiter-phone{font-size:13.5px;font-weight:700;color:#222;margin-top:2px;font-variant-numeric:tabular-nums}
+.waiter-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
+
+.kakao-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 11px;border-radius:10px;background:#fee500;border:1px solid #e5cf00;color:#191919;font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
+.kakao-btn:active{transform:scale(0.98)}
+
+.call-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 11px;border-radius:10px;background:#fff4d6;border:1px solid #e5a51d;color:#6e4400;font:inherit;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
+.call-btn:active{transform:scale(0.98)}
+
+.info-grid{display:grid;gap:8px}
+.info-box{background:#fafaf8;border:1px solid #eae8e1;border-radius:12px;padding:10px 12px}
+.info-label{font-size:12px;font-weight:750;color:#8a5600;margin-bottom:4px;display:flex;align-items:center;gap:4px}
+.info-text{font-size:13.5px;color:#2b2b2b;line-height:1.55;margin:0;white-space:pre-line;word-break:keep-all}
+.info-note{margin-top:8px;font-size:12px;color:#777;line-height:1.45}
+
+.addr-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.addr-text{font-size:13.5px;color:#2b2b2b;line-height:1.5;margin:0;flex:1;min-width:0;word-break:keep-all}
+.addr-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.map-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;border-radius:9px;background:#eef5ff;border:1px solid #b8d3ff;color:#1b4f9c;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.map-btn:active{transform:scale(0.98)}
+.copy-addr-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;border-radius:9px;background:#f4f4f2;border:1px solid #dcdcd6;color:#444;font:inherit;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+
+.meta-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.meta-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.empty-state{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:28px 16px;text-align:center;color:#777;font-size:13.5px;margin:11px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<h1>🌙 나이트 제휴 &amp; 푸싱 안내 <span class="maker-sub">(Project by 저기)</span></h1>
+
+<section class="panel">
+  <div class="panel-head">
+    <label>업소·지역·이벤트 검색</label>
+    <a class="cafe-link" href="https://cafe.naver.com/pcxmania" target="_blank" rel="noopener noreferrer">꿀밤 카페 바로 가기 🐝</a>
+  </div>
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="업소명, 담당자, 번호, 주소, 푸싱/이벤트 검색 (띄어쓰기 무관)" oninput="nightApp.render()">
+    <button type="button" class="clear-btn" onclick="nightApp.clearSearch()">초기화</button>
+  </div>
+  <div id="suggestBox" class="suggest-box"></div>
+  <div class="filter-row" id="regionFilters"></div>
+  <p class="info-note">💬 <b>카톡</b> / 📞 <b>전화걸기</b>로 담당자 연결, 📍 <b>티맵</b>으로 주소 길안내를 열 수 있습니다.</p>
+</section>
+
+<div id="venueList"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.nightApp = (function () {
+  var VENUES = [
+    {
+      id: "sangbong-hankook",
+      region: "서울",
+      name: "상봉 한국관 나이트",
+      waiters: [
+        { name: "막내", phone: "010-5243-7994", kakao: "https://open.kakao.com/o/s2tYI2uh" },
+        { name: "까치", phone: "010-6342-1860", kakao: "https://open.kakao.com/o/skK2wNJi" }
+      ],
+      pushing: "평일 11시 이전 / 금·토 1시 30분 이전",
+      events: "수·목 여성 화장품 및 현금 이벤트 / 남성 양주 이벤트",
+      holiday: "",
+      parking: "",
+      address: ""
+    },
+    {
+      id: "sillim-grandprix",
+      region: "서울",
+      name: "신림 그랑프리 나이트",
+      waiters: [
+        { name: "엄지", phone: "010-6851-9949", kakao: "https://open.kakao.com/o/sYwKhE5g" },
+        { name: "오십원", phone: "010-4831-7971", kakao: "" }
+      ],
+      pushing: "수·목: 11시 이전 2인 이상 방문 시 교통비 지급 (룰렛 2~5만)\n일·화·수·목: 11시 이전 여성(1인 가능) 방문 시 하이볼 무제한\n일~토: 시간 상관없이 올푸싱 가능 (1인 포함)",
+      events: "",
+      holiday: "",
+      parking: "",
+      address: ""
+    },
+    {
+      id: "cheongdam-h2o",
+      region: "서울",
+      name: "서울 청담 나이트 (구 H2O)",
+      waiters: [
+        { name: "박부장", phone: "010-5284-7644", kakao: "" }
+      ],
+      pushing: "박부장님 찾고 가시면 시간 제한 없이 무료\n발렛 주차비도 무료",
+      events: "",
+      holiday: "매주 일요일 휴무",
+      parking: "발렛 주차비 무료",
+      address: ""
+    },
+    {
+      id: "incheon-arabian",
+      region: "인천",
+      name: "인천 아라비안 나이트",
+      waiters: [
+        { name: "토마토", phone: "010-4400-3557", kakao: "" },
+        { name: "박카스", phone: "010-7608-0929", kakao: "" }
+      ],
+      pushing: "평일·주말 시간 제한 없음\n혼자 방문해도 항시 기본 무료",
+      events: "",
+      holiday: "매주 월요일 휴무",
+      parking: "",
+      address: ""
+    },
+    {
+      id: "suwon-chancedome",
+      region: "경기",
+      name: "수원 찬스돔 나이트",
+      waiters: [
+        { name: "철이", phone: "010-9766-0871", kakao: "https://open.kakao.com/o/si82WZzi" },
+        { name: "박찬호", phone: "010-7117-5077", kakao: "" }
+      ],
+      pushing: "평일: 1시까지 3만원 지급 (1인은 11시 전까지 3만원 / 11~1시 사이 2만원 지급)\n주말: 11시 30분까지 3만원 지급 (1인은 2만원 지급)",
+      events: "화·수 이벤트 진행",
+      holiday: "없음",
+      parking: "",
+      address: ""
+    },
+    {
+      id: "suwon-korea",
+      region: "경기",
+      name: "수원 코리아 나이트",
+      waiters: [
+        { name: "나비", phone: "010-3636-5279", kakao: "https://open.kakao.com/o/sghMcA6e" }
+      ],
+      pushing: "시간 제한 없이 무료",
+      events: "화·수·목 이벤트 진행",
+      holiday: "",
+      parking: "5시간 무료 또는 근처 공영주차장 이용",
+      address: "경기 수원시 팔달구 인계동 1016-7"
+    },
+    {
+      id: "seongnam-shampoo",
+      region: "경기",
+      name: "성남 샴푸 나이트",
+      waiters: [
+        { name: "손흥민", phone: "010-2890-7373", kakao: "" }
+      ],
+      pushing: "여성 푸싱 없음",
+      events: "",
+      holiday: "없음",
+      parking: "3시간 무료",
+      address: "경기 성남시 중원구 성남동 3182"
+    },
+    {
+      id: "ansan-hit",
+      region: "경기",
+      name: "안산 히트 나이트",
+      waiters: [],
+      pushing: "일~목 11시 전까지 무료\n금·토 10시 전까지 무료\n그 외 시간은 기본 3만원",
+      events: "수요일 현금 1등 50만원 / 2등 20만원 / 3등 10만원 (3명 추첨)",
+      holiday: "없음",
+      parking: "지하 주차장",
+      address: "경기 안산시 상록구 상록수로 34"
+    }
+  ];
+
+  var activeRegion = "전체";
+  var toastTimer = null;
+
+  function byId(id) { return document.getElementById(id); }
+
+  function showToast(msg) {
+    var el = byId("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2000);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function norm(str) {
+    return String(str || "").replace(/\s+/g, "").toLowerCase();
+  }
+
+  function getVenueSearchText(v) {
+    var waiterHay = (v.waiters || []).map(function (w) { return w.name + " " + w.phone; }).join(" ");
+    return [v.region, v.name, waiterHay, v.pushing, v.events, v.holiday, v.parking, v.address].join(" ");
+  }
+
+  function getRegions() {
+    var set = ["전체"];
+    VENUES.forEach(function (v) {
+      if (v.region && set.indexOf(v.region) === -1) set.push(v.region);
+    });
+    return set;
+  }
+
+  function renderFilters() {
+    var wrap = byId("regionFilters");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    getRegions().forEach(function (reg) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "filter-chip" + (activeRegion === reg ? " on" : "");
+      btn.textContent = reg;
+      btn.onclick = function () {
+        activeRegion = reg;
+        render();
+      };
+      wrap.appendChild(btn);
+    });
+  }
+
+  function getCandidateKeywords() {
+    var list = [];
+    VENUES.forEach(function (v) {
+      if (v.name) list.push(v.name);
+      if (v.region) list.push(v.region);
+      (v.waiters || []).forEach(function (w) {
+        if (w.name) list.push(w.name);
+      });
+    });
+    ["청담", "성남", "안산", "수원", "인천", "신림", "상봉", "푸싱", "무료", "주차", "휴무"].forEach(function (k) {
+      list.push(k);
+    });
+    var seen = {};
+    return list.filter(function (item) {
+      var key = norm(item);
+      if (!key || seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
+  }
+
+  function findSuggestions(q) {
+    var nq = norm(q);
+    if (!nq) return [];
+    var candidates = getCandidateKeywords();
+    var matched = [];
+    candidates.forEach(function (cand) {
+      var nc = norm(cand);
+      var hit = false;
+      if (nc.indexOf(nq) !== -1 || nq.indexOf(nc) !== -1) {
+        hit = true;
+      } else {
+        var chars = nq.split("");
+        var common = 0;
+        for (var i = 0; i < chars.length; i++) {
+          if (nc.indexOf(chars[i]) !== -1) common++;
+        }
+        if (chars.length >= 2 && common >= Math.min(2, chars.length) && common / chars.length >= 0.5) {
+          hit = true;
+        }
+      }
+      if (hit) matched.push(cand);
+    });
+    return matched.slice(0, 6);
+  }
+
+  function applySuggestion(word) {
+    var inp = byId("searchInput");
+    if (!inp) return;
+    inp.value = word;
+    render();
+  }
+
+  function openTmap(address, venueName) {
+    var queryName = venueName || address;
+    var schemeUrl = "tmap://search?name=" + encodeURIComponent(queryName) + "&query=" + encodeURIComponent(address);
+    // Attempt TMAP app scheme first; if still on page after 900ms, copy address & guide user
+    var start = Date.now();
+    window.location.href = schemeUrl;
+    setTimeout(function () {
+      if (Date.now() - start < 1400 && document.visibilityState === "visible") {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(address).catch(function () {});
+        }
+        showToast("티맵 앱 실행을 시도했습니다. (주소가 클립보드에 복사됨)");
+      }
+    }, 900);
+  }
+
+  function copyAddress(address) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(address).then(function () {
+        showToast("주소를 복사했습니다.");
+      }).catch(function () {
+        showToast("주소: " + address);
+      });
+    } else {
+      showToast("주소: " + address);
+    }
+  }
+
+  function renderSuggestions(q, exactFiltered) {
+    var box = byId("suggestBox");
+    if (!box) return;
+    var nq = norm(q);
+    if (!nq) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+    var sugs = findSuggestions(q);
+    if (exactFiltered.length > 0) {
+      sugs = sugs.filter(function (s) { return norm(s) !== nq; });
+    }
+    if (!sugs.length) {
+      box.style.display = "none";
+      box.innerHTML = "";
+      return;
+    }
+    box.style.display = "block";
+    var labelDiv = document.createElement("div");
+    labelDiv.className = "suggest-label";
+    labelDiv.textContent = exactFiltered.length > 0
+      ? "💡 함께 볼 만한 추천 검색어"
+      : "💡 혹시 이 검색어를 찾으셨나요? (비슷한 추천)";
+
+    var listDiv = document.createElement("div");
+    listDiv.className = "suggest-list";
+
+    sugs.forEach(function (s) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "suggest-chip";
+      chip.textContent = s;
+      chip.onclick = function () { applySuggestion(s); };
+      listDiv.appendChild(chip);
+    });
+
+    box.innerHTML = "";
+    box.appendChild(labelDiv);
+    box.appendChild(listDiv);
+  }
+
+  function render() {
+    renderFilters();
+    var q = ((byId("searchInput") && byId("searchInput").value) || "").trim();
+    var nq = norm(q);
+    var listWrap = byId("venueList");
+    if (!listWrap) return;
+    listWrap.innerHTML = "";
+
+    var filtered = VENUES.filter(function (v) {
+      if (activeRegion !== "전체" && v.region !== activeRegion) return false;
+      if (!nq) return true;
+      return norm(getVenueSearchText(v)).indexOf(nq) !== -1;
+    });
+
+    renderSuggestions(q, filtered);
+
+    if (!filtered.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "검색 조건에 맞는 업소 정보가 없습니다. 위의 추천 검색어를 눌러보세요.";
+      listWrap.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(function (v) {
+      var card = document.createElement("article");
+      card.className = "venue-card";
+
+      var top = document.createElement("div");
+      top.className = "venue-top";
+
+      var regBadge = document.createElement("span");
+      regBadge.className = "region-badge";
+      regBadge.textContent = v.region;
+
+      var h2 = document.createElement("h2");
+      h2.className = "venue-name";
+      h2.textContent = v.name;
+
+      top.appendChild(regBadge);
+      top.appendChild(h2);
+      card.appendChild(top);
+
+      var wList = document.createElement("div");
+      wList.className = "waiter-list";
+      if (v.waiters && v.waiters.length) {
+        v.waiters.forEach(function (w) {
+          var row = document.createElement("div");
+          row.className = "waiter-row";
+
+          var info = document.createElement("div");
+          info.className = "waiter-info";
+          info.innerHTML =
+            '<div class="waiter-name">담당: ' + escapeHtml(w.name) + '</div>' +
+            '<div class="waiter-phone">' + escapeHtml(w.phone) + '</div>';
+
+          var btns = document.createElement("div");
+          btns.className = "waiter-btns";
+
+          if (w.kakao) {
+            var kakaoLink = document.createElement("a");
+            kakaoLink.className = "kakao-btn";
+            kakaoLink.href = w.kakao;
+            kakaoLink.target = "_blank";
+            kakaoLink.rel = "noopener noreferrer";
+            kakaoLink.setAttribute("aria-label", v.name + " " + w.name + " 카카오톡 오픈채팅");
+            kakaoLink.textContent = "💬 카톡";
+            btns.appendChild(kakaoLink);
+          }
+
+          var telDigits = String(w.phone || "").replace(/[^0-9+]/g, "");
+          var callLink = document.createElement("a");
+          callLink.className = "call-btn";
+          callLink.href = "tel:" + telDigits;
+          callLink.setAttribute("aria-label", v.name + " " + w.name + " 전화걸기");
+          callLink.textContent = "📞 전화걸기";
+          btns.appendChild(callLink);
+
+          row.appendChild(info);
+          row.appendChild(btns);
+          wList.appendChild(row);
+        });
+      } else {
+        var emptyW = document.createElement("div");
+        emptyW.className = "waiter-row";
+        emptyW.innerHTML = '<div class="waiter-info"><div class="waiter-name">현재 담당자 정보 없음</div></div>';
+        wList.appendChild(emptyW);
+      }
+      card.appendChild(wList);
+
+      var grid = document.createElement("div");
+      grid.className = "info-grid";
+
+      if (v.address) {
+        var addrBox = document.createElement("div");
+        addrBox.className = "info-box";
+        var label = document.createElement("div");
+        label.className = "info-label";
+        label.textContent = "📍 주소";
+
+        var addrRow = document.createElement("div");
+        addrRow.className = "addr-row";
+
+        var addrP = document.createElement("p");
+        addrP.className = "addr-text";
+        addrP.textContent = v.address;
+
+        var addrBtns = document.createElement("div");
+        addrBtns.className = "addr-btns";
+
+        var tmapBtn = document.createElement("button");
+        tmapBtn.type = "button";
+        tmapBtn.className = "map-btn";
+        tmapBtn.textContent = "🗺 티맵";
+        tmapBtn.onclick = (function (addr, name) {
+          return function () { openTmap(addr, name); };
+        })(v.address, v.name);
+
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "copy-addr-btn";
+        copyBtn.textContent = "복사";
+        copyBtn.onclick = (function (addr) {
+          return function () { copyAddress(addr); };
+        })(v.address);
+
+        addrBtns.appendChild(tmapBtn);
+        addrBtns.appendChild(copyBtn);
+        addrRow.appendChild(addrP);
+        addrRow.appendChild(addrBtns);
+        addrBox.appendChild(label);
+        addrBox.appendChild(addrRow);
+        grid.appendChild(addrBox);
+      }
+
+      if (v.pushing) {
+        var pushBox = document.createElement("div");
+        pushBox.className = "info-box";
+        pushBox.innerHTML = '<div class="info-label">💃 여성 푸싱 정보</div><p class="info-text">' + escapeHtml(v.pushing) + '</p>';
+        grid.appendChild(pushBox);
+      }
+
+      if (v.events) {
+        var eventBox = document.createElement("div");
+        eventBox.className = "info-box";
+        eventBox.innerHTML = '<div class="info-label">🎁 이벤트</div><p class="info-text">' + escapeHtml(v.events) + '</p>';
+        grid.appendChild(eventBox);
+      }
+
+      var extraItems = [];
+      if (v.holiday) {
+        extraItems.push({ label: "🗓 휴무일", text: v.holiday });
+      }
+      if (v.parking) {
+        extraItems.push({ label: "🅿️ 주차장", text: v.parking });
+      }
+
+      if (extraItems.length) {
+        var metaWrap = document.createElement("div");
+        metaWrap.className = "meta-grid" + (extraItems.length > 1 ? " two-col" : "");
+        extraItems.forEach(function (it) {
+          var box = document.createElement("div");
+          box.className = "info-box";
+          box.innerHTML = '<div class="info-label">' + it.label + '</div><p class="info-text">' + escapeHtml(it.text) + '</p>';
+          metaWrap.appendChild(box);
+        });
+        grid.appendChild(metaWrap);
+      }
+
+      card.appendChild(grid);
+      listWrap.appendChild(card);
+    });
+  }
+
+  function clearSearch() {
+    if (byId("searchInput")) byId("searchInput").value = "";
+    activeRegion = "전체";
+    render();
+  }
+
+  render();
+
+  return {
+    render: render,
+    clearSearch: clearSearch,
+    applySuggestion: applySuggestion
+  };
+})();
+</script>
+</body>
+</html>
