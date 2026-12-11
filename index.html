@@ -579,24 +579,32 @@ window.nightApp = (function () {
   function sharePage() {
     var shareUrl = window.location.href;
     var shareText = "🌙 나이트 푸싱 안내\n" + shareUrl;
+    var ua = navigator.userAgent || "";
+    var isKakaoInApp = /kakaotalk/i.test(ua);
+
+    function fallbackCopy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).catch(function () {});
+      }
+      showToast("공유 내용이 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
+    }
+
+    if (isKakaoInApp) {
+      window.location.href = "kakaotalk://send?text=" + encodeURIComponent(shareText);
+      return;
+    }
 
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       navigator.share({
         text: shareText
       }).catch(function (err) {
         if (err && err.name === "AbortError") return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareText).catch(function () {});
-        }
-        showToast("공유 내용이 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
+        fallbackCopy();
       });
       return;
     }
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(shareText).catch(function () {});
-    }
-    showToast("공유 내용이 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
+    fallbackCopy();
   }
 
   function clearSearch() {
