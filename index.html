@@ -580,67 +580,54 @@ window.nightApp = (function () {
     var shareUrl = window.location.href;
     var shareText = "🌙 나이트 푸싱 안내\n" + shareUrl;
     var ua = navigator.userAgent || "";
-    var isAndroid = /android/i.test(ua);
-    var isIOS = /iphone|ipad|ipod/i.test(ua);
-    var isMobile = isAndroid || isIOS || /mobile/i.test(ua);
-    var isKakaoInApp = /kakaotalk/i.test(ua);
-    var isNaverInApp = /naver/i.test(ua);
+    var isMobile = /android|iphone|ipad|ipod|mobile/i.test(ua);
 
-    function fallbackCopy() {
+    function copyTextSilently(cb) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareText).catch(function () {});
-      }
-      showToast("공유 내용이 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
-    }
-
-    function openKakaoScheme() {
-      var encoded = encodeURIComponent(shareText);
-      if (isAndroid) {
-        window.location.href = "intent://send?text=" + encoded + "#Intent;scheme=kakaotalk;action=android.intent.action.SEND;category=android.intent.category.BROWSABLE;end";
-      } else {
-        window.location.href = "kakaotalk://send?text=" + encoded;
-      }
-    }
-
-    // 1. PC 환경: 카카오톡 PC 앱 열기 창 호출
-    if (!isMobile) {
-      openKakaoScheme();
-      return;
-    }
-
-    // 2. 카카오톡 인앱 브라우저: kakaotalk://send 스킴으로 카톡 채팅방 선택창 바로 열기
-    if (isKakaoInApp) {
-      openKakaoScheme();
-      return;
-    }
-
-    // 3. 네이버 카페 앱 등 인앱 브라우저: navigator.share 시도 후 실패 시 카카오톡 스킴으로 전환
-    if (isNaverInApp) {
-      if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-        navigator.share({
-          text: shareText
-        }).catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          openKakaoScheme();
+        navigator.clipboard.writeText(shareText).then(function () {
+          if (cb) cb(true);
+        }).catch(function () {
+          if (cb) cb(false);
         });
       } else {
-        openKakaoScheme();
+        var ta = document.createElement("textarea");
+        ta.value = shareText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (cb) cb(ok);
       }
+    }
+
+    function openKakaoSchemeWithCopy() {
+      copyTextSilently(function () {
+        showToast("공유 문구가 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
+      });
+      window.location.href = "kakaotalk://send?text=" + encodeURIComponent(shareText);
+    }
+
+    // PC: 카카오톡 PC 앱 열기 창 호출 + 클립보드 복사 백업
+    if (!isMobile) {
+      openKakaoSchemeWithCopy();
       return;
     }
 
-    // 4. 일반 모바일 브라우저 (Chrome, Safari 등): 기본 텍스트 공유 시트 열기
+    // 모바일: 시스템 공유 시트(navigator.share) 우선 호출, 미지원/차단 시 카카오톡 스킴 및 복사 안내
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       navigator.share({
         text: shareText
       }).catch(function (err) {
         if (err && err.name === "AbortError") return;
-        openKakaoScheme();
+        openKakaoSchemeWithCopy();
       });
       return;
     }
 
-    openKakaoScheme();
+    openKakaoSchemeWithCopy();
   }
 
   function clearSearch() {
