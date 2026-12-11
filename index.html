@@ -76,6 +76,17 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 .meta-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .empty-state{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:28px 16px;text-align:center;color:#777;font-size:13.5px;margin:11px 0}
+
+.exit-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.46);display:none;align-items:center;justify-content:center;padding:24px;z-index:999}
+.exit-modal-backdrop.show{display:flex}
+.exit-modal-card{width:100%;max-width:336px;background:#ffffff;border-radius:16px;padding:24px 20px 20px;box-shadow:0 14px 36px rgba(0,0,0,.24);text-align:center}
+.exit-modal-title{font-size:17px;font-weight:800;color:#181818;margin:0 0 8px;line-height:1.35;letter-spacing:-0.01em}
+.exit-modal-desc{font-size:13px;font-weight:500;color:#686868;margin:0 0 20px;line-height:1.45}
+.exit-modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exit-btn-no{height:46px;border-radius:10px;border:1px solid #e6e6e3;background:#f7f7f5;color:#181818;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.exit-btn-yes{height:46px;border-radius:10px;border:none;background:#222222;color:#ffffff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.exit-btn-no:active,.exit-btn-yes:active{transform:scale(0.98)}
+
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 .toast.show{opacity:1}
 </style>
@@ -98,6 +109,17 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 </section>
 
 <div id="venueList"></div>
+<div id="exitModal" class="exit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+  <div class="exit-modal-card">
+    <h2 id="exitModalTitle" class="exit-modal-title">종료하시겠습니까?</h2>
+    <p class="exit-modal-desc">페이지를 나가면 현재 안내 화면이 종료될 수 있습니다.</p>
+    <div class="exit-modal-btns">
+      <button type="button" id="exitNoBtn" class="exit-btn-no">아니요</button>
+      <button type="button" id="exitYesBtn" class="exit-btn-yes">예</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -657,10 +679,10 @@ window.nightApp = (function () {
     }
   });
 
-  // 뒤로 가기 시 "종료하겠습니까?" 확인 팝업 표시
+  // 뒤로 가기 시 화면 안 "종료하시겠습니까?" 모달([아니요] / [예]) 표시
   var exitGuardActive = true;
   var hasGuardState = false;
-  var guardConfirmOpen = false;
+  var guardModalOpen = false;
 
   function pushGuardState() {
     if (!window.history || typeof window.history.pushState !== "function") return;
@@ -670,30 +692,63 @@ window.nightApp = (function () {
     } catch (e) {}
   }
 
+  function hideExitModal() {
+    var modal = byId("exitModal");
+    if (modal) modal.classList.remove("show");
+    guardModalOpen = false;
+  }
+
+  function showExitModal() {
+    var modal = byId("exitModal");
+    if (!modal) return;
+    guardModalOpen = true;
+    modal.classList.add("show");
+  }
+
   function initBackGuard() {
+    var noBtn = byId("exitNoBtn");
+    var yesBtn = byId("exitYesBtn");
+    var modal = byId("exitModal");
+
+    if (noBtn) {
+      noBtn.onclick = function () {
+        hideExitModal();
+        pushGuardState();
+      };
+    }
+
+    if (yesBtn) {
+      yesBtn.onclick = function () {
+        hideExitModal();
+        exitGuardActive = false;
+        window.history.go(-1);
+      };
+    }
+
+    if (modal) {
+      modal.onclick = function (ev) {
+        if (ev && ev.target === modal) {
+          hideExitModal();
+          pushGuardState();
+        }
+      };
+    }
+
     if (!window.history || typeof window.history.pushState !== "function") return;
     pushGuardState();
 
     ["pointerdown", "touchstart", "keydown"].forEach(function (evtName) {
       document.addEventListener(evtName, function () {
-        if (exitGuardActive && !hasGuardState && !returningFromKakao) {
+        if (exitGuardActive && !hasGuardState && !returningFromKakao && !guardModalOpen) {
           pushGuardState();
         }
       }, { passive: true });
     });
 
     window.addEventListener("popstate", function () {
-      if (!exitGuardActive || returningFromKakao || guardConfirmOpen) return;
-      guardConfirmOpen = true;
-      var ok = window.confirm("종료하겠습니까?");
-      guardConfirmOpen = false;
+      if (!exitGuardActive || returningFromKakao) return;
       hasGuardState = false;
-      if (ok) {
-        exitGuardActive = false;
-        window.history.back();
-      } else {
-        pushGuardState();
-      }
+      showExitModal();
     });
   }
 
@@ -704,6 +759,7 @@ window.nightApp = (function () {
     render();
   }
 
+  initBackGuard();
   render();
 
   return {
