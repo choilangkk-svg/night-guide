@@ -54,7 +54,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 
 .waiter-btns{display:flex;align-items:stretch;gap:6px;flex-shrink:0}
 
-.kakao-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:76px;height:36px;padding:0 10px;border-radius:10px;background:#fee500;border:1px solid #e5cf00;color:#191919;font:inherit;font-size:12.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
+.kakao-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:76px;height:36px;padding:0 10px;border-radius:10px;background:#fee500;border:1px solid #191919;color:#191919;font:inherit;font-size:12.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
 .kakao-btn:active{transform:scale(0.98)}
 
 .call-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:76px;height:36px;padding:0 10px;border-radius:10px;background:#fff4d6;border:1px solid #e5a51d;color:#6e4400;font:inherit;font-size:12.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
@@ -93,6 +93,29 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 .toast.show{opacity:1}
+
+.footer-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.foot-pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 14px;border-radius:999px;border:1px solid #e2e2de;background:#ffffff;color:#222222;font:inherit;font-size:13px;font-weight:750;line-height:1;text-decoration:none;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.04);touch-action:manipulation}
+.foot-pill-btn:hover{background:#fafaf7;border-color:#d5d5cf}
+.foot-pill-btn:active{transform:scale(0.98)}
+.foot-pill-btn.calc{background:#fff7e0;border-color:#e5a51d;color:#6e4400}
+.foot-pill-btn.calc:hover{background:#ffefbe}
+
+.info-doc-modal{position:fixed;inset:0;background:rgba(0,0,0,.48);display:none;align-items:center;justify-content:center;padding:20px;z-index:998}
+.info-doc-modal.show{display:flex}
+.info-doc-card{width:100%;max-width:440px;max-height:80vh;display:flex;flex-direction:column;background:#ffffff;border-radius:18px;padding:20px 18px 16px;box-shadow:0 16px 38px rgba(0,0,0,.24)}
+.info-doc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.info-doc-title{margin:0;font-size:17px;font-weight:800;color:#181818}
+.info-doc-close{width:32px;height:32px;border-radius:999px;border:1px solid #e4e4e0;background:#f6f6f4;color:#333;font:inherit;font-size:15px;font-weight:700;cursor:pointer;line-height:1}
+.info-doc-body{overflow-y:auto;padding-right:2px;font-size:13px;line-height:1.6;color:#2c2c2c}
+.info-doc-sec{margin-bottom:12px;padding:11px 12px;border-radius:12px;background:#fafaf8;border:1px solid #eceae3}
+.info-doc-sec:last-child{margin-bottom:0}
+.info-doc-sec-title{font-weight:800;color:#7a4e00;margin-bottom:4px;font-size:13.5px}
+.info-doc-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.info-doc-link-btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:10px;background:#fff2d1;border:1px solid #e5a51d;color:#6e4400;font-size:12.5px;font-weight:800;text-decoration:none}
+.info-doc-foot{margin-top:14px}
+.info-doc-ok{width:100%;height:42px;border-radius:11px;border:none;background:#222222;color:#fff;font:inherit;font-size:13.5px;font-weight:750;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -104,12 +127,12 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
     <a class="cafe-link" href="https://cafe.naver.com/pcxmania" target="_blank" rel="noopener noreferrer">꿀밤 카페 바로 가기 🐝</a>
   </div>
   <div class="search-box">
-    <input id="searchInput" type="text" placeholder="업소명, 담당자, 번호, 주소, 푸싱/이벤트 검색" oninput="nightApp.render()">
+    <input id="searchInput" type="text" placeholder="업소명, 담당자, 번호, 주소, 푸싱/이벤트 검색 (띄어쓰기 무관)" oninput="nightApp.render()">
     <button type="button" class="clear-btn" onclick="nightApp.clearSearch()">초기화</button>
   </div>
   <div id="suggestBox" class="suggest-box"></div>
   <div class="filter-row" id="regionFilters"></div>
-  <p class="info-note">💬 <b>카톡</b> / 📞 <b>전화</b>로 담당자 연결, 📍 <b>티맵</b>으로 주소 길안내를 열 수 있습니다.</p>
+  
 </section>
 
 <div id="venueList"></div>
@@ -131,6 +154,26 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
     <div class="exit-modal-btns">
       <button type="button" id="exitNoBtn" class="exit-btn-no">아니요</button>
       <button type="button" id="exitYesBtn" class="exit-btn-yes">예</button>
+    </div>
+  </div>
+</div>
+
+<nav class="footer-actions" aria-label="안내 및 부가 메뉴">
+  <button type="button" class="foot-pill-btn" onclick="nightApp.openDocModal('guide')">📖 사용가이드</button>
+  <button type="button" class="foot-pill-btn" onclick="nightApp.openDocModal('terms')">📜 이용약관</button>
+  <button type="button" class="foot-pill-btn" onclick="nightApp.openDocModal('inquiry')">💬 문의하기</button>
+  <a class="foot-pill-btn calc" href="https://choilangkk-svg.github.io/ggulbam-calc/" target="_blank" rel="noopener noreferrer">🧮 엔비계산기</a>
+</nav>
+
+<div id="infoDocModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="infoDocTitle">
+  <div class="info-doc-card">
+    <div class="info-doc-head">
+      <h2 id="infoDocTitle" class="info-doc-title">안내</h2>
+      <button type="button" id="infoDocCloseBtn" class="info-doc-close" aria-label="닫기">✕</button>
+    </div>
+    <div id="infoDocBody" class="info-doc-body"></div>
+    <div class="info-doc-foot">
+      <button type="button" id="infoDocOkBtn" class="info-doc-ok">확인</button>
     </div>
   </div>
 </div>
@@ -828,11 +871,103 @@ window.nightApp = (function () {
   initBackGuard();
   render();
 
+
+  var DOC_DATA = {
+    guide: {
+      title: "📖 사용가이드",
+      sections: [
+        {
+          heading: "1. 업소 검색 및 지역 필터",
+          text: "검색창에 업소명, 담당자명, 연락처, 주소, 푸싱·이벤트 키워드를 입력하면 띄어쓰기 없이도 빠르게 찾을 수 있습니다. 상단 지역 필터(전체·서울·인천·경기)와 추천 검색어도 함께 활용해 보세요."
+        },
+        {
+          heading: "2. 담당자 카톡·전화 연결",
+          text: "담당자 옆 카톡 또는 전화 버튼을 누르면 연결 확인 창이 표시되며, 예 선택 시 오픈채팅 또는 전화 연결이 진행됩니다."
+        },
+        {
+          heading: "3. 주소 복사·티맵 길안내·공유",
+          text: "주소 영역의 티맵 버튼으로 길안내를 실행하거나 복사 버튼으로 주소를 복사할 수 있습니다. 상단 공유 버튼으로 페이지 주소를 공유하고, 하단 엔비계산기로 모임 정산을 바로 열 수 있습니다."
+        }
+      ]
+    },
+    terms: {
+      title: "📜 이용약관",
+      sections: [
+        {
+          heading: "1. 안내 정보의 성격",
+          text: "본 화면(Project by 저기)은 서울·인천·경기 주요 나이트 업소의 푸싱 시간, 이벤트, 휴무일, 주차 및 담당자 연결 정보를 참고용으로 제공하는 안내 페이지입니다."
+        },
+        {
+          heading: "2. 현장 변동 사항 확인",
+          text: "업소 운영 정책, 푸싱 시간 및 조건, 이벤트 진행 여부, 주차 가능 대수·시간은 업소 및 현장 사정에 따라 수시로 변경될 수 있으므로 방문 전 담당자를 통해 한 번 더 확인하시기 바랍니다."
+        },
+        {
+          heading: "3. 외부 연결 및 이용 책임",
+          text: "연결되는 카카오톡 오픈채팅, 전화 연결, 티맵, 외부 계산기·커뮤니티 링크 이용과 방문·거래 과정에서 발생하는 사항은 이용자 본인의 판단과 책임하에 이루어집니다."
+        }
+      ]
+    },
+    inquiry: {
+      title: "💬 문의하기",
+      sections: [
+        {
+          heading: "정보 수정·추가 및 운영 문의",
+          text: "등록된 업소·담당자 연락처·푸싱/이벤트/주차 정보의 오탈자나 변경 사항, 신규 등록 요청은 꿀밤 카페를 통해 알려주시면 확인 후 반영합니다."
+        }
+      ],
+      links: [
+        { label: "🐝 꿀밤 카페 바로 가기", href: "https://cafe.naver.com/pcxmania" },
+        { label: "🧮 엔비계산기 열기", href: "https://choilangkk-svg.github.io/ggulbam-calc/" }
+      ]
+    }
+  };
+
+  function hideDocModal() {
+    var modal = byId("infoDocModal");
+    if (modal) modal.classList.remove("show");
+  }
+
+  function openDocModal(key) {
+    var doc = DOC_DATA[key];
+    var modal = byId("infoDocModal");
+    var titleEl = byId("infoDocTitle");
+    var bodyEl = byId("infoDocBody");
+    var closeBtn = byId("infoDocCloseBtn");
+    var okBtn = byId("infoDocOkBtn");
+    if (!doc || !modal || !titleEl || !bodyEl) return;
+
+    titleEl.textContent = doc.title;
+    var html = "";
+    (doc.sections || []).forEach(function (sec) {
+      html += '<div class="info-doc-sec">' +
+        '<div class="info-doc-sec-title">' + escapeHtml(sec.heading) + '</div>' +
+        '<div>' + escapeHtml(sec.text) + '</div>' +
+        '</div>';
+    });
+    if (doc.links && doc.links.length) {
+      html += '<div class="info-doc-links">';
+      doc.links.forEach(function (lnk) {
+        html += '<a class="info-doc-link-btn" href="' + escapeHtml(lnk.href) + '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(lnk.label) + '</a>';
+      });
+      html += '</div>';
+    }
+    bodyEl.innerHTML = html;
+
+    if (closeBtn) closeBtn.onclick = hideDocModal;
+    if (okBtn) okBtn.onclick = hideDocModal;
+    modal.onclick = function (ev) {
+      if (ev && ev.target === modal) hideDocModal();
+    };
+    modal.classList.add("show");
+  }
+
   return {
     render: render,
     clearSearch: clearSearch,
     applySuggestion: applySuggestion,
-    sharePage: sharePage
+    sharePage: sharePage,
+    openDocModal: openDocModal
   };
 })();
 </script>
