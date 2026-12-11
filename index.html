@@ -642,6 +642,7 @@ window.nightApp = (function () {
   window.addEventListener("pageshow", function () {
     returningFromKakao = false;
     exitGuardActive = true;
+    pushGuardState();
     render();
   });
 
@@ -650,6 +651,7 @@ window.nightApp = (function () {
       setTimeout(function () {
         returningFromKakao = false;
         exitGuardActive = true;
+        pushGuardState();
         render();
       }, 150);
     }
@@ -657,22 +659,40 @@ window.nightApp = (function () {
 
   // 뒤로 가기 시 "종료하겠습니까?" 확인 팝업 표시
   var exitGuardActive = true;
-  function initBackGuard() {
+  var hasGuardState = false;
+  var guardConfirmOpen = false;
+
+  function pushGuardState() {
     if (!window.history || typeof window.history.pushState !== "function") return;
     try {
-      window.history.pushState({ nightExitGuard: true }, "", window.location.href);
+      window.history.pushState({ nightExitGuard: true, ts: Date.now() }, "", window.location.href);
+      hasGuardState = true;
     } catch (e) {}
+  }
+
+  function initBackGuard() {
+    if (!window.history || typeof window.history.pushState !== "function") return;
+    pushGuardState();
+
+    ["pointerdown", "touchstart", "keydown"].forEach(function (evtName) {
+      document.addEventListener(evtName, function () {
+        if (exitGuardActive && !hasGuardState && !returningFromKakao) {
+          pushGuardState();
+        }
+      }, { passive: true });
+    });
 
     window.addEventListener("popstate", function () {
-      if (!exitGuardActive || returningFromKakao) return;
+      if (!exitGuardActive || returningFromKakao || guardConfirmOpen) return;
+      guardConfirmOpen = true;
       var ok = window.confirm("종료하겠습니까?");
+      guardConfirmOpen = false;
+      hasGuardState = false;
       if (ok) {
         exitGuardActive = false;
         window.history.back();
       } else {
-        try {
-          window.history.pushState({ nightExitGuard: true }, "", window.location.href);
-        } catch (e) {}
+        pushGuardState();
       }
     });
   }
