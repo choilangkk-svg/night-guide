@@ -9,8 +9,12 @@
 :root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#222;background:#f6f6f4}
 *{box-sizing:border-box}
 body{margin:0;padding:16px;max-width:560px;margin:auto;padding-bottom:44px}
-h1{font-size:21px;margin:6px 0 12px;line-height:1.35;display:flex;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+h1{font-size:21px;margin:6px 0 12px;line-height:1.35;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:6px}
 .maker-sub{font-size:12px;font-weight:600;color:#666}
+.share-emoji-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;border:none;background:#efefed;color:#191919;font:inherit;font-size:12px;font-weight:750;line-height:1;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.share-emoji-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.share-emoji-btn:hover{background:#e5e5e2}
+.share-emoji-btn:active{transform:scale(0.96)}
 
 .panel{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #00000008}
 .panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -75,7 +79,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 </style>
 </head>
 <body>
-<h1>🌙 나이트 제휴 &amp; 푸싱 안내 <span class="maker-sub">(Project by 저기)</span></h1>
+<h1>🌙 나이트 제휴 &amp; 푸싱 안내<span class="maker-sub">(Project by 저기)</span> <button type="button" class="share-emoji-btn" onclick="nightApp.sharePage()" title="공유하기" aria-label="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>공유</span></button></h1>
 
 <section class="panel">
   <div class="panel-head">
@@ -571,6 +575,22 @@ window.nightApp = (function () {
     });
   }
 
+  function sharePage() {
+    var shareUrl = window.location.href;
+    var shareTitle = "나이트 제휴 & 푸싱 안내 (Project by 저기)";
+    if (navigator.share) {
+      navigator.share({
+        title: shareTitle,
+        url: shareUrl
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyAddress(shareUrl);
+      });
+    } else {
+      copyAddress(shareUrl);
+    }
+  }
+
   function clearSearch() {
     if (byId("searchInput")) byId("searchInput").value = "";
     activeRegion = "전체";
@@ -582,7 +602,8 @@ window.nightApp = (function () {
   return {
     render: render,
     clearSearch: clearSearch,
-    applySuggestion: applySuggestion
+    applySuggestion: applySuggestion,
+    sharePage: sharePage
   };
 })();
 </script>
