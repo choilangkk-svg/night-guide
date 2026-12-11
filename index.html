@@ -579,12 +579,19 @@ window.nightApp = (function () {
   function sharePage() {
     var shareUrl = window.location.href;
     var shareText = "🌙 나이트 푸싱 안내\n" + shareUrl;
+    var ua = navigator.userAgent || "";
+    var isMobile = /android|iphone|ipad|ipod|mobile/i.test(ua);
 
     function fallbackCopy() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(shareText).catch(function () {});
       }
       showToast("공유 내용이 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
+    }
+
+    if (!isMobile) {
+      window.location.href = "kakaotalk://send?text=" + encodeURIComponent(shareText);
+      return;
     }
 
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
@@ -597,7 +604,7 @@ window.nightApp = (function () {
       return;
     }
 
-    fallbackCopy();
+    window.location.href = "kakaotalk://send?text=" + encodeURIComponent(shareText);
   }
 
   function clearSearch() {
@@ -618,4 +625,3 @@ window.nightApp = (function () {
 </script>
 </body>
 </html>
-``` [file-tag: code-generated-file-3e67d8dc-8551-4d3d-99f9-7350e67e8959]
