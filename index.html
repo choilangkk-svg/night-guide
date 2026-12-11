@@ -273,7 +273,8 @@ window.nightApp = (function () {
       btn.textContent = reg;
       btn.onclick = function () {
         activeRegion = reg;
-        render();
+        initBackGuard();
+  render();
       };
       wrap.appendChild(btn);
     });
@@ -465,10 +466,14 @@ window.nightApp = (function () {
             var kakaoLink = document.createElement("a");
             kakaoLink.className = "kakao-btn";
             kakaoLink.href = w.kakao;
-            kakaoLink.target = "_blank";
-            kakaoLink.rel = "noopener noreferrer";
             kakaoLink.setAttribute("aria-label", v.name + " " + w.name + " 카카오톡 오픈채팅");
             kakaoLink.textContent = "💬 카톡";
+            kakaoLink.onclick = (function (url) {
+              return function (ev) {
+                if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+                openKakaoChat(url);
+              };
+            })(w.kakao);
             btns.appendChild(kakaoLink);
           }
 
@@ -620,6 +625,56 @@ window.nightApp = (function () {
     }
 
     openKakaoSchemeWithCopy();
+  }
+
+  var returningFromKakao = false;
+  function openKakaoChat(url) {
+    if (!url) return;
+    returningFromKakao = true;
+    try {
+      if (window.history && typeof window.history.pushState === "function") {
+        window.history.pushState({ nightExitGuard: true }, "", window.location.href);
+      }
+    } catch (e) {}
+    window.location.href = url;
+  }
+
+  window.addEventListener("pageshow", function () {
+    returningFromKakao = false;
+    exitGuardActive = true;
+    render();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") {
+      setTimeout(function () {
+        returningFromKakao = false;
+        exitGuardActive = true;
+        render();
+      }, 150);
+    }
+  });
+
+  // 뒤로 가기 시 "종료하겠습니까?" 확인 팝업 표시
+  var exitGuardActive = true;
+  function initBackGuard() {
+    if (!window.history || typeof window.history.pushState !== "function") return;
+    try {
+      window.history.pushState({ nightExitGuard: true }, "", window.location.href);
+    } catch (e) {}
+
+    window.addEventListener("popstate", function () {
+      if (!exitGuardActive || returningFromKakao) return;
+      var ok = window.confirm("종료하겠습니까?");
+      if (ok) {
+        exitGuardActive = false;
+        window.history.back();
+      } else {
+        try {
+          window.history.pushState({ nightExitGuard: true }, "", window.location.href);
+        } catch (e) {}
+      }
+    });
   }
 
   function clearSearch() {
