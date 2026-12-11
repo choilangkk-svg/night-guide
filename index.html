@@ -582,13 +582,9 @@ window.nightApp = (function () {
     var ua = navigator.userAgent || "";
     var isMobile = /android|iphone|ipad|ipod|mobile/i.test(ua);
 
-    function copyTextSilently(cb) {
+    function copyTextSilently() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareText).then(function () {
-          if (cb) cb(true);
-        }).catch(function () {
-          if (cb) cb(false);
-        });
+        navigator.clipboard.writeText(shareText).catch(function () {});
       } else {
         var ta = document.createElement("textarea");
         ta.value = shareText;
@@ -596,27 +592,23 @@ window.nightApp = (function () {
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        var ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        try { document.execCommand("copy"); } catch (e) {}
         document.body.removeChild(ta);
-        if (cb) cb(ok);
       }
     }
 
     function openKakaoSchemeWithCopy() {
-      copyTextSilently(function () {
-        showToast("공유 문구가 복사되었습니다. 카카오톡에 붙여넣기 해주세요.");
-      });
+      copyTextSilently();
       window.location.href = "kakaotalk://send?text=" + encodeURIComponent(shareText);
     }
 
-    // PC: 카카오톡 PC 앱 열기 창 호출 + 클립보드 복사 백업
+    // PC: 카카오톡 PC 앱 열기 창 호출 + 클립보드 복사 백업 (토스트 팝업 미표시)
     if (!isMobile) {
       openKakaoSchemeWithCopy();
       return;
     }
 
-    // 모바일: 시스템 공유 시트(navigator.share) 우선 호출, 미지원/차단 시 카카오톡 스킴 및 복사 안내
+    // 모바일: 시스템 공유 시트(navigator.share) 우선 호출, 미지원/차단 시 카카오톡 스킴 및 복사 (토스트 팝업 미표시)
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       navigator.share({
         text: shareText
