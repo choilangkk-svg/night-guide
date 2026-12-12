@@ -187,6 +187,8 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 
 <script>
 window.nightApp = (function () {
+  var NO_INFO = "정보 없음";
+
   var VENUES = [
     {
       id: "sangbong-hankook",
@@ -224,10 +226,122 @@ window.nightApp = (function () {
         { name: "박부장", phone: "010-5284-7644", kakao: "" }
       ],
       pushing: "박부장님 찾고 가시면 시간 제한 없이 무료\n발렛 주차비도 무료",
-      events: "",
+      events: NO_INFO,
       holiday: "매주 일요일 휴무",
       parking: "발렛 주차비 무료",
       address: ""
+    },
+    {
+      id: "nowon-hobak",
+      region: "서울",
+      name: "노원 호박 나이트",
+      waiters: [
+        { name: "둘리", phone: "010-9733-2535", kakao: "https://open.kakao.com/o/sxyoUL4g" }
+      ],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: "서울 노원구 상계동 734-5"
+    },
+    {
+      id: "doksan-gukbingwan",
+      region: "서울",
+      name: "독산동 국빈관 나이트",
+      waiters: [],
+      pushing: "월~목: 11시 전까지 무료\n일요일: 시간 제한 없음\n금·토: 푸싱 불가",
+      events: NO_INFO,
+      holiday: "연중무휴",
+      parking: "가게 앞 또는 지하 주차장",
+      address: "서울 금천구 독산동 293-5"
+    },
+    {
+      id: "suyu-shampoo",
+      region: "서울",
+      name: "수유 샴푸나이트",
+      waiters: [],
+      pushing: "평일 10시 30분 전 / 주말 11시 전 입장 기준 안내 사례 있음 (현장 변동 가능)",
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: "건물 내 주차장 무료 이용 가능",
+      address: "서울 강북구 도봉로 308 (지번: 번동 449-1)"
+    },
+    {
+      id: "gildong-chance",
+      region: "서울",
+      name: "길동 찬스나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: "발렛주차 가능",
+      address: "서울 강동구 천호대로 1135"
+    },
+    {
+      id: "yeongdeungpo-terminal",
+      region: "서울",
+      name: "영등포 터미널나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "gudi-byeolbam",
+      region: "서울",
+      name: "구디 별밤",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "gangnam-totoga",
+      region: "서울",
+      name: "강남 토토가",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "jamsim-hera",
+      region: "서울",
+      name: "잠심 헤라",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "gangseo-hobak",
+      region: "서울",
+      name: "강서호박나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: "서울 강서구 화곡로 354-10"
+    },
+    {
+      id: "dapsimni-miracle",
+      region: "서울",
+      name: "답십리 미라클 나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: "서울 동대문구 고미술로 99"
     },
     {
       id: "incheon-arabian",
@@ -242,6 +356,72 @@ window.nightApp = (function () {
       holiday: "매주 월요일 휴무",
       parking: "지하 주차장이 있으나 자리가 협소하여 근처 공영 주차장 추천",
       address: "인천 계양구 도두리로 14"
+    },
+    {
+      id: "gimpo-dukkeobi",
+      region: "경기",
+      name: "김포 두꺼비 나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "yadang-skydome",
+      region: "경기",
+      name: "야당 스카이돔 나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "bundang-pongpong",
+      region: "경기",
+      name: "분당 퐁퐁나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "bucheon-gorae",
+      region: "경기",
+      name: "부천 고래나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "ansan-byeolbam",
+      region: "경기",
+      name: "안산 별밤",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "indeokwon-gukbingwan",
+      region: "경기",
+      name: "안양 인덕원 국빈관나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
     },
     {
       id: "ilsan-shampoo",
@@ -291,7 +471,7 @@ window.nightApp = (function () {
         { name: "손흥민", phone: "010-2890-7373", kakao: "https://open.kakao.com/o/sOe4dmOi" }
       ],
       pushing: "여성 푸싱 없음",
-      events: "",
+      events: NO_INFO,
       holiday: "없음",
       parking: "3시간 무료",
       address: "경기 성남시 중원구 성남동 3182"
@@ -306,6 +486,105 @@ window.nightApp = (function () {
       holiday: "없음",
       parking: "지하 주차장",
       address: "경기 안산시 상록구 상록수로 34"
+    },
+    {
+      id: "cheonan-stardome",
+      region: "충남",
+      name: "천안 스타돔 나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: "월요일 OX / 수·일요일 가위바위보",
+      holiday: NO_INFO,
+      parking: "건물 주차장 무료 (혼잡 시 인근 주차장 이용 권장)",
+      address: "충남 천안시 서북구 성정공원1길 21 (지번: 성정동 1290)"
+    },
+    {
+      id: "cheonan-korea",
+      region: "충남",
+      name: "천안 코리아나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "daejeon-onenight",
+      region: "대전",
+      name: "대전 원나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "daejeon-seven",
+      region: "대전",
+      name: "대전 세븐나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: "대전 중구 당디로 112 (지번: 유천동 332-28)"
+    },
+    {
+      id: "cheongju-dontellmama",
+      region: "충북",
+      name: "청주 돈텔마마 나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: "주변 유료 주차장 이용 안내",
+      address: "충북 청주시 흥덕구 비하동 794"
+    },
+    {
+      id: "chungju-hobak",
+      region: "충북",
+      name: "충주 호박나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: ""
+    },
+    {
+      id: "daegu-babamba",
+      region: "대구",
+      name: "대구바밤바나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: "대구 달서구 달구벌대로 1910 (지번: 두류동 1196-1)"
+    },
+    {
+      id: "busan-mul",
+      region: "부산",
+      name: "부산 물나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: "부산 연제구 중앙대로 1125"
+    },
+    {
+      id: "busan-asiad",
+      region: "부산",
+      name: "부산 아시아드나이트",
+      waiters: [],
+      pushing: NO_INFO,
+      events: NO_INFO,
+      holiday: "일요일 정기휴무",
+      parking: "주차 가능 (주차티켓 수령 안내 사례 있음)",
+      address: "부산 동래구 온천장로107번길 32 (지번: 온천동 137)"
     }
   ];
 
@@ -313,6 +592,11 @@ window.nightApp = (function () {
   var toastTimer = null;
 
   function byId(id) { return document.getElementById(id); }
+
+  function valOrNoInfo(val) {
+    var trimmed = String(val || "").trim();
+    return trimmed ? trimmed : NO_INFO;
+  }
 
   function showToast(msg) {
     var el = byId("toast");
@@ -339,7 +623,16 @@ window.nightApp = (function () {
 
   function getVenueSearchText(v) {
     var waiterHay = (v.waiters || []).map(function (w) { return w.name + " " + w.phone; }).join(" ");
-    return [v.region, v.name, waiterHay, v.pushing, v.events, v.holiday, v.parking, v.address].join(" ");
+    return [
+      v.region,
+      v.name,
+      waiterHay,
+      valOrNoInfo(v.pushing),
+      valOrNoInfo(v.events),
+      valOrNoInfo(v.holiday),
+      valOrNoInfo(v.parking),
+      v.address
+    ].join(" ");
   }
 
   function getRegions() {
@@ -376,7 +669,7 @@ window.nightApp = (function () {
         if (w.name) list.push(w.name);
       });
     });
-    ["청담", "성남", "안산", "수원", "인천", "신림", "상봉", "일산", "푸싱", "무료", "주차", "휴무"].forEach(function (k) {
+    ["김포", "두꺼비", "야당", "스카이돔", "분당", "퐁퐁", "수유", "길동", "고래", "영등포", "터미널", "구디", "별밤", "강남", "토토가", "잠심", "헤라", "대전", "원나이트", "세븐", "천안", "코리아", "청주", "돈텔마마", "인덕원", "강서", "충주", "답십리", "미라클", "대구", "바밤바", "부산", "물나이트", "아시아드", "독산", "국빈관", "스타돔", "노원", "호박", "둘리", "성남", "안산", "수원", "인천", "신림", "상봉", "일산", "푸싱", "무료", "주차", "휴무"].forEach(function (k) {
       list.push(k);
     });
     var seen = {};
@@ -423,7 +716,6 @@ window.nightApp = (function () {
   function openTmap(address, venueName) {
     var queryName = venueName || address;
     var schemeUrl = "tmap://search?name=" + encodeURIComponent(queryName) + "&query=" + encodeURIComponent(address);
-    // Attempt TMAP app scheme first; if still on page after 900ms, copy address & guide user
     var start = Date.now();
     window.location.href = schemeUrl;
     setTimeout(function () {
@@ -591,7 +883,7 @@ window.nightApp = (function () {
       } else {
         var emptyW = document.createElement("div");
         emptyW.className = "waiter-row";
-        emptyW.innerHTML = '<div class="waiter-info"><div class="waiter-name">현재 담당자 정보 없음</div></div>';
+        emptyW.innerHTML = '<div class="waiter-info"><div class="waiter-name">담당: 정보 없음</div></div>';
         wList.appendChild(emptyW);
       }
       card.appendChild(wList);
@@ -599,20 +891,22 @@ window.nightApp = (function () {
       var grid = document.createElement("div");
       grid.className = "info-grid";
 
-      if (v.address) {
-        var addrBox = document.createElement("div");
-        addrBox.className = "info-box";
-        var label = document.createElement("div");
-        label.className = "info-label";
-        label.textContent = "📍 주소";
+      var addrBox = document.createElement("div");
+      addrBox.className = "info-box";
+      var label = document.createElement("div");
+      label.className = "info-label";
+      label.textContent = "📍 주소";
 
-        var addrRow = document.createElement("div");
-        addrRow.className = "addr-row";
+      var addrRow = document.createElement("div");
+      addrRow.className = "addr-row";
 
-        var addrP = document.createElement("p");
-        addrP.className = "addr-text";
-        addrP.textContent = v.address;
+      var addrP = document.createElement("p");
+      addrP.className = "addr-text";
+      addrP.textContent = valOrNoInfo(v.address);
 
+      addrRow.appendChild(addrP);
+
+      if (v.address && String(v.address).trim()) {
         var addrBtns = document.createElement("div");
         addrBtns.className = "addr-btns";
 
@@ -639,46 +933,39 @@ window.nightApp = (function () {
 
         addrBtns.appendChild(tmapBtn);
         addrBtns.appendChild(copyBtn);
-        addrRow.appendChild(addrP);
         addrRow.appendChild(addrBtns);
-        addrBox.appendChild(label);
-        addrBox.appendChild(addrRow);
-        grid.appendChild(addrBox);
       }
 
-      if (v.pushing) {
-        var pushBox = document.createElement("div");
-        pushBox.className = "info-box";
-        pushBox.innerHTML = '<div class="info-label">💃 여성 푸싱 정보</div><p class="info-text">' + escapeHtml(v.pushing) + '</p>';
-        grid.appendChild(pushBox);
-      }
+      addrBox.appendChild(label);
+      addrBox.appendChild(addrRow);
+      grid.appendChild(addrBox);
 
-      if (v.events) {
-        var eventBox = document.createElement("div");
-        eventBox.className = "info-box";
-        eventBox.innerHTML = '<div class="info-label">🎁 이벤트</div><p class="info-text">' + escapeHtml(v.events) + '</p>';
-        grid.appendChild(eventBox);
-      }
+      var pushingText = valOrNoInfo(v.pushing);
+      var pushBox = document.createElement("div");
+      pushBox.className = "info-box";
+      pushBox.innerHTML = '<div class="info-label">💃 여성 푸싱 정보</div><p class="info-text">' + escapeHtml(pushingText) + '</p>';
+      grid.appendChild(pushBox);
 
-      var extraItems = [];
-      if (v.holiday) {
-        extraItems.push({ label: "🗓 휴무일", text: v.holiday });
-      }
-      if (v.parking) {
-        extraItems.push({ label: "🅿️ 주차장", text: v.parking });
-      }
+      var eventsText = valOrNoInfo(v.events);
+      var eventBox = document.createElement("div");
+      eventBox.className = "info-box";
+      eventBox.innerHTML = '<div class="info-label">🎁 이벤트</div><p class="info-text">' + escapeHtml(eventsText) + '</p>';
+      grid.appendChild(eventBox);
 
-      if (extraItems.length) {
-        var metaWrap = document.createElement("div");
-        metaWrap.className = "meta-grid" + (extraItems.length > 1 ? " two-col" : "");
-        extraItems.forEach(function (it) {
-          var box = document.createElement("div");
-          box.className = "info-box";
-          box.innerHTML = '<div class="info-label">' + it.label + '</div><p class="info-text">' + escapeHtml(it.text) + '</p>';
-          metaWrap.appendChild(box);
-        });
-        grid.appendChild(metaWrap);
-      }
+      var extraItems = [
+        { label: "🗓 휴무일", text: valOrNoInfo(v.holiday) },
+        { label: "🅿️ 주차장", text: valOrNoInfo(v.parking) }
+      ];
+
+      var metaWrap = document.createElement("div");
+      metaWrap.className = "meta-grid two-col";
+      extraItems.forEach(function (it) {
+        var box = document.createElement("div");
+        box.className = "info-box";
+        box.innerHTML = '<div class="info-label">' + it.label + '</div><p class="info-text">' + escapeHtml(it.text) + '</p>';
+        metaWrap.appendChild(box);
+      });
+      grid.appendChild(metaWrap);
 
       card.appendChild(grid);
       listWrap.appendChild(card);
@@ -711,13 +998,11 @@ window.nightApp = (function () {
       window.location.href = "kakaotalk://send?text=" + encodeURIComponent(shareText);
     }
 
-    // PC: 카카오톡 PC 앱 열기 창 호출 + 클립보드 복사 백업 (토스트 팝업 미표시)
     if (!isMobile) {
       openKakaoSchemeWithCopy();
       return;
     }
 
-    // 모바일: 시스템 공유 시트(navigator.share) 우선 호출, 미지원/차단 시 카카오톡 스킴 및 복사 (토스트 팝업 미표시)
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       navigator.share({
         text: shareText
@@ -798,7 +1083,6 @@ window.nightApp = (function () {
     modal.classList.add("show");
   }
 
-  // 뒤로 가기 시 화면 안 "종료하시겠습니까?" 모달([아니요] / [예]) 표시
   var exitGuardActive = true;
   var hasGuardState = false;
   var guardModalOpen = false;
@@ -888,7 +1172,7 @@ window.nightApp = (function () {
       sections: [
         {
           heading: "1. 업소 검색 및 지역 필터",
-          text: "검색창에 업소명, 담당자명, 연락처, 주소, 푸싱·이벤트 키워드를 입력하면 띄어쓰기 없이도 빠르게 찾을 수 있습니다. 상단 지역 필터(전체·서울·인천·경기)와 추천 검색어도 함께 활용해 보세요."
+          text: "검색창에 업소명, 담당자명, 연락처, 주소, 푸싱·이벤트 키워드를 입력하면 띄어쓰기 없이도 빠르게 찾을 수 있습니다. 상단 지역 필터(전체·서울·인천·경기 등)와 추천 검색어도 함께 활용해 보세요."
         },
         {
           heading: "2. 담당자 카톡·전화 연결",
@@ -896,7 +1180,7 @@ window.nightApp = (function () {
         },
         {
           heading: "3. 주소 복사·티맵 길안내·공유",
-          text: "주소 영역의 티맵 버튼으로 길안내를 실행하거나 복사 버튼으로 주소를 복사할 수 있습니다. 상단 공유 버튼으로 페이지 주소를 공유하고, 하단 엔비계산기로 모임 정산을 바로 열 수 있습니다."
+          text: "주소 영역의 티맵 버튼으로 길안내를 실행하거나 복사 버튼으로 주소를 복사할 수 있습니다. 상단 공유 버튼으로 페이지 주소를 공유하고, 상단 엔비계산기로 모임 정산을 바로 열 수 있습니다."
         }
       ]
     },
@@ -905,7 +1189,7 @@ window.nightApp = (function () {
       sections: [
         {
           heading: "1. 안내 정보의 성격",
-          text: "본 화면(Project by 저기)은 서울·인천·경기 주요 나이트 업소의 푸싱 시간, 이벤트, 휴무일, 주차 및 담당자 연결 정보를 참고용으로 제공하는 안내 페이지입니다."
+          text: "본 화면(Project by 저기)은 서울·인천·경기·충남·대전·충북·대구·부산 등 주요 나이트 업소의 푸싱 시간, 이벤트, 휴무일, 주차 및 담당자 연결 정보를 참고용으로 제공하는 안내 페이지입니다."
         },
         {
           heading: "2. 현장 변동 사항 확인",
