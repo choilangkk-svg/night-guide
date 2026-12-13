@@ -71,6 +71,9 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 .call-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:76px;height:36px;padding:0 10px;border-radius:10px;background:#fff4d6;border:1px solid #E0B453;color:#6e4400;font:inherit;font-size:12.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
 .call-btn:active{transform:scale(0.98)}
 
+.naver-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:76px;height:36px;padding:0 10px;border-radius:10px;background:#e8f8ee;border:1px solid #57b97a;color:#126333;font:inherit;font-size:12.5px;font-weight:800;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.05);touch-action:manipulation}
+.naver-btn:active{transform:scale(0.98)}
+
 .btn-ico{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;font-size:13.5px;line-height:1;flex-shrink:0;transform:translateY(-0.5px)}
 .btn-txt{display:inline-block;line-height:1;letter-spacing:-0.01em}
 
@@ -324,12 +327,14 @@ window.nightApp = (function () {
       id: "gangnam-totoga",
       category: "감성주점",
       region: "서울",
-      name: "강남 토토가",
+      name: "강남 토토가요",
+      phone: "0507-1362-5510",
+      naverUrl: "https://naver.me/5uIk01JE",
       waiters: [],
-      entry: NO_INFO,
+      entry: "신분증 필수\n입장료: 15,000원 / 주말 20,000원\n영업시간: 금·토 20:00 - 다음 날 05:30 / 일~목(평일) 20:00 - 다음 날 05:00",
       events: NO_INFO,
-      holiday: NO_INFO,
-      parking: NO_INFO,
+      holiday: "연중무휴",
+      parking: "주차 불가",
       address: "서울 서초구 서초동 1308-4"
     },
     {
@@ -337,10 +342,12 @@ window.nightApp = (function () {
       category: "감성주점",
       region: "서울",
       name: "잠실 헤라",
+      phone: "0507-1415-1462",
+      naverUrl: "https://naver.me/xFLuMoxP",
       waiters: [],
-      entry: NO_INFO,
+      entry: "주말 밤 10시까지 생맥주 무제한 무료\n목요일 밤 10시 후 입장료: 여자 6,000원 / 남자 12,000원\n목요일 밤 10시 전 입장료: 6,000원 (현금 할인 5,000원)\n목요일 밤 10시 후 현금 할인: 여자 5,000원 / 남자 10,000원",
       events: NO_INFO,
-      holiday: NO_INFO,
+      holiday: "일요일",
       parking: NO_INFO,
       address: "서울 송파구 잠실동 183-1"
     },
@@ -372,11 +379,13 @@ window.nightApp = (function () {
       id: "jongno-gayoremix",
       category: "감성주점",
       region: "서울",
-      name: "종로 가요리믹스 (18번가)",
+      name: "종로 가요 리믹스",
+      phone: "010-8949-1822",
+      naverUrl: "https://naver.me/5YFcLxqH",
       waiters: [],
-      entry: NO_INFO,
+      entry: "남녀 입장료: 현금 10,000원 / 카드 12,000원\n테이블 가격: 소주 or 맥주 or 음료 5병 + 생수 1 + 과일나초 = 70,000원\n영업시간: 20:00 ~ 06:00",
       events: NO_INFO,
-      holiday: NO_INFO,
+      holiday: "연중무휴",
       parking: "인근 유료 공영·민영 주차장 이용",
       address: "서울 종로구 관철동 32-4 지하1층"
     },
@@ -603,9 +612,11 @@ window.nightApp = (function () {
       id: "ansan-byeolbam",
       category: "감성주점",
       region: "경기",
-      name: "별이빛나는밤에",
+      name: "안산 별이빛나는밤에",
+      phone: "031-405-3987",
+      naverUrl: "https://naver.me/5GpY8Lbw",
       waiters: [],
-      entry: NO_INFO,
+      entry: "영업시간: 월~금 18:00~06:00 / 토 18:00~06:00",
       events: NO_INFO,
       holiday: NO_INFO,
       parking: NO_INFO,
@@ -615,7 +626,9 @@ window.nightApp = (function () {
       id: "seongnam-byeolbam-remix",
       category: "감성주점",
       region: "경기",
-      name: "성남 별밤가요리믹스",
+      name: "성남 별밤",
+      phone: "031-626-6330",
+      naverUrl: "https://naver.me/FuzrwU0C",
       waiters: [],
       entry: NO_INFO,
       events: NO_INFO,
@@ -859,6 +872,7 @@ window.nightApp = (function () {
       v.category,
       v.region,
       v.name,
+      v.phone || "",
       waiterHay,
       valOrNoInfo(v.entry),
       valOrNoInfo(v.events),
@@ -921,7 +935,7 @@ window.nightApp = (function () {
         if (w.name) list.push(w.name);
       });
     });
-    ["나이트", "클럽", "감성주점", "홍대", "버뮤다", "사보타지", "아우라", "nb1", "이태원", "릿라운지", "게더링", "하이브", "페이스", "잭리빈", "에이스", "사운드", "종로", "가요리믹스", "신사리", "부평", "시타팝", "김포", "두꺼비", "야당", "스카이돔", "분당", "퐁퐁", "수유", "길동", "고래", "영등포", "터미널", "구디", "별밤", "별이빛나는밤에", "강남", "토토가", "잠실", "헤라", "대전", "원나이트", "세븐", "천안", "코리아", "청주", "돈텔마마", "인덕원", "강서", "충주", "답십리", "미라클", "대구", "바밤바", "부산", "물나이트", "아시아드", "독산", "국빈관", "스타돔", "노원", "호박", "둘리", "성남", "안산", "수원", "인천", "신림", "상봉", "일산", "입장", "무료", "주차", "휴무"].forEach(function (k) {
+    ["나이트", "클럽", "감성주점", "홍대", "버뮤다", "사보타지", "아우라", "nb1", "이태원", "릿라운지", "게더링", "하이브", "페이스", "잭리빈", "에이스", "사운드", "종로", "가요리믹스", "가요 리믹스", "신사리", "부평", "시타팝", "김포", "두꺼비", "야당", "스카이돔", "분당", "퐁퐁", "수유", "길동", "고래", "영등포", "터미널", "구디", "별밤", "별이빛나는밤에", "안산 별이빛나는밤에", "강남", "토토가", "토토가요", "강남 토토가요", "잠실", "헤라", "잠실 헤라", "대전", "원나이트", "세븐", "천안", "코리아", "청주", "돈텔마마", "인덕원", "강서", "충주", "답십리", "미라클", "대구", "바밤바", "부산", "물나이트", "아시아드", "독산", "국빈관", "스타돔", "노원", "호박", "둘리", "성남", "안산", "수원", "인천", "신림", "상봉", "일산", "입장", "무료", "주차", "휴무"].forEach(function (k) {
       list.push(k);
     });
     var seen = {};
@@ -1146,7 +1160,74 @@ window.nightApp = (function () {
       } else {
         var emptyW = document.createElement("div");
         emptyW.className = "waiter-row";
-        emptyW.innerHTML = '<div class="waiter-info"><div class="waiter-name">담당: 정보 없음</div></div>';
+        var infoDiv = document.createElement("div");
+        infoDiv.className = "waiter-info";
+
+        var nameDiv = document.createElement("div");
+        nameDiv.className = "waiter-name";
+        nameDiv.textContent = v.category === "감성주점" ? "업소 연락처 및 링크" : "담당: 정보 없음";
+        infoDiv.appendChild(nameDiv);
+
+        if (v.phone) {
+          var phoneDiv = document.createElement("div");
+          phoneDiv.className = "waiter-phone";
+          phoneDiv.textContent = v.phone;
+          infoDiv.appendChild(phoneDiv);
+        }
+
+        emptyW.appendChild(infoDiv);
+
+        if (v.category === "감성주점" && (v.phone || v.naverUrl)) {
+          var pubBtns = document.createElement("div");
+          pubBtns.className = "waiter-btns";
+
+          if (v.phone) {
+            var telDigits = String(v.phone || "").replace(/[^0-9+]/g, "");
+            var pubCallBtn = document.createElement("a");
+            pubCallBtn.className = "call-btn";
+            pubCallBtn.href = "tel:" + telDigits;
+            pubCallBtn.setAttribute("aria-label", v.name + " 전화");
+            pubCallBtn.innerHTML = '<span class="btn-ico" aria-hidden="true">📞</span><span class="btn-txt">전화</span>';
+            pubCallBtn.onclick = (function (venueName, phoneNum, telHref) {
+              return function (ev) {
+                if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+                openConnectModal(
+                  venueName + " (" + phoneNum + ") 전화 연결을 진행하시겠습니까?",
+                  function () { window.location.href = telHref; }
+                );
+              };
+            })(v.name, v.phone, "tel:" + telDigits);
+            pubBtns.appendChild(pubCallBtn);
+          }
+
+          if (v.naverUrl) {
+            var pubNaverBtn = document.createElement("a");
+            pubNaverBtn.className = "naver-btn";
+            pubNaverBtn.href = v.naverUrl;
+            pubNaverBtn.target = "_blank";
+            pubNaverBtn.rel = "noopener noreferrer";
+            pubNaverBtn.setAttribute("aria-label", v.name + " 네이버 페이지");
+            pubNaverBtn.innerHTML = '<span class="btn-ico" aria-hidden="true">N</span><span class="btn-txt">네이버</span>';
+            pubNaverBtn.onclick = (function (venueName, url) {
+              return function (ev) {
+                if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+                openConnectModal(
+                  venueName + " 네이버 페이지에 연결하시겠습니까?",
+                  function () {
+                    var win = window.open(url, "_blank", "noopener,noreferrer");
+                    if (!win) {
+                      window.location.href = url;
+                    }
+                  }
+                );
+              };
+            })(v.name, v.naverUrl);
+            pubBtns.appendChild(pubNaverBtn);
+          }
+
+          emptyW.appendChild(pubBtns);
+        }
+
         wList.appendChild(emptyW);
       }
       card.appendChild(wList);
