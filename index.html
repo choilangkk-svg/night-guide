@@ -16,18 +16,29 @@
 :root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#222;background:#f6f6f4}
 *{box-sizing:border-box}
 body{margin:0;padding:16px;max-width:560px;margin:auto;padding-bottom:44px}
-h1{font-size:21px;margin:6px 0 12px;line-height:1.35;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.title-group{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;min-width:0}
-.maker-sub{font-size:12px;font-weight:600;color:#666}
-.share-emoji-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;border:none;background:#efefed;color:#191919;font:inherit;font-size:12px;font-weight:750;line-height:1;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.share-emoji-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.share-emoji-btn:hover{background:#e5e5e2}
-.share-emoji-btn:active{transform:scale(0.96)}
 
-.top-visitor-bar{display:flex;justify-content:center;margin:0 0 10px}
-.visitor-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#ffffff;border:1px solid #e5e5e5;box-shadow:0 2px 6px rgba(0,0,0,.04);font-size:12px;font-weight:700;color:#555;font-variant-numeric:tabular-nums}
-.visitor-pill strong{color:#7a4e00;font-weight:800}
-.visitor-dot{color:#ccc}
+/* 상단 헤더 (엔빵 계산기와 통일) */
+.top-header{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:8px 0 14px}
+.title-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0}
+h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;justify-content:flex-start;text-align:left;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.title-main{line-height:1.35}
+.maker-sub{font-size:12px;font-weight:600;color:#666}
+.header-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #e0dfd9;background:#efefed;color:#191919;font:inherit;font-size:12px;font-weight:750;line-height:1;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.header-share-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.header-share-btn:hover{background:#e5e5e2}
+.header-share-btn:active{transform:scale(0.97)}
+
+.top-nav-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;background:#fff;border:1px solid #e2e0d8;border-radius:14px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.top-nav-item{display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 6px;font:inherit;font-size:12px;font-weight:700;color:#333;background:#fff;border:0;border-right:1px solid #eceae3;text-decoration:none;cursor:pointer;white-space:nowrap;touch-action:manipulation;min-width:0}
+.top-nav-item:last-child{border-right:0}
+.top-nav-item:hover{background:#fff9ea;color:#7a4e00}
+.top-nav-item.calc{background:#fff2d1;color:#7a4e00;font-weight:800}
+.top-nav-item.calc:hover{background:#ffe7a8}
+
+.visitor-bar-wrap{display:flex;justify-content:center;width:100%}
+.visitor-badge{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0 auto;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #e2e0d8;font-size:12px;color:#555;box-shadow:0 1px 4px rgba(0,0,0,.04);white-space:nowrap;font-variant-numeric:tabular-nums}
+.visitor-badge strong{color:#191919;font-weight:750}
+.visitor-sep{color:#d4d2ca}
 
 .panel{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #00000008}
 .panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px}
@@ -112,44 +123,41 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 .toast.show{opacity:1}
 
-.top-quick-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;background:#ffffff;border:1px solid #e5e5e5;border-radius:14px;margin:8px 0 10px;box-shadow:0 2px 8px #00000008;overflow:hidden}
-.top-quick-item{display:flex;align-items:center;justify-content:center;height:38px;padding:0 4px;font:inherit;font-size:12px;font-weight:750;color:#222222;background:transparent;border:none;border-right:1px solid #ecece8;text-decoration:none;cursor:pointer;white-space:nowrap;min-width:0;touch-action:manipulation}
-.top-quick-item:last-child{border-right:none}
-.top-quick-item:hover{background:#fafaf7}
-.top-quick-item:active{background:#f3f2ee}
-.top-quick-item.calc{background:#fff8e6;color:#6e4400;font-weight:800}
-.top-quick-item.calc:hover{background:#fff1cc}
-
 .info-doc-modal{position:fixed;inset:0;background:rgba(0,0,0,.48);display:none;align-items:center;justify-content:center;padding:20px;z-index:998}
 .info-doc-modal.show{display:flex}
-.info-doc-card{width:100%;max-width:440px;max-height:80vh;display:flex;flex-direction:column;background:#ffffff;border-radius:18px;padding:20px 18px 16px;box-shadow:0 16px 38px rgba(0,0,0,.24)}
-.info-doc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.info-doc-title{margin:0;font-size:17px;font-weight:800;color:#181818}
-.info-doc-close{width:32px;height:32px;border-radius:999px;border:1px solid #e4e4e0;background:#f6f6f4;color:#333;font:inherit;font-size:15px;font-weight:700;cursor:pointer;line-height:1}
-.info-doc-body{overflow-y:auto;padding-right:2px;font-size:13px;line-height:1.6;color:#2c2c2c}
-.info-doc-sec{margin-bottom:12px;padding:11px 12px;border-radius:12px;background:#fafaf8;border:1px solid #eceae3}
+.info-doc-card{width:100%;max-width:440px;max-height:82vh;display:flex;flex-direction:column;background:#ffffff;border-radius:18px;padding:20px 18px 16px;box-shadow:0 16px 38px rgba(0,0,0,.24)}
+.info-doc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.info-doc-title{margin:0;font-size:17px;font-weight:800;color:#181818;text-align:center;flex:1}
+.info-doc-close{width:32px;height:32px;border-radius:999px;border:1px solid #e4e4e0;background:#f6f6f4;color:#333;font:inherit;font-size:15px;font-weight:700;cursor:pointer;line-height:1;flex-shrink:0}
+.info-doc-body{overflow-y:auto;padding-right:2px;font-size:13px;line-height:1.58;color:#333}
+.info-doc-sec{background:#fafaf8;border:1px solid #eae8e1;border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .info-doc-sec:last-child{margin-bottom:0}
-.info-doc-sec-title{font-weight:800;color:#7a4e00;margin-bottom:4px;font-size:13.5px}
+.info-doc-sec-title{font-weight:750;color:#191919;margin-bottom:3px;font-size:13.5px}
+.info-doc-sec-desc{color:#555;margin:0;font-size:12.5px;line-height:1.5}
 .info-doc-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .info-doc-link-btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:10px;background:#fff2d1;border:1px solid #e5a51d;color:#6e4400;font-size:12.5px;font-weight:800;text-decoration:none}
-.info-doc-foot{margin-top:14px}
-.info-doc-ok{width:100%;height:42px;border-radius:11px;border:none;background:#222222;color:#fff;font:inherit;font-size:13.5px;font-weight:750;cursor:pointer}
+.info-doc-foot{margin-top:10px}
+.info-doc-ok{width:100%;padding:11px 12px;border-radius:11px;border:1px solid #222;background:#222222;color:#fff;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
 </style>
 </head>
 <body>
-<h1><span class="title-group">나이트·클럽·감성주점 정보<span class="maker-sub">(Project by 저기)</span></span><button type="button" class="share-emoji-btn" onclick="nightApp.sharePage()" title="공유하기" aria-label="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>공유</span></button></h1>
-<div class="top-quick-bar" role="navigation" aria-label="바로가기 메뉴">
-  <button type="button" class="top-quick-item" onclick="nightApp.openDocModal('guide')">📖 사용가이드</button>
-  <button type="button" class="top-quick-item" onclick="nightApp.openDocModal('terms')">📜 이용약관</button>
-  <button type="button" class="top-quick-item" onclick="nightApp.openInquiryModal()">💬 문의하기</button>
-  <a class="top-quick-item calc" href="https://choilangkk-svg.github.io/ggulbam-calc/" target="_blank" rel="noopener noreferrer">🧮 엔비계산기</a>
-</div>
-
-<div class="top-visitor-bar" aria-label="방문자 통계">
-  <div class="visitor-pill">
-    <span>👀 오늘 <strong id="todayCount">-</strong>명</span>
-    <span class="visitor-dot">·</span>
-    <span>누적 <strong id="totalCount">-</strong>명</span>
+<div class="top-header">
+  <div class="title-bar">
+    <h1><span class="title-main">나이트·클럽·감성주점 정보</span> <span class="maker-sub">(Project by 저기)</span></h1>
+    <button type="button" class="header-share-btn" onclick="nightApp.sharePage()" title="공유하기" aria-label="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>공유</span></button>
+  </div>
+  <nav class="top-nav-bar" aria-label="상단 메뉴">
+    <button type="button" class="top-nav-item" onclick="nightApp.openDocModal('guide')">📖 사용가이드</button>
+    <button type="button" class="top-nav-item" onclick="nightApp.openDocModal('terms')">📜 이용약관</button>
+    <button type="button" class="top-nav-item" onclick="nightApp.openInquiryModal()">💬 문의하기</button>
+    <a class="top-nav-item calc" href="https://choilangkk-svg.github.io/ggulbam-calc/" target="_blank" rel="noopener noreferrer">🧮 엔비계산기</a>
+  </nav>
+  <div class="visitor-bar-wrap">
+    <div class="visitor-badge" aria-label="방문자 통계">
+      <span>👀 오늘 <strong id="todayCount">-</strong></span>
+      <span class="visitor-sep">|</span>
+      <span>누적 <strong id="totalCount">-</strong></span>
+    </div>
   </div>
 </div>
 
@@ -201,7 +209,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
     </div>
     <div id="infoDocBody" class="info-doc-body"></div>
     <div class="info-doc-foot">
-      <button type="button" id="infoDocOkBtn" class="info-doc-ok">확인</button>
+      <button type="button" id="infoDocOkBtn" class="info-doc-ok">닫기</button>
     </div>
   </div>
 </div>
@@ -1629,16 +1637,32 @@ window.nightApp = (function () {
       title: "📜 이용약관",
       sections: [
         {
-          heading: "1. 안내 정보의 성격",
-          text: "본 화면(Project by 저기)은 나이트·클럽·감성주점 업소의 입장 시간 및 조건, 이벤트, 휴무일, 주차 및 담당자 연결 정보를 참고용으로 제공하는 안내 페이지입니다."
+          heading: "제1조 (목적)",
+          text: "본 약관은 제작자(저기)가 운영하는 나이트·클럽·감성주점 정보 안내 웹 도구를 이용함에 있어 필요한 기본 이용 기준과 쌍방의 책임 범위를 정하는 데 있습니다."
         },
         {
-          heading: "2. 현장 변동 사항 확인",
-          text: "업소 운영 정책, 입장 시간 및 조건, 이벤트 진행 여부, 주차 가능 대수·시간은 업소 및 현장 사정에 따라 수시로 변경될 수 있으므로 방문 전 담당자를 통해 한 번 더 확인하시기 바랍니다."
+          heading: "제2조 (용어 안내)",
+          text: "- 안내 페이지: 나이트·클럽·감성주점 업소의 위치, 입장 정보, 이벤트, 휴무일, 주차 및 담당자·업소 연락처 정보를 검색·조회하고 연결할 수 있는 웹 화면 및 스크립트를 의미합니다.\n- 이용자: 별도 가입 없이 본 페이지를 열어 업소 정보를 조회하고 공유·연결 기능을 사용하는 사람을 뜻합니다."
         },
         {
-          heading: "3. 외부 연결 및 이용 책임",
-          text: "연결되는 카카오톡 오픈채팅, 전화 연결, 티맵, 외부 계산기·커뮤니티 링크 이용과 방문·거래 과정에서 발생하는 사항은 이용자 본인의 판단과 책임하에 이루어집니다."
+          heading: "제3조 (제공 기능 및 변동)",
+          text: "본 페이지는 업소·지역·이벤트 검색, 카테고리·지역 필터, 담당자 카톡·전화 연결, 주소 복사 및 티맵 길안내 실행, 페이지 공유 기능을 제공합니다. 등록된 업소 목록과 기능 구성은 별도 예고 없이 추가·수정·삭제되거나 일시 중단될 수 있습니다."
+        },
+        {
+          heading: "제4조 (이용 시 지켜야 할 사항)",
+          text: "이용자는 본 페이지를 정상적인 정보 확인 및 모임 안내 목적으로만 활용해야 하며, 페이지 소스와 디자인·문구·목록의 무단 복제나 재배포, 자동화 도구로 과도한 부하를 주는 행위, 타인에게 피해를 주는 방식의 활용을 삼가야 합니다."
+        },
+        {
+          heading: "제5조 (안내 정보 확인 및 책임)",
+          text: "게재된 입장 조건 및 시간, 이벤트, 휴무일, 주차 및 연락처 정보는 등록 시점 및 참고 자료를 바탕으로 제공되는 안내 정보입니다. 현장 성비·요일·시간대 및 업소 사정에 따라 수시로 변경될 수 있으므로 방문 전 담당자 또는 업소를 통해 최종 사항을 반드시 확인해 주시기 바라며, 현장 변동이나 외부 통신·기기 오류로 발생한 사항에 대해서는 제작자가 책임을 지지 않습니다."
+        },
+        {
+          heading: "제6조 (권리 귀속 및 외부 연결)",
+          text: "본 페이지의 코드, 레이아웃, 문구 및 안내 구성에 대한 권리는 제작자(저기)에게 있습니다. 화면 내 연결된 카카오톡 오픈채팅, 전화, 티맵, 외부 계산기·커뮤니티 링크로 이동한 뒤 발생하는 사항은 해당 운영 주체 및 이용자 본인의 판단과 책임하에 이루어집니다."
+        },
+        {
+          heading: "제7조 (약관 개정 및 분쟁 해결)",
+          text: "운영 환경이나 서비스 변화에 따라 본 약관의 문구는 수시로 갱신될 수 있으며, 변경된 내용이 화면에 반영되는 시점부터 적용됩니다. 이용과 관련해 다툼이 생길 경우 대한민국 법령을 적용하고 관련 민사 관할 법원에서 해결합니다."
         }
       ]
     },
@@ -1676,7 +1700,7 @@ window.nightApp = (function () {
     (doc.sections || []).forEach(function (sec) {
       html += '<div class="info-doc-sec">' +
         '<div class="info-doc-sec-title">' + escapeHtml(sec.heading) + '</div>' +
-        '<div>' + escapeHtml(sec.text) + '</div>' +
+        '<p class="info-doc-sec-desc">' + escapeHtml(sec.text) + '</p>' +
         '</div>';
     });
     if (doc.links && doc.links.length) {
