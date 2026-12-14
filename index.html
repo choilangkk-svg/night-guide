@@ -211,6 +211,8 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 <script>
 window.nightApp = (function () {
   var NO_INFO = "정보 없음";
+  // Firebase Realtime Database URL 예: https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app
+ var FIREBASE_DB_URL = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
 
   var VENUES = [
     {
@@ -1517,53 +1519,93 @@ window.nightApp = (function () {
     render();
   }
 
-  function initVisitorCounter() {
+  function getKstDateString() {
+    var now = new Date();
+    var kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+    return kst.toISOString().slice(0, 10);
+  }
+
+  function setVisitorDisplay(todayVal, totalVal) {
+    var todayEl = byId("todayCount");
+    var totalEl = byId("totalCount");
+    if (todayEl && typeof todayVal === "number" && !isNaN(todayVal)) {
+      todayEl.textContent = todayVal.toLocaleString("ko-KR");
+    }
+    if (totalEl && typeof totalVal === "number" && !isNaN(totalVal)) {
+      totalEl.textContent = totalVal.toLocaleString("ko-KR");
+    }
+  }
+
+  function initFirebaseCounter() {
     var todayEl = byId("todayCount");
     var totalEl = byId("totalCount");
     if (!todayEl || !totalEl) return;
 
-    var now = new Date();
-    var kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
-    var dateStr = kst.toISOString().slice(0, 10);
-    var storageKey = "night_guide_visited_" + dateStr;
+    var baseUrl = String(FIREBASE_DB_URL || "").replace(/\/+$/, "");
+    if (!baseUrl || baseUrl.indexOf("http") !== 0) {
+      todayEl.textContent = "0";
+      totalEl.textContent = "0";
+      return;
+    }
+
+    var dateStr = getKstDateString();
+    var storageKey = "night_guide_fb_visited_" + dateStr;
     var alreadyVisitedToday = false;
 
     try {
       alreadyVisitedToday = localStorage.getItem(storageKey) === "1";
     } catch (e) {}
 
-    var ns = "choilangkk-night-guide";
-    var totalKey = "total-visitors";
-    var todayKey = "daily-" + dateStr;
-    var mode = alreadyVisitedToday ? "" : "/up";
+    var endpoint = baseUrl + "/nightGuideCounter.json";
 
-    Promise.all([
-      fetch("https://api.counterapi.dev/v1/" + ns + "/" + todayKey + mode)
-        .then(function (r) { return r.json(); })
-        .catch(function () { return null; }),
-      fetch("https://api.counterapi.dev/v1/" + ns + "/" + totalKey + mode)
-        .then(function (r) { return r.json(); })
-        .catch(function () { return null; })
-    ]).then(function (res) {
-      var todayData = res[0];
-      var totalData = res[1];
-      if (todayData && typeof todayData.count === "number") {
-        todayEl.textContent = todayData.count.toLocaleString("ko-KR");
-      }
-      if (totalData && typeof totalData.count === "number") {
-        totalEl.textContent = totalData.count.toLocaleString("ko-KR");
-      }
-      if (!alreadyVisitedToday && ((todayData && typeof todayData.count === "number") || (totalData && typeof totalData.count === "number"))) {
-        try {
-          localStorage.setItem(storageKey, "1");
-        } catch (e) {}
-      }
-    });
+    fetch(endpoint, { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("Firebase read failed");
+        return r.json();
+      })
+      .then(function (curr) {
+        var data = curr && typeof curr === "object" ? curr : {};
+        var savedDate = String(data.date || "");
+        var currentToday = savedDate === dateStr ? (Number(data.today) || 0) : 0;
+        var currentTotal = Number(data.total) || 0;
+
+        if (alreadyVisitedToday) {
+          setVisitorDisplay(currentToday, currentTotal);
+          return null;
+        }
+
+        var nextToday = currentToday + 1;
+        var nextTotal = currentTotal + 1;
+        var payload = {
+          date: dateStr,
+          today: nextToday,
+          total: nextTotal
+        };
+
+        return fetch(endpoint, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (putRes) {
+            if (!putRes.ok) throw new Error("Firebase write failed");
+            return putRes.json();
+          })
+          .then(function (saved) {
+            var finalToday = saved && typeof saved.today === "number" ? saved.today : nextToday;
+            var finalTotal = saved && typeof saved.total === "number" ? saved.total : nextTotal;
+            setVisitorDisplay(finalToday, finalTotal);
+            try {
+              localStorage.setItem(storageKey, "1");
+            } catch (e) {}
+          });
+      })
+      .catch(function () {});
   }
 
   initBackGuard();
   render();
-  initVisitorCounter();
+  initFirebaseCounter();
 
   var DOC_DATA = {
     guide: {
