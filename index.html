@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4b942">
 <meta name="description" content="서울·인천·경기·충청·대구·대전·부산·포항 나이트, 클럽, 감성주점 정보, 담당자 연락처, 입장 혜택, 이벤트, 휴무일 및 주차 안내">
-<meta name="keywords" content="나이트, 클럽, 감성주점, 대전 와이키키 클럽, 대전 이비자 클럽, 부산 벨포스 클럽, 부산 아지트 클럽, 부산 더스팟앤그루브 클럽, 대구 에이유 클럽, 대구 루츠 클럽, 대구 루피 클럽, 대구 브리드, 대구 바밤바 나이트, 포항 런투유, 꿀밤">
+<meta name="keywords" content="나이트, 클럽, 감성주점, 청주 돈텔마마 나이트, 손흥민, 대전 와이키키 클럽, 대전 이비자 클럽, 부산 벨포스 클럽, 부산 아지트 클럽, 부산 더스팟앤그루브 클럽, 대구 에이유 클럽, 대구 루츠 클럽, 대구 루피 클럽, 대구 브리드, 대구 바밤바 나이트, 포항 런투유, 꿀밤">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://choilangkk-svg.github.io/night-guide/">
 <meta property="og:type" content="website">
@@ -75,11 +75,15 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 .suggest-chip{padding:5px 10px;border-radius:999px;border:1px solid #e5a51d;background:#fff2d1;color:#6e4400;font:inherit;font-size:12px;font-weight:750;cursor:pointer;touch-action:manipulation}
 .suggest-chip:hover{background:#ffe6a3}
 
+.filter-guide-note{margin:2px 0 8px;padding:7px 10px;border-radius:10px;background:#fffdf6;border:1px solid #f1dfab;font-size:12px;font-weight:700;color:#7a5200;line-height:1.4}
+
 .filter-group-label{font-size:11.5px;font-weight:750;color:#777;margin:8px 0 5px}
 .filter-group-label:first-of-type{margin-top:0}
 .filter-row{display:flex;flex-wrap:wrap;gap:6px}
-.filter-chip{padding:6px 11px;border-radius:999px;border:1px solid #dcdcd6;background:#f7f7f5;color:#555;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;touch-action:manipulation}
-.filter-chip.on{background:#fff2d1;border-color:#e5a51d;color:#7a4e00}
+.filter-chip{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1.5px solid #d2cfc4;background:#fbfbfa;color:#444;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .1s}
+.filter-chip:hover{background:#fff8e6;border-color:#e3b341;color:#6e4400;box-shadow:0 2px 5px rgba(229,165,29,.16)}
+.filter-chip:active{transform:scale(0.96)}
+.filter-chip.on{background:#fff2d1;border-color:#e5a51d;color:#7a4e00;font-weight:800;box-shadow:0 2px 6px rgba(229,165,29,.24)}
 
 .venue-card{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #00000008}
 .venue-top{margin-bottom:12px}
@@ -191,6 +195,7 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
     <button type="button" class="clear-btn" onclick="nightApp.clearSearch()">초기화</button>
   </div>
   <div id="suggestBox" class="suggest-box"></div>
+  <div class="filter-guide-note">👇 카테고리와 지역을 누르면 원하는 업소만 골라볼 수 있어요</div>
   <div class="filter-group-label">카테고리</div>
   <div class="filter-row" id="categoryFilters"></div>
   <div class="filter-group-label">지역</div>
@@ -839,8 +844,9 @@ window.nightApp = (function () {
       category: "나이트",
       region: "충북",
       name: "청주 돈텔마마 나이트",
-      waiters: [{ name: "손흥민", phone: "010-2220-0824" }
-               ],
+      waiters: [
+        { name: "손흥민", phone: "010-2220-0824", kakao: "" }
+      ],
       entry: "여성 무료 입장\n평일 주말 10시이전 쿠폰 지참시 가능 2인이상 가능\n연락주시면 쿠폰 보내드려요 나이제한 남29 여27살이상 입장",
       events: "이벤트 목요일 현금추첨 100만원 금 토 양주경매 발렌타인 이벤트 금토 황금열쇠 이벤트",
       holiday: "연중 무휴",
@@ -999,10 +1005,10 @@ window.nightApp = (function () {
       waiters: [
         { name: "따봉", phone: "010-7931-8789", kakao: "" }
       ],
-      entry: "평일 10시 이전 쿠폰 있어야 함 담당에게 문의 주세요",
-      events: "월요일 가위바위보 화요일 로또",
-      holiday: "연중 무휴",
-      parking: "지하 주차 무료",
+      entry: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
       address: "포항시 남구 포스코대로 379 1층"
     }
   ];
@@ -1073,10 +1079,12 @@ window.nightApp = (function () {
     if (!wrap) return;
     wrap.innerHTML = "";
     CATEGORIES.forEach(function (cat) {
+      var isSelected = activeCategory === cat;
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "filter-chip" + (activeCategory === cat ? " on" : "");
-      btn.textContent = cat;
+      btn.className = "filter-chip" + (isSelected ? " on" : "");
+      btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      btn.innerHTML = (isSelected ? '<span aria-hidden="true">✓</span>' : '') + '<span>' + escapeHtml(cat) + '</span>';
       btn.onclick = function () {
         activeCategory = cat;
         render();
@@ -1091,10 +1099,12 @@ window.nightApp = (function () {
     if (!wrap) return;
     wrap.innerHTML = "";
     getRegions().forEach(function (reg) {
+      var isSelected = activeRegion === reg;
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "filter-chip" + (activeRegion === reg ? " on" : "");
-      btn.textContent = reg;
+      btn.className = "filter-chip" + (isSelected ? " on" : "");
+      btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+      btn.innerHTML = (isSelected ? '<span aria-hidden="true">✓</span>' : '') + '<span>' + escapeHtml(reg) + '</span>';
       btn.onclick = function () {
         activeRegion = reg;
         render();
@@ -1803,7 +1813,7 @@ window.nightApp = (function () {
       sections: [
         {
           heading: "1. 업소 검색 및 카테고리·지역 필터",
-          text: "검색창에 업소명, 담당자명, 연락처, 주소, 입장·이벤트 키워드를 입력하면 띄어쓰기 없이도 빠르게 찾을 수 있습니다. 카테고리(전체·나이트·클럽·감성주점)와 지역 필터, 추천 검색어도 함께 활용해 보세요."
+          text: "검색창에 업소명, 담당자명, 연락처, 주소, 입장·이벤트 키워드를 입력하면 띄어쓰기 없이도 빠르게 찾을 수 있습니다. 카테고리와 지역을 누르면 원하는 업소만 골라볼 수 있어요."
         },
         {
           heading: "2. 담당자 인스타·카톡·전화 연결",
