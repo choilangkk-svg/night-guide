@@ -1674,6 +1674,30 @@ window.nightApp = (function () {
     modal.classList.add("show");
   }
 
+  function exitPageConfirmed() {
+    hideExitModal();
+    exitGuardActive = false;
+    exitingByUserConfirm = true;
+    hasGuardState = false;
+
+    if (window.history && window.history.length > 2) {
+      window.history.go(-1);
+      setTimeout(function () {
+        if (!document.hidden && !window.closed) {
+          try { window.close(); } catch (e) {}
+        }
+      }, 220);
+      return;
+    }
+
+    try { window.close(); } catch (e) {}
+    setTimeout(function () {
+      if (!window.closed && !document.hidden) {
+        location.replace("about:blank");
+      }
+    }, 180);
+  }
+
   function initBackGuard() {
     var noBtn = byId("exitNoBtn");
     var yesBtn = byId("exitYesBtn");
@@ -1688,13 +1712,7 @@ window.nightApp = (function () {
 
     if (yesBtn) {
       yesBtn.onclick = function () {
-        hideExitModal();
-        exitGuardActive = false;
-        exitingByUserConfirm = true;
-        hasGuardState = false;
-        if (window.history && typeof window.history.go === "function") {
-          window.history.go(-2);
-        }
+        exitPageConfirmed();
       };
     }
 
