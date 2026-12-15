@@ -848,7 +848,7 @@ window.nightApp = (function () {
         { name: "손흥민", phone: "010-2220-0824", kakao: "" }
       ],
       entry: "여성 무료 입장\n평일 주말 10시이전 쿠폰 지참시 가능 2인이상 가능\n연락주시면 쿠폰 보내드려요 나이제한 남29 여27살이상 입장",
-      events: "목요일 현금추첨 100만원 / 금, 토 양주경매 발렌타인 / 황금열쇠 이벤트",
+      events: "목요일 현금추첨 100만원/ 금, 토 양주경매 발렌타인 / 금토 황금열쇠",
       holiday: "연중 무휴",
       parking: "가게 주차장 무료",
       address: "충북 청주시 흥덕구 비하동 794"
@@ -1183,14 +1183,18 @@ window.nightApp = (function () {
   }
 
   function copyAddress(address) {
+    if (!address) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(address).then(function () {
-        showToast("주소를 복사했습니다.");
-      }).catch(function () {
-        showToast("주소: " + address);
-      });
+      navigator.clipboard.writeText(address).catch(function () {});
     } else {
-      showToast("주소: " + address);
+      var ta = document.createElement("textarea");
+      ta.value = address;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
     }
   }
 
@@ -1585,8 +1589,11 @@ window.nightApp = (function () {
     window.location.href = url;
   }
 
+  var exitingByUserConfirm = false;
+
   window.addEventListener("pageshow", function () {
     returningFromKakao = false;
+    if (exitingByUserConfirm) return;
     exitGuardActive = true;
     pushGuardState();
     render();
@@ -1596,6 +1603,7 @@ window.nightApp = (function () {
     if (document.visibilityState === "visible") {
       setTimeout(function () {
         returningFromKakao = false;
+        if (exitingByUserConfirm) return;
         exitGuardActive = true;
         pushGuardState();
         render();
@@ -1645,6 +1653,7 @@ window.nightApp = (function () {
   var guardModalOpen = false;
 
   function pushGuardState() {
+    if (!exitGuardActive || hasGuardState) return;
     if (!window.history || typeof window.history.pushState !== "function") return;
     try {
       window.history.pushState({ nightExitGuard: true, ts: Date.now() }, "", window.location.href);
@@ -1681,7 +1690,11 @@ window.nightApp = (function () {
       yesBtn.onclick = function () {
         hideExitModal();
         exitGuardActive = false;
-        window.history.go(-1);
+        exitingByUserConfirm = true;
+        hasGuardState = false;
+        if (window.history && typeof window.history.go === "function") {
+          window.history.go(-2);
+        }
       };
     }
 
@@ -1699,14 +1712,14 @@ window.nightApp = (function () {
 
     ["pointerdown", "touchstart", "keydown"].forEach(function (evtName) {
       document.addEventListener(evtName, function () {
-        if (exitGuardActive && !hasGuardState && !returningFromKakao && !guardModalOpen) {
+        if (exitGuardActive && !hasGuardState && !returningFromKakao && !guardModalOpen && !exitingByUserConfirm) {
           pushGuardState();
         }
       }, { passive: true });
     });
 
     window.addEventListener("popstate", function () {
-      if (!exitGuardActive || returningFromKakao) return;
+      if (!exitGuardActive || returningFromKakao || exitingByUserConfirm) return;
       hasGuardState = false;
       showExitModal();
     });
