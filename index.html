@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4b942">
 <meta name="description" content="서울·인천·경기·충청·대구·대전·부산·포항 나이트, 클럽, 감성주점 정보, 담당자 연락처, 입장 혜택, 이벤트, 휴무일 및 주차 안내">
-<meta name="keywords" content="나이트, 클럽, 감성주점, 청주 돈텔마마 나이트, 손흥민, 대전 와이키키 클럽, 대전 이비자 클럽, 부산 벨포스 클럽, 부산 아지트 클럽, 부산 더스팟앤그루브 클럽, 대구 에이유 클럽, 대구 루츠 클럽, 대구 루피 클럽, 대구 브리드, 대구 바밤바 나이트, 포항 런투유, 꿀밤">
+<meta name="keywords" content="나이트, 클럽, 감성주점, 인천 백악관 나이트, 부평 키스 나이트, 인천 석남샴푸 나이트, 청주 돈텔마마 나이트, 손흥민, 대전 와이키키 클럽, 대전 이비자 클럽, 부산 벨포스 클럽, 부산 아지트 클럽, 부산 더스팟앤그루브 클럽, 대구 에이유 클럽, 대구 루츠 클럽, 대구 루피 클럽, 대구 브리드, 대구 바밤바 나이트, 포항 런투유, 꿀밤">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://choilangkk-svg.github.io/night-guide/">
 <meta property="og:type" content="website">
@@ -57,12 +57,13 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 .visitor-sep{color:#d4d2ca}
 
 .panel{background:#fff;border:1px solid #e5e5e5;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 2px 8px #00000008}
-.panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
-.panel-head label{margin-bottom:0}
-
-.cafe-link{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:10px;background:#fff2d1;border:1px solid #e5a51d;color:#7a4e00;font-size:12px;font-weight:750;text-decoration:none;white-space:nowrap;flex-shrink:0}
-.cafe-link:hover{background:#ffe7a8}
+.quick-links-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:11px;width:100%}
+.quick-link-btn{display:flex;align-items:center;justify-content:center;height:36px;padding:0 4px;border-radius:10px;font:inherit;font-size:11.5px;font-weight:800;line-height:1.15;text-align:center;text-decoration:none;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .1s,filter .15s}
+.quick-link-btn:active{transform:scale(0.97)}
+.quick-link-btn.jogak{background:#FEE500;border:1px solid #d4b800;color:#191919}
+.quick-link-btn.jogak:hover{background:#f7dc00}
+.quick-link-btn.cafe{background:#077DE7;border:1px solid #077DE7;color:#ffffff}
+.quick-link-btn.cafe:hover{background:#066bc7;border-color:#066bc7}
 
 .search-box{display:flex;gap:6px;margin-bottom:10px}
 .search-box input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d8d8d8;border-radius:10px;font:inherit;font-size:14px;background:#fff;color:#222}
@@ -90,7 +91,11 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 .badges-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:6px}
 .region-badge{display:inline-block;font-size:11px;font-weight:750;padding:3px 8px;border-radius:6px;background:#f2f2ef;color:#555}
 .cat-badge{display:inline-block;font-size:11px;font-weight:750;padding:3px 8px;border-radius:6px;background:#fff3d4;color:#7a4e00}
-.venue-name{font-size:18px;font-weight:800;color:#191919;margin:0;line-height:1.3}
+.venue-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.venue-name{font-size:18px;font-weight:800;color:#191919;margin:0;line-height:1.3;flex:1;min-width:0;word-break:keep-all}
+.price-info-btn{display:inline-flex;align-items:center;justify-content:center;min-width:68px;height:32px;padding:0 9px;margin-right:12px;border-radius:10px;background:#fff4d6;border:1px solid #E0B453;color:#6e4400;font:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;box-shadow:0 2px 5px rgba(0,0,0,.05)}
+.price-info-btn:hover{background:#ffebb8}
+.price-info-btn:active{transform:scale(0.98)}
 
 .waiter-list{display:grid;gap:7px;margin-bottom:12px}
 .waiter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fffdf7;border:1px solid #f0dfb4;border-radius:12px;padding:9px 12px;flex-wrap:wrap}
@@ -143,6 +148,9 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 .exit-btn-yes{height:46px;border-radius:10px;border:none;background:#222222;color:#ffffff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
 .exit-btn-no:active,.exit-btn-yes:active{transform:scale(0.98)}
 
+.price-modal-box{background:#fffdf7;border:1px solid #f0dfb4;border-radius:12px;padding:12px 13px;text-align:left;font-size:13.5px;font-weight:700;color:#222;line-height:1.65;white-space:pre-line;word-break:keep-all;margin-bottom:10px}
+.price-modal-notice{background:#f7f7f5;border:1px solid #e6e5df;border-radius:10px;padding:9px 11px;text-align:left;font-size:12px;font-weight:650;color:#666;line-height:1.45}
+
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 .toast.show{opacity:1}
 
@@ -186,12 +194,14 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
 
 <main>
 <section class="panel" aria-label="업소 검색 및 필터">
-  <div class="panel-head">
-    <label for="searchInput">업소·지역·이벤트 검색</label>
-    <a class="cafe-link" href="https://cafe.naver.com/pcxmania" target="_blank" rel="noopener noreferrer">꿀밤 카페 바로 가기 🐝</a>
+  <div class="quick-links-grid" aria-label="조각방 및 카페 바로가기">
+    <a class="quick-link-btn jogak" href="https://open.kakao.com/o/gZAYfp2g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '수도권 조각방', this.href);">수도권 조각방</a>
+    <a class="quick-link-btn jogak" href="https://open.kakao.com/o/ghYkGg6g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '충청도 조각방', this.href);">충청도 조각방</a>
+    <a class="quick-link-btn jogak" href="https://open.kakao.com/o/g7FXli6g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '경상도 조각방', this.href);">경상도 조각방</a>
+    <a class="quick-link-btn cafe" href="https://cafe.naver.com/pcxmania" target="_blank" rel="noopener noreferrer">꿀밤 카페 가기</a>
   </div>
   <div class="search-box">
-    <input id="searchInput" type="search" placeholder="업소명, 담당자, 번호, 주소, 입장/이벤트 검색" oninput="nightApp.render()">
+    <input id="searchInput" type="search" aria-label="업소, 담당자, 번호, 주소, 입장/이벤트 검색" placeholder="업소명, 담당자, 번호, 주소, 입장/이벤트 검색" oninput="nightApp.render()">
     <button type="button" class="clear-btn" onclick="nightApp.clearSearch()">초기화</button>
   </div>
   <div id="suggestBox" class="suggest-box"></div>
@@ -212,6 +222,22 @@ label{font-weight:700;font-size:14px;display:block;margin-bottom:8px}
     <div class="exit-modal-btns">
       <button type="button" id="connectNoBtn" class="exit-btn-no">아니요</button>
       <button type="button" id="connectYesBtn" class="exit-btn-yes">예</button>
+    </div>
+  </div>
+</div>
+
+<div id="priceModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle">
+  <div class="info-doc-card">
+    <div class="info-doc-head">
+      <h2 id="priceModalTitle" class="info-doc-title">주대정보</h2>
+      <button type="button" id="priceModalCloseBtn" class="info-doc-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="info-doc-body">
+      <div id="priceModalContent" class="price-modal-box"></div>
+      <div class="price-modal-notice">※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.</div>
+    </div>
+    <div class="info-doc-foot">
+      <button type="button" id="priceModalOkBtn" class="info-doc-ok">닫기</button>
     </div>
   </div>
 </div>
@@ -255,6 +281,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "서울",
       name: "상봉 한국관 나이트",
+      prices: "평일 텝4.9 소부스12.8 대부스17.8 룸36.3\n주말 텝4.9 소부스18.9 대부스23.9 (3시간) 룸39.3 (3시간) 풀룸78.6",
       waiters: [
         { name: "막내", phone: "010-5243-7994", kakao: "https://open.kakao.com/o/s2tYI2uh" },
         { name: "까치", phone: "010-6342-1860", kakao: "https://open.kakao.com/o/skK2wNJi" }
@@ -270,6 +297,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "서울",
       name: "신림 그랑프리 나이트",
+      prices: "평일 텝3.9 부스20 룸32\n주말 텝4.9 부스35 룸45(룸턴3시간)\n금요일 풀룸69 토요일 풀룸80",
       waiters: [
         { name: "엄지", phone: "010-6851-9949", kakao: "https://open.kakao.com/o/sYwKhE5g" },
         { name: "오십원", phone: "010-4831-7971", kakao: "https://open.kakao.com/o/s1zGYSLi" }
@@ -313,6 +341,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "서울",
       name: "독산동 국빈관 나이트",
+      prices: "평일 텝4.5 특테13.4 부스18.5 룸33.1\n주말 텝4.9 특테13.4 부스20.9 룸33.1(3시간)",
       waiters: [
         { name: "뻐꾸기", phone: "010-4942-8652", kakao: "https://open.kakao.com/o/s2G7rp1i" }
       ],
@@ -327,6 +356,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "서울",
       name: "수유 샴푸나이트",
+      prices: "평일 텝 4.9 맥부18.7 양부2.93 룸37.4",
       waiters: [],
       entry: "여성 무료 입장\n평일 10시 30분 전 / 주말 11시 전 입장 기준 안내 사례 있음 (현장 변동 가능)",
       events: NO_INFO,
@@ -453,7 +483,7 @@ window.nightApp = (function () {
       id: "hongdae-bermuda",
       category: "클럽",
       region: "서울",
-      name: "홍대클럽 버뮤다 (CLUB BERMUDA)",
+      name: "홍대클럽 버뮤다",
       waiters: [],
       entry: "게스트 명단 등록 및 요일·시간대별 무료입장·할인 혜택 안내 가능 (현장 성비·입장 기준 변동)",
       events: "요일·주간 파티 및 게스트 프로모션 운영 (방문 전 확인 필요)",
@@ -546,18 +576,6 @@ window.nightApp = (function () {
       address: "서울 서초구 서초동 1309-8"
     },
     {
-      id: "gangnam-jacklivin",
-      category: "클럽",
-      region: "서울",
-      name: "강남 클럽 잭리빈",
-      waiters: [],
-      entry: "게스트 명단 및 요일·시간대·성비 기준에 따라 무료·입장 혜택 변동",
-      events: "요일별 이벤트 및 게스트 안내 운영",
-      holiday: NO_INFO,
-      parking: "강남대로 인근 유료 주차장 이용 권장",
-      address: "서울 강남구 강남대로 588"
-    },
-    {
       id: "gangnam-ace",
       category: "클럽",
       region: "서울",
@@ -586,6 +604,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "인천",
       name: "인천 아라비안 나이트",
+      prices: "평일 텝6.9 유리부스28 룸41.3\n주말 텝6.9 유리부스36 룸43.5",
       waiters: [
         { name: "토마토", phone: "010-4400-3557", kakao: "https://open.kakao.com/o/shsN3yTg" },
         { name: "박카스", phone: "010-7608-0929", kakao: "https://open.kakao.com/o/sNxatXUi" }
@@ -595,6 +614,45 @@ window.nightApp = (function () {
       holiday: "매주 월요일 휴무",
       parking: "지하 주차장이 있으나 자리가 협소하여 근처 공영 주차장 추천",
       address: "인천 계양구 도두리로 14"
+    },
+    {
+      id: "incheon-baekakgwan",
+      category: "나이트",
+      region: "인천",
+      name: "인천 백악관 나이트",
+      prices: "평일,주말/남녀동일 텝4.9 부스13.3 룸32.7",
+      waiters: [],
+      entry: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: "전용 주차장 이용 가능",
+      address: "인천광역시 미추홀구 주안동"
+    },
+    {
+      id: "bupyeong-kiss",
+      category: "나이트",
+      region: "인천",
+      name: "부평 키스 나이트",
+      prices: "평일,주말 동일 텝4.9 맥부13.3 룸34.8",
+      waiters: [],
+      entry: NO_INFO,
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: "인천광역시 부평구 시장로 47 3층 (부평동)"
+    },
+    {
+      id: "incheon-seoknam-shampoo",
+      category: "나이트",
+      region: "인천",
+      name: "인천 석남샴푸 나이트",
+      prices: "평일 텝5 맥부10 양부(소)17.9 룸35.9\n주말 텝5 양부24.9 룸35.9",
+      waiters: [],
+      entry: "여성푸싱 평일주말 10시30분까지 무료",
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: "인천광역시 서구 길주로 79 (석남동)"
     },
     {
       id: "bupyeong-sitapop",
@@ -609,22 +667,11 @@ window.nightApp = (function () {
       address: "인천 부평구 부평동 341-3"
     },
     {
-      id: "gimpo-dukkeobi",
-      category: "나이트",
-      region: "경기",
-      name: "김포 두꺼비 나이트",
-      waiters: [],
-      entry: NO_INFO,
-      events: NO_INFO,
-      holiday: NO_INFO,
-      parking: NO_INFO,
-      address: ""
-    },
-    {
       id: "yadang-skydome",
       category: "나이트",
       region: "경기",
       name: "야당 스카이돔 나이트",
+      prices: "평일 텝4.9 맥부17.5 룸37.2\n주말 텝5.9 맥부17.5 룸43.2",
       waiters: [],
       entry: NO_INFO,
       events: NO_INFO,
@@ -701,6 +748,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "일산 샴푸 나이트",
+      prices: "평일 텝5 맥부15 양부28.4 룸38.2\n주말 텝5 양부28(양주大 안주1), 양부34(양주大1 안주2) 룸43.2",
       waiters: [
         { name: "쌀", phone: "010-5502-7528", kakao: "https://open.kakao.com/o/s2BMnNZi" }
       ],
@@ -715,6 +763,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "수원 찬스돔 나이트",
+      prices: "평일 텝5 맥부19 양부27 룸34\n주말 텝5 양부27 맥부33 룸39 VIP룸54",
       waiters: [
         { name: "철이", phone: "010-9766-0871", kakao: "https://open.kakao.com/o/si82WZzi" },
         { name: "박찬호", phone: "010-7117-5077", kakao: "" }
@@ -730,6 +779,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "수원 코리아 나이트",
+      prices: "평일 텝4.9 맥부15 양부23.9 룸33.3\n주말 텝4.9 맥부21 양부23.9 룸39\n양부, 룸 맥주 미포함",
       waiters: [
         { name: "나비", phone: "010-3636-5279", kakao: "https://open.kakao.com/o/sghMcA6e" }
       ],
@@ -744,6 +794,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "성남 샴푸 나이트",
+      prices: "평일 텝 남6 여4 유부16 룸39\n주말 텝/남6 여4 유부28.8 룸45(3시간)",
       waiters: [
         { name: "손흥민", phone: "010-2890-7373", kakao: "https://open.kakao.com/o/sOe4dmOi" }
       ],
@@ -758,7 +809,10 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "안산 히트 나이트",
-      waiters: [],
+      prices: "평일 텝4.9 맥부23.9 룸29.9\n주말 텝4.9 맥부23.9 룸35.9",
+      waiters: [
+        { name: "구찌", phone: "010-7939-2439", kakao: "" }
+      ],
       entry: "여성 무료 입장\n일~목 11시 전까지 무료\n금·토 10시 전까지 무료\n그 외 시간은 기본 3만원",
       events: "수요일 현금 1등 50만원 / 2등 20만원 / 3등 10만원 (3명 추첨)",
       holiday: "없음",
@@ -1062,6 +1116,7 @@ window.nightApp = (function () {
       valOrNoInfo(v.events),
       valOrNoInfo(v.holiday),
       valOrNoInfo(v.parking),
+      v.prices || "",
       v.address
     ].join(" ");
   }
@@ -1123,7 +1178,7 @@ window.nightApp = (function () {
         if (w.name) list.push(w.name);
       });
     });
-    ["나이트", "클럽", "감성주점", "홍대", "버뮤다", "사보타지", "아우라", "nb1", "이태원", "릿라운지", "게더링", "하이브", "페이스", "잭리빈", "에이스", "사운드", "종로", "가요리믹스", "가요 리믹스", "신사리", "부평", "시타팝", "김포", "두꺼비", "야당", "스카이돔", "분당", "퐁퐁", "수유", "길동", "고래", "영등포", "터미널", "구디", "별밤", "별이빛나는밤에", "안산 별이빛나는밤에", "강남", "토토가", "토토가요", "강남 토토가요", "잠실", "헤라", "잠실 헤라", "대전", "와이키키", "이비자", "원나이트", "세븐", "천안", "코리아", "청주", "돈텔마마", "인덕원", "강서", "충주", "답십리", "미라클", "대구", "브리드", "최민기", "에이유", "루츠", "루피", "바밤바", "부산", "벨포스", "아지트", "더스팟앤그루브", "그루브", "스팟", "물나이트", "아시아드", "포항", "런투유", "따봉", "독산", "국빈관", "스타돔", "노원", "호박", "둘리", "성남", "안산", "수원", "인천", "신림", "상봉", "일산", "입장", "무료", "주차", "휴무"].forEach(function (k) {
+    ["나이트", "클럽", "감성주점", "홍대", "버뮤다", "사보타지", "아우라", "nb1", "이태원", "릿라운지", "게더링", "하이브", "페이스", "에이스", "사운드", "종로", "가요리믹스", "가요 리믹스", "신사리", "부평", "키스", "시타팝", "백악관", "주안", "석남", "석남샴푸", "구찌", "야당", "스카이돔", "분당", "퐁퐁", "수유", "길동", "고래", "영등포", "터미널", "구디", "별밤", "별이빛나는밤에", "안산 별이빛나는밤에", "강남", "토토가", "토토가요", "강남 토토가요", "잠실", "헤라", "잠실 헤라", "대전", "와이키키", "이비자", "원나이트", "세븐", "천안", "코리아", "청주", "돈텔마마", "인덕원", "강서", "충주", "답십리", "미라클", "대구", "브리드", "최민기", "에이유", "루츠", "루피", "바밤바", "부산", "벨포스", "아지트", "더스팟앤그루브", "그루브", "스팟", "물나이트", "아시아드", "포항", "런투유", "따봉", "독산", "국빈관", "스타돔", "노원", "호박", "둘리", "성남", "안산", "수원", "인천", "신림", "상봉", "일산", "입장", "무료", "주차", "휴무"].forEach(function (k) {
       list.push(k);
     });
     var seen = {};
@@ -1196,6 +1251,42 @@ window.nightApp = (function () {
       try { document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(ta);
     }
+  }
+
+  function hidePriceModal() {
+    var modal = byId("priceModal");
+    if (modal) modal.classList.remove("show");
+  }
+
+  function openPriceModal(venueName, priceText) {
+    var modal = byId("priceModal");
+    var titleEl = byId("priceModalTitle");
+    var contentEl = byId("priceModalContent");
+    var closeBtn = byId("priceModalCloseBtn");
+    var okBtn = byId("priceModalOkBtn");
+    if (!modal || !titleEl || !contentEl) return;
+
+    titleEl.textContent = venueName + " 주대정보";
+    contentEl.textContent = String(priceText || "").trim() || NO_INFO;
+
+    if (closeBtn) closeBtn.onclick = hidePriceModal;
+    if (okBtn) okBtn.onclick = hidePriceModal;
+    modal.onclick = function (ev) {
+      if (ev && ev.target === modal) hidePriceModal();
+    };
+    modal.classList.add("show");
+  }
+
+  function confirmJogakOpen(ev, roomName, url) {
+    if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+    openConnectModal(
+      roomName + "에 입장하시겠습니까?",
+      function () {
+        openKakaoChat(url);
+      },
+      "입장하시겠습니까?"
+    );
+    return false;
   }
 
   function renderSuggestions(q, exactFiltered) {
@@ -1286,12 +1377,30 @@ window.nightApp = (function () {
       badgesRow.appendChild(regBadge);
       badgesRow.appendChild(catBadge);
 
+      var titleRow = document.createElement("div");
+      titleRow.className = "venue-title-row";
+
       var h2 = document.createElement("h2");
       h2.className = "venue-name";
       h2.textContent = v.name;
+      titleRow.appendChild(h2);
+
+      if (v.prices && String(v.prices).trim()) {
+        var priceBtn = document.createElement("button");
+        priceBtn.type = "button";
+        priceBtn.className = "price-info-btn";
+        priceBtn.textContent = "주대정보";
+        priceBtn.setAttribute("aria-label", v.name + " 주대정보");
+        priceBtn.onclick = (function (venueName, priceText) {
+          return function () {
+            openPriceModal(venueName, priceText);
+          };
+        })(v.name, v.prices);
+        titleRow.appendChild(priceBtn);
+      }
 
       top.appendChild(badgesRow);
-      top.appendChild(h2);
+      top.appendChild(titleRow);
       card.appendChild(top);
 
       var wList = document.createElement("div");
@@ -1619,8 +1728,9 @@ window.nightApp = (function () {
     pendingConnectAction = null;
   }
 
-  function openConnectModal(message, onConfirm) {
+  function openConnectModal(message, onConfirm, titleText) {
     var modal = byId("connectModal");
+    var titleEl = byId("connectModalTitle");
     var desc = byId("connectModalDesc");
     var noBtn = byId("connectNoBtn");
     var yesBtn = byId("connectYesBtn");
@@ -1629,8 +1739,11 @@ window.nightApp = (function () {
       return;
     }
     pendingConnectAction = onConfirm;
+    if (titleEl) {
+      titleEl.textContent = titleText || "연결하시겠습니까?";
+    }
     if (desc) {
-      desc.textContent = message || "담당자에게 연결하시겠습니까?";
+      desc.textContent = message || "담당자에게 연결합니다.";
     }
     noBtn.onclick = function () {
       hideConnectModal();
@@ -1847,12 +1960,12 @@ window.nightApp = (function () {
           text: "검색창에 업소명, 담당자명, 연락처, 주소, 입장·이벤트 키워드를 입력하면 띄어쓰기 없이도 빠르게 찾을 수 있습니다. 카테고리와 지역을 누르면 원하는 업소만 골라볼 수 있어요."
         },
         {
-          heading: "2. 담당자 인스타·카톡·전화 연결",
-          text: "담당자 옆 인스타·카톡·전화 버튼을 누르면 연결 확인 창이 표시되며, 예 선택 시 해당 채널로 연결이 진행됩니다."
+          heading: "2. 주대정보 및 담당자 인스타·카톡·전화 연결",
+          text: "주대정보가 등록된 나이트는 업소명 우측의 '주대정보' 버튼을 눌러 평일·주말 주대를 확인할 수 있습니다. 담당자 옆 인스타·카톡·전화 버튼을 누르면 연결 확인 창이 표시됩니다."
         },
         {
           heading: "3. 주소 복사·티맵 길안내·공유",
-          text: "주소 영역의 티맵 버튼으로 길안내를 실행하거나 복사 버튼으로 주소를 복사할 수 있습니다. 상단 공유 버튼으로 페이지 주소를 공유하고, 상단 엔비계산기로 모임 정산을 바로 열 수 있습니다."
+          text: "주소 영역의 티맵 버튼으로 길안내를 실행하거나 복사 버튼으로 주소를 복사할 수 있습니다. 상단 조각방 버튼으로 오픈채팅에 입장하거나 꿀밤 카페로 바로 이동할 수 있습니다."
         }
       ]
     },
@@ -1865,11 +1978,11 @@ window.nightApp = (function () {
         },
         {
           heading: "제2조 (용어 안내)",
-          text: "- 안내 페이지: 나이트·클럽·감성주점 업소의 위치, 입장 정보, 이벤트, 휴무일, 주차 및 담당자·업소 연락처 정보를 검색·조회하고 연결할 수 있는 웹 화면 및 스크립트를 의미합니다.\n- 이용자: 별도 가입 없이 본 페이지를 열어 업소 정보를 조회하고 공유·연결 기능을 사용하는 사람을 뜻합니다."
+          text: "- 안내 페이지: 나이트·클럽·감성주점 업소의 위치, 주대, 입장 정보, 이벤트, 휴무일, 주차 및 담당자·업소 연락처 정보를 검색·조회하고 연결할 수 있는 웹 화면 및 스크립트를 의미합니다.\n- 이용자: 별도 가입 없이 본 페이지를 열어 업소 정보를 조회하고 공유·연결 기능을 사용하는 사람을 뜻합니다."
         },
         {
           heading: "제3조 (제공 기능 및 변동)",
-          text: "본 페이지는 업소·지역·이벤트 검색, 카테고리·지역 필터, 담당자 인스타·카톡·전화 연결, 주소 복사 및 티맵 길안내 실행, 페이지 공유 기능을 제공합니다. 등록된 업소 목록과 기능 구성은 별도 예고 없이 추가·수정·삭제되거나 일시 중단될 수 있습니다."
+          text: "본 페이지는 업소·지역·이벤트 검색, 카테고리·지역 필터, 주대정보 안내, 담당자 인스타·카톡·전화 연결, 주소 복사 및 티맵 길안내 실행, 페이지 공유 기능을 제공합니다. 등록된 업소 목록과 기능 구성은 별도 예고 없이 추가·수정·삭제되거나 일시 중단될 수 있습니다."
         },
         {
           heading: "제4조 (이용 시 지켜야 할 사항)",
@@ -1877,7 +1990,7 @@ window.nightApp = (function () {
         },
         {
           heading: "제5조 (안내 정보 확인 및 책임)",
-          text: "게재된 입장 조건 및 시간, 이벤트, 휴무일, 주차 및 연락처 정보는 등록 시점 및 참고 자료를 바탕으로 제공되는 안내 정보입니다. 현장 성비·요일·시간대 및 업소 사정에 따라 수시로 변경될 수 있으므로 방문 전 담당자 또는 업소를 통해 최종 사항을 반드시 확인해 주시기 바라며, 현장 변동이나 외부 통신·기기 오류로 발생한 사항에 대해서는 제작자가 책임을 지지 않습니다."
+          text: "게재된 주대, 입장 조건 및 시간, 이벤트, 휴무일, 주차 및 연락처 정보는 등록 시점 및 참고 자료를 바탕으로 제공되는 안내 정보입니다. 연말 및 현장 성비·요일·시간대 및 업소 사정에 따라 수시로 변경될 수 있으므로 방문 전 담당자 또는 업소를 통해 최종 사항을 반드시 확인해 주시기 바라며, 현장 변동이나 외부 통신·기기 오류로 발생한 사항에 대해서는 제작자가 책임을 지지 않습니다."
         },
         {
           heading: "제6조 (권리 귀속 및 외부 연결)",
@@ -1894,7 +2007,7 @@ window.nightApp = (function () {
       sections: [
         {
           heading: "정보 수정·추가 및 운영 문의",
-          text: "등록된 업소·담당자 연락처·입장/이벤트/주차 정보의 오탈자나 변경 사항, 신규 등록 요청은 카카오톡 오픈채팅으로 알려주시면 확인 후 반영합니다."
+          text: "등록된 업소·주대·담당자 연락처·입장/이벤트/주차 정보의 오탈자나 변경 사항, 신규 등록 요청은 카카오톡 오픈채팅으로 알려주시면 확인 후 반영합니다."
         }
       ],
       links: [
@@ -1962,6 +2075,7 @@ window.nightApp = (function () {
     clearSearch: clearSearch,
     applySuggestion: applySuggestion,
     sharePage: sharePage,
+    confirmJogakOpen: confirmJogakOpen,
     openDocModal: openDocModal,
     openInquiryModal: openInquiryModal
   };
