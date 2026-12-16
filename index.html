@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f4b942">
 <meta name="description" content="서울·인천·경기·충청·대구·대전·부산·포항 나이트, 클럽, 감성주점 정보, 담당자 연락처, 입장 혜택, 이벤트, 휴무일 및 주차 안내">
-<meta name="keywords" content="나이트, 클럽, 감성주점, 인천 백악관 나이트, 부평 키스 나이트, 인천 석남샴푸 나이트, 청주 돈텔마마 나이트, 손흥민, 대전 와이키키 클럽, 대전 이비자 클럽, 부산 벨포스 클럽, 부산 아지트 클럽, 부산 더스팟앤그루브 클럽, 대구 에이유 클럽, 대구 루츠 클럽, 대구 루피 클럽, 대구 브리드, 대구 바밤바 나이트, 포항 런투유, 꿀밤">
+<meta name="keywords" content="나이트, 클럽, 감성주점, 인천 백악관 나이트, 부평 키스 나이트, 인천 석남샴푸 나이트, 부평 파인애플 클럽, 부평 토토가, 청주 돈텔마마 나이트, 손흥민, 대전 와이키키 클럽, 대전 이비자 클럽, 부산 벨포스 클럽, 부산 아지트 클럽, 부산 더스팟앤그루브 클럽, 대구 에이유 클럽, 대구 루츠 클럽, 대구 루피 클럽, 대구 브리드, 대구 바밤바 나이트, 포항 런투유, 꿀밤">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://choilangkk-svg.github.io/night-guide/">
 <meta property="og:type" content="website">
@@ -115,9 +115,14 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 .cat-badge{display:inline-block;font-size:11px;font-weight:850;padding:3px 8px;border-radius:6px;background:#ffe494;border:1px solid #d49b19;color:#583500}
 .venue-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .venue-name{font-size:18px;font-weight:900;color:#111111;margin:0;line-height:1.3;flex:1;min-width:0;word-break:keep-all}
-.price-info-btn{display:inline-flex;align-items:center;justify-content:center;min-width:68px;height:32px;padding:0 9px;margin-right:12px;border-radius:10px;background:#ffffff;border:1.5px solid #c9c6bc;color:#191919;font:inherit;font-size:12px;font-weight:900;line-height:1;cursor:pointer;white-space:nowrap;flex-shrink:0;touch-action:manipulation;box-shadow:0 2px 5px rgba(0,0,0,.06)}
-.price-info-btn:hover{background:#f7f6f0;border-color:#c9c6bc}
-.price-info-btn:active{transform:scale(0.98)}
+
+.triple-info-box{background:#ffffff;border:1.5px solid #e2b84c;border-radius:12px;padding:10px 12px}
+.triple-info-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.triple-info-btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 4px;border-radius:10px;background:#ffffff;border:1.5px solid #c9c6bc;color:#191919;font:inherit;font-size:11.5px;font-weight:900;line-height:1.25;text-align:center;cursor:pointer;word-break:keep-all;touch-action:manipulation;box-shadow:0 2px 5px rgba(0,0,0,.06)}
+.triple-info-btn:hover{background:#f7f6f0;border-color:#c9c6bc}
+.triple-info-btn:active{transform:scale(0.98)}
+.triple-info-btn.is-empty{color:#7a766c;background:#faf9f5}
+.triple-info-hint{margin:7px 0 0;font-size:11.5px;font-weight:750;color:#575349;text-align:center;line-height:1.35}
 
 .waiter-list{display:grid;gap:7px;margin-bottom:12px}
 .waiter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#ffffff;border:1.5px solid #e2b84c;border-radius:12px;padding:9px 12px;flex-wrap:wrap}
@@ -264,7 +269,7 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 <div id="priceModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle">
   <div class="info-doc-card">
     <div class="info-doc-head">
-      <h2 id="priceModalTitle" class="info-doc-title">주대정보</h2>
+      <h2 id="priceModalTitle" class="info-doc-title">주대 정보</h2>
       <button type="button" id="priceModalCloseBtn" class="info-doc-close" aria-label="닫기">✕</button>
     </div>
     <div id="priceModalBody" class="info-doc-body">
@@ -272,7 +277,7 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
       <div class="price-modal-notice">※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.</div>
     </div>
     <div class="info-doc-foot">
-      <div id="priceScrollBtns" class="price-scroll-btns" aria-label="주대정보 스크롤 이동">
+      <div id="priceScrollBtns" class="price-scroll-btns" aria-label="주대 정보 스크롤 이동">
         <button type="button" id="priceScrollUpBtn" class="price-scroll-btn">▲ 위로</button>
         <button type="button" id="priceScrollDownBtn" class="price-scroll-btn">▼ 아래로</button>
       </div>
@@ -692,6 +697,36 @@ window.nightApp = (function () {
       holiday: NO_INFO,
       parking: NO_INFO,
       address: "인천광역시 서구 길주로 79 (석남동)"
+    },
+    {
+      id: "bupyeong-pineapple",
+      category: "클럽",
+      region: "인천",
+      name: "인천 부평 파인애플 클럽",
+      phone: "032-508-1469",
+      naverUrl: "https://naver.me/5T4ABfOL",
+      instaUrl: "https://www.instagram.com/pine_hip",
+      waiters: [],
+      entry: "남자/여자: 20세~45세 입장가능\n영업시간: 9:00 pm ~ 6:00 am\n수·목·금·토·일 영업 (월/화요일도 공휴일전날이면 오픈)\n토토가와 파인애플 한곳만 입장료를 내면 두 곳 모두 이용 가능",
+      events: NO_INFO,
+      holiday: "월·화요일 (공휴일 전날 오픈)",
+      parking: NO_INFO,
+      address: "인천 부평구 부평5동 152-28 (토토가건물1층 / (구.)부평별밤건물1층)"
+    },
+    {
+      id: "bupyeong-totoga",
+      category: "감성주점",
+      region: "인천",
+      name: "부평 토토가",
+      phone: "032-508-1469",
+      naverUrl: "https://naver.me/5T4ABfOL",
+      instaUrl: "https://www.instagram.com/pine_hip",
+      waiters: [],
+      entry: "8090가요리믹스\n남자: 24세~45세 입장가능 / 여자: 22세~45세 입장가능\n영업시간: 8:00 pm ~ 6:00 am\n금+토+공휴일전날+추석연휴+설연휴 등 사람많은날 항상 오픈\n토토가와 파인애플 한곳만 입장료를 내면 두 곳 모두 이용 가능",
+      events: NO_INFO,
+      holiday: NO_INFO,
+      parking: NO_INFO,
+      address: "인천 부평구 부평5동 152-28, 지하1층"
     },
     {
       id: "bupyeong-sitapop",
@@ -1115,9 +1150,13 @@ window.nightApp = (function () {
 
   function byId(id) { return document.getElementById(id); }
 
-  function valOrNoInfo(val) {
+  function hasActualInfo(val) {
     var trimmed = String(val || "").trim();
-    return trimmed ? trimmed : NO_INFO;
+    return Boolean(trimmed) && trimmed !== NO_INFO;
+  }
+
+  function valOrNoInfo(val) {
+    return hasActualInfo(val) ? String(val).trim() : NO_INFO;
   }
 
   function showToast(msg) {
@@ -1158,6 +1197,7 @@ window.nightApp = (function () {
       v.region,
       v.name,
       v.phone || "",
+      v.instaUrl || "",
       waiterHay,
       valOrNoInfo(v.entry),
       valOrNoInfo(v.events),
@@ -1291,7 +1331,7 @@ window.nightApp = (function () {
         if (w.name) list.push(w.name);
       });
     });
-    ["나이트", "클럽", "감성주점", "홍대", "버뮤다", "사보타지", "아우라", "nb1", "이태원", "릿라운지", "게더링", "하이브", "페이스", "에이스", "사운드", "종로", "가요리믹스", "가요 리믹스", "신사리", "부평", "키스", "시타팝", "백악관", "주안", "석남", "석남샴푸", "구찌", "야당", "스카이돔", "분당", "퐁퐁", "수유", "길동", "고래", "영등포", "터미널", "구디", "별밤", "별이빛나는밤에", "안산 별이빛나는밤에", "강남", "토토가", "토토가요", "강남 토토가요", "잠실", "헤라", "잠실 헤라", "대전", "와이키키", "이비자", "원나이트", "세븐", "천안", "코리아", "청주", "돈텔마마", "인덕원", "강서", "충주", "답십리", "미라클", "대구", "브리드", "최민기", "에이유", "루츠", "루피", "바밤바", "부산", "벨포스", "아지트", "더스팟앤그루브", "그루브", "스팟", "물나이트", "아시아드", "포항", "런투유", "따봉", "독산", "국빈관", "스타돔", "노원", "호박", "둘리", "성남", "안산", "수원", "인천", "신림", "상봉", "일산", "입장", "무료", "주차", "휴무"].forEach(function (k) {
+    ["나이트", "클럽", "감성주점", "홍대", "버뮤다", "사보타지", "아우라", "nb1", "이태원", "릿라운지", "게더링", "하이브", "페이스", "에이스", "사운드", "종로", "가요리믹스", "가요 리믹스", "8090가요리믹스", "신사리", "부평", "파인애플", "토토가", "부평 토토가", "부평 파인애플", "키스", "시타팝", "백악관", "주안", "석남", "석남샴푸", "구찌", "야당", "스카이돔", "분당", "퐁퐁", "수유", "길동", "고래", "영등포", "터미널", "구디", "별밤", "별이빛나는밤에", "안산 별이빛나는밤에", "강남", "토토가요", "강남 토토가요", "잠실", "헤라", "잠실 헤라", "대전", "와이키키", "이비자", "원나이트", "세븐", "천안", "코리아", "청주", "돈텔마마", "인덕원", "강서", "충주", "답십리", "미라클", "대구", "브리드", "최민기", "에이유", "루츠", "루피", "바밤바", "부산", "벨포스", "아지트", "더스팟앤그루브", "그루브", "스팟", "물나이트", "아시아드", "포항", "런투유", "따봉", "독산", "국빈관", "스타돔", "노원", "호박", "둘리", "성남", "안산", "수원", "인천", "신림", "상봉", "일산", "입장", "무료", "주차", "휴무"].forEach(function (k) {
       list.push(k);
     });
     var seen = {};
@@ -1413,7 +1453,7 @@ window.nightApp = (function () {
     }
   }
 
-  function openPriceModal(venueName, priceText) {
+  function openPriceModal(venueName, modalLabel, infoText) {
     var modal = byId("priceModal");
     var titleEl = byId("priceModalTitle");
     var bodyEl = byId("priceModalBody");
@@ -1424,8 +1464,8 @@ window.nightApp = (function () {
     var downBtn = byId("priceScrollDownBtn");
     if (!modal || !titleEl || !contentEl) return;
 
-    titleEl.textContent = venueName + " 주대정보";
-    contentEl.textContent = String(priceText || "").trim() || NO_INFO;
+    titleEl.textContent = venueName + " " + (modalLabel || "정보");
+    contentEl.textContent = String(infoText || "").trim() || NO_INFO;
     if (bodyEl) bodyEl.scrollTop = 0;
 
     if (upBtn && bodyEl) {
@@ -1557,20 +1597,6 @@ window.nightApp = (function () {
       h2.textContent = v.name;
       titleRow.appendChild(h2);
 
-      if (v.prices && String(v.prices).trim()) {
-        var priceBtn = document.createElement("button");
-        priceBtn.type = "button";
-        priceBtn.className = "price-info-btn";
-        priceBtn.textContent = "주대정보";
-        priceBtn.setAttribute("aria-label", v.name + " 주대정보");
-        priceBtn.onclick = (function (venueName, priceText) {
-          return function () {
-            openPriceModal(venueName, priceText);
-          };
-        })(v.name, v.prices);
-        titleRow.appendChild(priceBtn);
-      }
-
       top.appendChild(badgesRow);
       top.appendChild(titleRow);
       card.appendChild(top);
@@ -1675,7 +1701,7 @@ window.nightApp = (function () {
 
         emptyW.appendChild(infoDiv);
 
-        if ((v.category === "감성주점" || v.phone || v.naverUrl) && (v.phone || v.naverUrl)) {
+        if (v.phone || v.instaUrl || v.naverUrl) {
           var pubBtns = document.createElement("div");
           pubBtns.className = "waiter-btns";
 
@@ -1696,6 +1722,31 @@ window.nightApp = (function () {
               };
             })("tel:" + telDigits);
             pubBtns.appendChild(pubCallBtn);
+          }
+
+          if (v.instaUrl) {
+            var pubInstaBtn = document.createElement("a");
+            pubInstaBtn.className = "insta-btn";
+            pubInstaBtn.href = v.instaUrl;
+            pubInstaBtn.target = "_blank";
+            pubInstaBtn.rel = "noopener noreferrer";
+            pubInstaBtn.setAttribute("aria-label", v.name + " 인스타그램");
+            pubInstaBtn.innerHTML = '<span class="btn-ico" aria-hidden="true">📷</span><span class="btn-txt">인스타</span>';
+            pubInstaBtn.onclick = (function (venueName, url) {
+              return function (ev) {
+                if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+                openConnectModal(
+                  venueName + " 인스타그램에 연결하시겠습니까?",
+                  function () {
+                    var win = window.open(url, "_blank", "noopener,noreferrer");
+                    if (!win) {
+                      window.location.href = url;
+                    }
+                  }
+                );
+              };
+            })(v.name, v.instaUrl);
+            pubBtns.appendChild(pubInstaBtn);
           }
 
           if (v.naverUrl) {
@@ -1782,17 +1833,40 @@ window.nightApp = (function () {
       addrBox.appendChild(addrRow);
       grid.appendChild(addrBox);
 
-      var entryText = valOrNoInfo(v.entry);
-      var entryBox = document.createElement("div");
-      entryBox.className = "info-box";
-      entryBox.innerHTML = '<div class="info-label">💃 입장 정보</div><p class="info-text">' + escapeHtml(entryText) + '</p>';
-      grid.appendChild(entryBox);
+      var tripleBox = document.createElement("div");
+      tripleBox.className = "triple-info-box";
 
-      var eventsText = valOrNoInfo(v.events);
-      var eventBox = document.createElement("div");
-      eventBox.className = "info-box";
-      eventBox.innerHTML = '<div class="info-label">🎁 이벤트</div><p class="info-text">' + escapeHtml(eventsText) + '</p>';
-      grid.appendChild(eventBox);
+      var tripleBtns = document.createElement("div");
+      tripleBtns.className = "triple-info-btns";
+
+      var infoButtons = [
+        { label: "주대 정보", hasData: hasActualInfo(v.prices), text: valOrNoInfo(v.prices) },
+        { label: "입장 정보", hasData: hasActualInfo(v.entry), text: valOrNoInfo(v.entry) },
+        { label: "이벤트 정보", hasData: hasActualInfo(v.events), text: valOrNoInfo(v.events) }
+      ];
+
+      infoButtons.forEach(function (item) {
+        var btn = document.createElement("button");
+        var btnText = item.hasData ? item.label : (item.label + " 없음");
+        btn.type = "button";
+        btn.className = "triple-info-btn" + (item.hasData ? "" : " is-empty");
+        btn.textContent = btnText;
+        btn.setAttribute("aria-label", v.name + " " + btnText);
+        btn.onclick = (function (venueName, modalLabel, text) {
+          return function () {
+            openPriceModal(venueName, modalLabel, text);
+          };
+        })(v.name, item.label, item.text);
+        tripleBtns.appendChild(btn);
+      });
+
+      var tripleHint = document.createElement("p");
+      tripleHint.className = "triple-info-hint";
+      tripleHint.textContent = "클릭하면 정보가 보입니다";
+
+      tripleBox.appendChild(tripleBtns);
+      tripleBox.appendChild(tripleHint);
+      grid.appendChild(tripleBox);
 
       var extraItems = [
         { label: "🗓 휴무일", text: valOrNoInfo(v.holiday) },
@@ -1925,7 +1999,7 @@ window.nightApp = (function () {
   }
 
   var guardModalOpen = false;
-  var baseHistoryLength = window.history ? window.history.length : 1;
+  var initialHistoryLen = window.history ? window.history.length : 1;
 
   function hideExitModal() {
     var modal = byId("exitModal");
@@ -2004,24 +2078,34 @@ window.nightApp = (function () {
     if (!window.history || typeof window.history.pushState !== "function") return;
 
     try {
-      if (!window.history.state || !window.history.state.nightRootMarker) {
-        window.history.replaceState({ nightRootMarker: true, depth: 0 }, "", window.location.href);
+      var currState = window.history.state;
+      if (!currState || !currState.nightGuardApplied) {
+        var currentUrl = window.location.href;
+        window.history.replaceState({ nightGuardApplied: true, stage: 0 }, "", currentUrl);
+        window.history.pushState({ nightGuardApplied: true, stage: 1 }, "", currentUrl);
       }
     } catch (e) {}
 
     window.addEventListener("popstate", function (ev) {
       if (returningFromKakao || exitingByUserConfirm) return;
-      if (closeAnyOpenModal()) return;
+      if (closeAnyOpenModal()) {
+        try {
+          window.history.pushState({ nightGuardApplied: true, stage: 1 }, "", window.location.href);
+        } catch (e) {}
+        return;
+      }
 
       var st = ev && ev.state;
-      var hasEarlierAppStep = st && typeof st.depth === "number" && st.depth > 0;
-      var hasExternalHistory = window.history.length > baseHistoryLength;
+      var stage = st && typeof st.stage === "number" ? st.stage : 0;
 
-      if (hasEarlierAppStep || hasExternalHistory) {
+      if (stage >= 1 || window.history.length > initialHistoryLen + 1) {
         return;
       }
 
       showExitModal();
+      try {
+        window.history.pushState({ nightGuardApplied: true, stage: 1 }, "", window.location.href);
+      } catch (e) {}
     });
   }
 
@@ -2116,8 +2200,8 @@ window.nightApp = (function () {
           text: "검색창에 업소명, 담당자명, 연락처, 주소 키워드를 입력하면 띄어쓰기 없이도 빠르게 찾을 수 있습니다. 추천 검색어를 누르면 해당 업소 정보로 바로 화면이 이동하며 검색어가 자동으로 초기화되며, 필터 버튼을 눌러 원하는 업소만 골라볼 수 있어요."
         },
         {
-          heading: "2. 주대정보 및 담당자 인스타·카톡·전화 연결",
-          text: "주대정보가 등록된 나이트는 업소명 우측의 '주대정보' 버튼을 눌러 평일·주말 주대를 확인할 수 있습니다. 담당자 옆 인스타·카톡·전화 버튼을 누르면 연결 확인 창이 표시됩니다."
+          heading: "2. 주대 정보·입장 정보·이벤트 정보 및 담당자 연결",
+          text: "각 업소 카드의 주대 정보, 입장 정보, 이벤트 정보 버튼을 눌러 상세 내용을 확인할 수 있습니다. 담당자 옆 인스타·카톡·전화 버튼을 누르면 연결 확인 창이 표시됩니다."
         },
         {
           heading: "3. 주소 복사·티맵 길안내·공유",
@@ -2138,7 +2222,7 @@ window.nightApp = (function () {
         },
         {
           heading: "제3조 (제공 기능 및 변동)",
-          text: "본 페이지는 업소·지역·이벤트 검색, 필터 기능, 주대정보 안내, 담당자 인스타·카톡·전화 연결, 주소 복사 및 티맵 길안내 실행, 페이지 공유 기능을 제공합니다. 등록된 업소 목록과 기능 구성은 별도 예고 없이 추가·수정·삭제되거나 일시 중단될 수 있습니다."
+          text: "본 페이지는 업소·지역·이벤트 검색, 필터 기능, 주대 정보·입장 정보·이벤트 정보 안내, 담당자 인스타·카톡·전화 연결, 주소 복사 및 티맵 길안내 실행, 페이지 공유 기능을 제공합니다. 등록된 업소 목록과 기능 구성은 별도 예고 없이 추가·수정·삭제되거나 일시 중단될 수 있습니다."
         },
         {
           heading: "제4조 (이용 시 지켜야 할 사항)",
