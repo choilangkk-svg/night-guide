@@ -136,7 +136,9 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 .btn-txt{display:inline-block;line-height:1;letter-spacing:-0.01em}
 
 .info-grid{display:grid;gap:8px}
-.info-box{position:relative;background:#ffffff;border:1.5px solid #e2b84c;border-radius:12px;padding:10px 12px;padding-right:162px}
+.info-box{position:relative;background:#ffffff;border:1.5px solid #e2b84c;border-radius:12px;padding:10px 12px}
+.addr-box{padding-right:162px}
+.meta-grid.two-col .info-box{padding-right:12px}
 .info-label{font-size:12px;font-weight:900;color:#6b3e00;margin-bottom:4px;display:flex;align-items:center;gap:4px}
 .info-text{font-size:13.5px;font-weight:700;color:#161616;line-height:1.55;margin:0;white-space:pre-line;word-break:keep-all}
 .info-note{margin-top:8px;font-size:12px;color:#4a4a46;line-height:1.45}
@@ -1619,7 +1621,7 @@ window.nightApp = (function () {
       grid.className = "info-grid";
 
       var addrBox = document.createElement("div");
-      addrBox.className = "info-box";
+      addrBox.className = "info-box addr-box";
       var label = document.createElement("div");
       label.className = "info-label";
       label.textContent = "📍 주소";
