@@ -31,7 +31,7 @@
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#141414;background:#efefe9}
 *{box-sizing:border-box}
-body{margin:0;padding:16px;max-width:560px;margin:auto;padding-bottom:44px}
+body{margin:0;padding:16px;max-width:560px;margin:auto;padding-bottom:64px}
 
 /* 상단 헤더 */
 .top-header{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:8px 0 14px}
@@ -94,6 +94,14 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 .filter-chip:active{transform:scale(0.96)}
 .filter-chip.on{background:#fdf6d8;border:1.5px solid #b8b5ab;color:#3d3214;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .filter-chip.on:hover{background:#f8ecc0;border-color:#b8b5ab;color:#2e240b}
+
+/* 카테고리 선택 칩 색상: 정보 카드 왼쪽 세로 부각선 색상과 동일 */
+.filter-chip.cat-night.on{background:#e5a51d;border-color:#c88b0e;color:#ffffff}
+.filter-chip.cat-night.on:hover{background:#d49613;border-color:#b57d09;color:#ffffff}
+.filter-chip.cat-club.on{background:#8e24aa;border-color:#6f1886;color:#ffffff}
+.filter-chip.cat-club.on:hover{background:#7b1d94;border-color:#5f1373;color:#ffffff}
+.filter-chip.cat-pub.on{background:#ec4899;border-color:#c92a79;color:#ffffff}
+.filter-chip.cat-pub.on:hover{background:#db3487;border-color:#b5206a;color:#ffffff}
 
 /* 업소 카드 및 카테고리별 왼쪽 세로 부각선 */
 .venue-card{background:#ffffff;border:1.5px solid #c4c1b7;border-left:5px solid #e5a51d;border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 4px 12px rgba(0,0,0,.07);scroll-margin-top:16px}
@@ -174,6 +182,10 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 .price-scroll-btn{height:38px;border-radius:10px;border:1.5px solid #c9c6bc;background:#f7f6f0;color:#191919;font:inherit;font-size:12.5px;font-weight:850;cursor:pointer;touch-action:manipulation}
 .price-scroll-btn:active{transform:scale(0.98)}
 
+.top-float-btn{position:fixed;right:16px;bottom:18px;width:36px;height:36px;border-radius:999px;border:1.5px solid #c9c6bc;background:#ffffff;color:#191919;font:inherit;font-size:13px;font-weight:900;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.16);z-index:95;touch-action:manipulation;transition:opacity .2s,transform .15s}
+.top-float-btn.show{display:inline-flex}
+.top-float-btn:active{transform:scale(0.95)}
+
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#141414;color:#ffffff;border:1px solid #444;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 .toast.show{opacity:1}
 
@@ -204,7 +216,7 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
     <button type="button" class="top-nav-item" onclick="nightApp.openDocModal('guide')">📖 사용가이드</button>
     <button type="button" class="top-nav-item" onclick="nightApp.openDocModal('terms')">📜 이용약관</button>
     <button type="button" class="top-nav-item" onclick="nightApp.openInquiryModal()">💬 문의하기</button>
-    <a class="top-nav-item calc" href="https://choilangkk-svg.github.io/ggulbam-calc/" target="_blank" rel="noopener noreferrer">🧮 엔비계산기</a>
+    <a class="top-nav-item calc" href="https://choilangkk-svg.github.io/ggulbam-calc/" target="_blank" rel="noopener noreferrer">🧮 엔빵계산기</a>
   </nav>
   <div class="visitor-bar-wrap">
     <div class="visitor-badge" aria-label="방문자 통계">
@@ -235,6 +247,8 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 
 <section id="venueList" aria-label="업소 목록"></section>
 </main>
+
+<button type="button" id="topFloatBtn" class="top-float-btn" aria-label="맨 위로 이동" title="맨 위로">▲</button>
 
 <div id="connectModal" class="exit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle">
   <div class="exit-modal-card">
@@ -1095,6 +1109,7 @@ window.nightApp = (function () {
   ];
 
   var CATEGORIES = ["전체", "나이트", "클럽", "감성주점"];
+  var SWIPE_CATEGORIES = ["나이트", "클럽", "감성주점"];
   var activeCategory = "전체";
   var activeRegion = "전체";
   var toastTimer = null;
@@ -1169,9 +1184,10 @@ window.nightApp = (function () {
     CATEGORIES.forEach(function (cat) {
       var isSelected = activeCategory === cat;
       var isAll = cat === "전체";
+      var accentCls = isAll ? " all-chip" : (" " + getCategoryAccentClass(cat));
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "filter-chip" + (isAll ? " all-chip" : "") + (isSelected ? " on" : "");
+      btn.className = "filter-chip" + accentCls + (isSelected ? " on" : "");
       btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
       btn.innerHTML = (isSelected ? '<span aria-hidden="true">✓</span>' : '') + '<span>' + escapeHtml(cat) + '</span>';
       btn.onclick = function () {
@@ -1201,6 +1217,70 @@ window.nightApp = (function () {
       };
       wrap.appendChild(btn);
     });
+  }
+
+  function cycleCategoryBySwipe(dir) {
+    var idx = SWIPE_CATEGORIES.indexOf(activeCategory);
+    var nextIdx;
+    if (idx === -1) {
+      nextIdx = dir > 0 ? 0 : SWIPE_CATEGORIES.length - 1;
+    } else {
+      nextIdx = (idx + dir + SWIPE_CATEGORIES.length) % SWIPE_CATEGORIES.length;
+    }
+    activeCategory = SWIPE_CATEGORIES[nextIdx];
+    render();
+    showToast(activeCategory);
+  }
+
+  function initHorizontalSwipe() {
+    var startX = 0;
+    var startY = 0;
+    var tracking = false;
+
+    document.addEventListener("touchstart", function (ev) {
+      if (!ev.touches || ev.touches.length !== 1) return;
+      if (ev.target && ev.target.closest && ev.target.closest("input, textarea, select, .info-doc-modal, .exit-modal-backdrop")) {
+        tracking = false;
+        return;
+      }
+      startX = ev.touches[0].clientX;
+      startY = ev.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+
+    document.addEventListener("touchend", function (ev) {
+      if (!tracking || !ev.changedTouches || !ev.changedTouches.length) return;
+      tracking = false;
+      var endX = ev.changedTouches[0].clientX;
+      var endY = ev.changedTouches[0].clientY;
+      var dx = endX - startX;
+      var dy = endY - startY;
+      if (Math.abs(dx) >= 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        if (dx < 0) {
+          cycleCategoryBySwipe(1);
+        } else {
+          cycleCategoryBySwipe(-1);
+        }
+      }
+    }, { passive: true });
+  }
+
+  function initTopFloatButton() {
+    var btn = byId("topFloatBtn");
+    if (!btn) return;
+    function toggleBtn() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (y > 320) {
+        btn.classList.add("show");
+      } else {
+        btn.classList.remove("show");
+      }
+    }
+    btn.onclick = function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    window.addEventListener("scroll", toggleBtn, { passive: true });
+    toggleBtn();
   }
 
   function getCandidateKeywords() {
@@ -1858,6 +1938,7 @@ window.nightApp = (function () {
   var exitGuardActive = true;
   var hasGuardState = false;
   var guardModalOpen = false;
+  var lastBackPressTime = 0;
 
   function pushGuardState() {
     if (!exitGuardActive || hasGuardState) return;
@@ -1913,6 +1994,7 @@ window.nightApp = (function () {
     if (noBtn) {
       noBtn.onclick = function () {
         hideExitModal();
+        lastBackPressTime = 0;
         pushGuardState();
       };
     }
@@ -1927,6 +2009,7 @@ window.nightApp = (function () {
       modal.onclick = function (ev) {
         if (ev && ev.target === modal) {
           hideExitModal();
+          lastBackPressTime = 0;
           pushGuardState();
         }
       };
@@ -1946,7 +2029,15 @@ window.nightApp = (function () {
     window.addEventListener("popstate", function () {
       if (!exitGuardActive || returningFromKakao || exitingByUserConfirm) return;
       hasGuardState = false;
-      showExitModal();
+      var now = Date.now();
+      if (now - lastBackPressTime <= 1500) {
+        lastBackPressTime = 0;
+        showExitModal();
+      } else {
+        lastBackPressTime = now;
+        pushGuardState();
+        showToast("한 번 더 뒤로가기를 누르면 종료 창이 열립니다.");
+      }
     });
   }
 
@@ -2027,6 +2118,8 @@ window.nightApp = (function () {
   }
 
   initBackGuard();
+  initHorizontalSwipe();
+  initTopFloatButton();
   render();
   initFirebaseCounter();
 
@@ -2091,7 +2184,7 @@ window.nightApp = (function () {
       ],
       links: [
         { label: "💬 문의하기 오픈채팅 열기", href: "https://open.kakao.com/o/sWTpEK2g" },
-        { label: "🧮 엔비계산기 열기", href: "https://choilangkk-svg.github.io/ggulbam-calc/" }
+        { label: "🧮 엔빵계산기 열기", href: "https://choilangkk-svg.github.io/ggulbam-calc/" }
       ]
     }
   };
