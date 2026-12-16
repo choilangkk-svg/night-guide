@@ -83,7 +83,7 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 .suggest-chip:hover{background:#eef3fa;border-color:#b8b5ab;color:#0b3b75}
 .suggest-chip:active{transform:scale(0.97)}
 
-.filter-guide-note{margin:2px 0 10px;padding:7px 10px;border-radius:10px;background:#f8f7f2;border:1.5px solid #c9c6bc;font-size:12px;font-weight:800;color:#4a4332;line-height:1.4}
+.filter-guide-note{margin:2px 0 10px;padding:2px 2px;background:none;border:none;font-size:12px;font-weight:800;color:#4a4332;line-height:1.4}
 
 .filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .filter-row:first-of-type{margin-top:0}
@@ -136,14 +136,14 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 .btn-txt{display:inline-block;line-height:1;letter-spacing:-0.01em}
 
 .info-grid{display:grid;gap:8px}
-.info-box{background:#ffffff;border:1.5px solid #e2b84c;border-radius:12px;padding:10px 12px}
+.info-box{position:relative;background:#ffffff;border:1.5px solid #e2b84c;border-radius:12px;padding:10px 12px;padding-right:162px}
 .info-label{font-size:12px;font-weight:900;color:#6b3e00;margin-bottom:4px;display:flex;align-items:center;gap:4px}
 .info-text{font-size:13.5px;font-weight:700;color:#161616;line-height:1.55;margin:0;white-space:pre-line;word-break:keep-all}
 .info-note{margin-top:8px;font-size:12px;color:#4a4a46;line-height:1.45}
 
-.addr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1}
+.addr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .addr-text{font-size:13.5px;font-weight:750;color:#161616;line-height:1.5;margin:0;flex:1;min-width:0;word-break:keep-all}
-.addr-btns{display:flex;align-items:center;align-self:center;gap:6px;flex-shrink:0}
+.addr-btns{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;flex-shrink:0}
 .map-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:68px;height:32px;padding:0 10px;border-radius:9px;background:#dceaff;border:1.5px solid #7aaeff;color:#103c7d;font:inherit;font-size:12px;font-weight:900;text-decoration:none;cursor:pointer;white-space:nowrap;touch-action:manipulation}
 .map-btn:active{transform:scale(0.98)}
 .copy-addr-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:68px;height:32px;padding:0 10px;border-radius:9px;background:#e7e6e0;border:1.5px solid #b8b5ab;color:#1f1f1f;font:inherit;font-size:12px;font-weight:850;cursor:pointer;white-space:nowrap;touch-action:manipulation}
@@ -296,7 +296,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "서울",
       name: "상봉 한국관 나이트",
-      prices: "평일 텝4.9 소부스12.8 대부스17.8 룸36.3\n주말 텝4.9 소부스18.9 대부스23.9 (3시간) 룸39.3 (3시간) 풀룸78.6",
+      prices: "평일 테이블4.9 소부스12.8 대부스17.8 룸36.3\n주말 테이블4.9 소부스18.9 대부스23.9 (3시간) 룸39.3 (3시간) 풀룸78.6",
       waiters: [
         { name: "막내", phone: "010-5243-7994", kakao: "https://open.kakao.com/o/s2tYI2uh" },
         { name: "까치", phone: "010-6342-1860", kakao: "https://open.kakao.com/o/skK2wNJi" }
@@ -312,7 +312,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "서울",
       name: "신림 그랑프리 나이트",
-      prices: "평일 텝3.9 부스20 룸32\n주말 텝4.9 부스35 룸45(룸턴3시간)\n금요일 풀룸69 토요일 풀룸80",
+      prices: "평일 테이블3.9 부스20 룸32\n주말 테이블4.9 부스35 룸45(룸턴3시간)\n금요일 풀룸69 토요일 풀룸80",
       waiters: [
         { name: "엄지", phone: "010-6851-9949", kakao: "https://open.kakao.com/o/sYwKhE5g" },
         { name: "오십원", phone: "010-4831-7971", kakao: "https://open.kakao.com/o/s1zGYSLi" }
@@ -356,7 +356,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "서울",
       name: "독산동 국빈관 나이트",
-      prices: "평일 텝4.5 특테13.4 부스18.5 룸33.1\n주말 텝4.9 특테13.4 부스20.9 룸33.1(3시간)",
+      prices: "평일 테이블4.5 특테13.4 부스18.5 룸33.1\n주말 테이블4.9 특테13.4 부스20.9 룸33.1(3시간)",
       waiters: [
         { name: "뻐꾸기", phone: "010-4942-8652", kakao: "https://open.kakao.com/o/s2G7rp1i" }
       ],
@@ -371,7 +371,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "서울",
       name: "수유 샴푸나이트",
-      prices: "평일 텝 4.9 맥부18.7 양부2.93 룸37.4",
+      prices: "평일 테이블 4.9 맥부18.7 양부2.93 룸37.4",
       waiters: [],
       entry: "여성 무료 입장\n평일 10시 30분 전 / 주말 11시 전 입장 기준 안내 사례 있음 (현장 변동 가능)",
       events: NO_INFO,
@@ -449,6 +449,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "서울",
       name: "강서 호박 나이트",
+      prices: "맥주 주대\n\n테이블 53,000원\n(맥주 3병 · 마른안주 1개)\n\n테이블 79,000원\n(맥주 5병 · 과일안주 1개)\n\n양주 부스 세트\n\n270,000원\n(양주 12년산 1병 · 맥주 3병 · 음료 6개 · 특과일 1개)\n\n300,000원\n(양주 17년산 1병 · 맥주 3병 · 음료 6개 · 특과일 1개)\n\n룸 세트 (룸 턴 시간 없음)\n\n12년산 세트\n380,000원\n(양주 12년산 1병 · 맥주 3병 · 음료 6개 · 특안주 2개)\n\n17년산 세트\n410,000원\n(양주 17년산 1병 · 맥주 3병 · 음료 6개 · 특과일 2개)",
       waiters: [],
       entry: NO_INFO,
       events: NO_INFO,
@@ -619,7 +620,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "인천",
       name: "인천 아라비안 나이트",
-      prices: "평일 텝6.9 유리부스28 룸41.3\n주말 텝6.9 유리부스36 룸43.5",
+      prices: "평일 테이블6.9 유리부스28 룸41.3\n주말 테이블6.9 유리부스36 룸43.5",
       waiters: [
         { name: "토마토", phone: "010-4400-3557", kakao: "https://open.kakao.com/o/shsN3yTg" },
         { name: "박카스", phone: "010-7608-0929", kakao: "https://open.kakao.com/o/sNxatXUi" }
@@ -635,7 +636,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "인천",
       name: "인천 백악관 나이트",
-      prices: "평일,주말/남녀동일 텝4.9 부스13.3 룸32.7",
+      prices: "평일,주말/남녀동일 테이블4.9 부스13.3 룸32.7",
       waiters: [],
       entry: NO_INFO,
       events: NO_INFO,
@@ -648,7 +649,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "인천",
       name: "부평 키스 나이트",
-      prices: "평일,주말 동일 텝4.9 맥부13.3 룸34.8",
+      prices: "평일,주말 동일 테이블4.9 맥부13.3 룸34.8",
       waiters: [],
       entry: NO_INFO,
       events: NO_INFO,
@@ -661,7 +662,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "인천",
       name: "인천 석남샴푸 나이트",
-      prices: "평일 텝5 맥부10 양부(소)17.9 룸35.9\n주말 텝5 양부24.9 룸35.9",
+      prices: "평일 테이블5 맥부10 양부(소)17.9 룸35.9\n주말 테이블5 양부24.9 룸35.9",
       waiters: [],
       entry: "여성푸싱 평일주말 10시30분까지 무료",
       events: NO_INFO,
@@ -686,7 +687,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "야당 스카이돔 나이트",
-      prices: "평일 텝4.9 맥부17.5 룸37.2\n주말 텝5.9 맥부17.5 룸43.2",
+      prices: "평일 테이블4.9 맥부17.5 룸37.2\n주말 테이블5.9 맥부17.5 룸43.2",
       waiters: [],
       entry: NO_INFO,
       events: NO_INFO,
@@ -763,7 +764,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "일산 샴푸 나이트",
-      prices: "평일 텝5 맥부15 양부28.4 룸38.2\n주말 텝5 양부28(양주大 안주1), 양부34(양주大1 안주2) 룸43.2",
+      prices: "평일 테이블5 맥부15 양부28.4 룸38.2\n주말 테이블5 양부28(양주大 안주1), 양부34(양주大1 안주2) 룸43.2",
       waiters: [
         { name: "쌀", phone: "010-5502-7528", kakao: "https://open.kakao.com/o/s2BMnNZi" }
       ],
@@ -778,7 +779,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "수원 찬스돔 나이트",
-      prices: "평일 텝5 맥부19 양부27 룸34\n주말 텝5 양부27 맥부33 룸39 VIP룸54",
+      prices: "평일 테이블5 맥부19 양부27 룸34\n주말 테이블5 양부27 맥부33 룸39 VIP룸54",
       waiters: [
         { name: "철이", phone: "010-9766-0871", kakao: "https://open.kakao.com/o/si82WZzi" },
         { name: "박찬호", phone: "010-7117-5077", kakao: "" }
@@ -794,7 +795,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "수원 코리아 나이트",
-      prices: "평일 텝4.9 맥부15 양부23.9 룸33.3\n주말 텝4.9 맥부21 양부23.9 룸39\n양부, 룸 맥주 미포함",
+      prices: "평일 테이블4.9 맥부15 양부23.9 룸33.3\n주말 테이블4.9 맥부21 양부23.9 룸39\n양부, 룸 맥주 미포함",
       waiters: [
         { name: "나비", phone: "010-3636-5279", kakao: "https://open.kakao.com/o/sghMcA6e" }
       ],
@@ -809,7 +810,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "성남 샴푸 나이트",
-      prices: "평일 텝 남6 여4 유부16 룸39\n주말 텝/남6 여4 유부28.8 룸45(3시간)",
+      prices: "평일 테이블 남6 여4 유부16 룸39\n주말 테이블/남6 여4 유부28.8 룸45(3시간)",
       waiters: [
         { name: "손흥민", phone: "010-2890-7373", kakao: "https://open.kakao.com/o/sOe4dmOi" }
       ],
@@ -824,7 +825,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "경기",
       name: "안산 히트 나이트",
-      prices: "평일 텝4.9 맥부23.9 룸29.9\n주말 텝4.9 맥부23.9 룸35.9",
+      prices: "평일 테이블4.9 맥부23.9 룸29.9\n주말 테이블4.9 맥부23.9 룸35.9",
       waiters: [
         { name: "구찌", phone: "010-7939-2439", kakao: "https://open.kakao.com/o/sHxKMddc" }
       ],
@@ -839,6 +840,7 @@ window.nightApp = (function () {
       category: "나이트",
       region: "충남",
       name: "천안 스타돔 나이트",
+      prices: "테이블5 맥주부스10 양주부스27 룸35 (주말에는 맥부 없어요)",
       waiters: [],
       entry: NO_INFO,
       events: "월요일 OX / 수·일요일 가위바위보",
