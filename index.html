@@ -168,7 +168,7 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 .exit-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.56);display:none;align-items:center;justify-content:center;padding:24px;z-index:999}
 .exit-modal-backdrop.show{display:flex}
 .exit-modal-card{width:100%;max-width:336px;background:#ffffff;border:1.5px solid #c7c4ba;border-radius:16px;padding:24px 20px 20px;box-shadow:0 16px 40px rgba(0,0,0,.3);text-align:center}
-.exit-modal-title{font-size:17px;font-weight:900;color:#111111;margin:0 0 8px;line-height:1.35;letter-spacing:-0.01em}
+.exit-modal-title{font-size:17px;font-weight:900;color:#111111;margin:0 0 18px;line-height:1.35;letter-spacing:-0.01em}
 .exit-modal-desc{font-size:13px;font-weight:700;color:#3d3d3a;margin:0 0 20px;line-height:1.45;white-space:pre-line}
 .exit-modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .exit-btn-no{height:46px;border-radius:10px;border:1.5px solid #c5c2b8;background:#efefea;color:#111111;font:inherit;font-size:14px;font-weight:850;cursor:pointer;touch-action:manipulation}
@@ -284,7 +284,6 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 <div id="exitModal" class="exit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
   <div class="exit-modal-card">
     <h2 id="exitModalTitle" class="exit-modal-title">종료하시겠습니까?</h2>
-    <p class="exit-modal-desc">더 이상 뒤로 갈 이전 단계가 없습니다. 창을 닫으시겠습니까?</p>
     <div class="exit-modal-btns">
       <button type="button" id="exitNoBtn" class="exit-btn-no">아니요</button>
       <button type="button" id="exitYesBtn" class="exit-btn-yes">예</button>
@@ -1229,7 +1228,6 @@ window.nightApp = (function () {
     }
     activeCategory = SWIPE_CATEGORIES[nextIdx];
     render();
-    showToast(activeCategory);
   }
 
   function initHorizontalSwipe() {
