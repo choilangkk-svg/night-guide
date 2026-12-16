@@ -169,6 +169,10 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 
 .price-modal-box{background:#fff8df;border:1.5px solid #e2b84c;border-radius:12px;padding:12px 13px;text-align:left;font-size:13.5px;font-weight:850;color:#111111;line-height:1.65;white-space:pre-line;word-break:keep-all;margin-bottom:10px}
 .price-modal-notice{background:#f1f0eb;border:1.5px solid #c8c5bb;border-radius:10px;padding:9px 11px;text-align:left;font-size:12px;font-weight:800;color:#383835;line-height:1.45}
+.price-scroll-btns{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.price-scroll-btns.show{display:grid}
+.price-scroll-btn{height:38px;border-radius:10px;border:1.5px solid #c9c6bc;background:#f7f6f0;color:#191919;font:inherit;font-size:12.5px;font-weight:850;cursor:pointer;touch-action:manipulation}
+.price-scroll-btn:active{transform:scale(0.98)}
 
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#141414;color:#ffffff;border:1px solid #444;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 .toast.show{opacity:1}
@@ -249,11 +253,15 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
       <h2 id="priceModalTitle" class="info-doc-title">주대정보</h2>
       <button type="button" id="priceModalCloseBtn" class="info-doc-close" aria-label="닫기">✕</button>
     </div>
-    <div class="info-doc-body">
+    <div id="priceModalBody" class="info-doc-body">
       <div id="priceModalContent" class="price-modal-box"></div>
       <div class="price-modal-notice">※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.</div>
     </div>
     <div class="info-doc-foot">
+      <div id="priceScrollBtns" class="price-scroll-btns" aria-label="주대정보 스크롤 이동">
+        <button type="button" id="priceScrollUpBtn" class="price-scroll-btn">▲ 위로</button>
+        <button type="button" id="priceScrollDownBtn" class="price-scroll-btn">▼ 아래로</button>
+      </div>
       <button type="button" id="priceModalOkBtn" class="info-doc-ok">닫기</button>
     </div>
   </div>
@@ -307,7 +315,7 @@ window.nightApp = (function () {
       events: "수·목 여성 화장품 및 현금 이벤트 / 남성 양주 이벤트",
       holiday: "연중 무휴",
       parking: "시간 제한 없이 무료",
-      address: "서울 중랑구 망우로 326 (지번: 상봉동 91-1)"
+      address: "서울 중랑구 망우로 326"
     },
     {
       id: "sillim-grandprix",
@@ -379,7 +387,7 @@ window.nightApp = (function () {
       events: NO_INFO,
       holiday: NO_INFO,
       parking: "건물 내 주차장 무료 이용 가능",
-      address: "서울 강북구 도봉로 308 (지번: 번동 449-1)"
+      address: "서울 강북구 도봉로 308"
     },
     {
       id: "gildong-chance",
@@ -403,7 +411,7 @@ window.nightApp = (function () {
       events: NO_INFO,
       holiday: NO_INFO,
       parking: NO_INFO,
-      address: "서울 영등포구 영중로8길 6 (지번: 영등포동3가 8-1)"
+      address: "서울 영등포구 영중로8길 6"
     },
     {
       id: "gudi-byeolbam",
@@ -719,7 +727,7 @@ window.nightApp = (function () {
       events: NO_INFO,
       holiday: NO_INFO,
       parking: NO_INFO,
-      address: "경기 부천시 원미구 중동로248번길 105 (지번: 중동 1138-1)"
+      address: "경기 부천시 원미구 중동로248번길 105"
     },
     {
       id: "ansan-byeolbam",
@@ -848,7 +856,7 @@ window.nightApp = (function () {
       events: "월요일 OX / 수·일요일 가위바위보",
       holiday: NO_INFO,
       parking: "건물 주차장 무료 (혼잡 시 인근 주차장 이용 권장)",
-      address: "충남 천안시 서북구 성정공원1길 21 (지번: 성정동 1290)"
+      address: "충남 천안시 서북구 성정공원1길 21"
     },
     {
       id: "cheonan-korea",
@@ -896,7 +904,7 @@ window.nightApp = (function () {
       events: NO_INFO,
       holiday: NO_INFO,
       parking: NO_INFO,
-      address: "대전 동구 동서대로1683번길 76-8 (지번: 용전동 63-1)"
+      address: "대전 동구 동서대로1683번길 76-8"
     },
     {
       id: "daejeon-seven",
@@ -910,7 +918,7 @@ window.nightApp = (function () {
       events: "화요일 황금열쇠 / 수요일 가위바위보 / 목요일 로또",
       holiday: "일요일",
       parking: "입구 바로 옆 무료 주차",
-      address: "대전 중구 당디로 112 (지번: 유천동 332-28)"
+      address: "대전 중구 당디로 112"
     },
     {
       id: "cheongju-dontellmama",
@@ -1068,7 +1076,7 @@ window.nightApp = (function () {
       events: "금·토 중 랜덤 로또 이벤트",
       holiday: "일요일",
       parking: "아침 9시까지 무료\n호텔농심 허심청 주차빌딩 (부산 동래구 금강공원로20번길 24)",
-      address: "부산 동래구 온천장로107번길 32 (지번: 온천동 137)"
+      address: "부산 동래구 온천장로107번길 32"
     },
     {
       id: "pohang-runtou",
@@ -1316,16 +1324,42 @@ window.nightApp = (function () {
     if (modal) modal.classList.remove("show");
   }
 
+  function updatePriceScrollBtns() {
+    var bodyEl = byId("priceModalBody");
+    var scrollBtns = byId("priceScrollBtns");
+    if (!bodyEl || !scrollBtns) return;
+    if (bodyEl.scrollHeight > bodyEl.clientHeight + 4) {
+      scrollBtns.classList.add("show");
+    } else {
+      scrollBtns.classList.remove("show");
+    }
+  }
+
   function openPriceModal(venueName, priceText) {
     var modal = byId("priceModal");
     var titleEl = byId("priceModalTitle");
+    var bodyEl = byId("priceModalBody");
     var contentEl = byId("priceModalContent");
     var closeBtn = byId("priceModalCloseBtn");
     var okBtn = byId("priceModalOkBtn");
+    var upBtn = byId("priceScrollUpBtn");
+    var downBtn = byId("priceScrollDownBtn");
     if (!modal || !titleEl || !contentEl) return;
 
     titleEl.textContent = venueName + " 주대정보";
     contentEl.textContent = String(priceText || "").trim() || NO_INFO;
+    if (bodyEl) bodyEl.scrollTop = 0;
+
+    if (upBtn && bodyEl) {
+      upBtn.onclick = function () {
+        bodyEl.scrollBy({ top: -180, behavior: "smooth" });
+      };
+    }
+    if (downBtn && bodyEl) {
+      downBtn.onclick = function () {
+        bodyEl.scrollBy({ top: 180, behavior: "smooth" });
+      };
+    }
 
     if (closeBtn) closeBtn.onclick = hidePriceModal;
     if (okBtn) okBtn.onclick = hidePriceModal;
@@ -1333,6 +1367,7 @@ window.nightApp = (function () {
       if (ev && ev.target === modal) hidePriceModal();
     };
     modal.classList.add("show");
+    requestAnimationFrame(updatePriceScrollBtns);
   }
 
   function confirmJogakOpen(ev, roomName, url) {
