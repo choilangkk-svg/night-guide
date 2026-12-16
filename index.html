@@ -284,7 +284,7 @@ h1{font-size:20px;margin:0;line-height:1.35;display:flex;align-items:baseline;ju
 <div id="exitModal" class="exit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
   <div class="exit-modal-card">
     <h2 id="exitModalTitle" class="exit-modal-title">종료하시겠습니까?</h2>
-    <p class="exit-modal-desc">페이지를 나가면 현재 안내 화면이 종료될 수 있습니다.</p>
+    <p class="exit-modal-desc">더 이상 뒤로 갈 이전 단계가 없습니다. 창을 닫으시겠습니까?</p>
     <div class="exit-modal-btns">
       <button type="button" id="exitNoBtn" class="exit-btn-no">아니요</button>
       <button type="button" id="exitYesBtn" class="exit-btn-yes">예</button>
@@ -1864,11 +1864,6 @@ window.nightApp = (function () {
   function openKakaoChat(url) {
     if (!url) return;
     returningFromKakao = true;
-    try {
-      if (window.history && typeof window.history.pushState === "function") {
-        window.history.pushState({ nightExitGuard: true }, "", window.location.href);
-      }
-    } catch (e) {}
     window.location.href = url;
   }
 
@@ -1877,8 +1872,6 @@ window.nightApp = (function () {
   window.addEventListener("pageshow", function () {
     returningFromKakao = false;
     if (exitingByUserConfirm) return;
-    exitGuardActive = true;
-    pushGuardState();
     render();
   });
 
@@ -1887,8 +1880,6 @@ window.nightApp = (function () {
       setTimeout(function () {
         returningFromKakao = false;
         if (exitingByUserConfirm) return;
-        exitGuardActive = true;
-        pushGuardState();
         render();
       }, 150);
     }
@@ -1935,19 +1926,8 @@ window.nightApp = (function () {
     modal.classList.add("show");
   }
 
-  var exitGuardActive = true;
-  var hasGuardState = false;
   var guardModalOpen = false;
-  var lastBackPressTime = 0;
-
-  function pushGuardState() {
-    if (!exitGuardActive || hasGuardState) return;
-    if (!window.history || typeof window.history.pushState !== "function") return;
-    try {
-      window.history.pushState({ nightExitGuard: true, ts: Date.now() }, "", window.location.href);
-      hasGuardState = true;
-    } catch (e) {}
-  }
+  var baseHistoryLength = window.history ? window.history.length : 1;
 
   function hideExitModal() {
     var modal = byId("exitModal");
@@ -1962,21 +1942,33 @@ window.nightApp = (function () {
     modal.classList.add("show");
   }
 
+  function closeAnyOpenModal() {
+    var docModal = byId("infoDocModal");
+    if (docModal && docModal.classList.contains("show")) {
+      hideDocModal();
+      return true;
+    }
+    var priceModal = byId("priceModal");
+    if (priceModal && priceModal.classList.contains("show")) {
+      hidePriceModal();
+      return true;
+    }
+    var connModal = byId("connectModal");
+    if (connModal && connModal.classList.contains("show")) {
+      hideConnectModal();
+      return true;
+    }
+    var exitModal = byId("exitModal");
+    if (exitModal && exitModal.classList.contains("show")) {
+      hideExitModal();
+      return true;
+    }
+    return false;
+  }
+
   function exitPageConfirmed() {
     hideExitModal();
-    exitGuardActive = false;
     exitingByUserConfirm = true;
-    hasGuardState = false;
-
-    if (window.history && window.history.length > 2) {
-      window.history.go(-1);
-      setTimeout(function () {
-        if (!document.hidden && !window.closed) {
-          try { window.close(); } catch (e) {}
-        }
-      }, 220);
-      return;
-    }
 
     try { window.close(); } catch (e) {}
     setTimeout(function () {
@@ -1994,8 +1986,6 @@ window.nightApp = (function () {
     if (noBtn) {
       noBtn.onclick = function () {
         hideExitModal();
-        lastBackPressTime = 0;
-        pushGuardState();
       };
     }
 
@@ -2009,35 +1999,31 @@ window.nightApp = (function () {
       modal.onclick = function (ev) {
         if (ev && ev.target === modal) {
           hideExitModal();
-          lastBackPressTime = 0;
-          pushGuardState();
         }
       };
     }
 
     if (!window.history || typeof window.history.pushState !== "function") return;
-    pushGuardState();
 
-    ["pointerdown", "touchstart", "keydown"].forEach(function (evtName) {
-      document.addEventListener(evtName, function () {
-        if (exitGuardActive && !hasGuardState && !returningFromKakao && !guardModalOpen && !exitingByUserConfirm) {
-          pushGuardState();
-        }
-      }, { passive: true });
-    });
-
-    window.addEventListener("popstate", function () {
-      if (!exitGuardActive || returningFromKakao || exitingByUserConfirm) return;
-      hasGuardState = false;
-      var now = Date.now();
-      if (now - lastBackPressTime <= 1500) {
-        lastBackPressTime = 0;
-        exitPageConfirmed();
-      } else {
-        lastBackPressTime = now;
-        pushGuardState();
-        showToast("한 번 더 뒤로가기를 누르면 창이 닫힙니다");
+    try {
+      if (!window.history.state || !window.history.state.nightRootMarker) {
+        window.history.replaceState({ nightRootMarker: true, depth: 0 }, "", window.location.href);
       }
+    } catch (e) {}
+
+    window.addEventListener("popstate", function (ev) {
+      if (returningFromKakao || exitingByUserConfirm) return;
+      if (closeAnyOpenModal()) return;
+
+      var st = ev && ev.state;
+      var hasEarlierAppStep = st && typeof st.depth === "number" && st.depth > 0;
+      var hasExternalHistory = window.history.length > baseHistoryLength;
+
+      if (hasEarlierAppStep || hasExternalHistory) {
+        return;
+      }
+
+      showExitModal();
     });
   }
 
