@@ -51,6 +51,9 @@
   --night:#e09b00;
   --club:#8e38e8;
   --pub:#e03c8a;
+  --btn-bg:rgba(30,41,59,0.07);
+  --btn-bg-hover:rgba(30,41,59,0.14);
+  --btn-border:rgba(30,41,59,0.25);
 }
 *{box-sizing:border-box}
 body{
@@ -143,8 +146,15 @@ h1{
 }
 .top-nav-item:last-child{border-right:0}
 .top-nav-item:hover{background:var(--surface-2)}
-.top-nav-item.calc{background:var(--surface-2);color:var(--text);font-weight:900}
-.top-nav-item.calc:hover{background:var(--surface-3)}
+.top-nav-item.calc{
+  background:var(--surface);
+  color:var(--naver);
+  font-weight:900;
+}
+.top-nav-item.calc:hover{
+  background:var(--surface-2);
+  color:var(--naver-dark);
+}
 
 .visitor-bar-wrap{display:flex;justify-content:center;width:100%}
 .visitor-badge{
@@ -211,17 +221,17 @@ h1{
   border-color:#94a3b8;
 }
 
-/* 검색창 영역 - 네이버 그린 컬러, 터치 안 해도 포커스 효과 상시 유지, 높이 및 입력 글자 크기 확대 */
+/* 검색창 영역 - 바탕화면 제거, 입력창과 초기화 버튼 테두리 두께 2px */
 .search-box{
   display:flex;
   align-items:stretch;
   gap:8px;
   margin-bottom:12px;
-  padding:7px;
-  border-radius:16px;
-  background:#ecfdf3;
-  border:2px solid var(--naver);
-  box-shadow:0 0 0 3px rgba(3,199,90,0.22), 0 4px 12px rgba(3,199,90,0.10);
+  padding:0;
+  border-radius:14px;
+  background:transparent;
+  border:none;
+  box-shadow:none;
 }
 .search-box input{
   flex:1;
@@ -229,14 +239,14 @@ h1{
   min-height:50px;
   padding:13px 15px;
   border:2px solid var(--naver);
-  border-radius:12px;
+  border-radius:14px;
   font:inherit;
   font-size:16px;
   font-weight:900;
   line-height:1.3;
   background:#ffffff;
   color:#1e293b;
-  box-shadow:0 0 0 2px rgba(3,199,90,0.14);
+  box-shadow:none;
 }
 .search-box input::placeholder{
   color:#475569;
@@ -247,24 +257,25 @@ h1{
   outline:none;
   border-color:var(--naver-dark);
   background:#ffffff;
-  box-shadow:0 0 0 3px rgba(3,199,90,0.26);
+  box-shadow:none;
 }
 .clear-btn{
   padding:0 16px;
   min-height:50px;
   border:2px solid var(--naver);
-  border-radius:12px;
-  background:var(--naver);
-  color:#ffffff;
+  border-radius:14px;
+  background:rgba(3,199,90,0.12);
+  color:#0b7a3b;
   font:inherit;
   font-size:13.5px;
   font-weight:900;
   cursor:pointer;
   white-space:nowrap;
+  box-shadow:none;
   transition:background-color .15s,border-color .15s,transform .1s;
 }
 .clear-btn:hover{
-  background:var(--naver-dark);
+  background:rgba(3,199,90,0.20);
   border-color:var(--naver-dark);
 }
 .clear-btn:active{
@@ -338,17 +349,29 @@ h1{
   color:var(--accent-text);
 }
 
-/* '전체' 필터 칩 선택 시 - 인디고 */
+/* '전체' 버튼만 전화 버튼과 같은 반투명 스타일 */
+.filter-chip.all-chip{
+  background:var(--btn-bg);
+  border:1.5px solid var(--btn-border);
+  color:#1e293b;
+  box-shadow:none;
+}
+.filter-chip.all-chip:hover{
+  background:var(--btn-bg-hover);
+  border-color:var(--btn-border);
+  color:#1e293b;
+}
 .filter-chip.all-chip.on{
-  background:var(--indigo);
-  border-color:var(--indigo-dark);
-  color:#ffffff;
-  box-shadow:0 3px 10px rgba(79,70,229,.20);
+  background:rgba(30,41,59,0.16);
+  border:1.5px solid rgba(30,41,59,0.42);
+  color:#0f172a;
+  font-weight:900;
+  box-shadow:none;
 }
 .filter-chip.all-chip.on:hover{
-  background:var(--indigo-dark);
-  border-color:var(--indigo-dark);
-  color:#ffffff;
+  background:rgba(30,41,59,0.22);
+  border-color:rgba(30,41,59,0.48);
+  color:#0f172a;
 }
 
 /* 카테고리 선택 칩 색상 */
@@ -409,26 +432,33 @@ h1{
   letter-spacing:-0.015em;
 }
 
-/* 3단 정보 버튼 박스 및 전화 버튼과 동일한 반투명 버튼 스타일 */
+/* 3단 정보 감싸는 박스(휴무일/주차장 박스 바탕색과 동일) 및 업종별 정보 버튼 색상 */
 .triple-info-box{
   background:var(--surface);
   border:1.5px solid var(--border);
   border-radius:14px;
   padding:10px;
 }
+.venue-card.cat-night .triple-info-box,
+.venue-card.cat-club .triple-info-box,
+.venue-card.cat-pub .triple-info-box{
+  background:var(--surface);
+  border-color:var(--border);
+}
+
 .triple-info-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .triple-info-btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-height:38px;
-  padding:7px 5px;
+  min-height:42px;
+  padding:8px 6px;
   border-radius:11px;
-  background:rgba(30,41,59,0.07);
-  border:1.5px solid rgba(30,41,59,0.25);
+  background:rgba(245,184,46,0.24);
+  border:1.5px solid #e09b00;
   color:#1e293b;
   font:inherit;
-  font-size:12px;
+  font-size:12.5px;
   font-weight:900;
   line-height:1.25;
   text-align:center;
@@ -437,15 +467,49 @@ h1{
   touch-action:manipulation;
   transition:background-color .15s,border-color .15s,transform .1s;
 }
-.triple-info-btn:hover{background:rgba(30,41,59,0.14)}
+.triple-info-btn:hover{
+  background:rgba(245,184,46,0.36);
+  border-color:#c98a00;
+}
 .triple-info-btn:active{transform:scale(0.98)}
+
+.venue-card.cat-night .triple-info-btn{
+  background:rgba(245,184,46,0.24);
+  border-color:#e09b00;
+  color:#1e293b;
+}
+.venue-card.cat-night .triple-info-btn:hover{
+  background:rgba(245,184,46,0.36);
+  border-color:#c98a00;
+}
+
+.venue-card.cat-club .triple-info-btn{
+  background:rgba(155,77,242,0.16);
+  border-color:#8634e0;
+  color:#4c1d95;
+}
+.venue-card.cat-club .triple-info-btn:hover{
+  background:rgba(155,77,242,0.26);
+  border-color:#7627cf;
+}
+
+.venue-card.cat-pub .triple-info-btn{
+  background:rgba(240,77,155,0.16);
+  border-color:#d83583;
+  color:#831843;
+}
+.venue-card.cat-pub .triple-info-btn:hover{
+  background:rgba(240,77,155,0.26);
+  border-color:#c72974;
+}
+
 .triple-info-btn.is-empty{
-  background:rgba(30,41,59,0.03);
-  border:1.5px solid rgba(30,41,59,0.14);
-  color:#94a3b8;
+  background:rgba(30,41,59,0.04);
+  border:1.5px solid rgba(30,41,59,0.18);
+  color:#64748b;
   font-weight:800;
 }
-.triple-info-btn.is-empty:hover{background:rgba(30,41,59,0.07);color:#64748b}
+.triple-info-btn.is-empty:hover{background:rgba(30,41,59,0.09);color:#475569}
 
 /* 담당자 및 연락처 영역 */
 .waiter-list{display:grid;gap:8px;margin-bottom:12px}
@@ -521,8 +585,8 @@ h1{
   height:36px;
   padding:0 9px;
   border-radius:11px;
-  background:rgba(30,41,59,0.07);
-  border:1.5px solid rgba(30,41,59,0.25);
+  background:var(--btn-bg);
+  border:1.5px solid var(--btn-border);
   color:#1e293b;
   font:inherit;
   font-size:12px;
@@ -532,7 +596,7 @@ h1{
   white-space:nowrap;
   touch-action:manipulation;
 }
-.call-btn:hover{background:rgba(30,41,59,0.14)}
+.call-btn:hover{background:var(--btn-bg-hover)}
 .call-btn:active{transform:scale(0.98)}
 
 .naver-btn{
@@ -873,7 +937,7 @@ h1{
     <a class="quick-link-btn cafe" href="https://cafe.naver.com/pcxmania" target="_blank" rel="noopener noreferrer">꿀밤 카페 이동</a>
   </div>
   <div class="search-box">
-    <input id="searchInput" type="search" aria-label="업소명, 담당자, 번호, 주소 검색" placeholder="🔍 업소명, 담당자, 번호, 주소 검색" oninput="nightApp.render()">
+    <input id="searchInput" type="search" aria-label="업소명, 담당자, 번호, 주소, 초성 검색" placeholder="🔍 업소명, 담당자, 번호, 주소, 초성 검색" oninput="nightApp.render()">
     <button type="button" class="clear-btn" onclick="nightApp.clearSearch()">초기화</button>
   </div>
   <div id="suggestBox" class="suggest-box"></div>
@@ -951,6 +1015,11 @@ window.nightApp = (function () {
   var PRICE_NOTICE = "※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.";
   // Firebase Realtime Database URL 예: https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app
   var FIREBASE_DB_URL = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+  var CHOSUNG_LIST = [
+    "ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ",
+    "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"
+  ];
 
   var VENUES = [
     {
@@ -1816,6 +1885,41 @@ window.nightApp = (function () {
     return String(str || "").replace(/\s+/g, "").toLowerCase();
   }
 
+  function toChosung(str) {
+    var s = norm(str);
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      var code = s.charCodeAt(i);
+      if (code >= 0xAC00 && code <= 0xD7A3) {
+        var idx = Math.floor((code - 0xAC00) / 588);
+        out += CHOSUNG_LIST[idx] || s.charAt(i);
+      } else {
+        out += s.charAt(i);
+      }
+    }
+    return out;
+  }
+
+  function isChosungOnly(str) {
+    var s = norm(str);
+    if (!s) return false;
+    for (var i = 0; i < s.length; i++) {
+      if (CHOSUNG_LIST.indexOf(s.charAt(i)) === -1) return false;
+    }
+    return true;
+  }
+
+  function matchesQuery(text, rawQuery) {
+    var nq = norm(rawQuery);
+    if (!nq) return true;
+    var nt = norm(text);
+    if (nt.indexOf(nq) !== -1) return true;
+    if (isChosungOnly(nq)) {
+      return toChosung(nt).indexOf(nq) !== -1;
+    }
+    return false;
+  }
+
   function getCategoryAccentClass(category) {
     if (category === "클럽") return "cat-club";
     if (category === "감성주점") return "cat-pub";
@@ -1980,12 +2084,15 @@ window.nightApp = (function () {
   function findSuggestions(q) {
     var nq = norm(q);
     if (!nq) return [];
+    var chosungMode = isChosungOnly(nq);
     var candidates = getCandidateKeywords();
     var matched = [];
     candidates.forEach(function (cand) {
       var nc = norm(cand);
       var hit = false;
-      if (nc.indexOf(nq) !== -1 || nq.indexOf(nc) !== -1) {
+      if (chosungMode) {
+        if (toChosung(nc).indexOf(nq) !== -1) hit = true;
+      } else if (nc.indexOf(nq) !== -1 || nq.indexOf(nc) !== -1) {
         hit = true;
       } else {
         var chars = nq.split("");
@@ -2026,9 +2133,6 @@ window.nightApp = (function () {
       inp.blur();
     }
     render();
-    if (inp) {
-      inp.value = "";
-    }
     if (sugBox) {
       sugBox.style.display = "none";
       sugBox.innerHTML = "";
@@ -2149,7 +2253,7 @@ window.nightApp = (function () {
       return;
     }
     var sugs = findSuggestions(q);
-    if (exactFiltered.length > 0) {
+    if (!isChosungOnly(nq) && exactFiltered.length > 0) {
       sugs = sugs.filter(function (s) { return norm(s) !== nq; });
     }
     if (!sugs.length) {
@@ -2193,7 +2297,7 @@ window.nightApp = (function () {
       if (activeCategory !== "전체" && v.category !== activeCategory) return false;
       if (activeRegion !== "전체" && v.region !== activeRegion) return false;
       if (!nq) return true;
-      return norm(getVenueSearchText(v)).indexOf(nq) !== -1;
+      return matchesQuery(getVenueSearchText(v), q);
     });
 
     renderSuggestions(q, filtered);
@@ -2831,7 +2935,7 @@ window.nightApp = (function () {
       sections: [
         {
           heading: "1. 업소 검색 및 필터",
-          text: "검색창에 업소명, 담당자명, 연락처, 주소 키워드를 입력하면 띄어쓰기 없이도 빠르게 찾을 수 있습니다. 추천 검색어를 누르면 해당 업소 정보로 바로 화면이 이동하며 검색어가 자동으로 초기화되며, 필터 버튼을 눌러 원하는 업소만 골라볼 수 있어요."
+          text: "검색창에 업소명, 담당자명, 연락처, 주소 키워드나 초성을 입력하면 띄어쓰기 없이도 빠르게 찾을 수 있습니다. 추천 검색어를 누르면 해당 업소 정보로 바로 화면이 이동하며, 필터 버튼을 눌러 원하는 업소만 골라볼 수 있어요."
         },
         {
           heading: "2. 주대 정보·입장 정보·이벤트 정보 및 담당자 연결",
