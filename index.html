@@ -465,22 +465,13 @@ h1{
   cursor:pointer;
   word-break:keep-all;
   touch-action:manipulation;
-  transition:background-color .15s,border-color .15s,transform .1s;
+  -webkit-tap-highlight-color:transparent;
 }
-.triple-info-btn:hover{
-  background:rgba(245,184,46,0.36);
-  border-color:#c98a00;
-}
-.triple-info-btn:active{transform:scale(0.98)}
 
 .venue-card.cat-night .triple-info-btn{
   background:rgba(245,184,46,0.24);
   border-color:#e09b00;
   color:#1e293b;
-}
-.venue-card.cat-night .triple-info-btn:hover{
-  background:rgba(245,184,46,0.36);
-  border-color:#c98a00;
 }
 
 .venue-card.cat-club .triple-info-btn{
@@ -488,19 +479,11 @@ h1{
   border-color:#8634e0;
   color:#4c1d95;
 }
-.venue-card.cat-club .triple-info-btn:hover{
-  background:rgba(155,77,242,0.26);
-  border-color:#7627cf;
-}
 
 .venue-card.cat-pub .triple-info-btn{
   background:rgba(240,77,155,0.16);
   border-color:#d83583;
   color:#831843;
-}
-.venue-card.cat-pub .triple-info-btn:hover{
-  background:rgba(240,77,155,0.26);
-  border-color:#c72974;
 }
 
 .triple-info-btn.is-empty{
@@ -509,7 +492,6 @@ h1{
   color:#64748b;
   font-weight:800;
 }
-.triple-info-btn.is-empty:hover{background:rgba(30,41,59,0.09);color:#475569}
 
 /* 담당자 및 연락처 영역 */
 .waiter-list{display:grid;gap:8px;margin-bottom:12px}
@@ -691,13 +673,15 @@ h1{
 /* 빈 결과 안내 */
 .empty-state{
   background:var(--surface);
-  border:1.5px solid rgba(217,48,37,0.35);
+  border:1.5px solid rgba(234,88,12,0.42);
   border-radius:20px;
   padding:28px 16px;
   text-align:center;
-  color:#c5221f;
+  color:#ea580c;
   font-size:13.5px;
   font-weight:850;
+  line-height:1.6;
+  white-space:pre-line;
   margin:12px 0;
 }
 
@@ -1013,7 +997,6 @@ window.nightApp = (function () {
   var KAKAO_MENT = "꿀밤 보고 연락드린다고 말씀해 주세요";
   var DEFAULT_NOTICE = "※ 업소 상황에 따라서 변동 될 수도 있으니 방문 전 담당자에게 문의해 주세요.";
   var PRICE_NOTICE = "※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.";
-  // Firebase Realtime Database URL 예: https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app
   var FIREBASE_DB_URL = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
 
   var CHOSUNG_LIST = [
@@ -2173,7 +2156,6 @@ window.nightApp = (function () {
       try { document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(ta);
     }
-    showToast("주소가 복사되었습니다.");
   }
 
   function hidePriceModal() {
@@ -2305,7 +2287,7 @@ window.nightApp = (function () {
     if (!filtered.length) {
       var empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.textContent = "선택한 조건에 맞는 업소 정보가 없습니다. 다른 항목이나 추천 검색어를 눌러보세요.";
+      empty.textContent = "선택한 조건에 맞는 업소 정보가 없습니다.\n다른 항목이나 추천 검색어를 눌러보세요.";
       listWrap.appendChild(empty);
       return;
     }
