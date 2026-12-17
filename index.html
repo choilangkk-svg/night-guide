@@ -151,12 +151,12 @@ h1{
 .top-nav-item:hover{background:var(--surface-2)}
 .top-nav-item.calc{
   background:var(--surface);
-  color:#b47800;
+  color:#9a6200;
   font-weight:900;
 }
 .top-nav-item.calc:hover{
   background:var(--surface-2);
-  color:#8f5f00;
+  color:#784b00;
 }
 
 .visitor-bar-wrap{display:flex;justify-content:center;width:100%}
@@ -2611,6 +2611,14 @@ window.nightApp = (function () {
         var addrBtns = document.createElement("div");
         addrBtns.className = "addr-btns";
 
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "copy-addr-btn";
+        copyBtn.textContent = "📋 복사";
+        copyBtn.onclick = (function (addr) {
+          return function () { copyAddress(addr); };
+        })(v.address);
+
         var tmapBtn = document.createElement("button");
         tmapBtn.type = "button";
         tmapBtn.className = "map-btn";
@@ -2624,16 +2632,8 @@ window.nightApp = (function () {
           };
         })(v.address, v.name);
 
-        var copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "copy-addr-btn";
-        copyBtn.textContent = "📋 복사";
-        copyBtn.onclick = (function (addr) {
-          return function () { copyAddress(addr); };
-        })(v.address);
-
-        addrBtns.appendChild(tmapBtn);
         addrBtns.appendChild(copyBtn);
+        addrBtns.appendChild(tmapBtn);
         addrRow.appendChild(addrBtns);
       }
 
@@ -2997,7 +2997,7 @@ window.nightApp = (function () {
         },
         {
           heading: "3. 주소 복사·티맵 길안내·공유",
-          text: "주소 영역의 티맵 버튼으로 길안내를 실행하거나 복사 버튼으로 주소를 복사할 수 있습니다. 상단 조각방 버튼으로 오픈채팅에 입장하거나 꿀밤 카페 이동 버튼으로 이동할 수 있습니다."
+          text: "주소 영역의 복사 버튼으로 주소를 복사하거나 티맵 버튼으로 길안내를 실행할 수 있습니다. 상단 조각방 버튼으로 오픈채팅에 입장하거나 꿀밤 카페 이동 버튼으로 이동할 수 있습니다."
         }
       ]
     },
