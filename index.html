@@ -46,6 +46,8 @@
   --accent-text:#ffffff;
   --indigo:#4f46e5;
   --indigo-dark:#4338ca;
+  --naver:#03c75a;
+  --naver-dark:#02b350;
   --night:#e09b00;
   --club:#8e38e8;
   --pub:#e03c8a;
@@ -209,7 +211,7 @@ h1{
   border-color:#94a3b8;
 }
 
-/* 검색창 영역 - 터치 안 해도 포커스 효과 상시 유지, 높이 및 입력 글자 크기 확대 */
+/* 검색창 영역 - 네이버 그린 컬러, 터치 안 해도 포커스 효과 상시 유지, 높이 및 입력 글자 크기 확대 */
 .search-box{
   display:flex;
   align-items:stretch;
@@ -217,16 +219,16 @@ h1{
   margin-bottom:12px;
   padding:7px;
   border-radius:16px;
-  background:#eef2ff;
-  border:2px solid var(--indigo);
-  box-shadow:0 0 0 3px rgba(79,70,229,0.20), 0 4px 12px rgba(30,41,59,0.08);
+  background:#ecfdf3;
+  border:2px solid var(--naver);
+  box-shadow:0 0 0 3px rgba(3,199,90,0.22), 0 4px 12px rgba(3,199,90,0.10);
 }
 .search-box input{
   flex:1;
   min-width:0;
   min-height:50px;
   padding:13px 15px;
-  border:2px solid var(--indigo);
+  border:2px solid var(--naver);
   border-radius:12px;
   font:inherit;
   font-size:16px;
@@ -234,7 +236,7 @@ h1{
   line-height:1.3;
   background:#ffffff;
   color:#1e293b;
-  box-shadow:0 0 0 2px rgba(79,70,229,0.14);
+  box-shadow:0 0 0 2px rgba(3,199,90,0.14);
 }
 .search-box input::placeholder{
   color:#475569;
@@ -243,16 +245,16 @@ h1{
 }
 .search-box input:focus{
   outline:none;
-  border-color:var(--indigo-dark);
+  border-color:var(--naver-dark);
   background:#ffffff;
-  box-shadow:0 0 0 3px rgba(79,70,229,0.24);
+  box-shadow:0 0 0 3px rgba(3,199,90,0.26);
 }
 .clear-btn{
   padding:0 16px;
   min-height:50px;
-  border:2px solid var(--indigo);
+  border:2px solid var(--naver);
   border-radius:12px;
-  background:var(--indigo);
+  background:var(--naver);
   color:#ffffff;
   font:inherit;
   font-size:13.5px;
@@ -262,8 +264,8 @@ h1{
   transition:background-color .15s,border-color .15s,transform .1s;
 }
 .clear-btn:hover{
-  background:var(--indigo-dark);
-  border-color:var(--indigo-dark);
+  background:var(--naver-dark);
+  border-color:var(--naver-dark);
 }
 .clear-btn:active{
   transform:scale(0.97);
@@ -293,7 +295,7 @@ h1{
   touch-action:manipulation;
   transition:background-color .15s,border-color .15s,color .15s;
 }
-.suggest-chip:hover{background:var(--indigo);border-color:var(--indigo-dark);color:#ffffff}
+.suggest-chip:hover{background:var(--naver);border-color:var(--naver-dark);color:#ffffff}
 .suggest-chip:active{transform:scale(0.97)}
 
 .filter-guide-note{margin:4px 0 10px;padding:0 2px;font-size:12px;font-weight:800;color:var(--text-muted);line-height:1.4}
