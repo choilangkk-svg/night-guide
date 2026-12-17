@@ -743,6 +743,19 @@ h1{
   word-break:keep-all;
   margin-bottom:10px;
 }
+.price-modal-contact{
+  background:#ffffff;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:10px 12px;
+  text-align:left;
+  font-size:12.5px;
+  font-weight:850;
+  color:var(--text);
+  line-height:1.5;
+  white-space:pre-line;
+  margin-bottom:10px;
+}
 .price-modal-notice{
   background:var(--surface-2);
   border:1.5px solid var(--border);
@@ -754,21 +767,31 @@ h1{
   color:var(--text-muted);
   line-height:1.5;
 }
-.price-scroll-btns{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.price-scroll-btns.show{display:grid}
+.price-scroll-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .price-scroll-btn{
-  height:38px;
+  height:40px;
   border-radius:11px;
   border:1.5px solid var(--border);
   background:var(--surface);
   color:var(--text);
   font:inherit;
   font-size:12.5px;
-  font-weight:850;
+  font-weight:900;
   cursor:pointer;
   touch-action:manipulation;
 }
-.price-scroll-btn:hover{background:var(--surface-2)}
+.price-scroll-btn.kakao-share{
+  background:rgba(254,229,0,0.28);
+  border-color:rgba(196,166,0,0.55);
+  color:#4a3d00;
+}
+.price-scroll-btn.kakao-share:hover{background:rgba(254,229,0,0.42)}
+.price-scroll-btn.img-share{
+  background:rgba(3,199,90,0.12);
+  border-color:rgba(3,199,90,0.38);
+  color:#0c8a43;
+}
+.price-scroll-btn.img-share:hover{background:rgba(3,199,90,0.2)}
 .price-scroll-btn:active{transform:scale(0.98)}
 
 .top-float-btn{
@@ -954,12 +977,13 @@ h1{
     </div>
     <div id="priceModalBody" class="info-doc-body">
       <div id="priceModalContent" class="price-modal-box"></div>
+      <div id="priceModalContact" class="price-modal-contact"></div>
       <div id="priceModalNotice" class="price-modal-notice">※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.</div>
     </div>
     <div class="info-doc-foot">
-      <div id="priceScrollBtns" class="price-scroll-btns" aria-label="정보 스크롤 이동">
-        <button type="button" id="priceScrollUpBtn" class="price-scroll-btn">▲ 위로</button>
-        <button type="button" id="priceScrollDownBtn" class="price-scroll-btn">▼ 아래로</button>
+      <div id="priceScrollBtns" class="price-scroll-btns" aria-label="공유 버튼">
+        <button type="button" id="priceKakaoShareBtn" class="price-scroll-btn kakao-share">💬 카톡 공유하기</button>
+        <button type="button" id="priceImgShareBtn" class="price-scroll-btn img-share">🖼 이미지 공유하기</button>
       </div>
       <button type="button" id="priceModalOkBtn" class="info-doc-ok">닫기</button>
     </div>
@@ -1833,6 +1857,7 @@ window.nightApp = (function () {
   var activeCategory = "전체";
   var activeRegion = "전체";
   var toastTimer = null;
+  var currentModalShareData = null;
 
   function byId(id) { return document.getElementById(id); }
 
@@ -2158,50 +2183,266 @@ window.nightApp = (function () {
     }
   }
 
+  function formatVenueContactLine(venue) {
+    if (!venue) return "담당 전화번호: " + NO_INFO;
+    if (venue.waiters && venue.waiters.length) {
+      return venue.waiters.map(function (w) {
+        var wName = w.name ? ("담당 " + w.name) : "담당";
+        var wPhone = w.phone ? w.phone : NO_INFO;
+        return wName + ": " + wPhone;
+      }).join(" / ");
+    }
+    if (venue.phone) {
+      return "업소 전화번호: " + venue.phone;
+    }
+    return "담당 전화번호: " + NO_INFO;
+  }
+
+  function buildShareText(data) {
+    if (!data) return "";
+    return [
+      "GGULBAM NAVER CAFE | 네이버카페 꿀밤",
+      "[" + data.venueName + " - " + data.modalLabel + "]",
+      data.infoText,
+      data.contactLine,
+      window.location.href
+    ].join("\n");
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function shareModalToKakao() {
+    if (!currentModalShareData) return;
+    var shareText = buildShareText(currentModalShareData);
+    var ua = navigator.userAgent || "";
+    var isMobile = /android|iphone|ipad|ipod|mobile/i.test(ua);
+
+    copyTextToClipboard(shareText);
+
+    if (!isMobile) {
+      window.location.href = "kakaotalk://send?text=" + encodeURIComponent(shareText);
+      return;
+    }
+
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      navigator.share({
+        text: shareText
+      }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        window.location.href = "kakaotalk://send?text=" + encodeURIComponent(shareText);
+      });
+      return;
+    }
+
+    window.location.href = "kakaotalk://send?text=" + encodeURIComponent(shareText);
+  }
+
+  function wrapCanvasLines(ctx, text, maxWidth) {
+    var lines = [];
+    var paragraphs = String(text || "").split("\n");
+    for (var p = 0; p < paragraphs.length; p++) {
+      var para = paragraphs[p];
+      if (!para) {
+        lines.push("");
+        continue;
+      }
+      var current = "";
+      for (var i = 0; i < para.length; i++) {
+        var test = current + para.charAt(i);
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = para.charAt(i);
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+    }
+    return lines;
+  }
+
+  function createShareCardBlob(data, callback) {
+    var size = 1024;
+    var canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) {
+      callback(null);
+      return;
+    }
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+
+    // 상단 브랜드 헤더 영역 (GGULBAM NAVER CAFE / 네이버카페 꿀밤 / Project by 저기)
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(0, 0, size, 176);
+
+    ctx.fillStyle = "#4ade80";
+    ctx.font = "900 22px system-ui, -apple-system, 'Noto Sans KR', sans-serif";
+    ctx.fillText("GGULBAM NAVER CAFE", 48, 52);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 34px system-ui, -apple-system, 'Noto Sans KR', sans-serif";
+    ctx.fillText("네이버카페 꿀밤", 48, 102);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "700 22px system-ui, -apple-system, 'Noto Sans KR', sans-serif";
+    ctx.fillText("Project by 저기", 48, 144);
+
+    // 업소명 및 정보 항목
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "900 38px system-ui, -apple-system, 'Noto Sans KR', sans-serif";
+    ctx.fillText(data.venueName || "", 48, 244);
+
+    ctx.fillStyle = "#4f46e5";
+    ctx.font = "800 26px system-ui, -apple-system, 'Noto Sans KR', sans-serif";
+    ctx.fillText(data.modalLabel || "정보", 48, 290);
+
+    // 본문 카드 박스
+    ctx.fillStyle = "#f8fafc";
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 3;
+    ctx.fillRect(48, 320, size - 96, 370);
+    ctx.strokeRect(48, 320, size - 96, 370);
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "800 28px system-ui, -apple-system, 'Noto Sans KR', sans-serif";
+    var bodyLines = wrapCanvasLines(ctx, data.infoText || "", size - 156);
+    var y = 374;
+    for (var i = 0; i < bodyLines.length && y < 655; i++) {
+      ctx.fillText(bodyLines[i], 78, y);
+      y += 42;
+    }
+
+    // 담당 전화번호 박스
+    ctx.fillStyle = "#fefce8";
+    ctx.strokeStyle = "#e09b00";
+    ctx.lineWidth = 3;
+    ctx.fillRect(48, 720, size - 96, 118);
+    ctx.strokeRect(48, 720, size - 96, 118);
+
+    ctx.fillStyle = "#1e293b";
+    ctx.font = "900 27px system-ui, -apple-system, 'Noto Sans KR', sans-serif";
+    var contactLines = wrapCanvasLines(ctx, data.contactLine || "", size - 156);
+    var cy = 768;
+    for (var c = 0; c < contactLines.length && cy < 825; c++) {
+      ctx.fillText(contactLines[c], 78, cy);
+      cy += 38;
+    }
+
+    // 하단 안내 문구
+    ctx.fillStyle = "#64748b";
+    ctx.font = "700 22px system-ui, -apple-system, 'Noto Sans KR', sans-serif";
+    ctx.fillText(data.noticeText || DEFAULT_NOTICE, 48, 905);
+
+    canvas.toBlob(function (blob) {
+      callback(blob);
+    }, "image/png");
+  }
+
+  function downloadShareCardBlob(blob, fileName) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1500);
+    showToast("이미지가 저장되었습니다.");
+  }
+
+  function shareModalAsImage() {
+    if (!currentModalShareData) return;
+    var snap = currentModalShareData;
+    createShareCardBlob(snap, function (blob) {
+      if (!blob) return;
+      var safeName = String(snap.venueName || "ggulbam").replace(/[^\w가-힣_-]+/g, "_");
+      var fileName = safeName + "_info.png";
+      var file = typeof File !== "undefined" ? new File([blob], fileName, { type: "image/png" }) : null;
+
+      if (
+        file &&
+        typeof navigator !== "undefined" &&
+        typeof navigator.share === "function" &&
+        (!navigator.canShare || navigator.canShare({ files: [file] }))
+      ) {
+        navigator.share({
+          files: [file],
+          text: buildShareText(snap)
+        }).catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          downloadShareCardBlob(blob, fileName);
+        });
+        return;
+      }
+
+      downloadShareCardBlob(blob, fileName);
+    });
+  }
+
   function hidePriceModal() {
     var modal = byId("priceModal");
     if (modal) modal.classList.remove("show");
   }
 
-  function updatePriceScrollBtns() {
-    var bodyEl = byId("priceModalBody");
-    var scrollBtns = byId("priceScrollBtns");
-    if (!bodyEl || !scrollBtns) return;
-    if (bodyEl.scrollHeight > bodyEl.clientHeight + 4) {
-      scrollBtns.classList.add("show");
-    } else {
-      scrollBtns.classList.remove("show");
-    }
-  }
-
-  function openPriceModal(venueName, modalLabel, infoText, noticeText) {
+  function openPriceModal(venueName, modalLabel, infoText, noticeText, contactLine) {
     var modal = byId("priceModal");
     var titleEl = byId("priceModalTitle");
     var bodyEl = byId("priceModalBody");
     var contentEl = byId("priceModalContent");
+    var contactEl = byId("priceModalContact");
     var noticeEl = byId("priceModalNotice");
     var closeBtn = byId("priceModalCloseBtn");
     var okBtn = byId("priceModalOkBtn");
-    var upBtn = byId("priceScrollUpBtn");
-    var downBtn = byId("priceScrollDownBtn");
+    var kakaoShareBtn = byId("priceKakaoShareBtn");
+    var imgShareBtn = byId("priceImgShareBtn");
     if (!modal || !titleEl || !contentEl) return;
 
+    var cleanInfo = String(infoText || "").trim() || NO_INFO;
+    var cleanNotice = noticeText || DEFAULT_NOTICE;
+    var cleanContact = contactLine || ("담당 전화번호: " + NO_INFO);
+
+    currentModalShareData = {
+      venueName: venueName,
+      modalLabel: modalLabel || "정보",
+      infoText: cleanInfo,
+      noticeText: cleanNotice,
+      contactLine: cleanContact
+    };
+
     titleEl.textContent = venueName + " " + (modalLabel || "정보");
-    contentEl.textContent = String(infoText || "").trim() || NO_INFO;
+    contentEl.textContent = cleanInfo;
+    if (contactEl) {
+      contactEl.textContent = cleanContact;
+    }
     if (noticeEl) {
-      noticeEl.textContent = noticeText || DEFAULT_NOTICE;
+      noticeEl.textContent = cleanNotice;
     }
     if (bodyEl) bodyEl.scrollTop = 0;
 
-    if (upBtn && bodyEl) {
-      upBtn.onclick = function () {
-        bodyEl.scrollBy({ top: -180, behavior: "smooth" });
-      };
+    if (kakaoShareBtn) {
+      kakaoShareBtn.onclick = shareModalToKakao;
     }
-    if (downBtn && bodyEl) {
-      downBtn.onclick = function () {
-        bodyEl.scrollBy({ top: 180, behavior: "smooth" });
-      };
+    if (imgShareBtn) {
+      imgShareBtn.onclick = shareModalAsImage;
     }
 
     if (closeBtn) closeBtn.onclick = hidePriceModal;
@@ -2210,7 +2451,6 @@ window.nightApp = (function () {
       if (ev && ev.target === modal) hidePriceModal();
     };
     modal.classList.add("show");
-    requestAnimationFrame(updatePriceScrollBtns);
   }
 
   function confirmJogakOpen(ev, roomName, url) {
@@ -2564,6 +2804,8 @@ window.nightApp = (function () {
       var tripleBtns = document.createElement("div");
       tripleBtns.className = "triple-info-btns";
 
+      var contactLine = formatVenueContactLine(v);
+
       var infoButtons = [
         { label: "주대 정보", hasData: hasActualInfo(v.prices), text: valOrNoInfo(v.prices), notice: PRICE_NOTICE },
         { label: "입장 정보", hasData: hasActualInfo(v.entry), text: valOrNoInfo(v.entry), notice: DEFAULT_NOTICE },
@@ -2577,11 +2819,11 @@ window.nightApp = (function () {
         btn.className = "triple-info-btn" + (item.hasData ? "" : " is-empty");
         btn.textContent = btnText;
         btn.setAttribute("aria-label", v.name + " " + btnText);
-        btn.onclick = (function (venueName, modalLabel, text, notice) {
+        btn.onclick = (function (venueName, modalLabel, text, notice, cLine) {
           return function () {
-            openPriceModal(venueName, modalLabel, text, notice);
+            openPriceModal(venueName, modalLabel, text, notice, cLine);
           };
-        })(v.name, item.label, item.text, item.notice);
+        })(v.name, item.label, item.text, item.notice, contactLine);
         tripleBtns.appendChild(btn);
       });
 
@@ -2615,18 +2857,7 @@ window.nightApp = (function () {
     var isMobile = /android|iphone|ipad|ipod|mobile/i.test(ua);
 
     function copyTextSilently() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareText).catch(function () {});
-      } else {
-        var ta = document.createElement("textarea");
-        ta.value = shareText;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); } catch (e) {}
-        document.body.removeChild(ta);
-      }
+      copyTextToClipboard(shareText);
     }
 
     function openKakaoSchemeWithCopy() {
