@@ -753,19 +753,6 @@ h1{
   word-break:keep-all;
   margin-bottom:10px;
 }
-.price-modal-contact{
-  background:#ffffff;
-  border:1.5px solid var(--border);
-  border-radius:12px;
-  padding:10px 12px;
-  text-align:left;
-  font-size:12.5px;
-  font-weight:850;
-  color:var(--text);
-  line-height:1.5;
-  white-space:pre-line;
-  margin-bottom:10px;
-}
 .price-modal-notice{
   background:var(--surface-2);
   border:1.5px solid var(--border);
@@ -961,7 +948,6 @@ h1{
     </div>
     <div id="priceModalBody" class="info-doc-body">
       <div id="priceModalContent" class="price-modal-box"></div>
-      <div id="priceModalContact" class="price-modal-contact"></div>
       <div id="priceModalNotice" class="price-modal-notice">※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.</div>
     </div>
     <div class="info-doc-foot">
@@ -2255,21 +2241,6 @@ window.nightApp = (function () {
     }
   }
 
-  function formatVenueContactLine(venue) {
-    if (!venue) return "담당 전화번호: " + NO_INFO;
-    if (venue.waiters && venue.waiters.length) {
-      return venue.waiters.map(function (w) {
-        var wName = w.name ? ("담당 " + w.name) : "담당";
-        var wPhone = w.phone ? w.phone : NO_INFO;
-        return wName + ": " + wPhone;
-      }).join("\n");
-    }
-    if (venue.phone) {
-      return "업소 전화번호: " + venue.phone;
-    }
-    return "담당 전화번호: " + NO_INFO;
-  }
-
   function copyTextToClipboard(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).catch(function () {});
@@ -2290,12 +2261,11 @@ window.nightApp = (function () {
     if (modal) modal.classList.remove("show");
   }
 
-  function openPriceModal(venueName, modalLabel, infoText, noticeText, contactLine) {
+  function openPriceModal(venueName, modalLabel, infoText, noticeText) {
     var modal = byId("priceModal");
     var titleEl = byId("priceModalTitle");
     var bodyEl = byId("priceModalBody");
     var contentEl = byId("priceModalContent");
-    var contactEl = byId("priceModalContact");
     var noticeEl = byId("priceModalNotice");
     var closeBtn = byId("priceModalCloseBtn");
     var okBtn = byId("priceModalOkBtn");
@@ -2303,13 +2273,9 @@ window.nightApp = (function () {
 
     var cleanInfo = String(infoText || "").trim() || NO_INFO;
     var cleanNotice = noticeText || DEFAULT_NOTICE;
-    var cleanContact = contactLine || ("담당 전화번호: " + NO_INFO);
 
     titleEl.textContent = venueName + " " + (modalLabel || "정보");
     contentEl.textContent = cleanInfo;
-    if (contactEl) {
-      contactEl.textContent = cleanContact;
-    }
     if (noticeEl) {
       noticeEl.textContent = cleanNotice;
     }
@@ -2674,8 +2640,6 @@ window.nightApp = (function () {
       var tripleBtns = document.createElement("div");
       tripleBtns.className = "triple-info-btns";
 
-      var contactLine = formatVenueContactLine(v);
-
       var infoButtons = [
         { label: "주대 정보", hasData: hasActualInfo(v.prices), text: valOrNoInfo(v.prices), notice: PRICE_NOTICE },
         { label: "입장 정보", hasData: hasActualInfo(v.entry), text: valOrNoInfo(v.entry), notice: DEFAULT_NOTICE },
@@ -2689,11 +2653,11 @@ window.nightApp = (function () {
         btn.className = "triple-info-btn" + (item.hasData ? "" : " is-empty");
         btn.textContent = btnText;
         btn.setAttribute("aria-label", v.name + " " + btnText);
-        btn.onclick = (function (venueName, modalLabel, text, notice, cLine) {
+        btn.onclick = (function (venueName, modalLabel, text, notice) {
           return function () {
-            openPriceModal(venueName, modalLabel, text, notice, cLine);
+            openPriceModal(venueName, modalLabel, text, notice);
           };
-        })(v.name, item.label, item.text, item.notice, contactLine);
+        })(v.name, item.label, item.text, item.notice);
         tripleBtns.appendChild(btn);
       });
 
