@@ -626,20 +626,41 @@ h1{
   border-radius:14px;
   padding:11px 12px;
 }
-.addr-box{padding-right:164px}
+.addr-box{padding-right:92px}
 .meta-grid.two-col .info-box{padding-right:12px}
 .info-label{font-size:12px;font-weight:900;color:var(--text-muted);margin-bottom:4px;display:flex;align-items:center;gap:4px}
 .info-text{font-size:13.5px;font-weight:750;color:var(--text);line-height:1.55;margin:0;white-space:pre-line;word-break:keep-all}
 
-.addr-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.addr-text{font-size:13.5px;font-weight:750;color:var(--text);line-height:1.5;margin:0;flex:1;min-width:0;word-break:keep-all}
-.addr-btns{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;flex-shrink:0}
+.addr-row{display:flex;align-items:baseline;justify-content:flex-start;gap:6px;flex-wrap:wrap}
+.addr-text{font-size:13.5px;font-weight:750;color:var(--text);line-height:1.5;margin:0;word-break:keep-all}
+.copy-addr-link{
+  display:inline;
+  padding:0;
+  margin:0;
+  border:0;
+  background:none;
+  color:#2563eb;
+  font:inherit;
+  font-size:13px;
+  font-weight:850;
+  line-height:1.4;
+  cursor:pointer;
+  text-decoration:none;
+  white-space:nowrap;
+  touch-action:manipulation;
+}
+.copy-addr-link:hover{color:#1d4ed8;text-decoration:underline}
+.copy-addr-link:active{opacity:0.75}
+
 .map-btn{
+  position:absolute;
+  right:12px;
+  top:50%;
+  transform:translateY(-50%);
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:4px;
-  min-width:68px;
   height:32px;
   padding:0 10px;
   border-radius:10px;
@@ -655,27 +676,7 @@ h1{
   touch-action:manipulation;
 }
 .map-btn:hover{background:rgba(79,70,229,0.18)}
-.map-btn:active{transform:scale(0.98)}
-.copy-addr-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  min-width:68px;
-  height:32px;
-  padding:0 10px;
-  border-radius:10px;
-  background:#ffffff;
-  border:1.5px solid var(--border);
-  color:var(--text);
-  font:inherit;
-  font-size:12px;
-  font-weight:850;
-  cursor:pointer;
-  white-space:nowrap;
-  touch-action:manipulation;
-}
-.copy-addr-btn:hover{background:var(--surface-2)}
+.map-btn:active{transform:translateY(-50%) scale(0.98)}
 
 .meta-grid{display:grid;grid-template-columns:1fr;gap:8px}
 .meta-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2601,23 +2602,21 @@ window.nightApp = (function () {
       var addrRow = document.createElement("div");
       addrRow.className = "addr-row";
 
-      var addrP = document.createElement("p");
-      addrP.className = "addr-text";
-      addrP.textContent = valOrNoInfo(v.address);
-
-      addrRow.appendChild(addrP);
+      var addrSpan = document.createElement("span");
+      addrSpan.className = "addr-text";
+      addrSpan.textContent = valOrNoInfo(v.address);
+      addrRow.appendChild(addrSpan);
 
       if (v.address && String(v.address).trim()) {
-        var addrBtns = document.createElement("div");
-        addrBtns.className = "addr-btns";
-
-        var copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "copy-addr-btn";
-        copyBtn.textContent = "📋 복사";
-        copyBtn.onclick = (function (addr) {
+        var copyLink = document.createElement("button");
+        copyLink.type = "button";
+        copyLink.className = "copy-addr-link";
+        copyLink.textContent = "복사";
+        copyLink.setAttribute("aria-label", v.address + " 주소 복사");
+        copyLink.onclick = (function (addr) {
           return function () { copyAddress(addr); };
         })(v.address);
+        addrRow.appendChild(copyLink);
 
         var tmapBtn = document.createElement("button");
         tmapBtn.type = "button";
@@ -2631,10 +2630,7 @@ window.nightApp = (function () {
             );
           };
         })(v.address, v.name);
-
-        addrBtns.appendChild(copyBtn);
-        addrBtns.appendChild(tmapBtn);
-        addrRow.appendChild(addrBtns);
+        addrBox.appendChild(tmapBtn);
       }
 
       addrBox.appendChild(label);
@@ -2997,7 +2993,7 @@ window.nightApp = (function () {
         },
         {
           heading: "3. 주소 복사·티맵 길안내·공유",
-          text: "주소 영역의 복사 버튼으로 주소를 복사하거나 티맵 버튼으로 길안내를 실행할 수 있습니다. 상단 조각방 버튼으로 오픈채팅에 입장하거나 꿀밤 카페 이동 버튼으로 이동할 수 있습니다."
+          text: "주소 옆 복사 글씨로 주소를 복사하거나 티맵 버튼으로 길안내를 실행할 수 있습니다. 상단 조각방 버튼으로 오픈채팅에 입장하거나 꿀밤 카페 이동 버튼으로 이동할 수 있습니다."
         }
       ]
     },
