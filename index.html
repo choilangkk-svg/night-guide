@@ -474,31 +474,33 @@ h1{
   word-break:keep-all;
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
+  transition:opacity .15s,background-color .15s,border-color .15s,color .15s;
 }
 
-.venue-card.cat-night .triple-info-btn{
+.venue-card.cat-night .triple-info-btn:not(.is-empty){
   background:rgba(245,184,46,0.24);
   border-color:#e09b00;
   color:#1e293b;
 }
 
-.venue-card.cat-club .triple-info-btn{
+.venue-card.cat-club .triple-info-btn:not(.is-empty){
   background:rgba(155,77,242,0.16);
   border-color:#8634e0;
   color:#4c1d95;
 }
 
-.venue-card.cat-pub .triple-info-btn{
+.venue-card.cat-pub .triple-info-btn:not(.is-empty){
   background:rgba(240,77,155,0.16);
   border-color:#d83583;
   color:#831843;
 }
 
 .triple-info-btn.is-empty{
-  background:rgba(30,41,59,0.04);
-  border:1.5px solid rgba(30,41,59,0.18);
+  background:rgba(148,163,184,0.12);
+  border:1.5px solid rgba(148,163,184,0.45);
   color:#64748b;
-  font-weight:800;
+  font-weight:750;
+  opacity:0.52;
 }
 
 /* 담당자 및 연락처 영역 */
