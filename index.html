@@ -94,8 +94,9 @@ h1{font-size:19.5px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:
 .board-panel,.insta-feed-panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin:10px 0 12px;box-shadow:var(--ig-shadow)}
 .board-head,.insta-feed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;border-bottom:1px solid var(--border-soft);flex-wrap:wrap}
 .board-title,.insta-feed-title{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800}
-.board-controls{display:flex;gap:6px}
+.board-controls{display:flex;gap:6px;flex-wrap:wrap}
 .board-sort-select{border:1px solid var(--border);border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:700;background:var(--surface-2);color:var(--text)}
+.board-reset-btn{border:1px solid #fecaca;border-radius:999px;padding:7px 11px;background:#fef2f2;color:#b91c1c;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .board-write-btn{border:0;border-radius:999px;padding:7px 13px;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .board-composer{padding:13px 15px;border-bottom:1px solid var(--border-soft);background:var(--surface-2);display:none;flex-direction:column;gap:8px}
 .board-composer.open{display:flex}
@@ -229,6 +230,7 @@ h1{font-size:19.5px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:
           <option value="likes">좋아요순</option>
           <option value="comments">댓글순</option>
         </select>
+        <button type="button" class="board-reset-btn" onclick="boardApp.resetAllData()">초기화</button>
         <button type="button" class="board-write-btn" onclick="boardApp.toggleComposer()">글쓰기</button>
       </div>
     </div>
@@ -244,7 +246,7 @@ h1{font-size:19.5px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:
       <input id="postTitle" class="board-input" type="text" maxlength="60" placeholder="제목">
       <textarea id="postBody" class="board-textarea" maxlength="600" placeholder="내용을 입력하세요. (연락처·외부 링크·욕설 금지)"></textarea>
       <div class="board-composer-foot">
-        <span class="board-hint">1초 길게 누르면 팝업 · 수정 시 수정됨 표시</span>
+        <span class="board-hint">0.5초 길게 누르면 팝업 · 수정 시 수정됨 표시</span>
         <div class="board-actions">
           <button type="button" class="board-cancel-btn" onclick="boardApp.cancelEdit()">취소</button>
           <button type="button" class="board-submit-btn" id="postSubmitBtn" onclick="boardApp.submitPost()">등록</button>
@@ -317,6 +319,7 @@ h1{font-size:19.5px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:
 
 <script>
 var ADMIN_PIN_HASH = "";
+var LONGPRESS_MS = 500;
 
 function ngSha256(str) {
   if (window.crypto && window.crypto.subtle) return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) { return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join(""); });
@@ -344,13 +347,14 @@ function ngOpenActionSheet(title, onEdit, onDelete) {
 }
 function ngBindLongPress(el, ms, onLongPress) {
   if (!el) return;
+  var holdMs = typeof ms === "number" ? ms : LONGPRESS_MS;
   var timer = null, triggered = false, sx = 0, sy = 0;
   function clear() { clearTimeout(timer); el.classList.remove("longpress-active"); }
   el.addEventListener("pointerdown", function (e) {
     if (e.target && e.target.closest("button,a,input,textarea,select")) return;
     triggered = false; sx = e.clientX; sy = e.clientY;
     el.classList.add("longpress-active");
-    timer = setTimeout(function () { triggered = true; el.classList.remove("longpress-active"); onLongPress(); }, ms);
+    timer = setTimeout(function () { triggered = true; el.classList.remove("longpress-active"); onLongPress(); }, holdMs);
   });
   el.addEventListener("pointermove", function (e) {
     if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) clear();
@@ -426,7 +430,7 @@ window.nightApp = (function () {
   function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; render(); }
   function sharePage() { var u = window.location.href; if (navigator.clipboard) navigator.clipboard.writeText(u).catch(function () {}); if (navigator.share) navigator.share({ text: u }).catch(function () {}); else showToast("링크가 복사되었습니다."); }
   function confirmJogakOpen(ev, name, url) { if (ev) ev.preventDefault(); var m = byId("connectModal"); byId("connectModalDesc").textContent = name + "에 입장합니다."; byId("connectNoBtn").onclick = function () { m.classList.remove("show"); }; byId("connectYesBtn").onclick = function () { m.classList.remove("show"); window.location.href = url; }; m.classList.add("show"); return false; }
-  function openDocModal(k) { byId("infoDocTitle").textContent = k === "terms" ? "📜 이용약관" : "📖 사용가이드"; byId("infoDocBody").textContent = k === "terms" ? "욕설·광고·연락처 노출을 금지합니다." : "게시글·댓글·대댓글·피드를 1초 길게 누르면 수정/삭제 팝업이 열립니다."; byId("infoDocModal").classList.add("show"); }
+  function openDocModal(k) { byId("infoDocTitle").textContent = k === "terms" ? "📜 이용약관" : "📖 사용가이드"; byId("infoDocBody").textContent = k === "terms" ? "욕설·광고·연락처 노출을 금지합니다." : "게시글·댓글·대댓글·피드를 0.5초 길게 누르면 수정/삭제 팝업이 열립니다."; byId("infoDocModal").classList.add("show"); }
   function openInquiryModal() { window.open("https://open.kakao.com/o/sWTpEK2g", "_blank", "noopener,noreferrer"); }
   function initCounter() {
     var u = FIREBASE_DB_URL + "/nightGuideCounter.json", kst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
@@ -442,7 +446,7 @@ window.nightApp = (function () {
     window.addEventListener("scroll", function () { topBtn.classList.toggle("show", window.scrollY > 320); }, { passive: true });
   });
   render(); initCounter();
-  return { render: render, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal };
+  return { render: render, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal, showToast: showToast };
 })();
 </script>
 
@@ -480,6 +484,29 @@ window.boardApp = (function () {
   function checkFlood(k, ms, t) { var lt = Number(localStorage.getItem(k + "_ts") || 0); if (Date.now() - lt < ms) return Math.ceil((ms - (Date.now() - lt)) / 1000) + "초 후 다시 시도해 주세요."; var ln = localStorage.getItem(k + "_last") || ""; if (ln && ln === norm(t)) return "동일한 내용의 연속 등록은 제한됩니다."; return ""; }
   function toggleComposer() { var el = byId("boardComposer"); el.classList.toggle("open"); if (!el.classList.contains("open")) cancelEdit(); }
   function cancelEdit() { editingId = null; byId("postTitle").value = ""; byId("postBody").value = ""; byId("postPin").value = ""; byId("postSubmitBtn").textContent = "등록"; byId("boardComposer").classList.remove("open"); }
+
+  function resetAllData() {
+    if (!confirm("게시글, 댓글, 대댓글, 한줄 피드 데이터를 모두 초기화할까요?")) return;
+    var p = ADMIN_PIN_HASH ? prompt("관리자 PIN을 입력하세요.") : "";
+    var check = ADMIN_PIN_HASH ? (p ? ngSha256(p.trim()).then(function (h) { return h === ADMIN_PIN_HASH; }) : Promise.resolve(false)) : Promise.resolve(true);
+    check.then(function (ok) {
+      if (!ok) { alert("관리자 PIN이 일치하지 않습니다."); return; }
+      Promise.all([
+        fetch(DB_ROOT + "/posts.json", { method: "DELETE" }),
+        fetch(DB_ROOT + "/comments.json", { method: "DELETE" }),
+        fetch(DB_ROOT + "/replies.json", { method: "DELETE" }),
+        fetch(DB_ROOT + "/guestbook.json", { method: "DELETE" }),
+        fetch(DB_ROOT + "/guestbookComments.json", { method: "DELETE" })
+      ]).then(function () {
+        commentsCache = {};
+        try { localStorage.removeItem("ng_post_liked"); localStorage.removeItem("ng_gb_liked_ids"); } catch (e) {}
+        cancelEdit();
+        load();
+        if (window.guestbookApp) guestbookApp.reload();
+        if (window.nightApp && nightApp.showToast) nightApp.showToast("게시글·댓글·피드가 초기화되었습니다.");
+      }).catch(function () { alert("초기화 중 오류가 발생했습니다."); });
+    });
+  }
 
   function submitPost() {
     var region = byId("postRegion").value, nick = (byId("postNick").value || "").trim() || "익명", pin = (byId("postPin").value || "").trim(), title = (byId("postTitle").value || "").trim(), body = (byId("postBody").value || "").trim();
@@ -535,11 +562,11 @@ window.boardApp = (function () {
       }).join("");
       el.querySelectorAll("[data-cmt]").forEach(function (node) {
         var parts = node.getAttribute("data-cmt").split("|");
-        ngBindLongPress(node, 850, function () { ngOpenActionSheet("댓글 관리", function () { editComment(parts[0], parts[1]); }, function () { deleteComment(parts[0], parts[1]); }); });
+        ngBindLongPress(node, LONGPRESS_MS, function () { ngOpenActionSheet("댓글 관리", function () { editComment(parts[0], parts[1]); }, function () { deleteComment(parts[0], parts[1]); }); });
       });
       el.querySelectorAll("[data-rep]").forEach(function (node) {
         var parts = node.getAttribute("data-rep").split("|");
-        ngBindLongPress(node, 850, function () { ngOpenActionSheet("대댓글 관리", function () { editReply(parts[0], parts[1], parts[2]); }, function () { deleteReply(parts[0], parts[1], parts[2]); }); });
+        ngBindLongPress(node, LONGPRESS_MS, function () { ngOpenActionSheet("대댓글 관리", function () { editReply(parts[0], parts[1], parts[2]); }, function () { deleteReply(parts[0], parts[1], parts[2]); }); });
       });
     });
   }
@@ -623,12 +650,12 @@ window.boardApp = (function () {
       }).join("");
       listEl.querySelectorAll("[data-post]").forEach(function (card) {
         var pid = card.getAttribute("data-post");
-        ngBindLongPress(card, 850, function () { ngOpenActionSheet("게시글 관리", function () { startEdit(pid); }, function () { deletePost(pid); }); });
+        ngBindLongPress(card, LONGPRESS_MS, function () { ngOpenActionSheet("게시글 관리", function () { startEdit(pid); }, function () { deletePost(pid); }); });
       });
     }).catch(function () {});
   }
   document.addEventListener("DOMContentLoaded", load);
-  return { load: load, toggleComposer: toggleComposer, cancelEdit: cancelEdit, submitPost: submitPost, startEdit: startEdit, deletePost: deletePost, toggleLike: toggleLike, toggleComments: toggleComments, toggleReplyForm: toggleReplyForm, submitComment: submitComment, submitReply: submitReply, editComment: editComment, editReply: editReply, deleteComment: deleteComment, deleteReply: deleteReply };
+  return { load: load, toggleComposer: toggleComposer, cancelEdit: cancelEdit, resetAllData: resetAllData, submitPost: submitPost, startEdit: startEdit, deletePost: deletePost, toggleLike: toggleLike, toggleComments: toggleComments, toggleReplyForm: toggleReplyForm, submitComment: submitComment, submitReply: submitReply, editComment: editComment, editReply: editReply, deleteComment: deleteComment, deleteReply: deleteReply };
 })();
 </script>
 
@@ -664,11 +691,11 @@ window.guestbookApp = (function () {
     }).join("");
     listEl.querySelectorAll("[data-gb]").forEach(function (node) {
       var gid = node.getAttribute("data-gb");
-      ngBindLongPress(node, 850, function () { ngOpenActionSheet("한줄 피드 관리", function () { editEntry(gid); }, function () { deleteEntry(gid); }); });
+      ngBindLongPress(node, LONGPRESS_MS, function () { ngOpenActionSheet("한줄 피드 관리", function () { editEntry(gid); }, function () { deleteEntry(gid); }); });
     });
     listEl.querySelectorAll("[data-gbcmt]").forEach(function (node) {
       var parts = node.getAttribute("data-gbcmt").split("|");
-      ngBindLongPress(node, 850, function () { ngOpenActionSheet("피드 댓글 관리", function () { editComment(parts[0], parts[1]); }, function () { deleteComment(parts[0], parts[1]); }); });
+      ngBindLongPress(node, LONGPRESS_MS, function () { ngOpenActionSheet("피드 댓글 관리", function () { editComment(parts[0], parts[1]); }, function () { deleteComment(parts[0], parts[1]); }); });
     });
   }
 
