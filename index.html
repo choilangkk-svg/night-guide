@@ -45,9 +45,9 @@
   --dr-border-dark:#1c2331;
   --text:#1c2331;
   --text-muted:#646872;
-  --night:#b8976b;
-  --night-dark:#9f7f55;
-  --night-text:#6e5534;
+  --night:#7a5c36;
+  --night-dark:#634929;
+  --night-text:#5b4426;
   --club:#3b5978;
   --club-dark:#2b425a;
   --pub:#6b3e4e;
@@ -90,7 +90,7 @@ body{
   width:100%;
   min-width:0;
   background:linear-gradient(135deg,#1c2331 0%,#263042 100%);
-  color:#d9c4a3;
+  color:#f5eee2;
   border:1px solid var(--dr-navy);
   box-shadow:var(--dr-shadow),inset 0 0 0 3px rgba(184,151,107,0.32);
   border-radius:2px;
@@ -108,10 +108,10 @@ h1{
   gap:6px;
   flex:1;
   min-width:0;
-  color:#d9c4a3;
+  color:#f5eee2;
   letter-spacing:0.02em;
 }
-.title-main{font-weight:700;line-height:1.3;color:#d9c4a3}
+.title-main{font-weight:700;line-height:1.3;color:#f5eee2}
 .header-share-btn{
   display:inline-flex;
   align-items:center;
@@ -433,9 +433,9 @@ h1{
   background:var(--dr-navy-soft);
 }
 
-/* 카테고리 선택 칩 색상 (나이트: 샴페인 골드 / 클럽: 스틸 블루 / 감성주점: 와인) */
-.filter-chip.cat-night.on{background:var(--night);border-color:var(--night-dark);color:#1c2331}
-.filter-chip.cat-night.on:hover{background:var(--night-dark);border-color:var(--night-dark);color:#f5eee2}
+/* 카테고리 선택 칩 색상 (나이트: 진한 브론즈 + 흰 글씨 / 클럽: 스틸 블루 / 감성주점: 와인) */
+.filter-chip.cat-night.on{background:var(--night);border-color:var(--night);color:#fbf7f0}
+.filter-chip.cat-night.on:hover{background:var(--night-dark);border-color:var(--night-dark);color:#fbf7f0}
 .filter-chip.cat-club.on{background:var(--club);border-color:var(--club);color:#f4f7fa}
 .filter-chip.cat-club.on:hover{background:var(--club-dark);border-color:var(--club-dark);color:#f4f7fa}
 .filter-chip.cat-pub.on{background:var(--pub);border-color:var(--pub);color:#f9f1f3}
@@ -490,8 +490,8 @@ h1{
 }
 .venue-card.cat-night .cat-badge{
   background:var(--night);
-  border-color:var(--night-dark);
-  color:#1c2331;
+  border-color:var(--night);
+  color:#fbf7f0;
 }
 .venue-card.cat-club .cat-badge{
   background:var(--club);
@@ -518,7 +518,7 @@ h1{
   word-break:keep-all;
   letter-spacing:0;
 }
-/* 업소 이름 앞 카테고리 점 (담당 녹색점과 동일 사이즈·라인, 카테고리 색상 연동) */
+/* 업소 이름 앞 카테고리 점 (카테고리 색상 연동) */
 .venue-dot{
   display:inline-block;
   width:6px;
@@ -544,7 +544,7 @@ h1{
   padding:7px;
 }
 .venue-card.cat-night .triple-info-box{
-  background:#faf6ef;
+  background:#f8f4ee;
   border-color:var(--night);
 }
 .venue-card.cat-club .triple-info-box{
@@ -583,7 +583,7 @@ h1{
 .triple-info-btn:active{background:var(--dr-btn-active)}
 
 .venue-card.cat-night .triple-info-btn:not(.is-empty){
-  border-color:var(--night-dark);
+  border-color:var(--night);
   color:var(--night-text);
 }
 .venue-card.cat-club .triple-info-btn:not(.is-empty){
