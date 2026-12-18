@@ -1222,7 +1222,7 @@ h1{
       <h2 class="board-title">🤝 조각모임 게시판</h2>
       <button type="button" class="board-refresh-btn" onclick="nightApp.loadBoardPosts('jogak')">↻ 새로고침</button>
     </div>
-    <p class="board-desc">모임 날짜와 시간을 따로 선택해 조각 인원을 구해 보세요. (비밀번호는 입력 시 화면에 표시됩니다.)</p>
+    <p class="board-desc">오늘·주말 같이 갈 조각 인원을 구하거나 합석 일정을 공유해 보세요. (삭제 시 작성할 때 입력한 비밀번호가 필요합니다.)</p>
     <form class="board-write-form" onsubmit="return nightApp.submitBoardPost(event, 'jogak')">
       <div class="board-row-2">
         <select id="jogakRegion" class="board-select" aria-label="지역 선택">
@@ -1237,15 +1237,11 @@ h1{
         <input id="jogakAuthor" class="board-input" type="text" maxlength="16" placeholder="닉네임 (필수)" required>
       </div>
       <div class="board-row-2">
-        <input id="jogakDate" class="board-input" type="date" aria-label="모임 날짜" required>
-        <input id="jogakTime" class="board-input" type="time" aria-label="모임 시간" required>
-      </div>
-      <div class="board-row-2">
-        <input id="jogakTitle" class="board-input" type="text" maxlength="40" placeholder="제목 (예: 수원찬스돔 1분)" required>
-        <input id="jogakPassword" class="board-input" type="text" maxlength="12" placeholder="삭제 비밀번호 (보임)" autocomplete="off" required>
+        <input id="jogakTitle" class="board-input" type="text" maxlength="40" placeholder="제목 (예: 금요일 수원찬스돔 1분)" required>
+        <input id="jogakPassword" class="board-input" type="password" maxlength="12" placeholder="삭제 비밀번호 (필수)" required>
       </div>
       <input id="jogakLink" class="board-input" type="url" placeholder="오픈채팅 링크 (선택, https://open.kakao.com/...)">
-      <textarea id="jogakContent" class="board-textarea" maxlength="400" placeholder="인원, N비 조건 등 상세 내용을 적어주세요." required></textarea>
+      <textarea id="jogakContent" class="board-textarea" maxlength="400" placeholder="인원, 시간대, N비 조건 등 상세 내용을 적어주세요." required></textarea>
       <button type="submit" id="jogakSubmitBtn" class="board-submit-btn">조각모임 글 등록</button>
     </form>
   </div>
@@ -1259,15 +1255,11 @@ h1{
       <h2 class="board-title">💬 소통 게시판</h2>
       <button type="button" class="board-refresh-btn" onclick="nightApp.loadBoardPosts('talk')">↻ 새로고침</button>
     </div>
-    <p class="board-desc">방문 후기, 현장 분위기, 자유 수다를 남겨주세요. (비밀번호는 입력 시 화면에 표시됩니다.)</p>
+    <p class="board-desc">방문 후기, 현장 분위기, 자유 수다를 편하게 남겨주세요. (비방·도배 글은 예고 없이 삭제될 수 있습니다.)</p>
     <form class="board-write-form" onsubmit="return nightApp.submitBoardPost(event, 'talk')">
       <div class="board-row-2">
         <input id="talkAuthor" class="board-input" type="text" maxlength="16" placeholder="닉네임 (필수)" required>
-        <input id="talkPassword" class="board-input" type="text" maxlength="12" placeholder="삭제 비밀번호 (보임)" autocomplete="off" required>
-      </div>
-      <div class="board-row-2">
-        <input id="talkDate" class="board-input" type="date" aria-label="작성/언급 날짜">
-        <input id="talkTime" class="board-input" type="time" aria-label="작성/언급 시간">
+        <input id="talkPassword" class="board-input" type="password" maxlength="12" placeholder="삭제 비밀번호 (필수)" required>
       </div>
       <input id="talkTitle" class="board-input" type="text" maxlength="40" placeholder="제목 (선택)">
       <textarea id="talkContent" class="board-textarea" maxlength="400" placeholder="오늘 분위기나 자유로운 이야기를 남겨주세요." required></textarea>
@@ -2220,7 +2212,7 @@ window.nightApp = (function () {
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       el.classList.remove("show");
-    }, 2400);
+    }, 2000);
   }
 
   function escapeHtml(str) {
@@ -2605,133 +2597,12 @@ window.nightApp = (function () {
     return baseUrl + "/" + node + ".json";
   }
 
-  function getLocalBoardKey(boardType) {
-    return "nightGuideLocalBoard_" + (boardType === "jogak" ? "jogak" : "talk");
-  }
-
-  function readLocalBoard(boardType) {
-    try {
-      var raw = localStorage.getItem(getLocalBoardKey(boardType));
-      var parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === "object" ? parsed : {};
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function writeLocalBoard(boardType, obj) {
-    try {
-      localStorage.setItem(getLocalBoardKey(boardType), JSON.stringify(obj || {}));
-    } catch (e) {}
-  }
-
-  function setDefaultDateTimeInputs() {
-    var now = new Date();
-    var kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
-    var iso = kst.toISOString();
-    var dateStr = iso.slice(0, 10);
-    var timeStr = iso.slice(11, 16);
-    ["jogakDate", "talkDate"].forEach(function (id) {
-      var el = byId(id);
-      if (el && !el.value) el.value = dateStr;
-    });
-    ["jogakTime", "talkTime"].forEach(function (id) {
-      var el = byId(id);
-      if (el && !el.value) el.value = timeStr;
-    });
-  }
-
   function formatKstDateTime(ts) {
     var d = new Date((Number(ts) || Date.now()) + 9 * 60 * 60 * 1000);
     return d.toISOString().slice(5, 16).replace("T", " ");
   }
 
-  function renderBoardList(wrap, boardType, dataObj, isLocalFallback) {
-    wrap.innerHTML = "";
-    var source = dataObj && typeof dataObj === "object" ? dataObj : {};
-    var posts = Object.keys(source).map(function (key) {
-      var item = Object.assign({}, source[key] || {});
-      item._key = key;
-      item._local = Boolean(isLocalFallback || item._local);
-      return item;
-    }).sort(function (a, b) {
-      return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
-    });
-
-    if (!posts.length) {
-      wrap.innerHTML = '<div class="empty-state">아직 등록된 글이 없습니다.\n첫 글을 작성해 보세요!</div>';
-      return;
-    }
-
-    posts.forEach(function (post) {
-      var card = document.createElement("article");
-      card.className = "post-card";
-
-      var head = document.createElement("div");
-      head.className = "post-head";
-
-      var meta = document.createElement("div");
-      meta.className = "post-meta";
-      if (boardType === "jogak" && post.region) {
-        var regBadge = document.createElement("span");
-        regBadge.className = "region-badge";
-        regBadge.textContent = post.region;
-        meta.appendChild(regBadge);
-      }
-      var author = document.createElement("span");
-      author.className = "post-author";
-      author.textContent = post.author || "익명";
-      meta.appendChild(author);
-
-      var whenText = (post.eventDate || post.eventTime)
-        ? ((boardType === "jogak" ? "모임 " : "") + (post.eventDate || "") + " " + (post.eventTime || "")).trim()
-        : formatKstDateTime(post.createdAt);
-      if (post._local) whenText += " · 임시저장";
-      var dt = document.createElement("span");
-      dt.className = "post-date";
-      dt.textContent = whenText;
-      meta.appendChild(dt);
-
-      var delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "post-del-btn";
-      delBtn.textContent = "삭제";
-      delBtn.onclick = function () {
-        deleteBoardPost(boardType, post._key, post.password || "", post._local);
-      };
-
-      head.appendChild(meta);
-      head.appendChild(delBtn);
-      card.appendChild(head);
-
-      if (post.title) {
-        var titleEl = document.createElement("h3");
-        titleEl.className = "post-title";
-        titleEl.textContent = post.title;
-        card.appendChild(titleEl);
-      }
-
-      var contentEl = document.createElement("p");
-      contentEl.className = "post-content";
-      contentEl.textContent = post.content || "";
-      card.appendChild(contentEl);
-
-      if (boardType === "jogak" && post.link && /^https?:\/\//i.test(post.link)) {
-        var linkEl = document.createElement("a");
-        linkEl.className = "post-link-btn";
-        linkEl.href = post.link;
-        linkEl.target = "_blank";
-        linkEl.rel = "noopener noreferrer";
-        linkEl.textContent = "💬 오픈채팅 참여하기";
-        card.appendChild(linkEl);
-      }
-
-      wrap.appendChild(card);
-    });
-  }
-
   function loadBoardPosts(boardType) {
-    setDefaultDateTimeInputs();
     var listId = boardType === "jogak" ? "jogakPostList" : "talkPostList";
     var wrap = byId(listId);
     if (!wrap) return;
@@ -2739,17 +2610,92 @@ window.nightApp = (function () {
 
     fetch(getBoardEndpoint(boardType), { cache: "no-store" })
       .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) throw new Error("read failed");
         return res.json();
       })
       .then(function (data) {
-        var merged = Object.assign({}, readLocalBoard(boardType), (data && typeof data === "object") ? data : {});
-        renderBoardList(wrap, boardType, merged, false);
+        wrap.innerHTML = "";
+        if (!data || typeof data !== "object") {
+          wrap.innerHTML = '<div class="empty-state">아직 등록된 글이 없습니다.\n첫 글을 작성해 보세요!</div>';
+          return;
+        }
+        var posts = Object.keys(data).map(function (key) {
+          var item = data[key] || {};
+          item._key = key;
+          return item;
+        }).sort(function (a, b) {
+          return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+        });
+
+        if (!posts.length) {
+          wrap.innerHTML = '<div class="empty-state">아직 등록된 글이 없습니다.\n첫 글을 작성해 보세요!</div>';
+          return;
+        }
+
+        posts.forEach(function (post) {
+          var card = document.createElement("article");
+          card.className = "post-card";
+
+          var head = document.createElement("div");
+          head.className = "post-head";
+
+          var meta = document.createElement("div");
+          meta.className = "post-meta";
+          if (boardType === "jogak" && post.region) {
+            var regBadge = document.createElement("span");
+            regBadge.className = "region-badge";
+            regBadge.textContent = post.region;
+            meta.appendChild(regBadge);
+          }
+          var author = document.createElement("span");
+          author.className = "post-author";
+          author.textContent = post.author || "익명";
+          meta.appendChild(author);
+
+          var dt = document.createElement("span");
+          dt.className = "post-date";
+          dt.textContent = formatKstDateTime(post.createdAt);
+          meta.appendChild(dt);
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "post-del-btn";
+          delBtn.textContent = "삭제";
+          delBtn.onclick = function () {
+            deleteBoardPost(boardType, post._key, post.password || "");
+          };
+
+          head.appendChild(meta);
+          head.appendChild(delBtn);
+          card.appendChild(head);
+
+          if (post.title) {
+            var titleEl = document.createElement("h3");
+            titleEl.className = "post-title";
+            titleEl.textContent = post.title;
+            card.appendChild(titleEl);
+          }
+
+          var contentEl = document.createElement("p");
+          contentEl.className = "post-content";
+          contentEl.textContent = post.content || "";
+          card.appendChild(contentEl);
+
+          if (boardType === "jogak" && post.link && /^https?:\/\//i.test(post.link)) {
+            var linkEl = document.createElement("a");
+            linkEl.className = "post-link-btn";
+            linkEl.href = post.link;
+            linkEl.target = "_blank";
+            linkEl.rel = "noopener noreferrer";
+            linkEl.textContent = "💬 오픈채팅 참여하기";
+            card.appendChild(linkEl);
+          }
+
+          wrap.appendChild(card);
+        });
       })
       .catch(function () {
-        var localData = readLocalBoard(boardType);
-        renderBoardList(wrap, boardType, localData, true);
-        showToast("서버 연결이 제한되어 임시저장 글만 표시됩니다.");
+        wrap.innerHTML = '<div class="empty-state">게시글을 불러오지 못했습니다.\n잠시 후 새로고침을 눌러주세요.</div>';
       });
   }
 
@@ -2758,8 +2704,6 @@ window.nightApp = (function () {
     var isJogak = boardType === "jogak";
     var authorEl = byId(isJogak ? "jogakAuthor" : "talkAuthor");
     var pwEl = byId(isJogak ? "jogakPassword" : "talkPassword");
-    var dateEl = byId(isJogak ? "jogakDate" : "talkDate");
-    var timeEl = byId(isJogak ? "jogakTime" : "talkTime");
     var titleEl = byId(isJogak ? "jogakTitle" : "talkTitle");
     var contentEl = byId(isJogak ? "jogakContent" : "talkContent");
     var regionEl = byId("jogakRegion");
@@ -2768,8 +2712,6 @@ window.nightApp = (function () {
 
     var author = authorEl ? authorEl.value.trim() : "";
     var password = pwEl ? pwEl.value.trim() : "";
-    var eventDate = dateEl ? dateEl.value.trim() : "";
-    var eventTime = timeEl ? timeEl.value.trim() : "";
     var title = titleEl ? titleEl.value.trim() : "";
     var content = contentEl ? contentEl.value.trim() : "";
     var region = isJogak && regionEl ? regionEl.value : "";
@@ -2779,8 +2721,8 @@ window.nightApp = (function () {
       showToast("닉네임, 비밀번호, 내용을 모두 입력해 주세요.");
       return false;
     }
-    if (isJogak && (!title || !eventDate || !eventTime)) {
-      showToast("조각모임 제목, 날짜, 시간을 모두 입력해 주세요.");
+    if (isJogak && !title) {
+      showToast("조각모임 제목을 입력해 주세요.");
       return false;
     }
     if (link && !/^https?:\/\//i.test(link)) {
@@ -2791,8 +2733,6 @@ window.nightApp = (function () {
     var payload = {
       author: author,
       password: password,
-      eventDate: eventDate,
-      eventTime: eventTime,
       title: title,
       content: content,
       createdAt: Date.now()
@@ -2810,7 +2750,7 @@ window.nightApp = (function () {
       body: JSON.stringify(payload)
     })
       .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) throw new Error("write failed");
         return res.json();
       })
       .then(function () {
@@ -2822,18 +2762,8 @@ window.nightApp = (function () {
         showToast("게시글이 등록되었습니다.");
         loadBoardPosts(boardType);
       })
-      .catch(function (err) {
-        var localObj = readLocalBoard(boardType);
-        var localKey = "local_" + Date.now();
-        localObj[localKey] = Object.assign({}, payload, { _local: true });
-        writeLocalBoard(boardType, localObj);
-        if (authorEl) authorEl.value = "";
-        if (pwEl) pwEl.value = "";
-        if (titleEl) titleEl.value = "";
-        if (contentEl) contentEl.value = "";
-        if (linkEl) linkEl.value = "";
-        showToast("Firebase 쓰기 권한 오류(" + err.message + ")로 이 기기에 임시저장됐습니다.");
-        loadBoardPosts(boardType);
+      .catch(function () {
+        showToast("등록에 실패했습니다. 잠시 후 다시 시도해 주세요.");
       })
       .finally(function () {
         if (submitBtn) submitBtn.disabled = false;
@@ -2842,20 +2772,12 @@ window.nightApp = (function () {
     return false;
   }
 
-  function deleteBoardPost(boardType, key, savedPassword, isLocal) {
+  function deleteBoardPost(boardType, key, savedPassword) {
     if (!key) return;
     var inputPw = window.prompt("삭제 비밀번호를 입력해 주세요.");
     if (inputPw === null) return;
     if (inputPw.trim() !== String(savedPassword || "").trim()) {
       showToast("비밀번호가 일치하지 않습니다.");
-      return;
-    }
-    if (isLocal) {
-      var localObj = readLocalBoard(boardType);
-      delete localObj[key];
-      writeLocalBoard(boardType, localObj);
-      showToast("임시저장 글이 삭제되었습니다.");
-      loadBoardPosts(boardType);
       return;
     }
     var baseUrl = String(FIREBASE_DB_URL || "").replace(/\/+$/, "");
@@ -3717,7 +3639,6 @@ window.nightApp = (function () {
   initBackGuard();
   initHorizontalSwipe();
   initTopFloatButton();
-  setDefaultDateTimeInputs();
   render();
   initFirebaseCounter();
 
