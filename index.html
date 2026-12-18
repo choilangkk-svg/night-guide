@@ -581,7 +581,7 @@ h1{
   border:1px solid var(--dr-border);
   box-shadow:none;
   border-radius:2px;
-  padding:9px 12px;
+  padding:9px 10px 9px 12px;
   flex-wrap:wrap;
 }
 .waiter-info{min-width:0;flex:1}
@@ -616,7 +616,7 @@ h1{
   font-variant-numeric:tabular-nums;
 }
 
-.waiter-btns{display:flex;align-items:stretch;gap:5px;flex-wrap:wrap;flex-shrink:0}
+.waiter-btns{display:flex;align-items:stretch;justify-content:flex-end;margin-left:auto;margin-right:0;gap:5px;flex-wrap:wrap;flex-shrink:0}
 
 .insta-btn,
 .kakao-btn,
@@ -671,8 +671,20 @@ h1{
 }
 .addr-box{padding-right:84px}
 .meta-grid.two-col .info-box{padding-right:12px}
-.info-label{font-size:13.5px;font-weight:700;color:var(--text-muted);margin-bottom:4px;display:flex;align-items:center;gap:4px}
-.addr-pin{display:inline-block;margin-left:-3px;line-height:1}
+.info-label{font-size:13.5px;font-weight:700;color:var(--text-muted);margin-bottom:4px;display:flex;align-items:center;gap:0}
+.addr-pin{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:6px;
+  height:14px;
+  margin-left:0;
+  margin-right:8px;
+  line-height:1;
+  flex-shrink:0;
+  overflow:visible;
+  font-size:13px;
+}
 .info-text{font-size:15px;font-weight:400;color:var(--text);line-height:1.58;margin:0;white-space:pre-line;word-break:keep-all}
 
 .addr-row{display:flex;align-items:baseline;justify-content:flex-start;gap:6px;flex-wrap:wrap}
@@ -697,7 +709,7 @@ h1{
 .copy-addr-link:hover{color:var(--dr-gold)}
 .copy-addr-link:active{opacity:0.75}
 
-/* 티맵 버튼: 전화 버튼(.call-btn)과 동일 사이즈 */
+/* 티맵 버튼: 전화 버튼(.call-btn)과 동일 사이즈 및 우측 여백 10px 통일 */
 .map-btn{
   position:absolute;
   right:10px;
@@ -3039,6 +3051,10 @@ window.nightApp = (function () {
         {
           heading: "3. 주소 복사·티맵 길안내·공유",
           text: "주소 옆 복사 글씨로 주소를 복사하거나 티맵 버튼으로 길안내를 실행할 수 있습니다. 상단 조각방 버튼으로 오픈채팅에 입장하거나 꿀밤 카페 이동 버튼으로 이동할 수 있습니다."
+        },
+        {
+          heading: "4. 제작 도움 감사",
+          text: "프로그램 개발에 도움을 주신 도해이님께 감사드립니다."
         }
       ]
     },
