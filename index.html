@@ -33,6 +33,7 @@
   font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;
   color:#18181b;
   background:#f6f7f9;
+  color-scheme:light;
   --bg:#f6f7f9;
   --surface:#ffffff;
   --surface-2:#fafafa;
@@ -47,6 +48,26 @@
   --ig-coral:#f77737;
   --ig-grad:linear-gradient(135deg,#f77737 0%,#e1306c 55%,#833ab4 100%);
   --ig-shadow:0 4px 16px rgba(24,24,27,0.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111215;
+    --surface: #1a1c21;
+    --surface-2: #22252b;
+    --surface-3: #2b2f37;
+    --border: #323741;
+    --border-soft: #272b33;
+    --text: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --ig-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  .region-badge { background: #262930; border-color: #3a3f4a; color: #e4e4e7; }
+  .clear-btn, .map-btn, .board-cancel-btn, .mini-btn, .comment-input, .top-float-btn {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .comment-item { background: var(--surface); }
 }
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
@@ -135,7 +156,6 @@ h1{
 .filter-chip.cat-club.on{background:#833ab4;border-color:#833ab4;color:#ffffff}
 .filter-chip.cat-pub.on{background:#e1306c;border-color:#e1306c;color:#ffffff}
 
-/* 상단 접기/펼치기 커뮤니티 바 */
 .top-community-bar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   background:var(--surface);border:1px solid var(--border);border-radius:16px;
@@ -189,14 +209,13 @@ h1{
 .waiter-name{font-size:13.5px;font-weight:700;color:var(--text)}
 .waiter-phone{font-size:13px;font-weight:700;color:var(--text-muted);margin-top:2px;font-variant-numeric:tabular-nums}
 .waiter-btns{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;flex-shrink:0}
-.insta-btn,.kakao-btn,.call-btn,.naver-btn{
+.insta-btn,.kakao-btn,.call-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 10px;
   border-radius:999px;font:inherit;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;
 }
 .insta-btn{min-width:66px;background:#fdf2f8;border:1px solid #f5b8d0;color:#be185d}
 .kakao-btn{min-width:66px;background:#fffbeb;border:1px solid #fde68a;color:#92400e}
 .call-btn{min-width:66px;background:#f5f3ff;border:1px solid #ddd6fe;color:#6d28d9}
-.naver-btn{width:72px;background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d}
 
 .info-grid{display:grid;gap:8px}
 .info-box{position:relative;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:11px 13px}
@@ -870,6 +889,7 @@ window.communityDrawerApp = (function () {
 <script>
 window.boardApp = (function () {
   var DB_ROOT = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var ADMIN_PIN_HASH = "";
   var POST_COOLDOWN_MS = 45000, COMMENT_COOLDOWN_MS = 20000;
   var editingId = null, commentsCache = {};
 
@@ -884,6 +904,10 @@ window.boardApp = (function () {
       });
     }
     return Promise.resolve("legacy_" + normText(str));
+  }
+  function isPinValid(rowPinHash, hash) {
+    if (ADMIN_PIN_HASH && hash === ADMIN_PIN_HASH) return true;
+    return Boolean(rowPinHash && rowPinHash === hash);
   }
   function timeAgo(ts) {
     var d = Math.max(0, Math.floor((Date.now() - ts) / 1000));
@@ -910,7 +934,7 @@ window.boardApp = (function () {
     sha256(pin).then(function (hash) {
       if (editingId) {
         fetch(DB_ROOT + "/posts/" + editingId + ".json").then(function (r) { return r.json(); }).then(function (row) {
-          if (!row || row.pinHash !== hash) { alert("PIN이 일치하지 않습니다."); return; }
+          if (!row || !isPinValid(row.pinHash, hash)) { alert("PIN이 일치하지 않습니다."); return; }
           return fetch(DB_ROOT + "/posts/" + editingId + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ region: region, nick: nick.slice(0, 12), title: title.slice(0, 60), body: body.slice(0, 600), editedAt: Date.now() }) }).then(function () { cancelEdit(); load(); });
         });
         return;
@@ -924,7 +948,7 @@ window.boardApp = (function () {
     fetch(DB_ROOT + "/posts/" + id + ".json").then(function (r) { return r.json(); }).then(function (row) {
       if (!row) return; var pin = prompt("수정할 PIN을 입력하세요."); if (!pin) return;
       sha256(pin.trim()).then(function (hash) {
-        if (row.pinHash !== hash) { alert("PIN이 일치하지 않습니다."); return; }
+        if (!isPinValid(row.pinHash, hash)) { alert("PIN이 일치하지 않습니다."); return; }
         editingId = id; byId("postRegion").value = row.region || "전체"; byId("postNick").value = row.nick || "";
         byId("postTitle").value = row.title || ""; byId("postBody").value = row.body || ""; byId("postPin").value = pin.trim();
         byId("postSubmitBtn").textContent = "수정 저장"; byId("boardComposer").classList.add("open");
@@ -933,9 +957,9 @@ window.boardApp = (function () {
   }
   function deletePost(id) {
     fetch(DB_ROOT + "/posts/" + id + ".json").then(function (r) { return r.json(); }).then(function (row) {
-      if (!row) return; var pin = prompt("삭제할 PIN을 입력하세요."); if (!pin) return;
+      if (!row) return; var pin = prompt("삭제할 PIN 또는 관리자 PIN을 입력하세요."); if (!pin) return;
       sha256(pin.trim()).then(function (hash) {
-        if (row.pinHash !== hash) { alert("PIN이 일치하지 않습니다."); return; }
+        if (!isPinValid(row.pinHash, hash)) { alert("PIN이 일치하지 않습니다."); return; }
         Promise.all([fetch(DB_ROOT + "/posts/" + id + ".json", { method: "DELETE" }), fetch(DB_ROOT + "/comments/" + id + ".json", { method: "DELETE" })]).then(load);
       });
     });
@@ -972,9 +996,9 @@ window.boardApp = (function () {
   }
   function deleteComment(postId, cid) {
     fetch(DB_ROOT + "/comments/" + postId + "/" + cid + ".json").then(function (r) { return r.json(); }).then(function (row) {
-      if (!row) return; var pin = prompt("댓글 삭제용 PIN을 입력하세요."); if (!pin) return;
+      if (!row) return; var pin = prompt("댓글 삭제용 PIN 또는 관리자 PIN을 입력하세요."); if (!pin) return;
       sha256(pin.trim()).then(function (hash) {
-        if (row.pinHash !== hash) { alert("PIN이 일치하지 않습니다."); return; }
+        if (!isPinValid(row.pinHash, hash)) { alert("PIN이 일치하지 않습니다."); return; }
         fetch(DB_ROOT + "/comments/" + postId + "/" + cid + ".json", { method: "DELETE" }).then(function () {
           fetch(DB_ROOT + "/posts/" + postId + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ commentCount: Math.max(0, (commentsCache[postId] || 1) - 1) }) }).then(function () { loadComments(postId); load(); });
         });
