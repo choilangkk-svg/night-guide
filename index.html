@@ -30,6 +30,10 @@
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
 body{margin:0;padding:16px;max-width:560px;margin-left:auto;margin-right:auto;padding-bottom:74px;background:var(--bg);color:var(--text)}
+.longpress-target{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.longpress-active{outline:2px solid var(--ig-rose);outline-offset:2px}
+.edited-badge{display:inline-block;margin-left:4px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:700;background:#fdf2f8;color:var(--ig-rose-dark);border:1px solid #f5b8d0}
+
 .top-header{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
 .title-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:11px 13px;box-shadow:var(--ig-shadow)}
 h1{font-size:19.5px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-weight:800}
@@ -145,8 +149,16 @@ h1{font-size:19.5px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:
 .insta-nick-input{width:100px;flex-shrink:0}.insta-msg-input{flex:1;min-width:0}
 .insta-post-btn{background:var(--ig-grad);color:#ffffff;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .insta-hint{font-size:11.5px;color:var(--text-muted);display:flex;justify-content:space-between;padding:0 4px}
-.exit-modal-backdrop,.info-doc-modal{position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:999}
-.exit-modal-backdrop.show,.info-doc-modal.show{display:flex}
+
+.sheet-backdrop,.exit-modal-backdrop,.info-doc-modal{position:fixed;inset:0;background:rgba(24,24,27,.45);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;padding:16px;z-index:1000}
+.exit-modal-backdrop,.info-doc-modal{align-items:center;z-index:999}
+.sheet-backdrop.show,.exit-modal-backdrop.show,.info-doc-modal.show{display:flex}
+.sheet-card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.sheet-title{font-size:14px;font-weight:800;text-align:center;color:var(--text-muted);margin-bottom:4px}
+.sheet-btn{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.sheet-btn.danger{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+.sheet-btn.cancel{background:var(--surface)}
+
 .exit-modal-card,.info-doc-card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px}
 .exit-modal-card{max-width:340px;text-align:center}
 .exit-modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -232,7 +244,7 @@ h1{font-size:19.5px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:
       <input id="postTitle" class="board-input" type="text" maxlength="60" placeholder="제목">
       <textarea id="postBody" class="board-textarea" maxlength="600" placeholder="내용을 입력하세요. (연락처·외부 링크·욕설 금지)"></textarea>
       <div class="board-composer-foot">
-        <span class="board-hint">쿨다운 45초 · PIN은 수정/삭제에 사용</span>
+        <span class="board-hint">1초 길게 누르면 팝업 · 수정 시 수정됨 표시</span>
         <div class="board-actions">
           <button type="button" class="board-cancel-btn" onclick="boardApp.cancelEdit()">취소</button>
           <button type="button" class="board-submit-btn" id="postSubmitBtn" onclick="boardApp.submitPost()">등록</button>
@@ -263,6 +275,15 @@ h1{font-size:19.5px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:
 </main>
 
 <button type="button" id="topFloatBtn" class="top-float-btn">▲</button>
+
+<div id="actionSheet" class="sheet-backdrop" role="dialog" aria-modal="true">
+  <div class="sheet-card">
+    <div id="actionSheetTitle" class="sheet-title">항목 관리</div>
+    <button type="button" id="actionSheetEdit" class="sheet-btn">✏️ 수정하기</button>
+    <button type="button" id="actionSheetDelete" class="sheet-btn danger">🗑️ 삭제하기</button>
+    <button type="button" id="actionSheetCancel" class="sheet-btn cancel">닫기</button>
+  </div>
+</div>
 
 <div id="connectModal" class="exit-modal-backdrop">
   <div class="exit-modal-card">
@@ -295,7 +316,51 @@ h1{font-size:19.5px;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:
 <div id="toast" class="toast"></div>
 
 <script>
-var ADMIN_PIN_HASH = ""; // 여기에 관리자 PIN의 SHA-256 소문자 64자리 해시를 넣으세요.
+var ADMIN_PIN_HASH = "";
+
+function ngSha256(str) {
+  if (window.crypto && window.crypto.subtle) return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) { return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join(""); });
+  return Promise.resolve("legacy_" + String(str || ""));
+}
+function ngPinOk(rowHash, h) {
+  return (typeof ADMIN_PIN_HASH === "string" && ADMIN_PIN_HASH && h === ADMIN_PIN_HASH) || Boolean(rowHash && rowHash === h);
+}
+function ngEditedBadge(ts) {
+  return ts ? '<span class="edited-badge">수정됨</span>' : "";
+}
+function ngOpenActionSheet(title, onEdit, onDelete) {
+  var backdrop = document.getElementById("actionSheet");
+  var titleEl = document.getElementById("actionSheetTitle");
+  var editBtn = document.getElementById("actionSheetEdit");
+  var delBtn = document.getElementById("actionSheetDelete");
+  var cancelBtn = document.getElementById("actionSheetCancel");
+  function close() { backdrop.classList.remove("show"); }
+  titleEl.textContent = title || "항목 관리";
+  editBtn.onclick = function () { close(); if (onEdit) onEdit(); };
+  delBtn.onclick = function () { close(); if (onDelete) onDelete(); };
+  cancelBtn.onclick = close;
+  backdrop.onclick = function (e) { if (e.target === backdrop) close(); };
+  backdrop.classList.add("show");
+}
+function ngBindLongPress(el, ms, onLongPress) {
+  if (!el) return;
+  var timer = null, triggered = false, sx = 0, sy = 0;
+  function clear() { clearTimeout(timer); el.classList.remove("longpress-active"); }
+  el.addEventListener("pointerdown", function (e) {
+    if (e.target && e.target.closest("button,a,input,textarea,select")) return;
+    triggered = false; sx = e.clientX; sy = e.clientY;
+    el.classList.add("longpress-active");
+    timer = setTimeout(function () { triggered = true; el.classList.remove("longpress-active"); onLongPress(); }, ms);
+  });
+  el.addEventListener("pointermove", function (e) {
+    if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) clear();
+  });
+  el.addEventListener("pointerup", clear);
+  el.addEventListener("pointercancel", clear);
+  el.addEventListener("contextmenu", function (e) {
+    if (triggered) { e.preventDefault(); triggered = false; }
+  });
+}
 
 window.nightApp = (function () {
   var NO_INFO = "정보 없음", DEFAULT_NOTICE = "※ 업소 상황에 따라서 변동 될 수도 있으니 방문 전 담당자에게 문의해 주세요.", PRICE_NOTICE = "※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.";
@@ -361,7 +426,7 @@ window.nightApp = (function () {
   function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; render(); }
   function sharePage() { var u = window.location.href; if (navigator.clipboard) navigator.clipboard.writeText(u).catch(function () {}); if (navigator.share) navigator.share({ text: u }).catch(function () {}); else showToast("링크가 복사되었습니다."); }
   function confirmJogakOpen(ev, name, url) { if (ev) ev.preventDefault(); var m = byId("connectModal"); byId("connectModalDesc").textContent = name + "에 입장합니다."; byId("connectNoBtn").onclick = function () { m.classList.remove("show"); }; byId("connectYesBtn").onclick = function () { m.classList.remove("show"); window.location.href = url; }; m.classList.add("show"); return false; }
-  function openDocModal(k) { byId("infoDocTitle").textContent = k === "terms" ? "📜 이용약관" : "📖 사용가이드"; byId("infoDocBody").textContent = k === "terms" ? "욕설·광고·연락처 노출을 금지합니다." : "상단 바를 눌러 게시판과 피드에서 글·댓글·대댓글을 남길 수 있습니다."; byId("infoDocModal").classList.add("show"); }
+  function openDocModal(k) { byId("infoDocTitle").textContent = k === "terms" ? "📜 이용약관" : "📖 사용가이드"; byId("infoDocBody").textContent = k === "terms" ? "욕설·광고·연락처 노출을 금지합니다." : "게시글·댓글·대댓글·피드를 1초 길게 누르면 수정/삭제 팝업이 열립니다."; byId("infoDocModal").classList.add("show"); }
   function openInquiryModal() { window.open("https://open.kakao.com/o/sWTpEK2g", "_blank", "noopener,noreferrer"); }
   function initCounter() {
     var u = FIREBASE_DB_URL + "/nightGuideCounter.json", kst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
@@ -386,25 +451,23 @@ window.communityDrawerApp = (function () {
   var KEY = "ng_community_open";
   function apply(open) {
     var d = document.getElementById("communityDrawer"), l = document.getElementById("communityToggleLabel"), b = document.getElementById("communityToggleBtn");
-    if (!d) return; d.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); l.textContent = open ? "숨기기 ▴" : "열기 ▾";
+    if (!d) return;
+    d.classList.toggle("open", open);
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    l.textContent = open ? "숨기기 ▴" : "열기 ▾";
     try { localStorage.setItem(KEY, open ? "1" : "0"); } catch (e) {}
     if (open) { if (window.boardApp) boardApp.load(); if (window.guestbookApp) guestbookApp.reload(); }
   }
   function toggle() { var d = document.getElementById("communityDrawer"); apply(!(d && d.classList.contains("open"))); }
-  document.addEventListener("DOMContentLoaded", function () { var s = false; try { s = localStorage.getItem(KEY) === "1"; } catch (e) {} apply(s); });
+  document.addEventListener("DOMContentLoaded", function () {
+    try { localStorage.setItem(KEY, "0"); } catch (e) {}
+    apply(false);
+  });
   return { toggle: toggle, apply: apply };
 })();
 </script>
 
 <script>
-function ngSha256(str) {
-  if (window.crypto && window.crypto.subtle) return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) { return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join(""); });
-  return Promise.resolve("legacy_" + String(str || ""));
-}
-function ngPinOk(rowHash, h) {
-  return (typeof ADMIN_PIN_HASH === "string" && ADMIN_PIN_HASH && h === ADMIN_PIN_HASH) || Boolean(rowHash && rowHash === h);
-}
-
 window.boardApp = (function () {
   var DB_ROOT = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
   var POST_CD = 45000, CMT_CD = 20000, editingId = null, commentsCache = {};
@@ -456,20 +519,28 @@ window.boardApp = (function () {
   function loadComments(postId) {
     Promise.all([fetch(DB_ROOT + "/comments/" + postId + ".json", { cache: "no-store" }).then(function (r) { return r.json(); }), fetch(DB_ROOT + "/replies/" + postId + ".json", { cache: "no-store" }).then(function (r) { return r.json(); })]).then(function (res) {
       var cData = res[0] || {}, rData = res[1] || {}, el = byId("cmtList_" + postId), arr = [];
-      Object.keys(cData).forEach(function (cid) { var c = cData[cid]; if (c && c.text) arr.push({ id: cid, nick: c.nick || "익명", text: c.text, ts: c.ts || 0 }); });
+      Object.keys(cData).forEach(function (cid) { var c = cData[cid]; if (c && c.text) arr.push({ id: cid, nick: c.nick || "익명", text: c.text, ts: c.ts || 0, editedAt: c.editedAt || 0 }); });
       arr.sort(function (a, b) { return a.ts - b.ts; }); commentsCache[postId] = arr.length;
       if (!arr.length) { el.innerHTML = '<div class="board-hint">첫 댓글을 남겨보세요.</div>'; return; }
       el.innerHTML = arr.map(function (c) {
         var rMap = rData[c.id] || {}, rArr = [];
-        Object.keys(rMap).forEach(function (rid) { var rp = rMap[rid]; if (rp && rp.text) rArr.push({ id: rid, nick: rp.nick || "익명", text: rp.text, ts: rp.ts || 0 }); });
+        Object.keys(rMap).forEach(function (rid) { var rp = rMap[rid]; if (rp && rp.text) rArr.push({ id: rid, nick: rp.nick || "익명", text: rp.text, ts: rp.ts || 0, editedAt: rp.editedAt || 0 }); });
         rArr.sort(function (a, b) { return a.ts - b.ts; });
         var repHtml = rArr.map(function (rp) {
-          return '<div class="reply-item"><div class="comment-head"><span class="comment-nick">↳ ' + esc(rp.nick) + ' · <span class="comment-time">' + ago(rp.ts) + '</span></span><div class="comment-actions"><button type="button" class="comment-link-btn" onclick="boardApp.editReply(\'' + postId + '\',\'' + c.id + '\',\'' + rp.id + '\')">수정</button><button type="button" class="comment-del" onclick="boardApp.deleteReply(\'' + postId + '\',\'' + c.id + '\',\'' + rp.id + '\')">삭제</button></div></div><p class="comment-text">' + esc(rp.text) + '</p></div>';
+          return '<div class="reply-item longpress-target" data-rep="' + postId + '|' + c.id + '|' + rp.id + '"><div class="comment-head"><span class="comment-nick">↳ ' + esc(rp.nick) + ' · <span class="comment-time">' + ago(rp.ts) + '</span>' + ngEditedBadge(rp.editedAt) + '</span><div class="comment-actions"><button type="button" class="comment-link-btn" onclick="boardApp.editReply(\'' + postId + '\',\'' + c.id + '\',\'' + rp.id + '\')">수정</button><button type="button" class="comment-del" onclick="boardApp.deleteReply(\'' + postId + '\',\'' + c.id + '\',\'' + rp.id + '\')">삭제</button></div></div><p class="comment-text">' + esc(rp.text) + '</p></div>';
         }).join("");
-        return '<div class="comment-item"><div class="comment-head"><span class="comment-nick">' + esc(c.nick) + ' · <span class="comment-time">' + ago(c.ts) + '</span></span><div class="comment-actions"><button type="button" class="comment-link-btn" onclick="boardApp.toggleReplyForm(\'' + postId + '\',\'' + c.id + '\')">대댓글 ' + rArr.length + '</button><button type="button" class="comment-link-btn" onclick="boardApp.editComment(\'' + postId + '\',\'' + c.id + '\')">수정</button><button type="button" class="comment-del" onclick="boardApp.deleteComment(\'' + postId + '\',\'' + c.id + '\')">삭제</button></div></div>' +
+        return '<div class="comment-item longpress-target" data-cmt="' + postId + '|' + c.id + '"><div class="comment-head"><span class="comment-nick">' + esc(c.nick) + ' · <span class="comment-time">' + ago(c.ts) + '</span>' + ngEditedBadge(c.editedAt) + '</span><div class="comment-actions"><button type="button" class="comment-link-btn" onclick="boardApp.toggleReplyForm(\'' + postId + '\',\'' + c.id + '\')">대댓글 ' + rArr.length + '</button><button type="button" class="comment-link-btn" onclick="boardApp.editComment(\'' + postId + '\',\'' + c.id + '\')">수정</button><button type="button" class="comment-del" onclick="boardApp.deleteComment(\'' + postId + '\',\'' + c.id + '\')">삭제</button></div></div>' +
           '<p class="comment-text">' + esc(c.text) + '</p>' + (repHtml ? '<div class="reply-list">' + repHtml + '</div>' : '') +
           '<div id="repForm_' + postId + '_' + c.id + '" class="reply-form"><input id="repNick_' + postId + '_' + c.id + '" class="comment-input" placeholder="닉네임"><input id="repPin_' + postId + '_' + c.id + '" type="password" class="comment-input" placeholder="PIN"><input id="repText_' + postId + '_' + c.id + '" class="comment-input" placeholder="대댓글 입력"><button type="button" class="comment-send" onclick="boardApp.submitReply(\'' + postId + '\',\'' + c.id + '\')">등록</button></div></div>';
       }).join("");
+      el.querySelectorAll("[data-cmt]").forEach(function (node) {
+        var parts = node.getAttribute("data-cmt").split("|");
+        ngBindLongPress(node, 850, function () { ngOpenActionSheet("댓글 관리", function () { editComment(parts[0], parts[1]); }, function () { deleteComment(parts[0], parts[1]); }); });
+      });
+      el.querySelectorAll("[data-rep]").forEach(function (node) {
+        var parts = node.getAttribute("data-rep").split("|");
+        ngBindLongPress(node, 850, function () { ngOpenActionSheet("대댓글 관리", function () { editReply(parts[0], parts[1], parts[2]); }, function () { deleteReply(parts[0], parts[1], parts[2]); }); });
+      });
     });
   }
 
@@ -542,7 +613,7 @@ window.boardApp = (function () {
       var l = likedSet();
       listEl.innerHTML = posts.map(function (p) {
         var isL = Boolean(l[p.id]);
-        return '<article class="post-card"><div class="post-top"><span class="post-tag">' + esc(p.region) + '</span><span class="post-meta">' + esc(p.nick) + ' · ' + ago(p.ts) + (p.editedAt ? ' (수정됨)' : '') + '</span></div>' +
+        return '<article class="post-card longpress-target" data-post="' + p.id + '"><div class="post-top"><span class="post-tag">' + esc(p.region) + '</span><span class="post-meta">' + esc(p.nick) + ' · ' + ago(p.ts) + ngEditedBadge(p.editedAt) + '</span></div>' +
           '<h3 class="post-title">' + esc(p.title) + '</h3><p class="post-body">' + esc(p.body) + '</p>' +
           '<div class="post-foot"><div class="post-btns"><button type="button" class="mini-btn' + (isL ? ' liked' : '') + '" onclick="boardApp.toggleLike(\'' + p.id + '\',' + p.likes + ')">' + (isL ? '❤️' : '🤍') + ' ' + p.likes + '</button>' +
           '<button type="button" class="mini-btn" onclick="boardApp.toggleComments(\'' + p.id + '\')">💬 댓글 ' + p.commentCount + '</button></div>' +
@@ -550,6 +621,10 @@ window.boardApp = (function () {
           '<div id="cmtBox_' + p.id + '" class="comment-box"><div id="cmtList_' + p.id + '"></div><div class="comment-form">' +
           '<input id="cmtNick_' + p.id + '" class="comment-input" placeholder="닉네임"><input id="cmtPin_' + p.id + '" type="password" class="comment-input" placeholder="PIN"><input id="cmtText_' + p.id + '" class="comment-input" placeholder="댓글 입력"><button type="button" class="comment-send" onclick="boardApp.submitComment(\'' + p.id + '\')">등록</button></div></div></article>';
       }).join("");
+      listEl.querySelectorAll("[data-post]").forEach(function (card) {
+        var pid = card.getAttribute("data-post");
+        ngBindLongPress(card, 850, function () { ngOpenActionSheet("게시글 관리", function () { startEdit(pid); }, function () { deletePost(pid); }); });
+      });
     }).catch(function () {});
   }
   document.addEventListener("DOMContentLoaded", load);
@@ -578,15 +653,23 @@ window.guestbookApp = (function () {
     listEl.innerHTML = entries.map(function (it) {
       var init = (it.nick || "익").trim().charAt(0).toUpperCase(), isL = Boolean(lm[it.id]);
       var cMap = commentsMapCache[it.id] || {}, cArr = [];
-      Object.keys(cMap).forEach(function (cid) { var c = cMap[cid]; if (c && c.text) cArr.push({ id: cid, nick: c.nick || "익명", text: c.text, ts: c.ts || 0 }); });
+      Object.keys(cMap).forEach(function (cid) { var c = cMap[cid]; if (c && c.text) cArr.push({ id: cid, nick: c.nick || "익명", text: c.text, ts: c.ts || 0, editedAt: c.editedAt || 0 }); });
       cArr.sort(function (a, b) { return a.ts - b.ts; });
       var cHtml = cArr.map(function (c) {
-        return '<div class="comment-item"><div class="comment-head"><span class="comment-nick">' + esc(c.nick) + ' · <span class="comment-time">' + ago(c.ts) + '</span></span><div class="comment-actions"><button type="button" class="comment-link-btn" onclick="guestbookApp.editComment(\'' + it.id + '\',\'' + c.id + '\')">수정</button><button type="button" class="comment-del" onclick="guestbookApp.deleteComment(\'' + it.id + '\',\'' + c.id + '\')">삭제</button></div></div><p class="comment-text">' + esc(c.text) + '</p></div>';
+        return '<div class="comment-item longpress-target" data-gbcmt="' + it.id + '|' + c.id + '"><div class="comment-head"><span class="comment-nick">' + esc(c.nick) + ' · <span class="comment-time">' + ago(c.ts) + '</span>' + ngEditedBadge(c.editedAt) + '</span><div class="comment-actions"><button type="button" class="comment-link-btn" onclick="guestbookApp.editComment(\'' + it.id + '\',\'' + c.id + '\')">수정</button><button type="button" class="comment-del" onclick="guestbookApp.deleteComment(\'' + it.id + '\',\'' + c.id + '\')">삭제</button></div></div><p class="comment-text">' + esc(c.text) + '</p></div>';
       }).join("");
-      return '<div class="insta-item"><div class="insta-item-top"><div class="insta-avatar">' + esc(init) + '</div><div class="insta-body"><div class="insta-meta"><span class="insta-nick">' + esc(it.nick) + '</span><span class="insta-time">' + ago(it.ts) + (it.editedAt ? ' (수정됨)' : '') + '</span></div><p class="insta-text">' + esc(it.text) + '</p><div class="insta-tools"><button type="button" class="comment-link-btn" onclick="guestbookApp.toggleComments(\'' + it.id + '\')">댓글 ' + cArr.length + '</button><button type="button" class="comment-link-btn" onclick="guestbookApp.editEntry(\'' + it.id + '\')">수정</button><button type="button" class="comment-del" onclick="guestbookApp.deleteEntry(\'' + it.id + '\')">삭제</button></div></div>' +
+      return '<div class="insta-item longpress-target" data-gb="' + it.id + '"><div class="insta-item-top"><div class="insta-avatar">' + esc(init) + '</div><div class="insta-body"><div class="insta-meta"><span class="insta-nick">' + esc(it.nick) + '</span><span class="insta-time">' + ago(it.ts) + '</span>' + ngEditedBadge(it.editedAt) + '</div><p class="insta-text">' + esc(it.text) + '</p><div class="insta-tools"><button type="button" class="comment-link-btn" onclick="guestbookApp.toggleComments(\'' + it.id + '\')">댓글 ' + cArr.length + '</button><button type="button" class="comment-link-btn" onclick="guestbookApp.editEntry(\'' + it.id + '\')">수정</button><button type="button" class="comment-del" onclick="guestbookApp.deleteEntry(\'' + it.id + '\')">삭제</button></div></div>' +
         '<button type="button" class="insta-like-btn' + (isL ? ' liked' : '') + '" onclick="guestbookApp.toggleLike(\'' + it.id + '\',' + it.likes + ')"><span>' + (isL ? '❤️' : '🤍') + '</span><span>' + it.likes + '</span></button></div>' +
         '<div id="gbCmtBox_' + it.id + '" class="comment-box">' + cHtml + '<div class="comment-form"><input id="gbCmtNick_' + it.id + '" class="comment-input" placeholder="닉네임"><input id="gbCmtPin_' + it.id + '" type="password" class="comment-input" placeholder="PIN"><input id="gbCmtText_' + it.id + '" class="comment-input" placeholder="댓글 입력"><button type="button" class="comment-send" onclick="guestbookApp.submitComment(\'' + it.id + '\')">등록</button></div></div></div>';
     }).join("");
+    listEl.querySelectorAll("[data-gb]").forEach(function (node) {
+      var gid = node.getAttribute("data-gb");
+      ngBindLongPress(node, 850, function () { ngOpenActionSheet("한줄 피드 관리", function () { editEntry(gid); }, function () { deleteEntry(gid); }); });
+    });
+    listEl.querySelectorAll("[data-gbcmt]").forEach(function (node) {
+      var parts = node.getAttribute("data-gbcmt").split("|");
+      ngBindLongPress(node, 850, function () { ngOpenActionSheet("피드 댓글 관리", function () { editComment(parts[0], parts[1]); }, function () { deleteComment(parts[0], parts[1]); }); });
+    });
   }
 
   function load() { Promise.all([fetch(DB_BASE + ".json", { cache: "no-store" }).then(function (r) { return r.json(); }), fetch(CMT_BASE + ".json", { cache: "no-store" }).then(function (r) { return r.json(); })]).then(function (res) { render(res[0], res[1]); }).catch(function () {}); }
