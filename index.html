@@ -72,14 +72,8 @@
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
 body{
-  margin:0;
-  padding:16px;
-  max-width:560px;
-  margin-left:auto;
-  margin-right:auto;
-  padding-bottom:74px;
-  background:var(--bg);
-  color:var(--text);
+  margin:0;padding:16px;max-width:560px;margin-left:auto;margin-right:auto;padding-bottom:74px;
+  background:var(--bg);color:var(--text);
 }
 
 .top-header{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:8px 0 14px}
@@ -87,44 +81,35 @@ body{
   display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;
   background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:11px 13px;box-shadow:var(--ig-shadow);
 }
-h1{
-  font-size:19.5px;margin:0;line-height:1.35;display:flex;align-items:center;justify-content:flex-start;
-  text-align:left;flex-wrap:wrap;gap:6px;flex:1;min-width:0;color:var(--text);font-weight:800;letter-spacing:-0.015em;
-}
-.title-main{line-height:1.35}
+h1{font-size:19.5px;margin:0;line-height:1.35;display:flex;align-items:center;flex-wrap:wrap;gap:6px;flex:1;min-width:0;font-weight:800}
 .maker-sub{font-size:12px;font-weight:700;color:var(--ig-rose)}
 .header-share-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 13px;
-  border-radius:999px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12px;font-weight:700;
-  cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 3px 10px rgba(225,48,108,0.25);
+  display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;border:0;
+  background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
 }
-.header-share-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.header-share-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.1}
 
 .top-nav-bar{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;
   background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--ig-shadow);
 }
 .top-nav-item{
-  display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 6px;
-  font:inherit;font-size:12px;font-weight:700;color:var(--text);background:var(--surface);
-  border:0;border-right:1px solid var(--border-soft);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 6px;font:inherit;font-size:12px;font-weight:700;
+  color:var(--text);background:var(--surface);border:0;border-right:1px solid var(--border-soft);text-decoration:none;cursor:pointer;white-space:nowrap;
 }
 .top-nav-item:last-child{border-right:0}
 .top-nav-item.calc{background:#fdf2f8;color:var(--ig-rose-dark)}
 
 .visitor-bar-wrap{display:flex;justify-content:center;width:100%}
 .visitor-badge{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0 auto;padding:5px 14px;
-  border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:12px;font-weight:700;
-  color:var(--text-muted);box-shadow:var(--ig-shadow);white-space:nowrap;font-variant-numeric:tabular-nums;
+  display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text-muted);
 }
 .visitor-badge strong{color:var(--ig-rose-dark)}
 .visitor-sep{color:#d4d4d8}
 
-.panel{
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--ig-shadow);
-}
-.quick-links-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:13px;width:100%}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--ig-shadow)}
+.quick-links-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:13px}
 .quick-link-btn{
   display:flex;align-items:center;justify-content:center;height:38px;padding:0 5px;border-radius:999px;
   font:inherit;font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -132,23 +117,21 @@ h1{
 .quick-link-btn.jogak{background:#fdf2f8;border:1px solid #f5b8d0;color:var(--ig-rose-dark)}
 .quick-link-btn.cafe{background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d}
 
-.search-box{display:flex;align-items:stretch;gap:8px;margin-bottom:12px}
+.search-box{display:flex;gap:8px;margin-bottom:12px}
 .search-box input{
   flex:1;min-width:0;min-height:48px;padding:12px 15px;border:1px solid var(--border);border-radius:14px;
   font:inherit;font-size:15px;font-weight:700;background:var(--surface-2);color:var(--text);
 }
 .clear-btn{
   padding:0 15px;min-height:48px;border:1px solid var(--border);border-radius:14px;
-  background:var(--surface-2);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
+  background:var(--surface-2);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;
 }
-
-.filter-guide-note{margin:4px 0 10px;padding:4px 2px;font-size:12px;font-weight:700;color:var(--text-muted)}
+.filter-guide-note{margin:4px 0 10px;font-size:12px;font-weight:700;color:var(--text-muted)}
 .filter-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
 .filter-row:first-of-type{margin-top:0}
 .filter-chip{
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:35px;padding:6px 13px;
-  border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);
-  font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;min-height:35px;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
 }
 .filter-chip.on{background:var(--ig-rose);border-color:var(--ig-rose);color:#ffffff}
 .filter-chip.all-chip.on{background:#18181b;border-color:#18181b;color:#ffffff}
@@ -158,146 +141,74 @@ h1{
 
 .top-community-bar{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  background:var(--surface);border:1px solid var(--border);border-radius:16px;
-  padding:11px 14px;margin:10px 0 12px;box-shadow:var(--ig-shadow);
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:11px 14px;margin:10px 0 12px;
 }
 .top-community-toggle{
-  flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:800;
-  color:var(--text);cursor:pointer;text-align:left;
+  flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:800;color:var(--text);cursor:pointer;text-align:left;
 }
 .top-community-badge{
-  display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;
-  background:#fdf2f8;border:1px solid #f5b8d0;color:var(--ig-rose-dark);
-  font-size:12px;font-weight:700;white-space:nowrap;
+  padding:5px 11px;border-radius:999px;background:#fdf2f8;border:1px solid #f5b8d0;color:var(--ig-rose-dark);font-size:12px;font-weight:700;
 }
 .community-drawer{display:none}
 .community-drawer.open{display:block}
 
-#venueList{will-change:transform,opacity}
-.venue-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px 0;
-  box-shadow:var(--ig-shadow);scroll-margin-top:16px;
-}
-.venue-top{margin-bottom:12px}
-.badges-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.venue-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--ig-shadow)}
+.badges-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .region-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f4f4f6;border:1px solid #e4e4e7;color:#3f3f46}
 .cat-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fdf2f8;border:1px solid #fbcfe8;color:var(--ig-rose-dark)}
 .venue-card.cat-night .cat-badge{background:#fffbeb;border-color:#fde68a;color:#b45309}
 .venue-card.cat-club .cat-badge{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
-.venue-card.cat-pub .cat-badge{background:#fdf2f8;border-color:#fbcfe8;color:#be185d}
-.venue-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.venue-name{font-size:18.5px;font-weight:800;color:var(--text);margin:0;line-height:1.32;word-break:keep-all}
-
-.triple-info-box{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:9px}
-.triple-info-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.triple-info-btn{
-  display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 5px;border-radius:11px;
-  background:#fdf2f8;border:1px solid #f5b8d0;color:var(--ig-rose-dark);font:inherit;font-size:12px;font-weight:700;cursor:pointer;
-}
-.venue-card.cat-night .triple-info-btn:not(.is-empty){background:#fffbeb;border-color:#fcd34d;color:#b45309}
-.venue-card.cat-club .triple-info-btn:not(.is-empty){background:#f5f3ff;border-color:#c4b5fd;color:#6d28d9}
-.venue-card.cat-pub .triple-info-btn:not(.is-empty){background:#fdf2f8;border-color:#f9a8d4;color:#be185d}
-.triple-info-btn.is-empty{background:#f4f4f6;border:1px solid #e4e4e7;color:#a1a1aa;opacity:0.78}
-
+.venue-name{font-size:18.5px;font-weight:800;margin:0 0 12px}
 .waiter-list{display:grid;gap:8px;margin-bottom:12px}
-.waiter-row{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-2);
-  border:1px solid var(--border-soft);border-radius:14px;padding:10px 12px;flex-wrap:wrap;
-}
-.waiter-info{min-width:0;flex:1}
-.waiter-name{font-size:13.5px;font-weight:700;color:var(--text)}
-.waiter-phone{font-size:13px;font-weight:700;color:var(--text-muted);margin-top:2px;font-variant-numeric:tabular-nums}
-.waiter-btns{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;flex-shrink:0}
-.insta-btn,.kakao-btn,.call-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 10px;
-  border-radius:999px;font:inherit;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;
-}
-.insta-btn{min-width:66px;background:#fdf2f8;border:1px solid #f5b8d0;color:#be185d}
-.kakao-btn{min-width:66px;background:#fffbeb;border:1px solid #fde68a;color:#92400e}
-.call-btn{min-width:66px;background:#f5f3ff;border:1px solid #ddd6fe;color:#6d28d9}
-
+.waiter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:10px 12px;flex-wrap:wrap}
+.waiter-name{font-size:13.5px;font-weight:700}
+.waiter-phone{font-size:13px;font-weight:700;color:var(--text-muted);margin-top:2px}
+.waiter-btns{display:flex;gap:6px;flex-wrap:wrap}
+.insta-btn,.kakao-btn,.call-btn{display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none}
+.insta-btn{background:#fdf2f8;border:1px solid #f5b8d0;color:#be185d}
+.kakao-btn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.call-btn{background:#f5f3ff;border:1px solid #ddd6fe;color:#6d28d9}
 .info-grid{display:grid;gap:8px}
 .info-box{position:relative;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:11px 13px}
 .addr-box{padding-right:92px}
-.meta-grid.two-col .info-box{padding-right:13px}
 .info-label{font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px}
-.info-text{font-size:13.5px;color:var(--text);line-height:1.55;margin:0;white-space:pre-line;word-break:keep-all}
-.addr-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.addr-text{font-size:13.5px;font-weight:500;color:var(--text);line-height:1.5;margin:0}
-.copy-addr-link{
-  display:inline;padding:0;border:0;background:none;color:var(--ig-rose);font:inherit;font-size:12.5px;
-  font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px;
-}
-.map-btn{
-  position:absolute;right:11px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;
-  justify-content:center;gap:4px;height:32px;padding:0 11px;border-radius:999px;background:#ffffff;
-  border:1px solid var(--border);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer;
-}
-.meta-grid{display:grid;grid-template-columns:1fr;gap:8px}
-.meta-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
-.empty-state{
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px 16px;text-align:center;
-  color:var(--text-muted);font-size:13.5px;font-weight:700;line-height:1.6;white-space:pre-line;margin:12px 0;
-}
+.info-text{font-size:13.5px;margin:0;white-space:pre-line}
+.copy-addr-link{border:0;background:none;color:var(--ig-rose);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;margin-left:6px}
+.map-btn{position:absolute;right:11px;top:50%;transform:translateY(-50%);height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:#ffffff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.triple-info-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.triple-info-btn{min-height:40px;border-radius:11px;border:1px solid #f5b8d0;background:#fdf2f8;color:var(--ig-rose-dark);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.triple-info-btn.is-empty{background:#f4f4f6;border-color:#e4e4e7;color:#a1a1aa}
+.meta-grid.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.empty-state{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px 16px;text-align:center;color:var(--text-muted);font-size:13px;font-weight:700}
 
-.board-panel{
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;
-  margin:10px 0 12px;box-shadow:var(--ig-shadow);
-}
-.board-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;
-  border-bottom:1px solid var(--border-soft);background:var(--surface);flex-wrap:wrap;
-}
-.board-title{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:var(--text)}
-.board-controls{display:flex;align-items:center;gap:6px}
-.board-sort-select{
-  border:1px solid var(--border);border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;
-  font-weight:700;background:var(--surface-2);color:var(--text);cursor:pointer;
-}
-.board-write-btn{
-  border:0;border-radius:999px;padding:7px 13px;background:var(--ig-grad);color:#ffffff;
-  font:inherit;font-size:12px;font-weight:700;cursor:pointer;
-}
-.board-composer{
-  padding:13px 15px;border-bottom:1px solid var(--border-soft);background:var(--surface-2);
-  display:none;flex-direction:column;gap:8px;
-}
+.board-panel,.insta-feed-panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin:10px 0 12px;box-shadow:var(--ig-shadow)}
+.board-head,.insta-feed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;border-bottom:1px solid var(--border-soft);flex-wrap:wrap}
+.board-title,.insta-feed-title{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800}
+.board-controls{display:flex;gap:6px}
+.board-sort-select{border:1px solid var(--border);border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:700;background:var(--surface-2);color:var(--text)}
+.board-write-btn{border:0;border-radius:999px;padding:7px 13px;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.board-composer{padding:13px 15px;border-bottom:1px solid var(--border-soft);background:var(--surface-2);display:none;flex-direction:column;gap:8px}
 .board-composer.open{display:flex}
 .board-row-2{display:grid;grid-template-columns:1fr 1fr 110px;gap:6px}
-.board-input,.board-textarea{
-  width:100%;border:1px solid var(--border);border-radius:12px;padding:9px 12px;font:inherit;
-  font-size:13px;background:var(--surface);color:var(--text);outline:none;
-}
-.board-textarea{min-height:84px;resize:vertical;border-radius:14px}
+.board-input,.board-textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px;background:var(--surface);color:var(--text)}
+.board-textarea{min-height:80px;resize:vertical}
 .board-composer-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .board-hint{font-size:11.5px;color:var(--text-muted)}
 .board-actions{display:flex;gap:6px}
-.board-cancel-btn{
-  border:1px solid var(--border);border-radius:999px;padding:8px 13px;background:#ffffff;color:var(--text);
-  font:inherit;font-size:12px;font-weight:700;cursor:pointer;
-}
-.board-submit-btn{
-  border:0;border-radius:999px;padding:8px 15px;background:#18181b;color:#ffffff;
-  font:inherit;font-size:12px;font-weight:700;cursor:pointer;
-}
+.board-cancel-btn{border:1px solid var(--border);border-radius:999px;padding:8px 13px;background:#ffffff;color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.board-submit-btn{border:0;border-radius:999px;padding:8px 15px;background:#18181b;color:#ffffff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 
 .board-list{padding:8px 15px 14px;display:flex;flex-direction:column;gap:10px}
 .post-card{border:1px solid var(--border-soft);border-radius:15px;padding:13px;background:var(--surface-2)}
 .post-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.post-tag{
-  font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;
-  background:#fdf2f8;border:1px solid #f5b8d0;color:var(--ig-rose-dark);
-}
+.post-tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:#fdf2f8;border:1px solid #f5b8d0;color:var(--ig-rose-dark)}
 .post-meta{font-size:11.5px;color:var(--text-muted);font-weight:600}
-.post-title{margin:0 0 5px;font-size:15px;font-weight:800;color:var(--text);word-break:break-word}
-.post-body{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--text);white-space:pre-line;word-break:break-word}
+.post-title{margin:0 0 5px;font-size:15px;font-weight:800}
+.post-body{margin:0 0 10px;font-size:13.5px;line-height:1.55;white-space:pre-line}
 .post-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .post-btns{display:flex;gap:6px;flex-wrap:wrap}
-.mini-btn{
-  border:1px solid var(--border);border-radius:999px;padding:5px 10px;background:#ffffff;color:var(--text);
-  font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
-}
+.mini-btn{border:1px solid var(--border);border-radius:999px;padding:5px 10px;background:#ffffff;color:var(--text);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
 .mini-btn.liked{border-color:#f5b8d0;background:#fdf2f8;color:var(--ig-rose-dark)}
 .mini-btn.danger{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
 
@@ -305,157 +216,79 @@ h1{
 .comment-box.open{display:block}
 .comment-item{padding:8px 10px;border-radius:11px;background:#ffffff;border:1px solid var(--border-soft);margin-bottom:6px}
 .comment-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
-.comment-nick{font-size:12px;font-weight:700;color:var(--text)}
+.comment-nick{font-size:12px;font-weight:700}
 .comment-time{font-size:11px;color:var(--text-muted)}
-.comment-text{margin:0;font-size:12.5px;line-height:1.45;color:var(--text);white-space:pre-line;word-break:break-word}
+.comment-text{margin:0 0 5px;font-size:12.5px;line-height:1.45;white-space:pre-line}
+.comment-actions{display:flex;gap:8px;align-items:center}
+.comment-link-btn{border:0;background:none;color:var(--ig-rose-dark);font-size:11px;font-weight:700;cursor:pointer;padding:0}
 .comment-del{border:0;background:none;color:#a1a1aa;font-size:11px;font-weight:700;cursor:pointer;padding:0}
 .comment-del:hover{color:#b91c1c}
-.comment-form{display:grid;grid-template-columns:86px 76px 1fr auto;gap:5px;margin-top:6px}
-.comment-input{
-  border:1px solid var(--border);border-radius:10px;padding:7px 9px;font:inherit;font-size:12px;
-  background:#ffffff;color:var(--text);min-width:0;
-}
-.comment-send{
-  border:0;border-radius:10px;padding:7px 11px;background:var(--ig-rose);color:#ffffff;
-  font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
-}
+.reply-list{margin-top:6px;padding-left:10px;border-left:2px solid #f5b8d0;display:flex;flex-direction:column;gap:4px}
+.reply-item{padding:6px 8px;border-radius:9px;background:var(--surface-2);font-size:12px}
+.reply-form,.comment-form{display:grid;gap:5px;margin-top:6px}
+.comment-form{grid-template-columns:86px 76px 1fr auto}
+.reply-form{grid-template-columns:80px 70px 1fr auto;display:none}
+.reply-form.open{display:grid}
+.comment-input{border:1px solid var(--border);border-radius:10px;padding:7px 9px;font:inherit;font-size:12px;background:#ffffff;color:var(--text);min-width:0}
+.comment-send{border:0;border-radius:10px;padding:7px 11px;background:var(--ig-rose);color:#ffffff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 
-.insta-feed-panel{
-  background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;
-  margin:10px 0 12px;box-shadow:var(--ig-shadow);
-}
-.insta-feed-head{
-  display:flex;align-items:center;justify-content:space-between;padding:12px 15px;
-  border-bottom:1px solid var(--border-soft);background:var(--surface);
-}
-.insta-feed-title{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;color:var(--text)}
-.insta-ring{
-  width:28px;height:28px;border-radius:999px;padding:2px;background:var(--ig-grad);
-  display:flex;align-items:center;justify-content:center;
-}
-.insta-ring-inner{
-  width:100%;height:100%;border-radius:999px;background:var(--surface);
-  display:flex;align-items:center;justify-content:center;font-size:13px;
-}
+.insta-ring{width:28px;height:28px;border-radius:999px;padding:2px;background:var(--ig-grad);display:flex;align-items:center;justify-content:center}
+.insta-ring-inner{width:100%;height:100%;border-radius:999px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:13px}
 .insta-count{font-size:12px;color:var(--text-muted);font-weight:700}
-.insta-feed-list{max-height:320px;overflow-y:auto;padding:6px 15px;background:var(--surface)}
-.insta-item{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--border-soft)}
+.insta-feed-list{max-height:380px;overflow-y:auto;padding:6px 15px}
+.insta-item{padding:11px 0;border-bottom:1px solid var(--border-soft)}
 .insta-item:last-child{border-bottom:0}
-.insta-avatar{
-  width:34px;height:34px;border-radius:999px;background:#fdf2f8;border:1px solid #f5b8d0;
-  display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;
-  color:var(--ig-rose-dark);flex-shrink:0;
-}
+.insta-item-top{display:flex;gap:10px;align-items:flex-start}
+.insta-avatar{width:34px;height:34px;border-radius:999px;background:#fdf2f8;border:1px solid #f5b8d0;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:var(--ig-rose-dark);flex-shrink:0}
 .insta-body{flex:1;min-width:0}
 .insta-meta{display:flex;align-items:center;gap:6px;margin-bottom:3px}
-.insta-nick{font-size:13px;font-weight:700;color:var(--text)}
+.insta-nick{font-size:13px;font-weight:700}
 .insta-time{font-size:11.5px;color:var(--text-muted)}
-.insta-text{font-size:13.5px;line-height:1.5;color:var(--text);margin:0;word-break:break-word;white-space:pre-line}
-.insta-like-btn{
-  background:none;border:0;padding:4px;cursor:pointer;color:var(--text-muted);font-size:12px;
-  display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;
-}
+.insta-text{font-size:13.5px;line-height:1.5;margin:0 0 6px;white-space:pre-line}
+.insta-tools{display:flex;gap:8px;align-items:center}
+.insta-like-btn{background:none;border:0;padding:4px;cursor:pointer;color:var(--text-muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .insta-like-btn.liked{color:var(--ig-rose)}
-.insta-composer{
-  padding:10px 12px;border-top:1px solid var(--border-soft);background:var(--surface-2);
-  display:flex;flex-direction:column;gap:7px;
-}
-.insta-composer-row{display:flex;gap:6px;align-items:center}
-.insta-input{
-  border:1px solid var(--border);border-radius:999px;padding:9px 13px;font:inherit;font-size:13px;
-  background:var(--surface);color:var(--text);outline:none;
-}
+.insta-composer{padding:10px 12px;border-top:1px solid var(--border-soft);background:var(--surface-2);display:flex;flex-direction:column;gap:7px}
+.insta-composer-row{display:flex;gap:6px}
+.insta-input{border:1px solid var(--border);border-radius:999px;padding:9px 13px;font:inherit;font-size:13px;background:var(--surface);color:var(--text)}
 .insta-nick-input{width:100px;flex-shrink:0}
 .insta-msg-input{flex:1;min-width:0}
-.insta-post-btn{
-  background:var(--ig-grad);color:#ffffff;border:0;border-radius:999px;padding:9px 14px;
-  font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;
-}
+.insta-post-btn{background:var(--ig-grad);color:#ffffff;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .insta-hint{font-size:11.5px;color:var(--text-muted);display:flex;justify-content:space-between;padding:0 4px}
 
-.exit-modal-backdrop{
-  position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;
-  align-items:center;justify-content:center;padding:24px;z-index:999;
-}
-.exit-modal-backdrop.show{display:flex}
-.exit-modal-card{
-  width:100%;max-width:340px;background:var(--surface);border:1px solid var(--border);
-  border-radius:20px;padding:22px 20px 18px;box-shadow:0 16px 36px rgba(24,24,27,.18);text-align:center;
-}
-.exit-modal-title{font-size:16.5px;font-weight:800;color:var(--text);margin:0 0 12px;line-height:1.35}
-.exit-modal-desc{font-size:13px;font-weight:700;color:var(--text-muted);margin:0 0 18px;line-height:1.5;white-space:pre-line}
+.exit-modal-backdrop,.info-doc-modal{position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:999}
+.exit-modal-backdrop.show,.info-doc-modal.show{display:flex}
+.exit-modal-card,.info-doc-card{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 16px 36px rgba(24,24,27,.2)}
+.exit-modal-card{max-width:340px;text-align:center}
+.exit-modal-title,.info-doc-title{font-size:16.5px;font-weight:800;margin:0 0 10px}
+.exit-modal-desc{font-size:13px;font-weight:700;color:var(--text-muted);margin:0 0 16px}
 .exit-modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.exit-btn-no{
-  height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);
-  color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
-}
-.exit-btn-yes{
-  height:44px;border-radius:12px;border:0;background:var(--ig-grad);color:#ffffff;
-  font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
-}
-
-.price-modal-box{
-  background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:13px 14px;
-  text-align:left;font-size:13.5px;color:var(--text);line-height:1.68;white-space:pre-line;margin-bottom:10px;
-}
-.price-modal-notice{
-  background:#fdf7fa;border:1px solid #f5d0e0;border-radius:12px;padding:10px 12px;text-align:left;
-  font-size:12px;color:var(--text-muted);line-height:1.5;
-}
-
-.top-float-btn{
-  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:38px;height:38px;
-  border-radius:999px;border:1px solid var(--border);background:#ffffff;color:var(--text);
-  font:inherit;font-size:12.5px;font-weight:700;display:none;align-items:center;justify-content:center;
-  cursor:pointer;box-shadow:0 6px 18px rgba(24,24,27,0.14);z-index:95;
-}
+.exit-btn-no{height:42px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.exit-btn-yes,.info-doc-ok{height:42px;width:100%;border-radius:12px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-weight:700;cursor:pointer}
+.info-doc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.info-doc-close{width:32px;height:32px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer}
+.price-modal-box{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:13px;font-size:13.5px;white-space:pre-line;margin-bottom:10px}
+.price-modal-notice{background:#fdf7fa;border:1px solid #f5d0e0;border-radius:12px;padding:10px;font-size:12px;color:var(--text-muted)}
+.top-float-btn{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:#ffffff;color:var(--text);display:none;align-items:center;justify-content:center;cursor:pointer;z-index:95}
 .top-float-btn.show{display:inline-flex}
-.toast{
-  position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#18181b;color:#ffffff;
-  padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;
-  transition:opacity .2s;z-index:99;
-}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#18181b;color:#ffffff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
 .toast.show{opacity:1}
-
-.info-doc-modal{
-  position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;
-  align-items:center;justify-content:center;padding:20px;z-index:998;
-}
-.info-doc-modal.show{display:flex}
-.info-doc-card{
-  width:100%;max-width:440px;max-height:82vh;display:flex;flex-direction:column;background:var(--surface);
-  border:1px solid var(--border);border-radius:20px;padding:18px 18px 16px;box-shadow:0 16px 36px rgba(24,24,27,.2);
-}
-.info-doc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.info-doc-title{margin:0;font-size:16.5px;font-weight:800;color:var(--text);text-align:center;flex:1}
-.info-doc-close{
-  width:32px;height:32px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);
-  color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;
-}
-.info-doc-body{overflow-y:auto;padding-right:2px;font-size:13px;line-height:1.58;color:var(--text)}
-.info-doc-sec{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:11px 13px;margin-bottom:8px}
-.info-doc-sec-desc{color:var(--text-muted);margin:0;font-size:12.5px;line-height:1.55;white-space:pre-line}
-.info-doc-foot{margin-top:12px}
-.info-doc-ok{
-  width:100%;padding:11px;border-radius:12px;border:0;background:var(--ig-grad);color:#ffffff;
-  font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
-}
 </style>
 </head>
 <body>
 <header class="top-header">
   <div class="title-bar">
-    <h1><span class="title-main">😎 나이트·클럽 가이드</span> <span class="maker-sub">(Project by 저기)</span></h1>
-    <button type="button" class="header-share-btn" onclick="nightApp.sharePage()" title="공유하기" aria-label="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>공유</span></button>
+    <h1><span>😎 나이트·클럽 가이드</span> <span class="maker-sub">(Project by 저기)</span></h1>
+    <button type="button" class="header-share-btn" onclick="nightApp.sharePage()">공유</button>
   </div>
-  <nav class="top-nav-bar" aria-label="상단 메뉴">
+  <nav class="top-nav-bar">
     <button type="button" class="top-nav-item" onclick="nightApp.openDocModal('guide')">📖 사용가이드</button>
     <button type="button" class="top-nav-item" onclick="nightApp.openDocModal('terms')">📜 이용약관</button>
     <button type="button" class="top-nav-item" onclick="nightApp.openInquiryModal()">💬 문의하기</button>
     <a class="top-nav-item calc" href="https://choilangkk-svg.github.io/ggulbam-calc/" target="_blank" rel="noopener noreferrer">✨ 엔빵계산기</a>
   </nav>
   <div class="visitor-bar-wrap">
-    <div class="visitor-badge" aria-label="방문자 통계">
+    <div class="visitor-badge">
       <span>👀 오늘 <strong id="todayCount">-</strong></span>
       <span class="visitor-sep">|</span>
       <span>누적 <strong id="totalCount">-</strong></span>
@@ -464,20 +297,20 @@ h1{
 </header>
 
 <main>
-<section class="panel" aria-label="업소 검색 및 필터">
-  <div class="quick-links-grid" aria-label="조각방 및 카페 바로가기">
+<section class="panel">
+  <div class="quick-links-grid">
     <a class="quick-link-btn jogak" href="https://open.kakao.com/o/gZAYfp2g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '수도권 조각방', this.href);">수도권 조각방</a>
     <a class="quick-link-btn jogak" href="https://open.kakao.com/o/ghYkGg6g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '충청도 조각방', this.href);">충청도 조각방</a>
     <a class="quick-link-btn jogak" href="https://open.kakao.com/o/g7FXli6g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '경상도 조각방', this.href);">경상도 조각방</a>
     <a class="quick-link-btn cafe" href="https://cafe.naver.com/pcxmania" target="_blank" rel="noopener noreferrer">꿀밤 카페 이동</a>
   </div>
   <div class="search-box">
-    <input id="searchInput" type="search" aria-label="업소명, 담당자, 번호, 초성 검색" placeholder="🔍 업소명, 담당자, 번호, 초성 검색" oninput="nightApp.render()">
+    <input id="searchInput" type="search" placeholder="🔍 업소명, 담당자, 번호, 초성 검색" oninput="nightApp.render()">
     <button type="button" class="clear-btn" onclick="nightApp.clearSearch()">초기화</button>
   </div>
   <div class="filter-guide-note">✨ 아래 항목을 누르면 원하는 업소만 골라볼 수 있어요</div>
-  <div class="filter-row" id="categoryFilters" aria-label="업종 필터"></div>
-  <div class="filter-row" id="regionFilters" aria-label="지역 필터"></div>
+  <div class="filter-row" id="categoryFilters"></div>
+  <div class="filter-row" id="regionFilters"></div>
 </section>
 
 <div class="top-community-bar">
@@ -488,7 +321,7 @@ h1{
 </div>
 
 <div id="communityDrawer" class="community-drawer">
-  <section class="board-panel" aria-label="커뮤니티 게시판">
+  <section class="board-panel">
     <div class="board-head">
       <div class="board-title">
         <span>📝 방문 후기·조각 게시판</span>
@@ -511,20 +344,16 @@ h1{
           <option value="서울">서울</option>
           <option value="인천">인천</option>
           <option value="경기">경기</option>
-          <option value="충남">충남</option>
-          <option value="충북">충북</option>
-          <option value="대전">대전</option>
           <option value="대구">대구</option>
           <option value="부산">부산</option>
-          <option value="포항">포항</option>
         </select>
         <input id="postNick" class="board-input" type="text" maxlength="12" placeholder="닉네임">
         <input id="postPin" class="board-input" type="password" maxlength="12" placeholder="수정/삭제 PIN">
       </div>
-      <input id="postTitle" class="board-input" type="text" maxlength="60" placeholder="제목 (예: 토요일 조각 구함 / 분위기 후기)">
+      <input id="postTitle" class="board-input" type="text" maxlength="60" placeholder="제목">
       <textarea id="postBody" class="board-textarea" maxlength="600" placeholder="내용을 입력하세요. (연락처·외부 링크·욕설 금지)"></textarea>
       <div class="board-composer-foot">
-        <span class="board-hint" id="postHint">쿨다운 45초 · PIN은 수정/삭제에 사용</span>
+        <span class="board-hint">쿨다운 45초 · PIN은 수정/삭제에 사용</span>
         <div class="board-actions">
           <button type="button" class="board-cancel-btn" onclick="boardApp.cancelEdit()">취소</button>
           <button type="button" class="board-submit-btn" id="postSubmitBtn" onclick="boardApp.submitPost()">등록</button>
@@ -537,7 +366,7 @@ h1{
     </div>
   </section>
 
-  <section class="insta-feed-panel" aria-label="방문자 한줄 피드">
+  <section class="insta-feed-panel">
     <div class="insta-feed-head">
       <div class="insta-feed-title">
         <div class="insta-ring"><div class="insta-ring-inner">🌙</div></div>
@@ -545,13 +374,11 @@ h1{
       </div>
       <span class="insta-count" id="guestbookCount">0개의 글</span>
     </div>
-    <div class="insta-feed-list" id="guestbookList">
-      <div style="padding:20px 0;text-align:center;color:#71717a;font-size:13px;">첫 번째 이야기를 남겨보세요.</div>
-    </div>
+    <div class="insta-feed-list" id="guestbookList"></div>
     <div class="insta-composer">
       <div class="insta-composer-row">
         <input id="gbNick" class="insta-input insta-nick-input" type="text" maxlength="12" placeholder="닉네임">
-        <input id="gbMsg" class="insta-input insta-msg-input" type="text" maxlength="140" placeholder="댓글 달기... (분위기, 후기, 제보)">
+        <input id="gbMsg" class="insta-input insta-msg-input" type="text" maxlength="140" placeholder="한줄 후기·제보 남기기">
         <button type="button" class="insta-post-btn" onclick="guestbookApp.submit()">게시</button>
       </div>
       <div class="insta-hint">
@@ -562,15 +389,15 @@ h1{
   </section>
 </div>
 
-<section id="venueList" aria-label="업소 목록"></section>
+<section id="venueList"></section>
 </main>
 
-<button type="button" id="topFloatBtn" class="top-float-btn" aria-label="맨 위로 이동" title="맨 위로">▲</button>
+<button type="button" id="topFloatBtn" class="top-float-btn">▲</button>
 
-<div id="connectModal" class="exit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle">
+<div id="connectModal" class="exit-modal-backdrop">
   <div class="exit-modal-card">
-    <h2 id="connectModalTitle" class="exit-modal-title">연결하시겠습니까?</h2>
-    <p id="connectModalDesc" class="exit-modal-desc">담당자에게 연결합니다.</p>
+    <h2 id="connectModalTitle" class="exit-modal-title">입장하시겠습니까?</h2>
+    <p id="connectModalDesc" class="exit-modal-desc"></p>
     <div class="exit-modal-btns">
       <button type="button" id="connectNoBtn" class="exit-btn-no">아니요</button>
       <button type="button" id="connectYesBtn" class="exit-btn-yes">예</button>
@@ -578,36 +405,30 @@ h1{
   </div>
 </div>
 
-<div id="priceModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle">
+<div id="priceModal" class="info-doc-modal">
   <div class="info-doc-card">
     <div class="info-doc-head">
-      <h2 id="priceModalTitle" class="info-doc-title">주대 정보</h2>
-      <button type="button" id="priceModalCloseBtn" class="info-doc-close" aria-label="닫기">✕</button>
+      <h2 id="priceModalTitle" class="info-doc-title">정보</h2>
+      <button type="button" id="priceModalCloseBtn" class="info-doc-close">✕</button>
     </div>
-    <div id="priceModalBody" class="info-doc-body">
-      <div id="priceModalContent" class="price-modal-box"></div>
-      <div id="priceModalNotice" class="price-modal-notice">※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.</div>
-    </div>
-    <div class="info-doc-foot">
-      <button type="button" id="priceModalOkBtn" class="info-doc-ok">닫기</button>
-    </div>
+    <div id="priceModalContent" class="price-modal-box"></div>
+    <div id="priceModalNotice" class="price-modal-notice"></div>
+    <div style="margin-top:12px"><button type="button" id="priceModalOkBtn" class="info-doc-ok">닫기</button></div>
   </div>
 </div>
 
-<div id="infoDocModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="infoDocTitle">
+<div id="infoDocModal" class="info-doc-modal">
   <div class="info-doc-card">
     <div class="info-doc-head">
       <h2 id="infoDocTitle" class="info-doc-title">안내</h2>
-      <button type="button" id="infoDocCloseBtn" class="info-doc-close" aria-label="닫기">✕</button>
+      <button type="button" id="infoDocCloseBtn" class="info-doc-close">✕</button>
     </div>
-    <div id="infoDocBody" class="info-doc-body"></div>
-    <div class="info-doc-foot">
-      <button type="button" id="infoDocOkBtn" class="info-doc-ok">닫기</button>
-    </div>
+    <div id="infoDocBody" class="price-modal-box"></div>
+    <div style="margin-top:12px"><button type="button" id="infoDocOkBtn" class="info-doc-ok">닫기</button></div>
   </div>
 </div>
 
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="toast" class="toast"></div>
 
 <script>
 window.nightApp = (function () {
@@ -616,242 +437,82 @@ window.nightApp = (function () {
   var PRICE_NOTICE = "※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.";
   var FIREBASE_DB_URL = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
   var CHOSUNG_LIST = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-
   var VENUES = [
-    {
-      id: "sangbong-hankook", category: "나이트", region: "서울", name: "상봉 한국관 나이트",
-      prices: "평일 테이블4.9 소부스12.8 대부스17.8 룸36.3\n주말 테이블4.9 소부스18.9 대부스23.9 (3시간) 룸39.3 (3시간) 풀룸78.6",
-      waiters: [
-        { name: "막내", phone: "010-5243-7994", kakao: "https://open.kakao.com/o/s2tYI2uh" },
-        { name: "까치", phone: "010-6342-1860", kakao: "https://open.kakao.com/o/skK2wNJi" }
-      ],
-      entry: "여성 무료 입장\n평일 11시 이전 / 금·토 1시 30분 이전",
-      events: "수·목 여성 화장품 및 현금 이벤트 / 남성 양주 이벤트", holiday: "연중 무휴 영업", parking: "시간 제한 없이 무료", address: "서울 중랑구 망우로 326"
-    },
-    {
-      id: "sillim-grandprix", category: "나이트", region: "서울", name: "신림 그랑프리 나이트",
-      prices: "평일 테이블3.9 부스20 룸32\n주말 테이블4.9 부스35 룸45(룸턴3시간)\n금요일 풀룸69 토요일 풀룸80",
-      waiters: [
-        { name: "엄지", phone: "010-6851-9949", kakao: "https://open.kakao.com/o/sYwKhE5g" },
-        { name: "오십원", phone: "010-4831-7971", kakao: "https://open.kakao.com/o/s1zGYSLi" }
-      ],
-      entry: "여성 무료 입장\n일·화·수·목: 11시 이전 여성(1인 가능) 방문 시 하이볼 무제한",
-      events: "수요일 룰렛 / 목요일 랜덤박스", holiday: "월요일 제외 영업", parking: "4시간까지 등록 가능", address: "서울특별시 관악구 신림로 340"
-    },
-    {
-      id: "cheongdam-h2o", category: "나이트", region: "서울", name: "서울 청담 나이트 (구 H2O)",
-      waiters: [{ name: "박부장", phone: "010-5284-7644", kakao: "" }],
-      entry: "여성 무료 입장", events: NO_INFO, holiday: "일요일 제외 영업", parking: "발렛 주차비 무료", address: "청담동 53-7"
-    },
-    {
-      id: "incheon-arabian", category: "나이트", region: "인천", name: "인천 아라비안 나이트",
-      prices: "평일 테이블6.9 유리부스28 룸41.3\n주말 테이블6.9 유리부스36 룸43.5",
-      waiters: [
-        { name: "토마토", phone: "010-4400-3557", kakao: "https://open.kakao.com/o/shsN3yTg" },
-        { name: "박카스", phone: "010-7608-0929", kakao: "https://open.kakao.com/o/sNxatXUi" }
-      ],
-      entry: "여성 무료 입장", events: "목요일 이벤트", holiday: "월요일 제외 영업", parking: "지하 협소 · 공영주차장 추천", address: "인천 계양구 도두리로 14"
-    },
-    {
-      id: "suwon-chancedome", category: "나이트", region: "경기", name: "수원 찬스돔 나이트",
-      prices: "평일 테이블5 맥부19 양부27 룸34\n주말 테이블5 양부27 맥부33 룸39 VIP룸54",
-      waiters: [
-        { name: "철이", phone: "010-9766-0871", kakao: "https://open.kakao.com/o/si82WZzi" },
-        { name: "박찬호", phone: "010-7117-5077", kakao: "" }
-      ],
-      entry: "여성 무료 입장", events: "화·수 이벤트 진행", holiday: "연중 영업", parking: "5시간 무료", address: "경기도 수원시 권선구 권선로 673"
-    },
-    {
-      id: "daegu-breed", category: "클럽", region: "대구", name: "대구 브리드",
-      waiters: [{ name: "최민기", phone: "010-6822-9244", kakao: "https://open.kakao.com/o/slDrgHVh", insta: "https://www.instagram.com/minggiway" }],
-      entry: "여성 3인 이상 샴페인 1바틀 제공", events: NO_INFO, holiday: "월·화 제외 영업", parking: "주차장 무", address: "대구광역시 중구 동성로4길 37 1층"
-    },
-    {
-      id: "busan-agit", category: "클럽", region: "부산", name: "부산 클럽 아지트",
-      waiters: [{ name: "퀸", phone: "010-2514-9654", kakao: "", insta: "https://www.instagram.com/yeelrin" }],
-      entry: "여성 게스트 무료입장", events: NO_INFO, holiday: "목·금·토·일", parking: NO_INFO, address: "부산 부산진구 중앙대로 680번가길 12-6, 3층"
-    }
+    { id: "sangbong-hankook", category: "나이트", region: "서울", name: "상봉 한국관 나이트", prices: "평일 테이블4.9 소부스12.8 대부스17.8 룸36.3\n주말 테이블4.9 소부스18.9 대부스23.9", waiters: [{ name: "막내", phone: "010-5243-7994", kakao: "https://open.kakao.com/o/s2tYI2uh" }, { name: "까치", phone: "010-6342-1860", kakao: "https://open.kakao.com/o/skK2wNJi" }], entry: "여성 무료 입장", events: "수·목 이벤트", holiday: "연중 무휴", parking: "무료", address: "서울 중랑구 망우로 326" },
+    { id: "sillim-grandprix", category: "나이트", region: "서울", name: "신림 그랑프리 나이트", prices: "평일 테이블3.9 부스20 룸32", waiters: [{ name: "엄지", phone: "010-6851-9949", kakao: "https://open.kakao.com/o/sYwKhE5g" }], entry: "여성 무료 입장", events: "수·목 이벤트", holiday: "월요일 휴무", parking: "4시간 등록", address: "서울 관악구 신림로 340" },
+    { id: "incheon-arabian", category: "나이트", region: "인천", name: "인천 아라비안 나이트", prices: "평일 테이블6.9 유리부스28", waiters: [{ name: "토마토", phone: "010-4400-3557", kakao: "https://open.kakao.com/o/shsN3yTg" }], entry: "여성 무료 입장", events: "목요일 이벤트", holiday: "월요일 휴무", parking: "공영주차장 추천", address: "인천 계양구 도두리로 14" },
+    { id: "suwon-chancedome", category: "나이트", region: "경기", name: "수원 찬스돔 나이트", prices: "평일 테이블5 맥부19", waiters: [{ name: "철이", phone: "010-9766-0871", kakao: "https://open.kakao.com/o/si82WZzi" }], entry: "여성 무료 입장", events: "화·수 이벤트", holiday: "연중 영업", parking: "5시간 무료", address: "경기 수원시 권선구 권선로 673" },
+    { id: "daegu-breed", category: "클럽", region: "대구", name: "대구 브리드", waiters: [{ name: "최민기", phone: "010-6822-9244", kakao: "https://open.kakao.com/o/slDrgHVh", insta: "https://www.instagram.com/minggiway" }], entry: "여성 3인 샴페인", events: NO_INFO, holiday: "월·화 휴무", parking: NO_INFO, address: "대구 중구 동성로4길 37" },
+    { id: "busan-agit", category: "클럽", region: "부산", name: "부산 클럽 아지트", waiters: [{ name: "퀸", phone: "010-2514-9654", insta: "https://www.instagram.com/yeelrin" }], entry: "여성 무료입장", events: NO_INFO, holiday: "목~일", parking: NO_INFO, address: "부산 부산진구 중앙대로 680번가길 12-6" }
   ];
-
-  var CATEGORIES = ["전체", "나이트", "클럽", "감성주점"];
-  var activeCategory = "전체", activeRegion = "전체", toastTimer = null;
-
+  var CATEGORIES = ["전체", "나이트", "클럽", "감성주점"], activeCategory = "전체", activeRegion = "전체", toastTimer = null;
   function byId(id) { return document.getElementById(id); }
-  function hasActualInfo(val) { var t = String(val || "").trim(); return Boolean(t) && t !== NO_INFO; }
-  function valOrNoInfo(val) { return hasActualInfo(val) ? String(val).trim() : NO_INFO; }
-  function showToast(msg) {
-    var el = byId("toast");
-    if (!el) return;
-    el.textContent = msg; el.classList.add("show");
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2000);
-  }
-  function escapeHtml(str) {
-    return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function norm(str) { return String(str || "").replace(/\s+/g, "").toLowerCase(); }
-  function toChosung(str) {
-    var s = norm(str), out = "";
-    for (var i = 0; i < s.length; i++) {
-      var c = s.charCodeAt(i);
-      out += (c >= 0xAC00 && c <= 0xD7A3) ? (CHOSUNG_LIST[Math.floor((c - 0xAC00) / 588)] || s.charAt(i)) : s.charAt(i);
-    }
-    return out;
-  }
-  function isChosungOnly(str) {
-    var s = norm(str); if (!s) return false;
-    for (var i = 0; i < s.length; i++) if (CHOSUNG_LIST.indexOf(s.charAt(i)) === -1) return false;
-    return true;
-  }
-  function matchesQuery(text, q) {
-    var nq = norm(q); if (!nq) return true;
-    var nt = norm(text);
-    if (nt.indexOf(nq) !== -1) return true;
-    return isChosungOnly(nq) ? toChosung(nt).indexOf(nq) !== -1 : false;
-  }
-  function getCatCls(cat) { return cat === "클럽" ? "cat-club" : (cat === "감성주점" ? "cat-pub" : "cat-night"); }
-  function getRegions() {
-    var set = ["전체"];
-    VENUES.forEach(function (v) { if (v.region && set.indexOf(v.region) === -1) set.push(v.region); });
-    return set;
-  }
+  function hasActualInfo(v) { var t = String(v || "").trim(); return Boolean(t) && t !== NO_INFO; }
+  function valOrNoInfo(v) { return hasActualInfo(v) ? String(v).trim() : NO_INFO; }
+  function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function showToast(m) { var e = byId("toast"); if (!e) return; e.textContent = m; e.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.classList.remove("show"); }, 2000); }
+  function norm(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+  function toChosung(s) { var n = norm(s), o = ""; for (var i = 0; i < n.length; i++) { var c = n.charCodeAt(i); o += (c >= 0xAC00 && c <= 0xD7A3) ? (CHOSUNG_LIST[Math.floor((c - 0xAC00) / 588)] || n.charAt(i)) : n.charAt(i); } return o; }
+  function isChosungOnly(s) { var n = norm(s); if (!n) return false; for (var i = 0; i < n.length; i++) if (CHOSUNG_LIST.indexOf(n.charAt(i)) === -1) return false; return true; }
+  function matchesQuery(t, q) { var nq = norm(q); if (!nq) return true; var nt = norm(t); return nt.indexOf(nq) !== -1 || (isChosungOnly(nq) && toChosung(nt).indexOf(nq) !== -1); }
+  function getCatCls(c) { return c === "클럽" ? "cat-club" : (c === "감성주점" ? "cat-pub" : "cat-night"); }
+  function getRegions() { var r = ["전체"]; VENUES.forEach(function (v) { if (v.region && r.indexOf(v.region) === -1) r.push(v.region); }); return r; }
   function renderFilters() {
-    var cw = byId("categoryFilters");
-    if (cw) {
-      cw.innerHTML = "";
-      CATEGORIES.forEach(function (cat) {
-        var on = activeCategory === cat;
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "filter-chip" + (cat === "전체" ? " all-chip" : " " + getCatCls(cat)) + (on ? " on" : "");
-        b.textContent = (on ? "✓ " : "") + cat;
-        b.onclick = function () { activeCategory = cat; render(); };
-        cw.appendChild(b);
-      });
-    }
-    var rw = byId("regionFilters");
-    if (rw) {
-      rw.innerHTML = "";
-      getRegions().forEach(function (reg) {
-        var on = activeRegion === reg;
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "filter-chip" + (reg === "전체" ? " all-chip" : "") + (on ? " on" : "");
-        b.textContent = (on ? "✓ " : "") + reg;
-        b.onclick = function () { activeRegion = reg; render(); };
-        rw.appendChild(b);
-      });
-    }
+    var cw = byId("categoryFilters"); cw.innerHTML = "";
+    CATEGORIES.forEach(function (c) { var on = activeCategory === c, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (c === "전체" ? " all-chip" : " " + getCatCls(c)) + (on ? " on" : ""); b.textContent = (on ? "✓ " : "") + c; b.onclick = function () { activeCategory = c; render(); }; cw.appendChild(b); });
+    var rw = byId("regionFilters"); rw.innerHTML = "";
+    getRegions().forEach(function (r) { var on = activeRegion === r, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (r === "전체" ? " all-chip" : "") + (on ? " on" : ""); b.textContent = (on ? "✓ " : "") + r; b.onclick = function () { activeRegion = r; render(); }; rw.appendChild(b); });
   }
   function render() {
     renderFilters();
-    var q = ((byId("searchInput") && byId("searchInput").value) || "").trim();
-    var listWrap = byId("venueList"); if (!listWrap) return;
-    listWrap.innerHTML = "";
-    var filtered = VENUES.filter(function (v) {
+    var q = (byId("searchInput").value || "").trim(), wrap = byId("venueList"); wrap.innerHTML = "";
+    var list = VENUES.filter(function (v) {
       if (activeCategory !== "전체" && v.category !== activeCategory) return false;
       if (activeRegion !== "전체" && v.region !== activeRegion) return false;
       var wh = (v.waiters || []).map(function (w) { return w.name + " " + w.phone; }).join(" ");
       return !q || matchesQuery(v.name + " " + wh, q);
     });
-    if (!filtered.length) {
-      listWrap.innerHTML = '<div class="empty-state">선택한 조건에 맞는 업소 정보가 없습니다.</div>';
-      return;
-    }
-    filtered.forEach(function (v) {
-      var card = document.createElement("article");
-      card.className = "venue-card " + getCatCls(v.category);
-      var waitersHtml = (v.waiters || []).map(function (w) {
+    if (!list.length) { wrap.innerHTML = '<div class="empty-state">조건에 맞는 업소가 없습니다.</div>'; return; }
+    list.forEach(function (v) {
+      var card = document.createElement("article"); card.className = "venue-card " + getCatCls(v.category);
+      var whHtml = (v.waiters || []).map(function (w) {
         var tel = String(w.phone || "").replace(/[^0-9+]/g, "");
-        return '<div class="waiter-row"><div class="waiter-info"><div class="waiter-name">담당: ' + escapeHtml(w.name) + '</div><div class="waiter-phone">' + escapeHtml(w.phone) + '</div></div><div class="waiter-btns">' +
+        return '<div class="waiter-row"><div><div class="waiter-name">담당: ' + escapeHtml(w.name) + '</div><div class="waiter-phone">' + escapeHtml(w.phone) + '</div></div><div class="waiter-btns">' +
           (w.insta ? '<a class="insta-btn" href="' + escapeHtml(w.insta) + '" target="_blank" rel="noopener noreferrer">📷 인스타</a>' : '') +
           (w.kakao ? '<a class="kakao-btn" href="' + escapeHtml(w.kakao) + '" target="_blank" rel="noopener noreferrer">💬 카톡</a>' : '') +
           '<a class="call-btn" href="tel:' + tel + '">📞 전화</a></div></div>';
       }).join("");
-      card.innerHTML =
-        '<div class="venue-top"><div class="badges-row"><span class="region-badge">' + escapeHtml(v.region) + '</span><span class="cat-badge">' + escapeHtml(v.category) + '</span></div><div class="venue-title-row"><h2 class="venue-name">' + escapeHtml(v.name) + '</h2></div></div>' +
-        '<div class="waiter-list">' + waitersHtml + '</div>' +
-        '<div class="info-grid"><div class="info-box addr-box"><div class="info-label">📍 주소</div><div class="addr-row"><span class="addr-text">' + escapeHtml(valOrNoInfo(v.address)) + '</span><button type="button" class="copy-addr-link" data-addr="' + escapeHtml(v.address || "") + '">복사</button></div><button type="button" class="map-btn" data-tmap="' + escapeHtml(v.address || "") + '">🗺 티맵</button></div>' +
-        '<div class="triple-info-box"><div class="triple-info-btns">' +
-        '<button type="button" class="triple-info-btn' + (hasActualInfo(v.prices) ? '' : ' is-empty') + '" data-modal="주대 정보" data-text="' + escapeHtml(valOrNoInfo(v.prices)) + '" data-notice="' + escapeHtml(PRICE_NOTICE) + '">주대 정보</button>' +
-        '<button type="button" class="triple-info-btn' + (hasActualInfo(v.entry) ? '' : ' is-empty') + '" data-modal="입장 정보" data-text="' + escapeHtml(valOrNoInfo(v.entry)) + '" data-notice="' + escapeHtml(DEFAULT_NOTICE) + '">입장 정보</button>' +
-        '<button type="button" class="triple-info-btn' + (hasActualInfo(v.events) ? '' : ' is-empty') + '" data-modal="이벤트 정보" data-text="' + escapeHtml(valOrNoInfo(v.events)) + '" data-notice="' + escapeHtml(DEFAULT_NOTICE) + '">이벤트 정보</button>' +
-        '</div></div>' +
+      card.innerHTML = '<div class="badges-row"><span class="region-badge">' + escapeHtml(v.region) + '</span><span class="cat-badge">' + escapeHtml(v.category) + '</span></div><h2 class="venue-name">' + escapeHtml(v.name) + '</h2><div class="waiter-list">' + whHtml + '</div>' +
+        '<div class="info-grid"><div class="info-box addr-box"><div class="info-label">📍 주소</div><div>' + escapeHtml(valOrNoInfo(v.address)) + '<button type="button" class="copy-addr-link" data-addr="' + escapeHtml(v.address || "") + '">복사</button></div><button type="button" class="map-btn" data-tmap="' + escapeHtml(v.address || "") + '">🗺 티맵</button></div>' +
+        '<div class="triple-info-btns"><button type="button" class="triple-info-btn' + (hasActualInfo(v.prices) ? '' : ' is-empty') + '" data-m="주대 정보" data-t="' + escapeHtml(valOrNoInfo(v.prices)) + '" data-n="' + escapeHtml(PRICE_NOTICE) + '">주대 정보</button>' +
+        '<button type="button" class="triple-info-btn' + (hasActualInfo(v.entry) ? '' : ' is-empty') + '" data-m="입장 정보" data-t="' + escapeHtml(valOrNoInfo(v.entry)) + '" data-n="' + escapeHtml(DEFAULT_NOTICE) + '">입장 정보</button>' +
+        '<button type="button" class="triple-info-btn' + (hasActualInfo(v.events) ? '' : ' is-empty') + '" data-m="이벤트 정보" data-t="' + escapeHtml(valOrNoInfo(v.events)) + '" data-n="' + escapeHtml(DEFAULT_NOTICE) + '">이벤트 정보</button></div>' +
         '<div class="meta-grid two-col"><div class="info-box"><div class="info-label">🗓 영업일</div><p class="info-text">' + escapeHtml(valOrNoInfo(v.holiday)) + '</p></div><div class="info-box"><div class="info-label">🅿️ 주차장</div><p class="info-text">' + escapeHtml(valOrNoInfo(v.parking)) + '</p></div></div></div>';
-      card.querySelectorAll("[data-modal]").forEach(function (btn) {
-        btn.onclick = function () {
-          byId("priceModalTitle").textContent = v.name + " " + btn.getAttribute("data-modal");
-          byId("priceModalContent").textContent = btn.getAttribute("data-text");
-          byId("priceModalNotice").textContent = btn.getAttribute("data-notice");
-          byId("priceModal").classList.add("show");
-        };
-      });
-      var copyBtn = card.querySelector("[data-addr]");
-      if (copyBtn) copyBtn.onclick = function () {
-        if (navigator.clipboard) navigator.clipboard.writeText(copyBtn.getAttribute("data-addr")).catch(function () {});
-        showToast("주소가 복사되었습니다.");
-      };
-      var tmapBtn = card.querySelector("[data-tmap]");
-      if (tmapBtn) tmapBtn.onclick = function () {
-        var addr = tmapBtn.getAttribute("data-tmap");
-        if (addr) window.location.href = "tmap://search?name=" + encodeURIComponent(v.name) + "&query=" + encodeURIComponent(addr);
-      };
-      listWrap.appendChild(card);
+      card.querySelectorAll("[data-m]").forEach(function (b) { b.onclick = function () { byId("priceModalTitle").textContent = v.name + " " + b.getAttribute("data-m"); byId("priceModalContent").textContent = b.getAttribute("data-t"); byId("priceModalNotice").textContent = b.getAttribute("data-n"); byId("priceModal").classList.add("show"); }; });
+      var cp = card.querySelector("[data-addr]"); if (cp) cp.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(cp.getAttribute("data-addr")).catch(function () {}); showToast("주소가 복사되었습니다."); };
+      var tm = card.querySelector("[data-tmap]"); if (tm) tm.onclick = function () { var a = tm.getAttribute("data-tmap"); if (a) window.location.href = "tmap://search?name=" + encodeURIComponent(v.name) + "&query=" + encodeURIComponent(a); };
+      wrap.appendChild(card);
     });
   }
-  function clearSearch() { if (byId("searchInput")) byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; render(); }
-  function sharePage() {
-    var url = window.location.href;
-    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
-    if (navigator.share) navigator.share({ text: url }).catch(function () {});
-    else showToast("링크가 복사되었습니다.");
-  }
-  function confirmJogakOpen(ev, roomName, url) {
-    if (ev) ev.preventDefault();
-    var m = byId("connectModal");
-    byId("connectModalTitle").textContent = "입장하시겠습니까?";
-    byId("connectModalDesc").textContent = roomName + "에 입장합니다.";
-    byId("connectNoBtn").onclick = function () { m.classList.remove("show"); };
-    byId("connectYesBtn").onclick = function () { m.classList.remove("show"); window.location.href = url; };
-    m.classList.add("show"); return false;
-  }
-  function openDocModal(key) {
-    var docs = {
-      guide: { title: "📖 사용가이드", text: "상단 바를 눌러 게시판을 펼친 뒤 글쓰기·댓글·한줄 피드에 참여할 수 있습니다." },
-      terms: { title: "📜 이용약관", text: "욕설·광고·연락처 노출을 금지하며, 안내 정보는 방문 전 최종 확인해 주세요." }
-    };
-    var d = docs[key] || docs.guide;
-    byId("infoDocTitle").textContent = d.title;
-    byId("infoDocBody").innerHTML = '<div class="info-doc-sec"><p class="info-doc-sec-desc">' + escapeHtml(d.text) + '</p></div>';
-    byId("infoDocModal").classList.add("show");
-  }
+  function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; render(); }
+  function sharePage() { var u = window.location.href; if (navigator.clipboard) navigator.clipboard.writeText(u).catch(function () {}); if (navigator.share) navigator.share({ text: u }).catch(function () {}); else showToast("링크가 복사되었습니다."); }
+  function confirmJogakOpen(ev, name, url) { if (ev) ev.preventDefault(); var m = byId("connectModal"); byId("connectModalDesc").textContent = name + "에 입장합니다."; byId("connectNoBtn").onclick = function () { m.classList.remove("show"); }; byId("connectYesBtn").onclick = function () { m.classList.remove("show"); window.location.href = url; }; m.classList.add("show"); return false; }
+  function openDocModal(k) { byId("infoDocTitle").textContent = k === "terms" ? "📜 이용약관" : "📖 사용가이드"; byId("infoDocBody").textContent = k === "terms" ? "욕설·광고·연락처 노출을 금지합니다." : "상단 바를 눌러 게시판과 피드에서 글·댓글·대댓글을 남길 수 있습니다."; byId("infoDocModal").classList.add("show"); }
   function openInquiryModal() { window.open("https://open.kakao.com/o/sWTpEK2g", "_blank", "noopener,noreferrer"); }
-  function initFirebaseCounter() {
-    var baseUrl = FIREBASE_DB_URL + "/nightGuideCounter.json";
-    var kstDate = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
-    fetch(baseUrl, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (curr) {
-      var d = curr || {};
-      var nextToday = (d.date === kstDate ? (Number(d.today) || 0) : 0) + 1;
-      var nextTotal = (Number(d.total) || 0) + 1;
-      fetch(baseUrl, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: kstDate, today: nextToday, total: nextTotal }) })
-        .then(function () {
-          byId("todayCount").textContent = nextToday.toLocaleString("ko-KR");
-          byId("totalCount").textContent = nextTotal.toLocaleString("ko-KR");
-        }).catch(function () {});
+  function initCounter() {
+    var u = FIREBASE_DB_URL + "/nightGuideCounter.json", kst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    fetch(u, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      d = d || {}; var t = (d.date === kst ? (Number(d.today) || 0) : 0) + 1, tot = (Number(d.total) || 0) + 1;
+      fetch(u, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: kst, today: t, total: tot }) }).then(function () { byId("todayCount").textContent = t.toLocaleString("ko-KR"); byId("totalCount").textContent = tot.toLocaleString("ko-KR"); }).catch(function () {});
     }).catch(function () {});
   }
   document.addEventListener("DOMContentLoaded", function () {
-    byId("priceModalCloseBtn").onclick = function () { byId("priceModal").classList.remove("show"); };
-    byId("priceModalOkBtn").onclick = function () { byId("priceModal").classList.remove("show"); };
-    byId("infoDocCloseBtn").onclick = function () { byId("infoDocModal").classList.remove("show"); };
-    byId("infoDocOkBtn").onclick = function () { byId("infoDocModal").classList.remove("show"); };
-    var topBtn = byId("topFloatBtn");
-    if (topBtn) {
-      topBtn.onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
-      window.addEventListener("scroll", function () { topBtn.classList.toggle("show", (window.scrollY || 0) > 320); }, { passive: true });
-    }
+    byId("priceModalCloseBtn").onclick = byId("priceModalOkBtn").onclick = function () { byId("priceModal").classList.remove("show"); };
+    byId("infoDocCloseBtn").onclick = byId("infoDocOkBtn").onclick = function () { byId("infoDocModal").classList.remove("show"); };
+    var topBtn = byId("topFloatBtn"); topBtn.onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
+    window.addEventListener("scroll", function () { topBtn.classList.toggle("show", window.scrollY > 320); }, { passive: true });
   });
-  render(); initFirebaseCounter();
+  render(); initCounter();
   return { render: render, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal };
 })();
 </script>
@@ -860,28 +521,13 @@ window.nightApp = (function () {
 window.communityDrawerApp = (function () {
   var KEY = "ng_community_open";
   function apply(open) {
-    var drawer = document.getElementById("communityDrawer");
-    var label = document.getElementById("communityToggleLabel");
-    var btn = document.getElementById("communityToggleBtn");
-    if (!drawer) return;
-    drawer.classList.toggle("open", open);
-    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (label) label.textContent = open ? "숨기기 ▴" : "열기 ▾";
+    var d = document.getElementById("communityDrawer"), l = document.getElementById("communityToggleLabel"), b = document.getElementById("communityToggleBtn");
+    if (!d) return; d.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); l.textContent = open ? "숨기기 ▴" : "열기 ▾";
     try { localStorage.setItem(KEY, open ? "1" : "0"); } catch (e) {}
-    if (open) {
-      if (window.boardApp && typeof window.boardApp.load === "function") window.boardApp.load();
-      if (window.guestbookApp && typeof window.guestbookApp.reload === "function") window.guestbookApp.reload();
-    }
+    if (open) { if (window.boardApp) boardApp.load(); if (window.guestbookApp) guestbookApp.reload(); }
   }
-  function toggle() {
-    var drawer = document.getElementById("communityDrawer");
-    apply(!(drawer && drawer.classList.contains("open")));
-  }
-  document.addEventListener("DOMContentLoaded", function () {
-    var saved = false;
-    try { saved = localStorage.getItem(KEY) === "1"; } catch (e) {}
-    apply(saved);
-  });
+  function toggle() { var d = document.getElementById("communityDrawer"); apply(!(d && d.classList.contains("open"))); }
+  document.addEventListener("DOMContentLoaded", function () { var s = false; try { s = localStorage.getItem(KEY) === "1"; } catch (e) {} apply(s); });
   return { toggle: toggle, apply: apply };
 })();
 </script>
@@ -890,204 +536,242 @@ window.communityDrawerApp = (function () {
 window.boardApp = (function () {
   var DB_ROOT = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
   var ADMIN_PIN_HASH = "";
-  var POST_COOLDOWN_MS = 45000, COMMENT_COOLDOWN_MS = 20000;
-  var editingId = null, commentsCache = {};
+  var POST_CD = 45000, CMT_CD = 20000, editingId = null, commentsCache = {};
 
   function byId(id) { return document.getElementById(id); }
-  function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function normText(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
-  function hasSpamOrLink(s) { return /(https?:\/\/|www\.|open\.kakao\.com|t\.me|01[016789][-\s]?\d{3,4}[-\s]?\d{4}|씨발|병신|지랄|도박|토토)/i.test(String(s || "")); }
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function norm(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+  function spam(s) { return /(https?:\/\/|www\.|open\.kakao\.com|t\.me|01[016789][-\s]?\d{3,4}[-\s]?\d{4}|씨발|병신|지랄|도박|토토)/i.test(String(s || "")); }
   function sha256(str) {
-    if (window.crypto && window.crypto.subtle) {
-      return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
-        return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-      });
-    }
-    return Promise.resolve("legacy_" + normText(str));
+    if (window.crypto && window.crypto.subtle) return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) { return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join(""); });
+    return Promise.resolve("legacy_" + norm(str));
   }
-  function isPinValid(rowPinHash, hash) {
-    if (ADMIN_PIN_HASH && hash === ADMIN_PIN_HASH) return true;
-    return Boolean(rowPinHash && rowPinHash === hash);
+  function pinOk(rowHash, h) { return (ADMIN_PIN_HASH && h === ADMIN_PIN_HASH) || Boolean(rowHash && rowHash === h); }
+  function ago(ts) { var d = Math.max(0, Math.floor((Date.now() - ts) / 1000)); return d < 60 ? "방금 전" : d < 3600 ? Math.floor(d / 60) + "분 전" : d < 86400 ? Math.floor(d / 3600) + "시간 전" : Math.floor(d / 86400) + "일 전"; }
+  function likedSet() { try { return JSON.parse(localStorage.getItem("ng_post_liked") || "{}"); } catch (e) { return {}; } }
+  function checkFlood(k, ms, t) {
+    var lt = Number(localStorage.getItem(k + "_ts") || 0); if (Date.now() - lt < ms) return Math.ceil((ms - (Date.now() - lt)) / 1000) + "초 후 다시 시도해 주세요.";
+    var ln = localStorage.getItem(k + "_last") || ""; if (ln && ln === norm(t)) return "동일한 내용의 연속 등록은 제한됩니다."; return "";
   }
-  function timeAgo(ts) {
-    var d = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-    if (d < 60) return "방금 전"; if (d < 3600) return Math.floor(d / 60) + "분 전";
-    if (d < 86400) return Math.floor(d / 3600) + "시간 전"; return Math.floor(d / 86400) + "일 전";
-  }
-  function getLikedSet() { try { return JSON.parse(localStorage.getItem("ng_post_liked") || "{}"); } catch (e) { return {}; } }
   function toggleComposer() { var el = byId("boardComposer"); el.classList.toggle("open"); if (!el.classList.contains("open")) cancelEdit(); }
   function cancelEdit() { editingId = null; byId("postTitle").value = ""; byId("postBody").value = ""; byId("postPin").value = ""; byId("postSubmitBtn").textContent = "등록"; byId("boardComposer").classList.remove("open"); }
-  function checkFlood(key, ms, text) {
-    var lastTs = Number(localStorage.getItem(key + "_ts") || 0);
-    if (Date.now() - lastTs < ms) return Math.ceil((ms - (Date.now() - lastTs)) / 1000) + "초 후에 다시 작성해 주세요.";
-    var lastNorm = localStorage.getItem(key + "_last") || "";
-    if (lastNorm && lastNorm === normText(text)) return "동일한 내용의 연속 등록은 제한됩니다.";
-    return "";
-  }
+
   function submitPost() {
-    var region = byId("postRegion").value || "전체", nick = (byId("postNick").value || "").trim() || "익명";
-    var pin = (byId("postPin").value || "").trim(), title = (byId("postTitle").value || "").trim(), body = (byId("postBody").value || "").trim();
+    var region = byId("postRegion").value, nick = (byId("postNick").value || "").trim() || "익명", pin = (byId("postPin").value || "").trim(), title = (byId("postTitle").value || "").trim(), body = (byId("postBody").value || "").trim();
     if (!title || !body) { alert("제목과 내용을 입력해 주세요."); return; }
-    if (pin.length < 4) { alert("수정·삭제용 PIN을 4자리 이상 입력해 주세요."); return; }
-    if (hasSpamOrLink(title + " " + body)) { alert("외부 링크, 연락처, 금지어가 포함되어 있습니다."); return; }
-    if (!editingId) { var err = checkFlood("ng_post", POST_COOLDOWN_MS, title + body); if (err) { alert(err); return; } }
-    sha256(pin).then(function (hash) {
+    if (pin.length < 4) { alert("PIN을 4자리 이상 입력해 주세요."); return; }
+    if (spam(title + " " + body)) { alert("외부 링크·연락처·금지어가 포함되어 있습니다."); return; }
+    if (!editingId) { var e = checkFlood("ng_post", POST_CD, title + body); if (e) { alert(e); return; } }
+    sha256(pin).then(function (h) {
       if (editingId) {
         fetch(DB_ROOT + "/posts/" + editingId + ".json").then(function (r) { return r.json(); }).then(function (row) {
-          if (!row || !isPinValid(row.pinHash, hash)) { alert("PIN이 일치하지 않습니다."); return; }
+          if (!row || !pinOk(row.pinHash, h)) { alert("PIN이 일치하지 않습니다."); return; }
           return fetch(DB_ROOT + "/posts/" + editingId + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ region: region, nick: nick.slice(0, 12), title: title.slice(0, 60), body: body.slice(0, 600), editedAt: Date.now() }) }).then(function () { cancelEdit(); load(); });
         });
         return;
       }
-      fetch(DB_ROOT + "/posts.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ region: region, nick: nick.slice(0, 12), title: title.slice(0, 60), body: body.slice(0, 600), pinHash: hash, ts: Date.now(), likes: 0, commentCount: 0 }) })
-        .then(function (r) { if (!r.ok) throw new Error(); localStorage.setItem("ng_post_ts", String(Date.now())); localStorage.setItem("ng_post_last", normText(title + body)); cancelEdit(); load(); })
-        .catch(function () { alert("등록에 실패했습니다."); });
+      fetch(DB_ROOT + "/posts.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ region: region, nick: nick.slice(0, 12), title: title.slice(0, 60), body: body.slice(0, 600), pinHash: h, ts: Date.now(), likes: 0, commentCount: 0 }) })
+        .then(function () { localStorage.setItem("ng_post_ts", String(Date.now())); localStorage.setItem("ng_post_last", norm(title + body)); cancelEdit(); load(); });
     });
   }
+
   function startEdit(id) {
     fetch(DB_ROOT + "/posts/" + id + ".json").then(function (r) { return r.json(); }).then(function (row) {
-      if (!row) return; var pin = prompt("수정할 PIN을 입력하세요."); if (!pin) return;
-      sha256(pin.trim()).then(function (hash) {
-        if (!isPinValid(row.pinHash, hash)) { alert("PIN이 일치하지 않습니다."); return; }
-        editingId = id; byId("postRegion").value = row.region || "전체"; byId("postNick").value = row.nick || "";
-        byId("postTitle").value = row.title || ""; byId("postBody").value = row.body || ""; byId("postPin").value = pin.trim();
-        byId("postSubmitBtn").textContent = "수정 저장"; byId("boardComposer").classList.add("open");
-      });
+      if (!row) return; var p = prompt("수정할 PIN을 입력하세요."); if (!p) return;
+      sha256(p.trim()).then(function (h) { if (!pinOk(row.pinHash, h)) { alert("PIN이 일치하지 않습니다."); return; } editingId = id; byId("postRegion").value = row.region || "전체"; byId("postNick").value = row.nick || ""; byId("postTitle").value = row.title || ""; byId("postBody").value = row.body || ""; byId("postPin").value = p.trim(); byId("postSubmitBtn").textContent = "수정 저장"; byId("boardComposer").classList.add("open"); });
     });
   }
   function deletePost(id) {
     fetch(DB_ROOT + "/posts/" + id + ".json").then(function (r) { return r.json(); }).then(function (row) {
-      if (!row) return; var pin = prompt("삭제할 PIN 또는 관리자 PIN을 입력하세요."); if (!pin) return;
-      sha256(pin.trim()).then(function (hash) {
-        if (!isPinValid(row.pinHash, hash)) { alert("PIN이 일치하지 않습니다."); return; }
-        Promise.all([fetch(DB_ROOT + "/posts/" + id + ".json", { method: "DELETE" }), fetch(DB_ROOT + "/comments/" + id + ".json", { method: "DELETE" })]).then(load);
-      });
+      if (!row) return; var p = prompt("삭제할 PIN 또는 관리자 PIN을 입력하세요."); if (!p) return;
+      sha256(p.trim()).then(function (h) { if (!pinOk(row.pinHash, h)) { alert("PIN이 일치하지 않습니다."); return; } Promise.all([fetch(DB_ROOT + "/posts/" + id + ".json", { method: "DELETE" }), fetch(DB_ROOT + "/comments/" + id + ".json", { method: "DELETE" }), fetch(DB_ROOT + "/replies/" + id + ".json", { method: "DELETE" })]).then(load); });
     });
   }
   function toggleLike(id, cur) {
-    var liked = getLikedSet(), already = Boolean(liked[id]), next = already ? Math.max(0, cur - 1) : cur + 1;
-    liked[id] = !already; localStorage.setItem("ng_post_liked", JSON.stringify(liked));
-    fetch(DB_ROOT + "/posts/" + id + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: next }) }).then(load);
+    var l = likedSet(), a = Boolean(l[id]), n = a ? Math.max(0, cur - 1) : cur + 1;
+    l[id] = !a; localStorage.setItem("ng_post_liked", JSON.stringify(l));
+    fetch(DB_ROOT + "/posts/" + id + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: n }) }).then(load);
   }
-  function toggleComments(id) { var box = byId("cmtBox_" + id); var open = !box.classList.contains("open"); box.classList.toggle("open"); if (open) loadComments(id); }
-  function loadComments(id) {
-    fetch(DB_ROOT + "/comments/" + id + ".json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
-      var el = byId("cmtList_" + id), arr = [];
-      if (data && typeof data === "object") Object.keys(data).forEach(function (cid) { var c = data[cid]; if (c && c.text) arr.push({ id: cid, nick: c.nick || "익명", text: c.text, ts: c.ts || 0 }); });
-      arr.sort(function (a, b) { return a.ts - b.ts; }); commentsCache[id] = arr.length;
+  function toggleComments(id) { var b = byId("cmtBox_" + id), o = !b.classList.contains("open"); b.classList.toggle("open"); if (o) loadComments(id); }
+  function toggleReplyForm(postId, cid) { var f = byId("repForm_" + postId + "_" + cid); if (f) f.classList.toggle("open"); }
+
+  function loadComments(postId) {
+    Promise.all([
+      fetch(DB_ROOT + "/comments/" + postId + ".json", { cache: "no-store" }).then(function (r) { return r.json(); }),
+      fetch(DB_ROOT + "/replies/" + postId + ".json", { cache: "no-store" }).then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      var cData = res[0] || {}, rData = res[1] || {}, el = byId("cmtList_" + postId), arr = [];
+      Object.keys(cData).forEach(function (cid) { var c = cData[cid]; if (c && c.text) arr.push({ id: cid, nick: c.nick || "익명", text: c.text, ts: c.ts || 0 }); });
+      arr.sort(function (a, b) { return a.ts - b.ts; }); commentsCache[postId] = arr.length;
       if (!arr.length) { el.innerHTML = '<div class="board-hint">첫 댓글을 남겨보세요.</div>'; return; }
-      el.innerHTML = arr.map(function (c) { return '<div class="comment-item"><div class="comment-head"><span class="comment-nick">' + escapeHtml(c.nick) + ' · <span class="comment-time">' + timeAgo(c.ts) + '</span></span><button type="button" class="comment-del" onclick="boardApp.deleteComment(\'' + id + '\',\'' + c.id + '\')">삭제</button></div><p class="comment-text">' + escapeHtml(c.text) + '</p></div>'; }).join("");
+      el.innerHTML = arr.map(function (c) {
+        var rMap = rData[c.id] || {}, rArr = [];
+        Object.keys(rMap).forEach(function (rid) { var rp = rMap[rid]; if (rp && rp.text) rArr.push({ id: rid, nick: rp.nick || "익명", text: rp.text, ts: rp.ts || 0 }); });
+        rArr.sort(function (a, b) { return a.ts - b.ts; });
+        var repHtml = rArr.map(function (rp) {
+          return '<div class="reply-item"><div class="comment-head"><span class="comment-nick">↳ ' + esc(rp.nick) + ' · <span class="comment-time">' + ago(rp.ts) + '</span></span><button type="button" class="comment-del" onclick="boardApp.deleteReply(\'' + postId + '\',\'' + c.id + '\',\'' + rp.id + '\')">삭제</button></div><p class="comment-text">' + esc(rp.text) + '</p></div>';
+        }).join("");
+        return '<div class="comment-item"><div class="comment-head"><span class="comment-nick">' + esc(c.nick) + ' · <span class="comment-time">' + ago(c.ts) + '</span></span><div class="comment-actions"><button type="button" class="comment-link-btn" onclick="boardApp.toggleReplyForm(\'' + postId + '\',\'' + c.id + '\')">대댓글 ' + rArr.length + '</button><button type="button" class="comment-del" onclick="boardApp.deleteComment(\'' + postId + '\',\'' + c.id + '\')">삭제</button></div></div>' +
+          '<p class="comment-text">' + esc(c.text) + '</p>' +
+          (repHtml ? '<div class="reply-list">' + repHtml + '</div>' : '') +
+          '<div id="repForm_' + postId + '_' + c.id + '" class="reply-form"><input id="repNick_' + postId + '_' + c.id + '" class="comment-input" placeholder="닉네임"><input id="repPin_' + postId + '_' + c.id + '" type="password" class="comment-input" placeholder="PIN"><input id="repText_' + postId + '_' + c.id + '" class="comment-input" placeholder="대댓글 입력"><button type="button" class="comment-send" onclick="boardApp.submitReply(\'' + postId + '\',\'' + c.id + '\')">등록</button></div></div>';
+      }).join("");
     });
   }
-  function submitComment(id) {
-    var nick = (byId("cmtNick_" + id).value || "").trim() || "익명", pin = (byId("cmtPin_" + id).value || "").trim(), text = (byId("cmtText_" + id).value || "").trim();
+
+  function submitComment(postId) {
+    var nick = (byId("cmtNick_" + postId).value || "").trim() || "익명", pin = (byId("cmtPin_" + postId).value || "").trim(), text = (byId("cmtText_" + postId).value || "").trim();
     if (!text) { alert("댓글을 입력해 주세요."); return; }
     if (pin.length < 4) { alert("PIN을 4자리 이상 입력해 주세요."); return; }
-    if (hasSpamOrLink(text)) { alert("외부 링크·연락처·금지어가 포함되어 있습니다."); return; }
-    var err = checkFlood("ng_cmt", COMMENT_COOLDOWN_MS, text); if (err) { alert(err); return; }
-    sha256(pin).then(function (hash) {
-      fetch(DB_ROOT + "/comments/" + id + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nick: nick.slice(0, 12), text: text.slice(0, 240), pinHash: hash, ts: Date.now() }) })
-        .then(function () {
-          localStorage.setItem("ng_cmt_ts", String(Date.now())); localStorage.setItem("ng_cmt_last", normText(text));
-          byId("cmtText_" + id).value = "";
-          fetch(DB_ROOT + "/posts/" + id + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ commentCount: (commentsCache[id] || 0) + 1 }) }).then(function () { loadComments(id); load(); });
-        });
+    if (spam(text)) { alert("외부 링크·연락처·금지어가 포함되어 있습니다."); return; }
+    var e = checkFlood("ng_cmt", CMT_CD, text); if (e) { alert(e); return; }
+    sha256(pin).then(function (h) {
+      fetch(DB_ROOT + "/comments/" + postId + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nick: nick.slice(0, 12), text: text.slice(0, 240), pinHash: h, ts: Date.now() }) })
+        .then(function () { localStorage.setItem("ng_cmt_ts", String(Date.now())); localStorage.setItem("ng_cmt_last", norm(text)); byId("cmtText_" + postId).value = ""; fetch(DB_ROOT + "/posts/" + postId + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ commentCount: (commentsCache[postId] || 0) + 1 }) }).then(function () { loadComments(postId); load(); }); });
     });
   }
+
+  function submitReply(postId, commentId) {
+    var nick = (byId("repNick_" + postId + "_" + commentId).value || "").trim() || "익명", pin = (byId("repPin_" + postId + "_" + commentId).value || "").trim(), text = (byId("repText_" + postId + "_" + commentId).value || "").trim();
+    if (!text) { alert("대댓글을 입력해 주세요."); return; }
+    if (pin.length < 4) { alert("PIN을 4자리 이상 입력해 주세요."); return; }
+    if (spam(text)) { alert("외부 링크·연락처·금지어가 포함되어 있습니다."); return; }
+    var e = checkFlood("ng_cmt", CMT_CD, text); if (e) { alert(e); return; }
+    sha256(pin).then(function (h) {
+      fetch(DB_ROOT + "/replies/" + postId + "/" + commentId + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nick: nick.slice(0, 12), text: text.slice(0, 240), pinHash: h, ts: Date.now() }) })
+        .then(function () { localStorage.setItem("ng_cmt_ts", String(Date.now())); localStorage.setItem("ng_cmt_last", norm(text)); loadComments(postId); });
+    });
+  }
+
   function deleteComment(postId, cid) {
     fetch(DB_ROOT + "/comments/" + postId + "/" + cid + ".json").then(function (r) { return r.json(); }).then(function (row) {
-      if (!row) return; var pin = prompt("댓글 삭제용 PIN 또는 관리자 PIN을 입력하세요."); if (!pin) return;
-      sha256(pin.trim()).then(function (hash) {
-        if (!isPinValid(row.pinHash, hash)) { alert("PIN이 일치하지 않습니다."); return; }
-        fetch(DB_ROOT + "/comments/" + postId + "/" + cid + ".json", { method: "DELETE" }).then(function () {
-          fetch(DB_ROOT + "/posts/" + postId + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ commentCount: Math.max(0, (commentsCache[postId] || 1) - 1) }) }).then(function () { loadComments(postId); load(); });
-        });
-      });
+      if (!row) return; var p = prompt("PIN을 입력하세요."); if (!p) return;
+      sha256(p.trim()).then(function (h) { if (!pinOk(row.pinHash, h)) { alert("PIN이 일치하지 않습니다."); return; } Promise.all([fetch(DB_ROOT + "/comments/" + postId + "/" + cid + ".json", { method: "DELETE" }), fetch(DB_ROOT + "/replies/" + postId + "/" + cid + ".json", { method: "DELETE" })]).then(function () { fetch(DB_ROOT + "/posts/" + postId + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ commentCount: Math.max(0, (commentsCache[postId] || 1) - 1) }) }).then(function () { loadComments(postId); load(); }); }); });
     });
   }
+
+  function deleteReply(postId, cid, rid) {
+    fetch(DB_ROOT + "/replies/" + postId + "/" + cid + "/" + rid + ".json").then(function (r) { return r.json(); }).then(function (row) {
+      if (!row) return; var p = prompt("PIN을 입력하세요."); if (!p) return;
+      sha256(p.trim()).then(function (h) { if (!pinOk(row.pinHash, h)) { alert("PIN이 일치하지 않습니다."); return; } fetch(DB_ROOT + "/replies/" + postId + "/" + cid + "/" + rid + ".json", { method: "DELETE" }).then(function () { loadComments(postId); }); });
+    });
+  }
+
   function load() {
-    var sort = (byId("boardSort") && byId("boardSort").value) || "latest";
+    var sort = byId("boardSort").value || "latest";
     fetch(DB_ROOT + "/posts.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
       var listEl = byId("boardList"), cntEl = byId("boardCount"), posts = [];
       if (data && typeof data === "object") Object.keys(data).forEach(function (id) { var p = data[id]; if (p && p.title) posts.push({ id: id, region: p.region || "전체", nick: p.nick || "익명", title: p.title, body: p.body || "", ts: p.ts || 0, editedAt: p.editedAt || 0, likes: Number(p.likes || 0), commentCount: Number(p.commentCount || 0) }); });
       if (sort === "likes") posts.sort(function (a, b) { return b.likes - a.likes || b.ts - a.ts; });
       else if (sort === "comments") posts.sort(function (a, b) { return b.commentCount - a.commentCount || b.ts - a.ts; });
       else posts.sort(function (a, b) { return b.ts - a.ts; });
-      posts = posts.slice(0, 30);
-      if (cntEl) cntEl.textContent = posts.length + "개";
-      if (!posts.length) { listEl.innerHTML = '<div class="empty-state">등록된 게시글이 없습니다. 첫 글을 작성해 보세요.</div>'; return; }
-      var liked = getLikedSet();
+      posts = posts.slice(0, 30); cntEl.textContent = posts.length + "개";
+      if (!posts.length) { listEl.innerHTML = '<div class="empty-state">등록된 게시글이 없습니다.</div>'; return; }
+      var l = likedSet();
       listEl.innerHTML = posts.map(function (p) {
-        var isLiked = Boolean(liked[p.id]);
-        return '<article class="post-card"><div class="post-top"><span class="post-tag">' + escapeHtml(p.region) + '</span><span class="post-meta">' + escapeHtml(p.nick) + ' · ' + timeAgo(p.ts) + (p.editedAt ? ' (수정됨)' : '') + '</span></div>' +
-          '<h3 class="post-title">' + escapeHtml(p.title) + '</h3><p class="post-body">' + escapeHtml(p.body) + '</p>' +
-          '<div class="post-foot"><div class="post-btns"><button type="button" class="mini-btn' + (isLiked ? ' liked' : '') + '" onclick="boardApp.toggleLike(\'' + p.id + '\',' + p.likes + ')">' + (isLiked ? '❤️' : '🤍') + ' ' + p.likes + '</button>' +
+        var isL = Boolean(l[p.id]);
+        return '<article class="post-card"><div class="post-top"><span class="post-tag">' + esc(p.region) + '</span><span class="post-meta">' + esc(p.nick) + ' · ' + ago(p.ts) + (p.editedAt ? ' (수정됨)' : '') + '</span></div>' +
+          '<h3 class="post-title">' + esc(p.title) + '</h3><p class="post-body">' + esc(p.body) + '</p>' +
+          '<div class="post-foot"><div class="post-btns"><button type="button" class="mini-btn' + (isL ? ' liked' : '') + '" onclick="boardApp.toggleLike(\'' + p.id + '\',' + p.likes + ')">' + (isL ? '❤️' : '🤍') + ' ' + p.likes + '</button>' +
           '<button type="button" class="mini-btn" onclick="boardApp.toggleComments(\'' + p.id + '\')">💬 댓글 ' + p.commentCount + '</button></div>' +
           '<div class="post-btns"><button type="button" class="mini-btn" onclick="boardApp.startEdit(\'' + p.id + '\')">수정</button><button type="button" class="mini-btn danger" onclick="boardApp.deletePost(\'' + p.id + '\')">삭제</button></div></div>' +
           '<div id="cmtBox_' + p.id + '" class="comment-box"><div id="cmtList_' + p.id + '"></div><div class="comment-form">' +
-          '<input id="cmtNick_' + p.id + '" class="comment-input" type="text" maxlength="12" placeholder="닉네임">' +
-          '<input id="cmtPin_' + p.id + '" class="comment-input" type="password" maxlength="12" placeholder="PIN">' +
-          '<input id="cmtText_' + p.id + '" class="comment-input" type="text" maxlength="240" placeholder="댓글 입력">' +
-          '<button type="button" class="comment-send" onclick="boardApp.submitComment(\'' + p.id + '\')">등록</button></div></div></article>';
+          '<input id="cmtNick_' + p.id + '" class="comment-input" placeholder="닉네임"><input id="cmtPin_' + p.id + '" type="password" class="comment-input" placeholder="PIN"><input id="cmtText_' + p.id + '" class="comment-input" placeholder="댓글 입력"><button type="button" class="comment-send" onclick="boardApp.submitComment(\'' + p.id + '\')">등록</button></div></div></article>';
       }).join("");
     }).catch(function () {});
   }
   document.addEventListener("DOMContentLoaded", load);
-  return { load: load, toggleComposer: toggleComposer, cancelEdit: cancelEdit, submitPost: submitPost, startEdit: startEdit, deletePost: deletePost, toggleLike: toggleLike, toggleComments: toggleComments, submitComment: submitComment, deleteComment: deleteComment };
+  return { load: load, toggleComposer: toggleComposer, cancelEdit: cancelEdit, submitPost: submitPost, startEdit: startEdit, deletePost: deletePost, toggleLike: toggleLike, toggleComments: toggleComments, toggleReplyForm: toggleReplyForm, submitComment: submitComment, submitReply: submitReply, deleteComment: deleteComment, deleteReply: deleteReply };
 })();
 </script>
 
 <script>
 window.guestbookApp = (function () {
-  var DB_BASE = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app/guestbook";
+  var DB_ROOT = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var DB_BASE = DB_ROOT + "/guestbook", CMT_BASE = DB_ROOT + "/guestbookComments";
   var COOLDOWN_MS = 30000, LAST_POST_KEY = "ng_gb_last_post", LIKED_KEY = "ng_gb_liked_ids";
+  var commentsMapCache = {};
+
   function byId(id) { return document.getElementById(id); }
-  function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function timeAgo(ts) {
-    var d = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-    if (d < 60) return "방금 전"; if (d < 3600) return Math.floor(d / 60) + "분 전";
-    if (d < 86400) return Math.floor(d / 3600) + "시간 전"; return Math.floor(d / 86400) + "일 전";
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function ago(ts) { var d = Math.max(0, Math.floor((Date.now() - ts) / 1000)); return d < 60 ? "방금 전" : d < 3600 ? Math.floor(d / 60) + "분 전" : d < 86400 ? Math.floor(d / 3600) + "시간 전" : Math.floor(d / 86400) + "일 전"; }
+  function likedMap() { try { return JSON.parse(localStorage.getItem(LIKED_KEY) || "{}"); } catch (e) { return {}; } }
+  function sha256(str) {
+    if (window.crypto && window.crypto.subtle) return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) { return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join(""); });
+    return Promise.resolve("legacy_" + str);
   }
-  function getLikedMap() { try { return JSON.parse(localStorage.getItem(LIKED_KEY) || "{}"); } catch (e) { return {}; } }
-  function render(data) {
-    var listEl = byId("guestbookList"), cntEl = byId("guestbookCount"); if (!listEl) return;
-    var entries = [];
+
+  function render(data, cmtAll) {
+    var listEl = byId("guestbookList"), cntEl = byId("guestbookCount"), entries = [];
+    commentsMapCache = cmtAll || {};
     if (data && typeof data === "object") Object.keys(data).forEach(function (k) { var r = data[k]; if (r && r.text) entries.push({ id: k, nick: r.nick || "익명", text: r.text, ts: r.ts || 0, likes: Number(r.likes || 0) }); });
     entries.sort(function (a, b) { return b.ts - a.ts; }); entries = entries.slice(0, 30);
-    if (cntEl) cntEl.textContent = entries.length + "개의 글";
+    cntEl.textContent = entries.length + "개의 글";
     if (!entries.length) { listEl.innerHTML = '<div style="padding:20px 0;text-align:center;color:#71717a;font-size:13px;">첫 번째 이야기를 남겨보세요.</div>'; return; }
-    var likedMap = getLikedMap();
+    var lm = likedMap();
     listEl.innerHTML = entries.map(function (it) {
-      var initial = (it.nick || "익").trim().charAt(0).toUpperCase(), liked = Boolean(likedMap[it.id]);
-      return '<div class="insta-item"><div class="insta-avatar">' + escapeHtml(initial) + '</div><div class="insta-body"><div class="insta-meta"><span class="insta-nick">' + escapeHtml(it.nick) + '</span><span class="insta-time">' + timeAgo(it.ts) + '</span></div><p class="insta-text">' + escapeHtml(it.text) + '</p></div><button type="button" class="insta-like-btn' + (liked ? ' liked' : '') + '" onclick="guestbookApp.toggleLike(\'' + it.id + '\',' + it.likes + ')"><span>' + (liked ? '❤️' : '🤍') + '</span><span>' + it.likes + '</span></button></div>';
+      var init = (it.nick || "익").trim().charAt(0).toUpperCase(), isL = Boolean(lm[it.id]);
+      var cMap = commentsMapCache[it.id] || {}, cArr = [];
+      Object.keys(cMap).forEach(function (cid) { var c = cMap[cid]; if (c && c.text) cArr.push({ id: cid, nick: c.nick || "익명", text: c.text, ts: c.ts || 0 }); });
+      cArr.sort(function (a, b) { return a.ts - b.ts; });
+      var cHtml = cArr.map(function (c) {
+        return '<div class="comment-item"><div class="comment-head"><span class="comment-nick">' + esc(c.nick) + ' · <span class="comment-time">' + ago(c.ts) + '</span></span><button type="button" class="comment-del" onclick="guestbookApp.deleteComment(\'' + it.id + '\',\'' + c.id + '\')">삭제</button></div><p class="comment-text">' + esc(c.text) + '</p></div>';
+      }).join("");
+      return '<div class="insta-item"><div class="insta-item-top"><div class="insta-avatar">' + esc(init) + '</div><div class="insta-body"><div class="insta-meta"><span class="insta-nick">' + esc(it.nick) + '</span><span class="insta-time">' + ago(it.ts) + '</span></div><p class="insta-text">' + esc(it.text) + '</p><div class="insta-tools"><button type="button" class="comment-link-btn" onclick="guestbookApp.toggleComments(\'' + it.id + '\')">댓글 ' + cArr.length + '</button></div></div>' +
+        '<button type="button" class="insta-like-btn' + (isL ? ' liked' : '') + '" onclick="guestbookApp.toggleLike(\'' + it.id + '\',' + it.likes + ')"><span>' + (isL ? '❤️' : '🤍') + '</span><span>' + it.likes + '</span></button></div>' +
+        '<div id="gbCmtBox_' + it.id + '" class="comment-box">' + cHtml + '<div class="comment-form"><input id="gbCmtNick_' + it.id + '" class="comment-input" placeholder="닉네임"><input id="gbCmtPin_' + it.id + '" type="password" class="comment-input" placeholder="PIN"><input id="gbCmtText_' + it.id + '" class="comment-input" placeholder="댓글 입력"><button type="button" class="comment-send" onclick="guestbookApp.submitComment(\'' + it.id + '\')">등록</button></div></div></div>';
     }).join("");
   }
-  function load() { fetch(DB_BASE + ".json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(render).catch(function () {}); }
+
+  function load() {
+    Promise.all([
+      fetch(DB_BASE + ".json", { cache: "no-store" }).then(function (r) { return r.json(); }),
+      fetch(CMT_BASE + ".json", { cache: "no-store" }).then(function (r) { return r.json(); })
+    ]).then(function (res) { render(res[0], res[1]); }).catch(function () {});
+  }
+
+  function toggleComments(id) { var b = byId("gbCmtBox_" + id); if (b) b.classList.toggle("open"); }
+
   function submit() {
-    var nick = ((byId("gbNick") && byId("gbNick").value) || "").trim() || "익명";
-    var msgEl = byId("gbMsg"), text = ((msgEl && msgEl.value) || "").trim();
+    var nick = (byId("gbNick").value || "").trim() || "익명", msgEl = byId("gbMsg"), text = (msgEl.value || "").trim();
     if (!text) { alert("내용을 입력해 주세요."); return; }
     if (/https?:\/\/|www\./i.test(text)) { alert("외부 링크는 입력할 수 없습니다."); return; }
-    var lastTs = Number(localStorage.getItem(LAST_POST_KEY) || 0);
-    if (Date.now() - lastTs < COOLDOWN_MS) { alert("도배 방지를 위해 잠시 후 다시 작성해 주세요."); return; }
+    var lt = Number(localStorage.getItem(LAST_POST_KEY) || 0); if (Date.now() - lt < COOLDOWN_MS) { alert("잠시 후 다시 작성해 주세요."); return; }
     fetch(DB_BASE + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nick: nick.slice(0, 12), text: text.slice(0, 140), ts: Date.now(), likes: 0 }) })
-      .then(function (r) { if (!r.ok) throw new Error(); localStorage.setItem(LAST_POST_KEY, String(Date.now())); msgEl.value = ""; if (byId("gbCharCount")) byId("gbCharCount").textContent = "0 / 140"; load(); })
-      .catch(function () { alert("등록에 실패했습니다."); });
+      .then(function () { localStorage.setItem(LAST_POST_KEY, String(Date.now())); msgEl.value = ""; byId("gbCharCount").textContent = "0 / 140"; load(); });
   }
+
+  function submitComment(entryId) {
+    var nick = (byId("gbCmtNick_" + entryId).value || "").trim() || "익명", pin = (byId("gbCmtPin_" + entryId).value || "").trim(), text = (byId("gbCmtText_" + entryId).value || "").trim();
+    if (!text) { alert("댓글을 입력해 주세요."); return; }
+    if (pin.length < 4) { alert("PIN을 4자리 이상 입력해 주세요."); return; }
+    if (/https?:\/\/|www\./i.test(text)) { alert("외부 링크는 입력할 수 없습니다."); return; }
+    sha256(pin).then(function (h) {
+      fetch(CMT_BASE + "/" + entryId + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nick: nick.slice(0, 12), text: text.slice(0, 200), pinHash: h, ts: Date.now() }) })
+        .then(function () { load(); });
+    });
+  }
+
+  function deleteComment(entryId, cid) {
+    fetch(CMT_BASE + "/" + entryId + "/" + cid + ".json").then(function (r) { return r.json(); }).then(function (row) {
+      if (!row) return; var p = prompt("PIN을 입력하세요."); if (!p) return;
+      sha256(p.trim()).then(function (h) { if (row.pinHash !== h) { alert("PIN이 일치하지 않습니다."); return; } fetch(CMT_BASE + "/" + entryId + "/" + cid + ".json", { method: "DELETE" }).then(load); });
+    });
+  }
+
   function toggleLike(id, cur) {
-    var likedMap = getLikedMap(), already = Boolean(likedMap[id]), next = already ? Math.max(0, cur - 1) : cur + 1;
-    likedMap[id] = !already; localStorage.setItem(LIKED_KEY, JSON.stringify(likedMap));
-    fetch(DB_BASE + "/" + id + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: next }) }).then(load);
+    var l = likedMap(), a = Boolean(l[id]), n = a ? Math.max(0, cur - 1) : cur + 1;
+    l[id] = !a; localStorage.setItem(LIKED_KEY, JSON.stringify(l));
+    fetch(DB_BASE + "/" + id + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: n }) }).then(load);
   }
+
   document.addEventListener("DOMContentLoaded", function () {
     var msgEl = byId("gbMsg"), cntEl = byId("gbCharCount");
-    if (msgEl && cntEl) {
-      msgEl.addEventListener("input", function () { cntEl.textContent = msgEl.value.length + " / 140"; });
-      msgEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
-    }
+    msgEl.addEventListener("input", function () { cntEl.textContent = msgEl.value.length + " / 140"; });
+    msgEl.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
     load();
   });
-  return { submit: submit, toggleLike: toggleLike, reload: load };
+  return { submit: submit, toggleLike: toggleLike, toggleComments: toggleComments, submitComment: submitComment, deleteComment: deleteComment, reload: load };
 })();
 </script>
 </body>
