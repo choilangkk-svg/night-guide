@@ -9,6 +9,9 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://choilangkk-svg.github.io/night-guide/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://choilangkk-svg.github.io/night-guide/">
+<meta property="og:site_name" content="꿀밤 나이트·클럽 가이드">
 <meta property="og:title" content="😎 꿀밤 나이트·클럽 가이드">
 <meta property="og:description" content="여기를 눌러 링크를 확인하세요.">
 <meta property="og:image" content="https://cafeptthumb-phinf.pstatic.net/MjAyNjEyMTJfMjU3/MDAxNzk3MDQyMTk0NzI3.49M-neBWqezxown2j4fj0u_7TOzYmsy9RivKC5ynD7Ig.AufU8SwjQJYMcvsmKeltRvX-3YOlcKZ9749dfvi63aUg.JPEG/ggulbam_1200x630.jpg?type=w1600">
@@ -80,7 +83,6 @@ body{
   color:var(--text);
 }
 
-/* 상단 디올 몽테뉴 30 헤더 */
 .top-header{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:4px 0 12px}
 .title-bar{
   display:flex;
@@ -207,7 +209,6 @@ h1{
 .visitor-badge strong{color:var(--dr-navy);font-weight:700}
 .visitor-sep{color:var(--dr-gold);font-weight:700}
 
-/* 검색 & 필터 디올 패널 */
 .panel{
   background:var(--dr-card);
   border:1px solid var(--dr-border);
@@ -254,7 +255,6 @@ h1{
 }
 .quick-link-btn.cafe:hover{background:#eae7e2}
 
-/* 통합 검색창 영역 (칸 구분 없는 단일 박스 + 상단 제목색 테두리 #d9c4a3) */
 .search-box{
   display:flex;
   align-items:stretch;
@@ -304,7 +304,6 @@ h1{
   border:none;
   box-shadow:none;
 }
-/* 검색창 안 우측 끝 리셋 버튼 (구분선 없음) */
 .clear-btn{
   display:inline-flex;
   align-items:center;
@@ -336,7 +335,6 @@ h1{
   opacity:0.75;
 }
 
-/* 추천 검색어 영역 */
 .suggest-box{
   margin-bottom:10px;
   padding:9px 10px;
@@ -377,7 +375,6 @@ h1{
 .filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .filter-row:first-of-type{margin-top:0}
 
-/* 디올 필터 버튼 */
 .filter-chip{
   display:inline-flex;
   align-items:center;
@@ -412,7 +409,6 @@ h1{
   color:#f5eee2;
 }
 
-/* '전체' 버튼 */
 .filter-chip.all-chip{
   background:var(--dr-trianon);
   border:1px solid #b8b3a8;
@@ -433,7 +429,6 @@ h1{
   background:var(--dr-navy-soft);
 }
 
-/* 카테고리 선택 칩 색상 (나이트: 진한 브론즈 + 흰 글씨 / 클럽: 스틸 블루 / 감성주점: 와인) */
 .filter-chip.cat-night.on{background:var(--night);border-color:var(--night);color:#fbf7f0}
 .filter-chip.cat-night.on:hover{background:var(--night-dark);border-color:var(--night-dark);color:#fbf7f0}
 .filter-chip.cat-club.on{background:var(--club);border-color:var(--club);color:#f4f7fa}
@@ -441,12 +436,10 @@ h1{
 .filter-chip.cat-pub.on{background:var(--pub);border-color:var(--pub);color:#f9f1f3}
 .filter-chip.cat-pub.on:hover{background:var(--pub-dark);border-color:var(--pub-dark);color:#f9f1f3}
 
-/* 업소 목록 좌우 드래그 추종 컨테이너 */
 #venueList{
   will-change:transform,opacity;
 }
 
-/* 업소 디올 카드 */
 .venue-card{
   background:var(--dr-card);
   border:1px solid var(--dr-border);
@@ -518,7 +511,6 @@ h1{
   word-break:keep-all;
   letter-spacing:0;
 }
-/* 업소 이름 앞 카테고리 점 (카테고리 색상 연동) */
 .venue-dot{
   display:inline-block;
   width:6px;
@@ -535,7 +527,6 @@ h1{
 .venue-card.cat-club .venue-dot{background:var(--club)}
 .venue-card.cat-pub .venue-dot{background:var(--pub)}
 
-/* 3단 정보 감싸는 박스 (카테고리별 정보라인 연동) */
 .triple-info-box{
   background:var(--dr-trianon);
   border:1px solid var(--dr-gold);
@@ -604,7 +595,6 @@ h1{
   opacity:0.9;
 }
 
-/* 담당자 및 연락처 영역 */
 .waiter-list{display:grid;gap:7px;margin-bottom:10px}
 .waiter-row{
   display:flex;
@@ -628,7 +618,6 @@ h1{
   color:var(--text);
   line-height:1.35;
 }
-/* 담당 앞 초록점 (번짐 없음, 6px 고정, 📍 주소와 좌측 라인 정렬) */
 .online-dot{
   display:inline-block;
   width:6px;
@@ -652,7 +641,6 @@ h1{
 
 .waiter-btns{display:flex;align-items:center;justify-content:flex-end;margin-left:auto;margin-right:0;gap:5px;flex-wrap:wrap;flex-shrink:0}
 
-/* 기준 규격: 티맵 버튼(.map-btn)과 동일한 가로·세로(height 34px, min-width 64px, padding 0 10px) */
 .insta-btn,
 .kakao-btn,
 .call-btn,
@@ -701,7 +689,6 @@ h1{
 .insta-btn .btn-txt,
 .naver-btn .btn-txt{font-size:11px;letter-spacing:-0.05em}
 
-/* 주소 및 메타 정보 박스 */
 .info-grid{display:grid;gap:7px}
 .info-box{
   position:relative;
@@ -751,7 +738,6 @@ h1{
 .copy-addr-link:hover{color:var(--dr-gold)}
 .copy-addr-link:active{opacity:0.75}
 
-/* 티맵 버튼 (기준 규격) */
 .map-btn{
   position:absolute;
   right:10px;
@@ -787,7 +773,6 @@ h1{
 .meta-grid{display:grid;grid-template-columns:1fr;gap:7px}
 .meta-grid.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-/* 빈 결과 안내 */
 .empty-state{
   background:var(--dr-card);
   border:1px solid var(--dr-border);
@@ -803,7 +788,6 @@ h1{
   margin:10px 0;
 }
 
-/* 디올 모달 */
 .exit-modal-backdrop{position:fixed;inset:0;background:rgba(28,35,49,0.52);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:24px;z-index:999}
 .exit-modal-backdrop.show{display:flex}
 .exit-modal-card{
