@@ -184,6 +184,43 @@ h1{
   color:#ffffff;
   box-shadow:0 2px 8px rgba(225,48,108,0.22);
 }
+.tab-count-badge{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  min-width:17px;
+  height:17px;
+  padding:0 5px;
+  border-radius:999px;
+  background:rgba(225,48,108,0.14);
+  color:var(--ig-rose-dark);
+  font-size:10.5px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.tab-count-badge.show{display:inline-flex}
+.main-tab-btn.active .tab-count-badge{
+  background:rgba(255,255,255,0.28);
+  color:#ffffff;
+}
+.drawer-count-badge{
+  display:none;
+  margin-left:auto;
+  min-width:18px;
+  height:18px;
+  padding:0 6px;
+  border-radius:999px;
+  background:#fdf2f8;
+  border:1px solid #f5b8d0;
+  color:var(--ig-rose-dark);
+  font-size:11px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  align-items:center;
+  justify-content:center;
+}
+.drawer-count-badge.show{display:inline-flex}
 
 /* 우측 ☰ 드로어 메뉴 */
 .drawer-backdrop{
@@ -523,7 +560,8 @@ h1{
 .post-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
 .post-author{font-size:13px;font-weight:800;color:var(--text)}
 .post-date{font-size:11px;font-weight:600;color:var(--text-muted)}
-.post-del-btn{
+.post-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.post-edit-btn,.post-del-btn{
   padding:3px 9px;
   border-radius:999px;
   border:1px solid var(--border);
@@ -534,6 +572,7 @@ h1{
   font-weight:700;
   cursor:pointer;
 }
+.post-edit-btn:hover{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .post-del-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
 .jogak-meta-pills{
   display:flex;
@@ -579,7 +618,16 @@ h1{
 }
 .feed-inline-form{
   display:grid;
-  grid-template-columns:96px 1fr auto;
+  gap:8px;
+}
+.feed-top-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+.feed-bottom-row{
+  display:grid;
+  grid-template-columns:1fr auto;
   gap:6px;
 }
 .feed-inline-form .board-submit-btn{
@@ -587,6 +635,36 @@ h1{
   width:auto;
   padding:0 14px;
   white-space:nowrap;
+}
+.edit-form-grid{
+  display:grid;
+  gap:7px;
+  margin-top:6px;
+}
+.edit-form-btns{
+  display:flex;
+  justify-content:flex-end;
+  gap:6px;
+  margin-top:2px;
+}
+.edit-cancel-btn,.edit-save-btn{
+  height:34px;
+  padding:0 12px;
+  border-radius:9px;
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.edit-cancel-btn{
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--text);
+}
+.edit-save-btn{
+  border:0;
+  background:var(--ig-grad);
+  color:#ffffff;
 }
 
 /* 3단 정보 버튼 */
@@ -745,8 +823,8 @@ h1{
   </div>
   <nav class="main-tab-bar" role="tablist" aria-label="메뉴 전환">
     <button type="button" role="tab" id="tabBtnGuide" class="main-tab-btn active" aria-selected="true" onclick="nightApp.switchMainTab('guide')">🏢 업소가이드</button>
-    <button type="button" role="tab" id="tabBtnJogak" class="main-tab-btn" aria-selected="false" onclick="nightApp.switchMainTab('jogak')">🤝 조각모임</button>
-    <button type="button" role="tab" id="tabBtnFeed" class="main-tab-btn" aria-selected="false" onclick="nightApp.switchMainTab('feed')">⚡ 피드</button>
+    <button type="button" role="tab" id="tabBtnJogak" class="main-tab-btn" aria-selected="false" onclick="nightApp.switchMainTab('jogak')">🤝 조각모임<span id="jogakCountBadge" class="tab-count-badge" aria-hidden="true"></span></button>
+    <button type="button" role="tab" id="tabBtnFeed" class="main-tab-btn" aria-selected="false" onclick="nightApp.switchMainTab('feed')">⚡ 피드<span id="feedCountBadge" class="tab-count-badge" aria-hidden="true"></span></button>
   </nav>
 </header>
 
@@ -765,7 +843,7 @@ h1{
 
   <div class="drawer-group-label">커뮤니티 · 소통</div>
   <div class="drawer-list">
-    <button type="button" class="drawer-item" onclick="nightApp.openTalkFromMenu()">💬 소통 게시판</button>
+    <button type="button" class="drawer-item" onclick="nightApp.openTalkFromMenu()">💬 소통 게시판<span id="talkCountBadge" class="drawer-count-badge" aria-hidden="true"></span></button>
     <a class="drawer-item calc" href="https://choilangkk-svg.github.io/ggulbam-calc/" target="_blank" rel="noopener noreferrer">✨ 엔빵계산기</a>
   </div>
 
@@ -852,11 +930,16 @@ h1{
       <h2 class="board-title">⚡ 실시간 한줄 피드</h2>
       <button type="button" class="board-refresh-btn" onclick="nightApp.loadBoardPosts('feed')">↻ 새로고침</button>
     </div>
-    <p class="board-desc">지금 분위기나 짧은 소식을 한 줄로 빠르게 남겨보세요.</p>
+    <p class="board-desc">지금 분위기나 짧은 소식을 한 줄로 빠르게 남겨보세요. 수정·삭제용 비밀번호가 필요합니다.</p>
     <form class="feed-inline-form" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
-      <input id="feedAuthor" class="board-input" type="text" maxlength="12" placeholder="닉네임" required>
-      <input id="feedContent" class="board-input" type="text" maxlength="100" placeholder="지금 어디 분위기 어떤가요?" required>
-      <button type="submit" id="feedSubmitBtn" class="board-submit-btn">등록</button>
+      <div class="feed-top-row">
+        <input id="feedAuthor" class="board-input" type="text" maxlength="12" placeholder="닉네임 (필수)" required>
+        <input id="feedPassword" class="board-input" type="password" maxlength="12" placeholder="비밀번호 (필수)" required>
+      </div>
+      <div class="feed-bottom-row">
+        <input id="feedContent" class="board-input" type="text" maxlength="100" placeholder="지금 어디 분위기 어떤가요?" required>
+        <button type="submit" id="feedSubmitBtn" class="board-submit-btn">등록</button>
+      </div>
     </form>
   </div>
   <div id="feedPostList" class="board-list"></div>
@@ -982,7 +1065,7 @@ window.nightApp = (function () {
     { id:"bupyeong-kiss", category:"나이트", region:"인천", name:"부평 키스 나이트", prices:"평일,주말 동일 테이블4.9 맥부13.3 룸34.8", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"인천광역시 부평구 시장로 47 3층 (부평동)" },
     { id:"incheon-seoknam-shampoo", category:"나이트", region:"인천", name:"인천 석남샴푸 나이트", prices:"평일 테이블5 맥부10 양부(소)17.9 룸35.9\n주말 테이블5 양부24.9 룸35.9", waiters:[], entry:"여성푸싱 평일주말 10시30분까지 무료", events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"인천광역시 서구 길주로 79 (석남동)" },
     { id:"bupyeong-pineapple", category:"클럽", region:"인천", name:"인천 부평 파인애플 클럽", phone:"032-508-1469", naverUrl:"https://naver.me/5T4ABfOL", instaUrl:"https://www.instagram.com/pine_hip", waiters:[], entry:"남자/여자: 20세~45세 입장가능\n영업시간: 9:00 pm ~ 6:00 am\n수·목·금·토·일 영업 (월/화요일도 공휴일전날이면 오픈)\n토토가와 파인애플 한곳만 입장료를 내면 두 곳 모두 이용 가능", events:NO_INFO, holiday:"수·목·금·토·일 (월·화 공휴일 전날 오픈)", parking:NO_INFO, address:"인천 부평구 부평5동 152-28 (토토가건물1층 / (구.)부평별밤건물1층)" },
-    { id:"bupyeong-totoga", category:"감성주점", region:"인천", name:"부평 토토가", phone:"032-508-1469", naverUrl:"https://naver.me/5T4ABfOL", instaUrl:"https://www.instagram.com/pine_hip", waiters:[], entry:"8090가요리믹스\n남자: 24세~45세 입장가능 / 여자: 22세~45세 입장가능\n영업시간: 8:00 pm ~ 6:00 am\n금+토+공휴일전날+추석연휴+설연휴 등 사람많은날 항상 오픈\n토토가와 파인애플 한곳만 입장료를 내면 두 곳 모두 이용 가능", events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"인천 부평구 부평5동 152-28, 지하1층" },
+    { id:"bupyeong-totoga", category:"감성주점", region:"인천", name:"부평 토토가", phone:"032-508-1469", naverUrl:"https://naver.me/5T4ABfOL", instaUrl:"https://www.instagram.com/pine_hip", waiters:[], entry:"8090가요리믹스\n남자: 24세~45세 입장가능 / 여자: 22세~45세 입장가능\n영업시간: 8:00 pm ~ 6:00 am\n금+토+공휴일전날+추석연휴+설연휴 등 사람많은날 항상 오픈\n토토가와 파인애플 한곳만 입장료를 내면 두 곳 모두 이용 가능", events:NO_INFO, holiday:"수·목·금·토·일 영업", parking:NO_INFO, address:"인천 부평구 부평5동 152-28, 지하1층" },
     { id:"bupyeong-sitapop", category:"감성주점", region:"인천", name:"부평 시타팝주점", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:"인근 유료 주차장 이용", address:"인천 부평구 부평동 341-3" },
     { id:"yadang-skydome", category:"나이트", region:"경기", name:"야당 스카이돔 나이트", prices:"평일 테이블4.9 맥부17.5 룸37.2\n주말 테이블5.9 맥부17.5 룸43.2", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"경기 파주시 야당동 1083" },
     { id:"bundang-pongpong", category:"나이트", region:"경기", name:"분당 퐁퐁 나이트", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"경기 성남시 분당구 야탑동 352-4" },
@@ -1005,7 +1088,7 @@ window.nightApp = (function () {
     { id:"chungju-hobak", category:"나이트", region:"충북", name:"충주 호박 나이트", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"충북 청주시 청원구 우암동 326-20" },
     { id:"daegu-breed", category:"클럽", region:"대구", name:"대구 브리드", waiters:[{name:"최민기",phone:"010-6822-9244",kakao:"https://open.kakao.com/o/slDrgHVh",insta:"https://www.instagram.com/minggiway?dmpr=cWdqNjQxZHU2ZHJl&utm_source=qr"}], entry:"인스타나 번호로 연락주시면 상세히 알려드립니다.\n여성 3인 이상 샴페인 1바틀 제공\n남녀 무료 입장", events:NO_INFO, holiday:"월·화 제외 영업", parking:"주차장 무", address:"대구광역시 중구 동성로4길 37 1층" },
     { id:"daegu-au", category:"클럽", region:"대구", name:"대구 에이유 클럽 (CLUB AU)", waiters:[], entry:"목요일~일요일 22:30 ~ 06:00 운영 기준 안내 사례 있음 (현장 입장·게스트 기준 변동 가능)", events:"동성로 클럽 존별(힙합·일렉 등) 파티 및 이벤트 운영", holiday:NO_INFO, parking:"동성로 인근 유료 공영·민영 주차장 이용 권장", address:"대구광역시 중구 동성로4길 61 1~3층" },
-    { id:"daegu-roots", category:"클럽", region:"대구", name:"대구 루츠 클럽 (ROOTS)", waiters:[], entry:"일~목 19:00~04:00 / 금·토 18:00~05:00 운영 기준 안내 사례 있음 (방문 전 확인 필요)", events:"힙합·팝·하우스 중심 라운지·클럽 이벤트 운영", holiday:NO_INFO, parking:"동성로 인근 유료 주차장 이용 권장", address:"대구 중구 동성로3길 58-18 1층" },
+    { id:"daegu-roots", category:"클럽", region:"대구", name:"대구 루츠 클럽 (ROOTS)", waiters:[], entry:"일~목 19:00~04:00 / 금·토 18:00~05:00 운영 기준 안내 사례 있음 (방문 전 확인 필요)", events:"힙합·팝·하우스 중심 라운지·클럽 이벤트 운영", holiday:NO_INFO, parking:"동성로 인근 유료 공영·민영 주차장 이용 권장", address:"대구 중구 동성로3길 58-18 1층" },
     { id:"daegu-loopy", category:"클럽", region:"대구", name:"대구 루피 클럽 (LOOPY)", waiters:[], entry:"금·토 및 공휴일 전날 23:00 ~ 05:00 운영 기준 안내 사례 있음 (현장 입장 기준 확인 필요)", events:"동성로 힙합 클럽 파티 및 DJ 이벤트 운영", holiday:NO_INFO, parking:"동성로 인근 유료 주차장 이용 권장", address:"대구광역시 중구 동성로4길 73 지하1층" },
     { id:"daegu-babamba", category:"나이트", region:"대구", name:"대구 바밤바 나이트", waiters:[{name:"둘리",phone:"010-2387-7373",kakao:"https://open.kakao.com/o/s1lV3Xbg"}], entry:"여성 무료 입장\n10시 30분 이전 2명 이상", events:"화요일 가위바위보, 수요일 로또, 목요일 양주 경매", holiday:"연중 영업", parking:"6시까지 무료", address:"대구 달서구 두류동 1196-1" },
     { id:"busan-belpos", category:"클럽", region:"부산", name:"부산 벨포스 클럽 (CLUB BELPOS)", phone:"010-2902-0007", waiters:[], entry:"서면 쥬디스태화 신관 8층 위치, 요일·시간대 및 게스트·테이블 문의 기준 입장 안내", events:"서면 클럽 파티 및 프로모션 운영", holiday:NO_INFO, parking:"쥬디스태화 또는 서면 인근 유료 주차장 이용 권장", address:"부산광역시 부산진구 서전로10번길 61 쥬디스태화 신관 8층" },
@@ -1035,6 +1118,8 @@ window.nightApp = (function () {
   var activeCategory = "전체";
   var activeRegion = "전체";
   var activeMainTab = "guide";
+  var editingPostState = { boardType: "", key: "" };
+  var boardCache = { jogak: {}, feed: {}, talk: {} };
   var toastTimer = null;
 
   function byId(id) { return document.getElementById(id); }
@@ -1107,6 +1192,7 @@ window.nightApp = (function () {
 
   function switchMainTab(tab) {
     activeMainTab = tab || "guide";
+    editingPostState = { boardType: "", key: "" };
     var guidePanel = byId("tabPanelGuide");
     var jogakPanel = byId("tabPanelJogak");
     var feedPanel = byId("tabPanelFeed");
@@ -1130,12 +1216,36 @@ window.nightApp = (function () {
     else if (activeMainTab === "talk") loadBoardPosts("talk");
   }
 
+  function getBoardNode(boardType) {
+    if (boardType === "jogak") return "nightGuideJogakPosts";
+    if (boardType === "feed") return "nightGuideFeedPosts";
+    return "nightGuideTalkPosts";
+  }
+
   function getBoardEndpoint(boardType) {
     var baseUrl = String(FIREBASE_DB_URL || "").replace(/\/+$/, "");
-    var node = "nightGuideTalkPosts";
-    if (boardType === "jogak") node = "nightGuideJogakPosts";
-    else if (boardType === "feed") node = "nightGuideFeedPosts";
-    return baseUrl + "/" + node + ".json";
+    return baseUrl + "/" + getBoardNode(boardType) + ".json";
+  }
+
+  function getBoardItemEndpoint(boardType, key) {
+    var baseUrl = String(FIREBASE_DB_URL || "").replace(/\/+$/, "");
+    return baseUrl + "/" + getBoardNode(boardType) + "/" + encodeURIComponent(key) + ".json";
+  }
+
+  function updateBoardCountBadge(boardType, count) {
+    var badgeId = boardType === "jogak" ? "jogakCountBadge" : (boardType === "feed" ? "feedCountBadge" : "talkCountBadge");
+    var badge = byId(badgeId);
+    if (!badge) return;
+    var n = Number(count) || 0;
+    if (n > 0) {
+      badge.textContent = String(n);
+      badge.classList.add("show");
+      badge.setAttribute("aria-hidden", "false");
+    } else {
+      badge.textContent = "";
+      badge.classList.remove("show");
+      badge.setAttribute("aria-hidden", "true");
+    }
   }
 
   function formatKstDateTime(ts) {
@@ -1143,117 +1253,324 @@ window.nightApp = (function () {
     return d.toISOString().slice(5, 16).replace("T", " ");
   }
 
-  function loadBoardPosts(boardType) {
+  function renderBoardList(boardType, data) {
     var listId = boardType === "jogak" ? "jogakPostList" : (boardType === "feed" ? "feedPostList" : "talkPostList");
     var wrap = byId(listId);
     if (!wrap) return;
-    wrap.innerHTML = '<div class="empty-state">불러오는 중입니다...</div>';
+    wrap.innerHTML = "";
 
-    fetch(getBoardEndpoint(boardType), { cache: "no-store" })
+    var mapData = (data && typeof data === "object") ? data : {};
+    boardCache[boardType] = mapData;
+
+    var posts = Object.keys(mapData).map(function (key) {
+      var item = Object.assign({}, mapData[key] || {});
+      item._key = key;
+      return item;
+    }).sort(function (a, b) { return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0); });
+
+    updateBoardCountBadge(boardType, posts.length);
+
+    if (!posts.length) {
+      wrap.innerHTML = '<div class="empty-state">아직 등록된 글이 없습니다.\n첫 글을 작성해 보세요!</div>';
+      return;
+    }
+
+    posts.forEach(function (post) {
+      var card = document.createElement("article");
+      card.className = "post-card";
+
+      var head = document.createElement("div");
+      head.className = "post-head";
+      var meta = document.createElement("div");
+      meta.className = "post-meta";
+
+      if (boardType === "jogak" && post.region) {
+        var regBadge = document.createElement("span");
+        regBadge.className = "region-badge";
+        regBadge.textContent = post.region;
+        meta.appendChild(regBadge);
+      }
+
+      var author = document.createElement("span");
+      author.className = "post-author";
+      author.textContent = post.author || "익명";
+      meta.appendChild(author);
+
+      var dt = document.createElement("span");
+      dt.className = "post-date";
+      dt.textContent = formatKstDateTime(post.createdAt) + (post.updatedAt ? " · 수정됨" : "");
+      meta.appendChild(dt);
+
+      head.appendChild(meta);
+
+      var actions = document.createElement("div");
+      actions.className = "post-actions";
+
+      var editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "post-edit-btn";
+      editBtn.textContent = "수정";
+      editBtn.onclick = function () { startEditBoardPost(boardType, post._key); };
+      actions.appendChild(editBtn);
+
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "post-del-btn";
+      delBtn.textContent = "삭제";
+      delBtn.onclick = function () { deleteBoardPost(boardType, post._key, post.password || ""); };
+      actions.appendChild(delBtn);
+
+      head.appendChild(actions);
+      card.appendChild(head);
+
+      var isEditing = editingPostState.boardType === boardType && editingPostState.key === post._key;
+
+      if (isEditing) {
+        var editForm = document.createElement("form");
+        editForm.className = "edit-form-grid";
+        editForm.onsubmit = function (ev) { return saveEditBoardPost(ev, boardType, post._key); };
+
+        if (boardType === "jogak") {
+          var row1 = document.createElement("div");
+          row1.className = "board-row-2";
+          var dateInp = document.createElement("input");
+          dateInp.type = "date";
+          dateInp.className = "board-input";
+          dateInp.id = "editJogakDate";
+          dateInp.value = post.date || "";
+          dateInp.required = true;
+          var timeInp = document.createElement("input");
+          timeInp.type = "time";
+          timeInp.className = "board-input";
+          timeInp.id = "editJogakTime";
+          timeInp.value = post.time || "";
+          timeInp.required = true;
+          row1.appendChild(dateInp);
+          row1.appendChild(timeInp);
+          editForm.appendChild(row1);
+
+          var row2 = document.createElement("div");
+          row2.className = "board-row-2";
+          var regInp = document.createElement("input");
+          regInp.type = "text";
+          regInp.className = "board-input";
+          regInp.id = "editJogakRegion";
+          regInp.maxLength = 20;
+          regInp.value = post.region || "";
+          regInp.required = true;
+          var cntInp = document.createElement("input");
+          cntInp.type = "number";
+          cntInp.className = "board-input";
+          cntInp.id = "editJogakCount";
+          cntInp.min = 1;
+          cntInp.max = 10;
+          cntInp.value = post.count || 2;
+          cntInp.required = true;
+          row2.appendChild(regInp);
+          row2.appendChild(cntInp);
+          editForm.appendChild(row2);
+
+          var linkInp = document.createElement("input");
+          linkInp.type = "url";
+          linkInp.className = "board-input";
+          linkInp.id = "editJogakLink";
+          linkInp.value = post.link || "";
+          linkInp.required = true;
+          editForm.appendChild(linkInp);
+
+          var contTa = document.createElement("textarea");
+          contTa.className = "board-textarea";
+          contTa.id = "editJogakContent";
+          contTa.maxLength = 400;
+          contTa.value = post.content || "";
+          editForm.appendChild(contTa);
+        } else if (boardType === "feed") {
+          var fInp = document.createElement("input");
+          fInp.type = "text";
+          fInp.className = "board-input";
+          fInp.id = "editFeedContent";
+          fInp.maxLength = 100;
+          fInp.value = post.content || "";
+          fInp.required = true;
+          editForm.appendChild(fInp);
+        } else {
+          var tInp = document.createElement("input");
+          tInp.type = "text";
+          tInp.className = "board-input";
+          tInp.id = "editTalkTitle";
+          tInp.maxLength = 40;
+          tInp.placeholder = "제목 (선택)";
+          tInp.value = post.title || "";
+          editForm.appendChild(tInp);
+
+          var tTa = document.createElement("textarea");
+          tTa.className = "board-textarea";
+          tTa.id = "editTalkContent";
+          tTa.maxLength = 400;
+          tTa.value = post.content || "";
+          tTa.required = true;
+          editForm.appendChild(tTa);
+        }
+
+        var btns = document.createElement("div");
+        btns.className = "edit-form-btns";
+        var cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "edit-cancel-btn";
+        cancelBtn.textContent = "취소";
+        cancelBtn.onclick = function () { cancelEditBoardPost(boardType); };
+
+        var saveBtn = document.createElement("button");
+        saveBtn.type = "submit";
+        saveBtn.className = "edit-save-btn";
+        saveBtn.textContent = "저장";
+
+        btns.appendChild(cancelBtn);
+        btns.appendChild(saveBtn);
+        editForm.appendChild(btns);
+        card.appendChild(editForm);
+      } else {
+        if (boardType === "jogak") {
+          var pills = document.createElement("div");
+          pills.className = "jogak-meta-pills";
+          if (post.date || post.time) {
+            var p1 = document.createElement("span");
+            p1.className = "meta-pill";
+            p1.textContent = "📅 " + (post.date || "-") + " " + (post.time || "");
+            pills.appendChild(p1);
+          }
+          if (post.count) {
+            var p2 = document.createElement("span");
+            p2.className = "meta-pill";
+            p2.textContent = "👥 " + post.count + "명";
+            pills.appendChild(p2);
+          }
+          card.appendChild(pills);
+        }
+
+        if (post.title) {
+          var titleEl = document.createElement("h3");
+          titleEl.className = "post-title";
+          titleEl.textContent = post.title;
+          card.appendChild(titleEl);
+        }
+
+        if (post.content) {
+          var contentEl = document.createElement("p");
+          contentEl.className = "post-content";
+          contentEl.textContent = post.content;
+          card.appendChild(contentEl);
+        }
+
+        if (boardType === "jogak" && post.link && /^https?:\/\//i.test(post.link)) {
+          var linkEl = document.createElement("a");
+          linkEl.className = "post-link-btn";
+          linkEl.href = post.link;
+          linkEl.target = "_blank";
+          linkEl.rel = "noopener noreferrer";
+          linkEl.textContent = "💬 오픈채팅 참여하기";
+          card.appendChild(linkEl);
+        }
+      }
+
+      wrap.appendChild(card);
+    });
+  }
+
+  function loadBoardPosts(boardType, silent) {
+    var listId = boardType === "jogak" ? "jogakPostList" : (boardType === "feed" ? "feedPostList" : "talkPostList");
+    var wrap = byId(listId);
+    if (!silent && wrap) wrap.innerHTML = '<div class="empty-state">불러오는 중입니다...</div>';
+
+    return fetch(getBoardEndpoint(boardType), { cache: "no-store" })
       .then(function (res) { if (!res.ok) throw new Error("read failed"); return res.json(); })
       .then(function (data) {
-        wrap.innerHTML = "";
-        if (!data || typeof data !== "object") {
-          wrap.innerHTML = '<div class="empty-state">아직 등록된 글이 없습니다.\n첫 글을 작성해 보세요!</div>';
-          return;
-        }
-        var posts = Object.keys(data).map(function (key) {
-          var item = data[key] || {};
-          item._key = key;
-          return item;
-        }).sort(function (a, b) { return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0); });
-
-        if (!posts.length) {
-          wrap.innerHTML = '<div class="empty-state">아직 등록된 글이 없습니다.</div>';
-          return;
-        }
-
-        posts.forEach(function (post) {
-          var card = document.createElement("article");
-          card.className = "post-card";
-
-          var head = document.createElement("div");
-          head.className = "post-head";
-          var meta = document.createElement("div");
-          meta.className = "post-meta";
-
-          if (boardType === "jogak" && post.region) {
-            var regBadge = document.createElement("span");
-            regBadge.className = "region-badge";
-            regBadge.textContent = post.region;
-            meta.appendChild(regBadge);
-          }
-
-          var author = document.createElement("span");
-          author.className = "post-author";
-          author.textContent = post.author || "익명";
-          meta.appendChild(author);
-
-          var dt = document.createElement("span");
-          dt.className = "post-date";
-          dt.textContent = formatKstDateTime(post.createdAt);
-          meta.appendChild(dt);
-
-          head.appendChild(meta);
-
-          if (boardType !== "feed") {
-            var delBtn = document.createElement("button");
-            delBtn.type = "button";
-            delBtn.className = "post-del-btn";
-            delBtn.textContent = "삭제";
-            delBtn.onclick = function () { deleteBoardPost(boardType, post._key, post.password || ""); };
-            head.appendChild(delBtn);
-          }
-          card.appendChild(head);
-
-          if (boardType === "jogak") {
-            var pills = document.createElement("div");
-            pills.className = "jogak-meta-pills";
-            if (post.date || post.time) {
-              var p1 = document.createElement("span");
-              p1.className = "meta-pill";
-              p1.textContent = "📅 " + (post.date || "-") + " " + (post.time || "");
-              pills.appendChild(p1);
-            }
-            if (post.count) {
-              var p2 = document.createElement("span");
-              p2.className = "meta-pill";
-              p2.textContent = "👥 " + post.count + "명";
-              pills.appendChild(p2);
-            }
-            card.appendChild(pills);
-          }
-
-          if (post.title) {
-            var titleEl = document.createElement("h3");
-            titleEl.className = "post-title";
-            titleEl.textContent = post.title;
-            card.appendChild(titleEl);
-          }
-
-          if (post.content) {
-            var contentEl = document.createElement("p");
-            contentEl.className = "post-content";
-            contentEl.textContent = post.content;
-            card.appendChild(contentEl);
-          }
-
-          if (boardType === "jogak" && post.link && /^https?:\/\//i.test(post.link)) {
-            var linkEl = document.createElement("a");
-            linkEl.className = "post-link-btn";
-            linkEl.href = post.link;
-            linkEl.target = "_blank";
-            linkEl.rel = "noopener noreferrer";
-            linkEl.textContent = "💬 오픈채팅 참여하기";
-            card.appendChild(linkEl);
-          }
-
-          wrap.appendChild(card);
-        });
+        renderBoardList(boardType, data);
       })
       .catch(function () {
-        wrap.innerHTML = '<div class="empty-state">불러오지 못했습니다.\n잠시 후 새로고침을 눌러주세요.</div>';
+        if (!silent && wrap) {
+          wrap.innerHTML = '<div class="empty-state">불러오지 못했습니다.\n잠시 후 새로고침을 눌러주세요.</div>';
+        }
       });
+  }
+
+  function refreshAllBoardCounts() {
+    ["jogak", "feed", "talk"].forEach(function (type) {
+      fetch(getBoardEndpoint(type), { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          var mapData = (data && typeof data === "object") ? data : {};
+          boardCache[type] = mapData;
+          updateBoardCountBadge(type, Object.keys(mapData).length);
+        })
+        .catch(function () {});
+    });
+  }
+
+  function verifyPostPassword(post) {
+    var savedPw = String((post && post.password) || "").trim();
+    if (!savedPw) return true;
+    var inputPw = window.prompt("비밀번호를 입력해 주세요.");
+    if (inputPw === null) return false;
+    if (inputPw.trim() !== savedPw) {
+      showToast("비밀번호가 일치하지 않습니다.");
+      return false;
+    }
+    return true;
+  }
+
+  function startEditBoardPost(boardType, key) {
+    var post = (boardCache[boardType] && boardCache[boardType][key]) || null;
+    if (!post) return;
+    if (!verifyPostPassword(post)) return;
+    editingPostState = { boardType: boardType, key: key };
+    renderBoardList(boardType, boardCache[boardType]);
+  }
+
+  function cancelEditBoardPost(boardType) {
+    editingPostState = { boardType: "", key: "" };
+    renderBoardList(boardType, boardCache[boardType]);
+  }
+
+  function saveEditBoardPost(ev, boardType, key) {
+    if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+    var patch = { updatedAt: Date.now() };
+
+    if (boardType === "jogak") {
+      var date = ((byId("editJogakDate") && byId("editJogakDate").value) || "").trim();
+      var time = ((byId("editJogakTime") && byId("editJogakTime").value) || "").trim();
+      var region = ((byId("editJogakRegion") && byId("editJogakRegion").value) || "").trim();
+      var countNum = Number((byId("editJogakCount") && byId("editJogakCount").value) || 0);
+      var link = ((byId("editJogakLink") && byId("editJogakLink").value) || "").trim();
+      var content = ((byId("editJogakContent") && byId("editJogakContent").value) || "").trim();
+      if (!date || !time || !region || !link) { showToast("필수 항목을 모두 입력해 주세요."); return false; }
+      if (!Number.isInteger(countNum) || countNum < 1 || countNum > 10) { showToast("인원수는 1~10명 사이로 입력해 주세요."); return false; }
+      if (!/^https?:\/\//i.test(link)) { showToast("오픈채팅 링크는 https:// 로 시작해야 합니다."); return false; }
+      patch.date = date; patch.time = time; patch.region = region; patch.count = countNum; patch.link = link; patch.content = content;
+    } else if (boardType === "feed") {
+      var fContent = ((byId("editFeedContent") && byId("editFeedContent").value) || "").trim();
+      if (!fContent) { showToast("내용을 입력해 주세요."); return false; }
+      patch.content = fContent;
+    } else {
+      var tTitle = ((byId("editTalkTitle") && byId("editTalkTitle").value) || "").trim();
+      var tContent = ((byId("editTalkContent") && byId("editTalkContent").value) || "").trim();
+      if (!tContent) { showToast("내용을 입력해 주세요."); return false; }
+      patch.title = tTitle; patch.content = tContent;
+    }
+
+    fetch(getBoardItemEndpoint(boardType, key), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch)
+    })
+      .then(function (res) { if (!res.ok) throw new Error("patch failed"); return res.json(); })
+      .then(function () {
+        editingPostState = { boardType: "", key: "" };
+        showToast("수정되었습니다.");
+        loadBoardPosts(boardType);
+      })
+      .catch(function () { showToast("수정에 실패했습니다."); });
+    return false;
   }
 
   function submitBoardPost(ev, boardType) {
@@ -1305,12 +1622,15 @@ window.nightApp = (function () {
       payload.content = content;
     } else if (boardType === "feed") {
       var fAuthor = byId("feedAuthor");
+      var fPassword = byId("feedPassword");
       var fContent = byId("feedContent");
       submitBtn = byId("feedSubmitBtn");
       var fa = fAuthor ? fAuthor.value.trim() : "";
+      var fp = fPassword ? fPassword.value.trim() : "";
       var fc = fContent ? fContent.value.trim() : "";
-      if (!fa || !fc) { showToast("닉네임과 내용을 입력해 주세요."); return false; }
+      if (!fa || !fp || !fc) { showToast("닉네임, 비밀번호, 내용을 입력해 주세요."); return false; }
       payload.author = fa;
+      payload.password = fp;
       payload.content = fc;
     } else {
       var tAuthor = byId("talkAuthor");
@@ -1342,6 +1662,7 @@ window.nightApp = (function () {
           ["jogakDate","jogakTime","jogakRegion","jogakCount","jogakLink","jogakAuthor","jogakPassword","jogakContent"].forEach(function (id) { var el = byId(id); if (el) el.value = ""; });
         } else if (boardType === "feed") {
           var fcEl = byId("feedContent"); if (fcEl) fcEl.value = "";
+          var fpEl = byId("feedPassword"); if (fpEl) fpEl.value = "";
         } else {
           ["talkAuthor","talkPassword","talkTitle","talkContent"].forEach(function (id) { var el = byId(id); if (el) el.value = ""; });
         }
@@ -1356,17 +1677,19 @@ window.nightApp = (function () {
 
   function deleteBoardPost(boardType, key, savedPassword) {
     if (!key) return;
-    var inputPw = window.prompt("삭제 비밀번호를 입력해 주세요.");
-    if (inputPw === null) return;
-    if (inputPw.trim() !== String(savedPassword || "").trim()) {
-      showToast("비밀번호가 일치하지 않습니다.");
-      return;
+    var pw = String(savedPassword || "").trim();
+    if (pw) {
+      var inputPw = window.prompt("삭제 비밀번호를 입력해 주세요.");
+      if (inputPw === null) return;
+      if (inputPw.trim() !== pw) {
+        showToast("비밀번호가 일치하지 않습니다.");
+        return;
+      }
+    } else {
+      if (!window.confirm("이 글을 삭제하시겠습니까?")) return;
     }
-    var baseUrl = String(FIREBASE_DB_URL || "").replace(/\/+$/, "");
-    var node = boardType === "jogak" ? "nightGuideJogakPosts" : "nightGuideTalkPosts";
-    var url = baseUrl + "/" + node + "/" + encodeURIComponent(key) + ".json";
 
-    fetch(url, { method: "DELETE" })
+    fetch(getBoardItemEndpoint(boardType, key), { method: "DELETE" })
       .then(function (res) { if (!res.ok) throw new Error("delete failed"); showToast("삭제되었습니다."); loadBoardPosts(boardType); })
       .catch(function () { showToast("삭제에 실패했습니다."); });
   }
@@ -1611,6 +1934,7 @@ window.nightApp = (function () {
   render();
   initTopFloatButton();
   initFirebaseCounter();
+  refreshAllBoardCounts();
 
   return {
     render: render,
