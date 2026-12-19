@@ -1096,6 +1096,8 @@ window.nightApp = (function () {
 
   function buildJogakShareText(post, shareUrl) {
     var lines = [
+      shareUrl,
+      "",
       "[꿀밤 조각모임]",
       "지역: " + (post.region || "-"),
       "일정: " + (post.date || "-") + " " + (post.time || ""),
@@ -1104,15 +1106,15 @@ window.nightApp = (function () {
     ];
     if (post.content) lines.push("내용: " + post.content);
     if (post.link) lines.push("오픈채팅: " + post.link);
-    lines.push("해당 글 보기: " + shareUrl);
     return lines.join("\n");
   }
 
   function copyTextFallback(text, okMsg) {
+    var notify = function () { if (okMsg) showToast(okMsg); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text)
-        .then(function () { showToast(okMsg); })
-        .catch(function () { showToast("복사에 실패했습니다."); });
+        .then(notify)
+        .catch(function () {});
       return;
     }
     try {
@@ -1124,15 +1126,13 @@ window.nightApp = (function () {
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      showToast(okMsg);
-    } catch (e) {
-      showToast("이 브라우저에서는 복사를 지원하지 않습니다.");
-    }
+      notify();
+    } catch (e) {}
   }
 
   function shareJogakPost(key) {
     var post = (boardCache.jogak && boardCache.jogak[key]) || null;
-    if (!post) { showToast("공유할 글을 찾지 못했습니다."); return; }
+    if (!post) return;
     var shareUrl = getJogakShareUrl(key);
     var shareText = buildJogakShareText(post, shareUrl);
 
@@ -1140,11 +1140,11 @@ window.nightApp = (function () {
       navigator.share({ text: shareText })
         .catch(function (err) {
           if (err && err.name === "AbortError") return;
-          copyTextFallback(shareText, "해당 조각 글 문구와 링크가 복사되었습니다.");
+          copyTextFallback(shareText);
         });
       return;
     }
-    copyTextFallback(shareText, "해당 조각 글 문구와 링크가 복사되었습니다.");
+    copyTextFallback(shareText);
   }
 
   function getTargetJogakKey() {
