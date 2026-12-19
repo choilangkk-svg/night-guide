@@ -1091,7 +1091,7 @@ window.nightApp = (function () {
 
   function getJogakShareUrl(key) {
     var base = window.location.origin + window.location.pathname;
-    return base + "#jogak-" + encodeURIComponent(key);
+    return base + "?jogak=" + encodeURIComponent(key) + "#jogak-" + encodeURIComponent(key);
   }
 
   function buildJogakShareText(post, shareUrl) {
@@ -1104,7 +1104,7 @@ window.nightApp = (function () {
     ];
     if (post.content) lines.push("내용: " + post.content);
     if (post.link) lines.push("오픈채팅: " + post.link);
-    lines.push("바로가기: " + shareUrl);
+    lines.push("해당 글 보기: " + shareUrl);
     return lines.join("\n");
   }
 
@@ -1137,30 +1137,40 @@ window.nightApp = (function () {
     var shareText = buildJogakShareText(post, shareUrl);
 
     if (navigator.share) {
-      navigator.share({
-        title: "조각모임 - " + (post.region || ""),
-        text: shareText,
-        url: shareUrl
-      }).catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        copyTextFallback(shareText, "공유 문구와 링크가 복사되었습니다.");
-      });
+      navigator.share({ text: shareText })
+        .catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          copyTextFallback(shareText, "해당 조각 글 문구와 링크가 복사되었습니다.");
+        });
       return;
     }
-    copyTextFallback(shareText, "공유 문구와 링크가 복사되었습니다.");
+    copyTextFallback(shareText, "해당 조각 글 문구와 링크가 복사되었습니다.");
+  }
+
+  function getTargetJogakKey() {
+    try {
+      var sp = new URLSearchParams(window.location.search || "");
+      var qKey = sp.get("jogak");
+      if (qKey) return qKey;
+    } catch (e) {}
+    var h = String(window.location.hash || "");
+    if (h.indexOf("#jogak-") === 0) return decodeURIComponent(h.slice(7));
+    return "";
   }
 
   function focusJogakFromHash() {
-    var h = String(window.location.hash || "");
-    if (h.indexOf("#jogak-") !== 0) return;
-    var targetKey = decodeURIComponent(h.slice(7));
+    var targetKey = getTargetJogakKey();
     if (!targetKey) return;
 
     if (activeMainTab !== "jogak") {
       switchMainTab("jogak", { skipScrollTop: true });
       return;
     }
-    var el = byId("jogakPost_" + targetKey);
+    var cards = document.querySelectorAll("#jogakPostList .post-card");
+    var el = null;
+    cards.forEach(function (c) {
+      if (c.getAttribute("data-jogak-key") === targetKey) el = c;
+    });
     if (!el) return;
     el.classList.add("highlight-target");
     el.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1294,7 +1304,7 @@ window.nightApp = (function () {
     posts.forEach(function (post) {
       var card = document.createElement("article");
       card.className = "post-card";
-      if (boardType === "jogak") card.id = "jogakPost_" + post._key;
+      if (boardType === "jogak") card.setAttribute("data-jogak-key", post._key);
 
       var head = document.createElement("div");
       head.className = "post-head";
@@ -1325,7 +1335,11 @@ window.nightApp = (function () {
       if (boardType === "jogak") {
         var shareBtn = document.createElement("button");
         shareBtn.type = "button"; shareBtn.className = "post-share-btn"; shareBtn.textContent = "공유";
-        shareBtn.onclick = function () { shareJogakPost(post._key); };
+        shareBtn.onclick = function (ev) {
+          if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+          shareJogakPost(post._key);
+          return false;
+        };
         actions.appendChild(shareBtn);
       }
 
@@ -1780,7 +1794,7 @@ window.nightApp = (function () {
   initTopFloatButton();
   initFirebaseCounter();
   refreshAllBoardCounts();
-  if (String(window.location.hash || "").indexOf("#jogak-") === 0) {
+  if (getTargetJogakKey()) {
     switchMainTab("jogak", { skipScrollTop: true });
   }
 
