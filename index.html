@@ -119,6 +119,7 @@ h1{
   font:inherit;
   font-size:11.5px;
   font-weight:700;
+  line-height:1;
   cursor:pointer;
   white-space:nowrap;
   touch-action:manipulation;
@@ -173,6 +174,7 @@ h1{
   font:inherit;
   font-size:12px;
   font-weight:700;
+  line-height:1;
   letter-spacing:-0.01em;
   cursor:pointer;
   white-space:nowrap;
@@ -219,23 +221,49 @@ h1{
   font-variant-numeric:tabular-nums;
   align-items:center;
   justify-content:center;
+  line-height:1;
 }
 .drawer-count-badge.show{display:inline-flex}
 
 /* 우측 ☰ 드로어 메뉴 */
 .drawer-backdrop{position:fixed;inset:0;background:rgba(24,24,27,0.42);backdrop-filter:blur(2px);z-index:990;display:none}
 .drawer-backdrop.show{display:block}
-.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(285px,82vw);background:var(--surface);box-shadow:-10px 0 30px rgba(24,24,27,0.18);z-index:995;transform:translateX(100%);transition:transform .22s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:14px 14px 20px;overflow-y:auto}
+.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);background:var(--surface);box-shadow:-10px 0 30px rgba(24,24,27,0.18);z-index:995;transform:translateX(100%);transition:transform .22s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:14px 14px 20px;overflow-y:auto}
 .drawer-panel.show{transform:translateX(0)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border-soft)}
 .drawer-title{font-size:15.5px;font-weight:800;color:var(--text);margin:0}
-.drawer-close-btn{width:30px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.drawer-close-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;font-weight:700;line-height:1;cursor:pointer}
 .drawer-visitor-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fdf2f8;border:1px solid #f5b8d0;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
 .drawer-visitor-box strong{color:var(--ig-rose-dark)}
-.drawer-auth-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px}
-.drawer-auth-info{font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.drawer-auth-btn{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:#ffffff;color:var(--text);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+
+/* 인증 및 닉네임 영역 (버튼 상하 균형 통일) */
+.drawer-auth-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px}
+.drawer-auth-meta{min-width:0;flex:1}
+.drawer-auth-info{font-size:12.5px;font-weight:800;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer-auth-sub{font-size:11px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.drawer-auth-btns{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.drawer-auth-btn,.drawer-nick-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:30px;
+  padding:0 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:#ffffff;
+  color:var(--text);
+  font:inherit;
+  font-size:11.5px;
+  font-weight:800;
+  line-height:1;
+  vertical-align:middle;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.drawer-nick-btn{border-color:#f5b8d0;background:#fdf2f8;color:var(--ig-rose-dark)}
+.drawer-auth-btn.login{border:0;background:var(--ig-grad);color:#ffffff}
 .drawer-auth-btn.logout{border-color:#fecdd3;background:#fff1f2;color:#be123c}
+
 .drawer-group-label{font-size:11px;font-weight:800;color:var(--text-muted);margin:10px 2px 6px}
 .drawer-list{display:grid;gap:6px}
 .drawer-item{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--border-soft);background:var(--surface-2);color:var(--text);font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;text-align:left}
@@ -252,7 +280,7 @@ h1{
 .search-box input{flex:1;min-width:0;height:44px;padding:0 4px 0 14px;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:700;color:var(--text);outline:none}
 .search-box input::placeholder{color:#8e8e93;font-size:13.5px;font-weight:700}
 .search-box input::-webkit-search-cancel-button{display:none}
-.clear-btn-inline{display:inline-flex;align-items:center;justify-content:center;width:38px;height:44px;border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0}
+.clear-btn-inline{display:inline-flex;align-items:center;justify-content:center;width:38px;height:44px;border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:18px;font-weight:700;line-height:1;cursor:pointer;flex-shrink:0}
 .clear-btn-inline:hover{color:var(--ig-rose)}
 
 .filter-guide-note{margin:2px 0 8px;padding:2px 2px;font-size:11.5px;font-weight:700;color:var(--text-muted)}
@@ -262,7 +290,7 @@ h1{
 .filter-row::-webkit-scrollbar{display:none}
 .filter-row:first-of-type{margin-top:0}
 
-.filter-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;min-height:33px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.filter-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;min-height:33px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer}
 .filter-chip.on{background:var(--ig-rose);border-color:var(--ig-rose);color:#ffffff;box-shadow:0 2px 8px rgba(225,48,108,0.22)}
 .chip-count{font-size:10.5px;font-weight:700;opacity:0.78}
 .filter-chip.all-chip{background:#f4f4f6;border-color:#d4d4d8;color:#27272a}
@@ -305,19 +333,19 @@ h1{
 .board-input,.board-select,.board-textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;outline:none}
 .board-input:focus,.board-select:focus,.board-textarea:focus{background:#ffffff;border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.1)}
 .board-textarea{min-height:76px;resize:vertical;line-height:1.45;font-weight:500}
-.board-submit-btn{width:100%;height:42px;border:0;border-radius:11px;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(225,48,108,0.22)}
+.board-submit-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;height:42px;border:0;border-radius:11px;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(225,48,108,0.22)}
 .board-submit-btn:disabled{opacity:0.55;cursor:not-allowed}
 .board-list{display:grid;gap:9px;margin-top:10px;scroll-margin-top:108px}
 
 /* 조각모임 툴바·버튼·카드 */
 .jogak-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
 .jogak-status-tabs{display:inline-flex;gap:6px;flex-wrap:wrap}
-.jogak-status-chip{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.jogak-status-chip{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer}
 .jogak-status-chip.on{background:#18181b;border-color:#18181b;color:#ffffff}
 .jogak-create-btn{
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
   height:34px;padding:0 13px;border:0;border-radius:999px;
-  background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12px;font-weight:800;
+  background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12px;font-weight:800;line-height:1;
   cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(225,48,108,0.22);
 }
 .jogak-create-btn:active{transform:scale(0.96)}
@@ -334,11 +362,11 @@ h1{
 .quota-fill.female{height:100%;background:linear-gradient(90deg,#f472b6,#db2777);border-radius:999px;transition:width .2s}
 .quota-num{text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
 .jogak-cta-grid{display:grid;grid-template-columns:1fr;gap:7px}
-.jogak-apply-btn{width:100%;height:42px;border:0;border-radius:12px;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(225,48,108,0.2)}
+.jogak-apply-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;height:42px;border:0;border-radius:12px;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(225,48,108,0.2)}
 .jogak-apply-btn:disabled{background:#e4e4e7;color:#71717a;box-shadow:none;cursor:not-allowed}
 .jogak-openchat-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:13px;font-weight:700;text-decoration:none}
 .jogak-openchat-btn:hover{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
-.post-close-btn{padding:3px 9px;border-radius:999px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.post-close-btn{display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;border-radius:999px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font:inherit;font-size:11px;font-weight:700;line-height:1;cursor:pointer}
 .post-close-btn.reopen{border-color:#a7f3d0;background:#ecfdf5;color:#047857}
 
 .jogak-modal-foot{
@@ -346,12 +374,14 @@ h1{
   padding-top:10px;border-top:1px solid var(--border-soft);
 }
 .jogak-modal-cancel{
+  display:inline-flex;align-items:center;justify-content:center;
   height:42px;border-radius:11px;border:1px solid var(--border);
-  background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+  background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;line-height:1;cursor:pointer;
 }
 .jogak-modal-submit{
+  display:inline-flex;align-items:center;justify-content:center;
   height:42px;border-radius:11px;border:0;
-  background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:800;line-height:1;cursor:pointer;
   box-shadow:0 3px 10px rgba(225,48,108,0.22);
 }
 .jogak-modal-submit:disabled{opacity:0.55;cursor:not-allowed}
@@ -365,7 +395,7 @@ h1{
 .post-author{font-size:13px;font-weight:800;color:var(--text)}
 .post-date{font-size:11px;font-weight:600;color:var(--text-muted)}
 .post-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex-shrink:0}
-.post-share-btn,.post-edit-btn,.post-del-btn{padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.post-share-btn,.post-edit-btn,.post-del-btn{display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:11px;font-weight:700;line-height:1;cursor:pointer}
 .post-share-btn{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .post-share-btn:hover{background:#fce7f3}
 .post-edit-btn:hover{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
@@ -373,7 +403,7 @@ h1{
 .post-title{font-size:14.5px;font-weight:800;color:var(--text);margin:0 0 4px}
 .post-content{font-size:13.5px;font-weight:450;color:#27272a;line-height:1.5;margin:0;white-space:pre-wrap;word-break:break-word}
 .post-engage-bar{display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border-soft)}
-.like-btn,.reply-toggle-btn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.like-btn,.reply-toggle-btn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer}
 .like-btn.liked{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .reply-box{margin-top:8px;padding:9px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-soft);display:grid;gap:7px}
 .reply-list{display:grid;gap:5px}
@@ -386,7 +416,7 @@ h1{
 .reply-author{font-weight:800;color:var(--text);font-size:12px}
 .reply-time{font-size:10.5px;color:var(--text-muted)}
 .reply-item-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
-.reply-action-btn{padding:2px 7px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:10.5px;font-weight:700;cursor:pointer}
+.reply-action-btn{display:inline-flex;align-items:center;justify-content:center;padding:3px 7px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:10.5px;font-weight:700;line-height:1;cursor:pointer}
 .reply-action-btn:hover{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .reply-action-btn.reply-child{background:#fdf2f8;border-color:#f9a8d4;color:#be185d}
 .reply-action-btn.del:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
@@ -402,21 +432,21 @@ h1{
 .reply-form-top{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .reply-form-bottom{display:grid;grid-template-columns:1fr auto;gap:5px}
 .reply-form .board-input{height:34px;padding:6px 9px;font-size:12.5px}
-.reply-submit-btn{height:34px;padding:0 11px;border:0;border-radius:9px;background:#18181b;color:#ffffff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
-.board-refresh-btn{padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.reply-submit-btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 11px;border:0;border-radius:9px;background:#18181b;color:#ffffff;font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
+.board-refresh-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:11.5px;font-weight:700;line-height:1;cursor:pointer}
 .feed-inline-form{display:grid;gap:8px}
 .feed-top-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .feed-bottom-row{display:grid;grid-template-columns:1fr auto;gap:6px}
 .feed-inline-form .board-submit-btn{height:40px;width:auto;padding:0 14px;white-space:nowrap}
 .edit-form-grid{display:grid;gap:7px;margin-top:6px}
 .edit-form-btns{display:flex;justify-content:flex-end;gap:6px;margin-top:2px}
-.edit-cancel-btn,.edit-save-btn{height:34px;padding:0 12px;border-radius:9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.edit-cancel-btn,.edit-save-btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border-radius:9px;font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer}
 .edit-cancel-btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
 .edit-save-btn{border:0;background:var(--ig-grad);color:#ffffff}
 
 /* 게시판 페이지네이션 */
 .board-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:12px;padding:6px 4px}
-.page-btn{min-width:34px;height:34px;padding:0 9px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.page-btn{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 9px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;line-height:1;cursor:pointer;font-variant-numeric:tabular-nums}
 .page-btn:hover:not(:disabled){background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .page-btn.active{background:var(--ig-grad);border-color:transparent;color:#ffffff;box-shadow:0 2px 8px rgba(225,48,108,0.22)}
 .page-btn:disabled{opacity:0.4;cursor:not-allowed}
@@ -465,8 +495,8 @@ h1{
 .exit-modal-title{font-size:16px;font-weight:800;color:var(--text);margin:0 0 10px}
 .exit-modal-desc{font-size:13px;font-weight:700;color:var(--text-muted);margin:0 0 16px;line-height:1.5;white-space:pre-line}
 .exit-modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.exit-btn-no{height:42px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-.exit-btn-yes{height:42px;border-radius:11px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.exit-btn-no{display:inline-flex;align-items:center;justify-content:center;height:42px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;line-height:1;cursor:pointer}
+.exit-btn-yes{display:inline-flex;align-items:center;justify-content:center;height:42px;border-radius:11px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;line-height:1;cursor:pointer}
 
 .password-field-wrap{position:relative;display:flex;align-items:center;margin:0 0 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
 .password-field-wrap:focus-within{background:#ffffff;border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.12)}
@@ -479,7 +509,7 @@ h1{
 .info-doc-card{width:100%;max-width:440px;max-height:86vh;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 16px 36px rgba(24,24,27,.2)}
 .info-doc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .info-doc-title{margin:0;font-size:16px;font-weight:800;color:var(--text);text-align:center;flex:1}
-.info-doc-close{width:30px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.info-doc-close{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;font-weight:700;line-height:1;cursor:pointer}
 .info-doc-body{overflow-y:auto;font-size:13px;line-height:1.55;color:var(--text)}
 .price-modal-box{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:13px;padding:12px;text-align:left;white-space:pre-line;margin-bottom:8px}
 .price-modal-notice{background:#fdf7fa;border:1px solid #f5d0e0;border-radius:11px;padding:9px 11px;font-size:12px;color:var(--text-muted)}
@@ -487,7 +517,7 @@ h1{
 .info-doc-sec-title{font-weight:700;color:var(--text);margin-bottom:4px;font-size:13.5px}
 .info-doc-sec-desc{color:var(--text-muted);margin:0;font-size:12.5px;white-space:pre-line}
 .info-doc-foot{margin-top:10px}
-.info-doc-ok{width:100%;padding:10px;border-radius:11px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.info-doc-ok{display:inline-flex;align-items:center;justify-content:center;width:100%;height:42px;border-radius:11px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;line-height:1;cursor:pointer}
 
 .top-float-btn{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:#ffffff;color:var(--text);font:inherit;font-size:12px;font-weight:700;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(24,24,27,0.14);z-index:95}
 .top-float-btn.show{display:inline-flex}
@@ -528,11 +558,15 @@ h1{
     <span>누적 <strong id="totalCount">-</strong></span>
   </div>
   <div id="authBox" class="drawer-auth-box" aria-label="Google 계정 로그인">
-    <span id="authUserInfo" class="drawer-auth-info">비로그인 상태</span>
-    <span style="display:inline-flex;gap:6px;flex-shrink:0;">
-      <button type="button" id="googleLoginBtn" class="drawer-auth-btn" onclick="nightApp.loginWithGoogle()">Google 로그인</button>
+    <div class="drawer-auth-meta">
+      <div id="authUserInfo" class="drawer-auth-info">비로그인 상태</div>
+      <div id="authUserSub" class="drawer-auth-sub">로그인 후 닉네임 변경 가능</div>
+    </div>
+    <div class="drawer-auth-btns">
+      <button type="button" id="googleLoginBtn" class="drawer-auth-btn login" onclick="nightApp.loginWithGoogle()">Google 로그인</button>
+      <button type="button" id="nicknameEditBtn" class="drawer-nick-btn" style="display:none;" onclick="nightApp.openNicknameModal()">닉네임 변경</button>
       <button type="button" id="googleLogoutBtn" class="drawer-auth-btn logout" style="display:none;" onclick="nightApp.logoutGoogle()">로그아웃</button>
-    </span>
+    </div>
   </div>
 
   <div class="drawer-group-label">커뮤니티 · 소통</div>
@@ -608,7 +642,7 @@ h1{
     <p class="board-desc">지금 분위기나 짧은 소식을 한 줄로 빠르게 남겨보세요. @닉네임 멘션도 지원됩니다.</p>
     <form class="feed-inline-form" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
       <div class="feed-top-row">
-        <input id="feedAuthor" class="board-input" type="text" maxlength="12" placeholder="닉네임 (필수)" required>
+        <input id="feedAuthor" class="board-input" type="text" maxlength="16" placeholder="닉네임 (필수)" required>
         <input id="feedPassword" class="board-input" type="password" maxlength="12" placeholder="비밀번호 (필수)" required>
       </div>
       <div class="feed-bottom-row">
@@ -645,6 +679,27 @@ h1{
 </main>
 
 <button type="button" id="topFloatBtn" class="top-float-btn" aria-label="맨 위로 이동" title="맨 위로">▲</button>
+
+<!-- 닉네임 변경 팝업 -->
+<div id="nicknameModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="nicknameModalTitle">
+  <div class="info-doc-card">
+    <div class="info-doc-head">
+      <h2 id="nicknameModalTitle" class="info-doc-title">✏️ 닉네임 변경</h2>
+      <button type="button" class="info-doc-close" onclick="nightApp.closeNicknameModal()" aria-label="닫기">✕</button>
+    </div>
+    <form id="nicknameForm" class="board-write-form info-doc-body" onsubmit="return nightApp.saveNickname(event)">
+      <div>
+        <label class="field-label" for="nicknameInput">새 닉네임 (2~16자)</label>
+        <input id="nicknameInput" class="board-input" type="text" minlength="2" maxlength="16" placeholder="예: 꿀밤지기" required>
+      </div>
+      <div id="nicknameStatus" class="info-doc-sec-desc" style="min-height:18px;"></div>
+      <div class="jogak-modal-foot">
+        <button type="button" class="jogak-modal-cancel" onclick="nightApp.closeNicknameModal()">취소</button>
+        <button type="submit" id="nicknameSaveBtn" class="jogak-modal-submit">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <!-- 조각모임 만들기 팝업 -->
 <div id="jogakCreateModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="jogakCreateModalTitle">
@@ -814,6 +869,7 @@ window.nightApp = (function () {
 
   var firebaseAuth = null;
   var currentUser = null;
+  var currentNickname = "";
 
   var CHOSUNG_LIST = [
     "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ",
@@ -1065,14 +1121,22 @@ window.nightApp = (function () {
   function getMyNicknames() {
     return Object.keys(readJsonStorage(MY_NICKNAMES_STORAGE_KEY) || {}).filter(Boolean);
   }
+  function getPreferredNickname() {
+    if (currentNickname) return currentNickname;
+    if (currentUser && currentUser.displayName) return currentUser.displayName;
+    var nicks = getMyNicknames();
+    return nicks.length ? nicks[nicks.length - 1] : "";
+  }
   function isMentioningMe(text) {
     var myNicks = getMyNicknames();
+    if (currentNickname && myNicks.indexOf(currentNickname) === -1) myNicks.push(currentNickname);
     var src = String(text || "");
     return myNicks.some(function (nick) { return src.indexOf("@" + nick) !== -1; });
   }
 
   function appendMentionNodes(container, text) {
     var myNicks = getMyNicknames();
+    if (currentNickname && myNicks.indexOf(currentNickname) === -1) myNicks.push(currentNickname);
     var parts = String(text || "").split(/(@[0-9A-Za-z가-힣_-]{1,20})/g);
     parts.forEach(function (part) {
       if (/^@[0-9A-Za-z가-힣_-]{1,20}$/.test(part)) {
@@ -1099,18 +1163,36 @@ window.nightApp = (function () {
     return "소통 게시판";
   }
 
-  /* Firebase Auth */
+  /* Firebase Auth & Realtime Database 닉네임 동기화 */
+  function getUserProfileEndpoint(uid) {
+    return String(FIREBASE_DB_URL || "").replace(/\/+$/, "") + "/users/" + encodeURIComponent(uid) + ".json";
+  }
+
+  function fetchRemoteNickname(uid) {
+    if (!uid) return Promise.resolve("");
+    return fetch(getUserProfileEndpoint(uid), { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) { return (data && data.nickname) ? String(data.nickname).trim() : ""; })
+      .catch(function () { return ""; });
+  }
+
   function syncAuthUi() {
     var infoEl = byId("authUserInfo");
+    var subEl = byId("authUserSub");
     var loginBtn = byId("googleLoginBtn");
+    var nickBtn = byId("nicknameEditBtn");
     var logoutBtn = byId("googleLogoutBtn");
-    var nick = currentUser ? (currentUser.displayName || currentUser.email || "회원") : "";
-    if (infoEl) infoEl.textContent = currentUser ? (nick + "님") : "비로그인 상태";
+    var displayNick = getPreferredNickname();
+
+    if (infoEl) infoEl.textContent = currentUser ? ((displayNick || "회원") + "님") : "비로그인 상태";
+    if (subEl) subEl.textContent = currentUser ? (currentUser.email || "Google 계정 연결됨") : "로그인 후 닉네임 변경 가능";
     if (loginBtn) loginBtn.style.display = currentUser ? "none" : "inline-flex";
+    if (nickBtn) nickBtn.style.display = currentUser ? "inline-flex" : "none";
     if (logoutBtn) logoutBtn.style.display = currentUser ? "inline-flex" : "none";
+
     ["jogakAuthor", "feedAuthor", "talkAuthor"].forEach(function (id) {
       var el = byId(id);
-      if (el && currentUser && currentUser.displayName) el.value = currentUser.displayName;
+      if (el && currentUser && displayNick) el.value = displayNick;
     });
   }
 
@@ -1120,9 +1202,87 @@ window.nightApp = (function () {
     firebaseAuth = firebase.auth();
     firebaseAuth.onAuthStateChanged(function (user) {
       currentUser = user || null;
-      if (currentUser && currentUser.displayName) rememberMyNickname(currentUser.displayName);
+      if (!currentUser) {
+        currentNickname = "";
+        syncAuthUi();
+        return;
+      }
+      currentNickname = user.displayName || "";
+      if (currentNickname) rememberMyNickname(currentNickname);
       syncAuthUi();
+      fetchRemoteNickname(currentUser.uid).then(function (remoteNick) {
+        if (!currentUser) return;
+        if (remoteNick) {
+          currentNickname = remoteNick;
+          rememberMyNickname(remoteNick);
+          syncAuthUi();
+        }
+      });
     });
+  }
+
+  function openNicknameModal() {
+    if (!requireGoogleLogin("닉네임 변경")) return;
+    toggleMenuDrawer(false);
+    var m = byId("nicknameModal");
+    var inp = byId("nicknameInput");
+    var st = byId("nicknameStatus");
+    if (!m || !inp) return;
+    inp.value = getPreferredNickname() || "";
+    if (st) st.textContent = "";
+    m.classList.add("show");
+    setTimeout(function () { inp.focus(); }, 30);
+  }
+
+  function closeNicknameModal() {
+    var m = byId("nicknameModal");
+    if (m) m.classList.remove("show");
+  }
+
+  function saveNickname(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!requireGoogleLogin("닉네임 변경")) return false;
+    var inp = byId("nicknameInput");
+    var st = byId("nicknameStatus");
+    var btn = byId("nicknameSaveBtn");
+    var nextNick = (inp && inp.value || "").trim();
+    if (nextNick.length < 2 || nextNick.length > 16) {
+      if (st) st.textContent = "닉네임은 2자 이상 16자 이하로 입력해 주세요.";
+      return false;
+    }
+    if (btn) btn.disabled = true;
+    if (st) st.textContent = "저장 중...";
+
+    var savePromise = firebaseAuth.currentUser
+      ? currentUser.getIdToken().then(function (idToken) {
+          var ep = getUserProfileEndpoint(currentUser.uid) + "?auth=" + encodeURIComponent(idToken);
+          return fetch(ep, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nickname: nextNick, updatedAt: Date.now() })
+          });
+        })
+      : Promise.reject(new Error("no auth"));
+
+    savePromise
+      .then(function (res) { if (!res.ok) throw new Error("db save failed"); return res.json(); })
+      .then(function () {
+        if (currentUser && typeof currentUser.updateProfile === "function") {
+          return currentUser.updateProfile({ displayName: nextNick }).catch(function () {});
+        }
+      })
+      .then(function () {
+        currentNickname = nextNick;
+        rememberMyNickname(nextNick);
+        syncAuthUi();
+        closeNicknameModal();
+        openNoticeModal("저장 완료", "닉네임이 '" + nextNick + "'(으)로 변경되었습니다.");
+      })
+      .catch(function () {
+        if (st) st.textContent = "저장에 실패했습니다. Realtime Database 규칙(users/$uid)을 확인해 주세요.";
+      })
+      .finally(function () { if (btn) btn.disabled = false; });
+    return false;
   }
 
   function requireGoogleLogin(actionLabel) {
@@ -1730,9 +1890,8 @@ window.nightApp = (function () {
       var authorEl = byId("replyAuthor_" + safeId);
       var contentEl = byId("replyContent_" + safeId);
       if (authorEl && !authorEl.value.trim()) {
-        var nicks = getMyNicknames();
-        if (currentUser && currentUser.displayName) authorEl.value = currentUser.displayName;
-        else if (nicks.length) authorEl.value = nicks[nicks.length - 1];
+        var pref = getPreferredNickname();
+        if (pref) authorEl.value = pref;
       }
       if (contentEl) {
         var mention = "@" + cleanAuthor + " ";
@@ -1756,7 +1915,7 @@ window.nightApp = (function () {
     var safeId = boardType + "_" + key;
     var storageId = getPostStorageId(boardType, key);
     var authorEl = byId("replyAuthor_" + safeId), pwEl = byId("replyPassword_" + safeId), contentEl = byId("replyContent_" + safeId);
-    var author = (authorEl && authorEl.value || "").trim() || (currentUser && currentUser.displayName) || "회원";
+    var author = (authorEl && authorEl.value || "").trim() || getPreferredNickname() || "회원";
     var password = (pwEl && pwEl.value || "").trim(), content = (contentEl && contentEl.value || "").trim();
     if (!content) { showToast("댓글을 입력해 주세요."); return false; }
 
@@ -1919,7 +2078,7 @@ window.nightApp = (function () {
           var titleInp = document.createElement("input"); titleInp.type = "text"; titleInp.className = "board-input"; titleInp.id = "editJogakTitle"; titleInp.maxLength = 40; titleInp.value = post.title || ""; titleInp.required = true; editForm.appendChild(titleInp);
           var row1 = document.createElement("div"); row1.className = "board-row-2";
           var dateInp = document.createElement("input"); dateInp.type = "date"; dateInp.className = "board-input"; dateInp.id = "editJogakDate"; dateInp.value = post.date || ""; dateInp.required = true;
-          var timeInp = document.createElement("input"); timeInp.type = "time"; dateInp.className = "board-input"; timeInp.id = "editJogakTime"; timeInp.value = post.time || ""; timeInp.required = true;
+          var timeInp = document.createElement("input"); timeInp.type = "time"; timeInp.className = "board-input"; timeInp.id = "editJogakTime"; timeInp.value = post.time || ""; timeInp.required = true;
           row1.appendChild(dateInp); row1.appendChild(timeInp); editForm.appendChild(row1);
           var regInp = document.createElement("input"); regInp.type = "text"; regInp.className = "board-input"; regInp.id = "editJogakRegion"; regInp.maxLength = 30; regInp.value = post.region || ""; regInp.required = true; editForm.appendChild(regInp);
           var row2 = document.createElement("div"); row2.className = "board-row-2";
@@ -1928,7 +2087,7 @@ window.nightApp = (function () {
           row2.appendChild(mCur); row2.appendChild(mMax); editForm.appendChild(row2);
           var row3 = document.createElement("div"); row3.className = "board-row-2";
           var fCur = document.createElement("input"); fCur.type = "number"; fCur.className = "board-input"; fCur.id = "editJogakFemaleCur"; fCur.min = 0; fCur.max = 10; fCur.value = qEdit.femaleCur; fCur.placeholder = "여 현재";
-          var fMax = document.createElement("input"); fMax.type = "number"; fMax.className = "board-input"; fMax.id = "editJogakFemaleMax"; fMax.min = 0; fMax.max = 10; fMax.value = qEdit.femaleMax; fCur.placeholder = "여 목표";
+          var fMax = document.createElement("input"); fMax.type = "number"; fMax.className = "board-input"; fMax.id = "editJogakFemaleMax"; fMax.min = 0; fMax.max = 10; fMax.value = qEdit.femaleMax; fMax.placeholder = "여 목표";
           row3.appendChild(fCur); row3.appendChild(fMax); editForm.appendChild(row3);
           var linkInp = document.createElement("input"); linkInp.type = "url"; linkInp.className = "board-input"; linkInp.id = "editJogakLink"; linkInp.value = post.link || ""; linkInp.required = true; editForm.appendChild(linkInp);
           var contTa = document.createElement("textarea"); contTa.className = "board-textarea"; contTa.id = "editJogakContent"; contTa.maxLength = 400; contTa.value = post.content || ""; editForm.appendChild(contTa);
@@ -2088,11 +2247,10 @@ window.nightApp = (function () {
           var safeId = boardType + "_" + post._key;
           var rForm = document.createElement("form"); rForm.className = "reply-form";
           rForm.onsubmit = function (ev) { return submitReply(ev, boardType, post._key); };
-          var nicks = getMyNicknames();
-          var defaultNick = (currentUser && currentUser.displayName) ? currentUser.displayName : (nicks.length ? nicks[nicks.length - 1] : "");
+          var defaultNick = getPreferredNickname();
           rForm.innerHTML =
             '<div class="reply-form-top">' +
-              '<input id="replyAuthor_' + escapeHtml(safeId) + '" class="board-input" type="text" maxlength="12" placeholder="닉네임 (필수)" value="' + escapeHtml(defaultNick) + '" required>' +
+              '<input id="replyAuthor_' + escapeHtml(safeId) + '" class="board-input" type="text" maxlength="16" placeholder="닉네임 (필수)" value="' + escapeHtml(defaultNick) + '" required>' +
               '<input id="replyPassword_' + escapeHtml(safeId) + '" class="board-input" type="password" maxlength="12" placeholder="비밀번호 (선택)">' +
             '</div>' +
             '<div class="reply-form-bottom">' +
@@ -2198,6 +2356,7 @@ window.nightApp = (function () {
   function submitBoardPost(ev, boardType) {
     if (ev && ev.preventDefault) ev.preventDefault();
     if (!requireGoogleLogin("글 등록")) return false;
+    var fallbackNick = getPreferredNickname() || "회원";
     var payload = {
       createdAt: Date.now(),
       likes: 0,
@@ -2214,7 +2373,7 @@ window.nightApp = (function () {
       var maleMax = Math.max(0, Number((byId("jogakMaleMax") && byId("jogakMaleMax").value) || 0));
       var femaleMax = Math.max(0, Number((byId("jogakFemaleMax") && byId("jogakFemaleMax").value) || 0));
       var link = (byId("jogakLink") && byId("jogakLink").value || "").trim();
-      var author = (byId("jogakAuthor") && byId("jogakAuthor").value || "").trim() || currentUser.displayName || "회원";
+      var author = (byId("jogakAuthor") && byId("jogakAuthor").value || "").trim() || fallbackNick;
       var password = (byId("jogakPassword") && byId("jogakPassword").value || "").trim();
       var content = (byId("jogakContent") && byId("jogakContent").value || "").trim();
       submitBtn = byId("jogakSubmitBtn"); authorNick = author;
@@ -2256,14 +2415,14 @@ window.nightApp = (function () {
     }
 
     if (boardType === "feed") {
-      var fa = (byId("feedAuthor") && byId("feedAuthor").value || "").trim() || currentUser.displayName || "회원";
+      var fa = (byId("feedAuthor") && byId("feedAuthor").value || "").trim() || fallbackNick;
       var fp = (byId("feedPassword") && byId("feedPassword").value || "").trim();
       var fc = (byId("feedContent") && byId("feedContent").value || "").trim();
       submitBtn = byId("feedSubmitBtn"); authorNick = fa;
       if (!fc) { showToast("내용을 입력해 주세요."); return false; }
       payload.author = fa; payload.password = fp; payload.content = fc;
     } else {
-      var ta = (byId("talkAuthor") && byId("talkAuthor").value || "").trim() || currentUser.displayName || "회원";
+      var ta = (byId("talkAuthor") && byId("talkAuthor").value || "").trim() || fallbackNick;
       var tp = (byId("talkPassword") && byId("talkPassword").value || "").trim();
       var tt = (byId("talkTitle") && byId("talkTitle").value || "").trim();
       var tc = (byId("talkContent") && byId("talkContent").value || "").trim();
@@ -2467,7 +2626,8 @@ window.nightApp = (function () {
     openTalkFromMenu: openTalkFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage,
     setJogakFilter: setJogakFilter, openJogakCreateModal: openJogakCreateModal,
     confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut,
-    loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle
+    loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle,
+    openNicknameModal: openNicknameModal, closeNicknameModal: closeNicknameModal, saveNickname: saveNickname
   };
 })();
 </script>
