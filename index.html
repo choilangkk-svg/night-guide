@@ -47,9 +47,16 @@
   --ig-coral:#f77737;
   --ig-grad:linear-gradient(135deg,#f77737 0%,#e1306c 55%,#833ab4 100%);
   --ig-shadow:0 4px 16px rgba(24,24,27,0.05);
+  --sticky-header-h:94px;
 }
 *{box-sizing:border-box}
-html,body{overflow-x:hidden}
+html{overflow-x:clip}
+html.modal-locked,
+html.modal-locked body{
+  overflow:hidden !important;
+  height:100% !important;
+  overscroll-behavior:none !important;
+}
 body{
   margin:0;
   padding:6px 12px 74px;
@@ -58,6 +65,15 @@ body{
   margin-right:auto;
   background:var(--bg);
   color:var(--text);
+  overflow-x:clip;
+}
+body.modal-locked{
+  position:fixed;
+  left:0;
+  right:0;
+  width:100%;
+  overflow:hidden;
+  touch-action:none;
 }
 
 .sticky-top{
@@ -160,9 +176,9 @@ h1{
   display:flex;
 }
 
-.drawer-backdrop{position:fixed;inset:0;background:rgba(24,24,27,0.42);backdrop-filter:blur(2px);z-index:990;display:none}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(24,24,27,0.42);backdrop-filter:blur(2px);z-index:990;display:none;overscroll-behavior:contain;touch-action:none}
 .drawer-backdrop.show{display:block}
-.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);background:var(--surface);box-shadow:-10px 0 30px rgba(24,24,27,0.18);z-index:995;transform:translateX(100%);transition:transform .22s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:14px 14px 20px;overflow-y:auto}
+.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);background:var(--surface);box-shadow:-10px 0 30px rgba(24,24,27,0.18);z-index:995;transform:translateX(100%);transition:transform .22s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:14px 14px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .drawer-panel.show{transform:translateX(0)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border-soft)}
 .drawer-title{font-size:15.5px;font-weight:800;color:var(--text);margin:0}
@@ -218,8 +234,36 @@ h1{
 .drawer-item.calc{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;margin:8px 0 8px;box-shadow:var(--ig-shadow)}
-.search-box{position:relative;display:flex;align-items:center;margin-bottom:10px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2)}
-.search-box:focus-within{background:#ffffff;border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.12)}
+#tabPanelGuide > .panel{
+  position:static;
+  margin-top:0;
+  background:var(--surface);
+  box-shadow:var(--ig-shadow);
+}
+.search-sticky-wrap{
+  position:sticky;
+  top:var(--sticky-header-h,94px);
+  z-index:90;
+  padding:4px 0 8px;
+  margin-top:-2px;
+  margin-bottom:2px;
+  background:var(--bg);
+}
+.search-box{
+  position:relative;
+  display:flex;
+  align-items:center;
+  margin-bottom:0;
+  border:1px solid var(--ig-rose);
+  border-radius:13px;
+  background:#ffffff;
+  box-shadow:0 4px 14px rgba(225,48,108,0.12);
+}
+.search-box:focus-within{
+  background:#ffffff;
+  border-color:var(--ig-rose);
+  box-shadow:0 4px 16px rgba(225,48,108,0.16);
+}
 .search-box input{flex:1;min-width:0;height:44px;padding:0 4px 0 14px;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:700;color:var(--text);outline:none}
 .search-box input::-webkit-search-cancel-button{display:none}
 .clear-btn-inline{display:inline-flex;align-items:center;justify-content:center;width:38px;height:44px;border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0}
@@ -240,7 +284,7 @@ h1{
 #venueList{will-change:transform,opacity;touch-action:pan-y;transition:transform .18s ease,opacity .18s ease}
 #venueList.swiping{transition:none}
 
-.venue-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin:10px 0;box-shadow:var(--ig-shadow);scroll-margin-top:96px}
+.venue-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin:10px 0;box-shadow:var(--ig-shadow);scroll-margin-top:calc(var(--sticky-header-h,94px) + 64px)}
 .venue-top{margin-bottom:10px}
 .badges-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px}
 .region-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f4f4f6;border:1px solid #e4e4e7;color:#3f3f46}
@@ -254,7 +298,29 @@ h1{
 .venue-card.cat-club .cat-badge{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
 .venue-card.cat-pub .cat-badge{background:#fdf2f8;border:1px solid #fbcfe8;color:#be185d}
 .venue-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.venue-name{font-size:18px;font-weight:800;color:var(--text);margin:0;line-height:1.3;word-break:keep-all}
+.venue-name{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding-left:12px;
+  font-size:18px;
+  font-weight:800;
+  color:var(--text);
+  margin:0;
+  line-height:1.3;
+  word-break:keep-all;
+}
+.venue-cat-dot{
+  width:7px;
+  height:7px;
+  border-radius:999px;
+  flex-shrink:0;
+  background:#ea8c00;
+  box-shadow:none;
+}
+.venue-card.cat-night .venue-cat-dot{background:#ea8c00}
+.venue-card.cat-club .venue-cat-dot{background:#833ab4}
+.venue-card.cat-pub .venue-cat-dot{background:#e1306c}
 
 .board-section{display:none}
 .board-section.active{display:block}
@@ -535,7 +601,7 @@ h1{
 .feed-inline-form{display:grid;grid-template-columns:1fr auto;gap:6px}
 .feed-inline-form .board-submit-btn{height:40px;width:auto;padding:0 16px;white-space:nowrap}
 
-.board-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:10px;padding:4px}
+.board-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:12px;padding:4px}
 .page-btn{min-width:34px;height:34px;padding:0 9px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
 .page-btn.active{background:var(--ig-grad);border-color:transparent;color:#ffffff;box-shadow:0 2px 8px rgba(225,48,108,0.22)}
 .page-btn:disabled{opacity:0.4;cursor:not-allowed}
@@ -551,7 +617,8 @@ h1{
 .waiter-list{display:grid;gap:8px;margin-bottom:10px}
 .waiter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:13px;padding:9px 11px;flex-wrap:wrap}
 .waiter-info{min-width:0;flex:1}
-.waiter-name{font-size:13.5px;font-weight:700;color:var(--text)}
+.waiter-name{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--text)}
+.online-dot{width:7px;height:7px;border-radius:999px;background:#16a34a;box-shadow:none;flex-shrink:0}
 .waiter-phone{font-size:12.5px;font-weight:700;color:var(--text-muted);margin-top:2px}
 .waiter-btns{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;flex-shrink:0}
 .insta-btn,.kakao-btn,.call-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:32px;padding:0 10px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap}
@@ -574,7 +641,7 @@ h1{
 
 .empty-state{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 14px;text-align:center;color:var(--text-muted);font-size:13px;font-weight:700;line-height:1.6;white-space:pre-line;margin:10px 0;box-shadow:var(--ig-shadow)}
 
-.exit-modal-backdrop{position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:24px;z-index:1005}
+.exit-modal-backdrop{position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:24px;z-index:1005;overscroll-behavior:contain;touch-action:none}
 .exit-modal-backdrop.show{display:flex}
 .exit-modal-card{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 18px 16px;box-shadow:0 16px 36px rgba(24,24,27,.18);text-align:center}
 .exit-modal-title{font-size:16px;font-weight:800;color:var(--text);margin:0 0 10px}
@@ -583,13 +650,13 @@ h1{
 .exit-btn-no{height:42px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .exit-btn-yes{height:42px;border-radius:11px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 
-.info-doc-modal{position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:998}
+.info-doc-modal{position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:998;overscroll-behavior:contain;touch-action:none}
 .info-doc-modal.show{display:flex}
 .info-doc-card{width:100%;max-width:440px;max-height:86vh;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 16px 36px rgba(24,24,27,.2)}
 .info-doc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .info-doc-title{margin:0;font-size:16px;font-weight:800;color:var(--text);text-align:center;flex:1}
 .info-doc-close{width:30px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.info-doc-body{overflow-y:auto;font-size:13px;line-height:1.55;color:var(--text)}
+.info-doc-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;font-size:13px;line-height:1.55;color:var(--text)}
 .price-modal-box{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:13px;padding:12px;text-align:left;white-space:pre-line;margin-bottom:8px}
 .price-modal-notice{background:#fdf7fa;border:1px solid #f5d0e0;border-radius:11px;padding:9px 11px;font-size:12px;color:var(--text-muted)}
 .info-doc-sec{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:13px;padding:10px 12px;margin-bottom:8px}
@@ -697,16 +764,19 @@ h1{
 
 <main>
 <div id="tabPanelGuide">
-  <section class="panel" aria-label="업소 검색 및 필터">
+  <div class="search-sticky-wrap">
     <div class="search-box">
-      <input id="searchInput" type="search" aria-label="업소명, 담당자, 번호, 초성 검색" placeholder="🔍 업소명, 담당자, 번호, 초성 검색" oninput="nightApp.render()">
+      <input id="searchInput" type="search" aria-label="업소명, 담당자, 번호, 초성 검색" placeholder="🔍 업소명, 담당자, 번호, 초성 검색" oninput="nightApp.onSearchInput()">
       <button type="button" class="clear-btn-inline" onclick="nightApp.clearSearch()" title="초기화" aria-label="검색 초기화">↻</button>
     </div>
+  </div>
+  <section class="panel" aria-label="업소 필터">
     <div class="filter-guide-note">✨ 아래 항목을 누르거나 목록을 좌우로 스와이프해 카테고리를 순환할 수 있어요</div>
     <div class="filter-row" id="categoryFilters" aria-label="업종 필터"></div>
     <div class="filter-row" id="regionFilters" aria-label="지역 필터"></div>
   </section>
   <section id="venueList" aria-label="업소 목록"></section>
+  <nav id="guidePagination" class="board-pagination" aria-label="업소가이드 페이지"></nav>
 </div>
 
 <section id="tabPanelJogak" class="board-section" aria-label="조각모임">
@@ -926,6 +996,7 @@ window.nightApp = (function () {
   var SEEN_REPLIES_STORAGE_KEY = "nightGuideSeenReplyCountsV1";
   var ACTIVE_TAB_STORAGE_KEY = "nightGuideActiveTabV1";
   var BADGE_DAY_STORAGE_KEY = "nightGuideBadgeDayKstV1";
+  var GUIDE_PAGE_SIZE = 10;
   var BOARD_PAGE_SIZE = 10;
 
   var firebaseConfig = {
@@ -962,7 +1033,7 @@ window.nightApp = (function () {
     { id:"gangseo-hobak", category:"나이트", region:"서울", name:"강서 호박 나이트", prices:"맥주 주대\n\n테이블 53,000원\n(맥주 3병 · 마른안주 1개)\n\n테이블 79,000원\n(맥주 5병 · 과일안주 1개)\n\n양주 부스 세트\n\n270,000원\n(양주 12년산 1병 · 맥주 3병 · 음료 6개 · 특과일 1개)\n\n300,000원\n(양주 17년산 1병 · 맥주 3병 · 음료 6개 · 특과일 1개)\n\n룸 세트 (룸 턴 시간 없음)\n\n12년산 세트\n380,000원\n(양주 12년산 1병 · 맥주 3병 · 음료 6개 · 특안주 2개)\n\n17년산 세트\n410,000원\n(양주 17년산 1병 · 맥주 3병 · 음료 6개 · 특과일 2개)", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"서울 강서구 화곡로 354-10" },
     { id:"dapsimni-miracle", category:"나이트", region:"서울", name:"답십리 미라클 나이트", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"서울 동대문구 고미술로 99" },
     { id:"jongno-gayoremix", category:"감성주점", region:"서울", name:"종로 가요 리믹스", phone:"010-8949-1822", naverUrl:"https://naver.me/5YFcLxqH", waiters:[], entry:"남녀 입장료: 현금 10,000원 / 카드 12,000원\n테이블 가격: 소주 or 맥주 or 음료 5병 + 생수 1 + 과일나초 = 70,000원\n영업시간: 20:00 ~ 06:00", events:NO_INFO, holiday:"연중무휴 영업", parking:"인근 유료 공영·민영 주차장 이용", address:"서울 종로구 관철동 32-4 지하1층" },
-    { id:"sillim-sinsari", category:"감성주점", region:"서울", name:"신림 신사리뮤직포차", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"" },
+    { id:"sillim-sinsari", category:"감성주점", region:"서울", name:"신림 신사리뮤직포차", waiters:[], entry:NO_INFO, events:NO_INFO, parking:NO_INFO, address:"" },
     { id:"hongdae-bermuda", category:"클럽", region:"서울", name:"홍대클럽 버뮤다", waiters:[], entry:"게스트 명단 등록 및 요일·시간대별 무료입장·할인 혜택 안내 가능 (현장 성비·입장 기준 변동)", events:"요일·주간 파티 및 게스트 프로모션 운영 (방문 전 확인 필요)", holiday:NO_INFO, parking:"홍대 인근 공영·민영 유료 주차장 이용 권장", address:"서울 마포구 와우산로 70 지하 B1,2" },
     { id:"hongdae-sabotage", category:"클럽", region:"서울", name:"홍대 사보타지 (Sabotage)", waiters:[], entry:"파트너 게스트 등록 여부 및 방문 시간대·성비에 따라 무료·할인 입장 조건 변동", events:"힙합 사운드 중심 주간·주말 공연 및 게스트 이벤트", holiday:NO_INFO, parking:"홍대 인근 공영·민영 유료 주차장 이용 권장", address:"서울 마포구 와우산로17길 22 지층" },
     { id:"hongdae-aura", category:"클럽", region:"서울", name:"홍대 아우라 (Club AURA)", waiters:[], entry:"주간 게스트 명단 및 요일·시간대별 무료입장·할인 혜택 적용 가능", events:"요일별 테마 이벤트 및 게스트 프로모션 진행", holiday:NO_INFO, parking:"홍대 인근 공영·민영 유료 주차장 이용 권장", address:"서울 마포구 와우산로21길 37 지하 1층" },
@@ -1030,6 +1101,7 @@ window.nightApp = (function () {
   var CATEGORIES = ["전체", "나이트", "클럽", "감성주점"];
   var activeCategory = "전체";
   var activeRegion = "전체";
+  var guidePageState = 1;
   var activeMainTab = "guide";
   var jogakFilter = "all";
   var replyTargetState = {};
@@ -1042,11 +1114,66 @@ window.nightApp = (function () {
   var replyPollTimer = null;
   var jogakTickTimer = null;
   var deferredInstallPrompt = null;
+  var lockedScrollY = 0;
+  var isBodyScrollLocked = false;
 
   function byId(id) { return document.getElementById(id); }
   function hasActualInfo(val) { var t = String(val || "").trim(); return Boolean(t) && t !== NO_INFO; }
   function valOrNoInfo(val) { return hasActualInfo(val) ? String(val).trim() : NO_INFO; }
   function compactText(val) { return String(val || "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim(); }
+
+  function syncStickySearchTop() {
+    var header = document.querySelector("header.sticky-top");
+    if (!header) return;
+    var h = Math.round(header.getBoundingClientRect().height || 94);
+    document.documentElement.style.setProperty("--sticky-header-h", h + "px");
+  }
+
+  function isAnyModalOrDrawerOpen() {
+    var ids = ["menuDrawer","jogakCreateModal","noticeModal","connectModal","priceModal","exitModal","infoDocModal"];
+    for (var i = 0; i < ids.length; i++) {
+      var el = byId(ids[i]);
+      if (el && el.classList.contains("show")) return true;
+    }
+    return false;
+  }
+
+  function syncBodyScrollLock() {
+    var shouldLock = isAnyModalOrDrawerOpen();
+    if (shouldLock && !isBodyScrollLocked) {
+      lockedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.classList.add("modal-locked");
+      document.body.style.top = "-" + lockedScrollY + "px";
+      document.body.classList.add("modal-locked");
+      isBodyScrollLocked = true;
+    } else if (!shouldLock && isBodyScrollLocked) {
+      var restoreY = lockedScrollY;
+      document.documentElement.classList.remove("modal-locked");
+      document.body.classList.remove("modal-locked");
+      document.body.style.top = "";
+      isBodyScrollLocked = false;
+      window.scrollTo({ top: restoreY, behavior: "instant" });
+      syncStickySearchTop();
+    }
+  }
+
+  function initScrollLockGuards() {
+    var blockOutside = function (e) {
+      if (!isBodyScrollLocked) return;
+      var target = e.target;
+      var drawer = byId("menuDrawer");
+      if (drawer && drawer.classList.contains("show") && drawer.contains(target)) {
+        return;
+      }
+      var modalBody = target && target.closest ? target.closest(".info-doc-body") : null;
+      if (modalBody && modalBody.scrollHeight > modalBody.clientHeight) {
+        return;
+      }
+      e.preventDefault();
+    };
+    window.addEventListener("wheel", blockOutside, { passive: false });
+    window.addEventListener("touchmove", blockOutside, { passive: false });
+  }
 
   function normalizeContactTarget(raw) {
     var trimmed = String(raw || "").trim();
@@ -1363,7 +1490,8 @@ window.nightApp = (function () {
   function openNoticeModal(titleText, descText) {
     var m = byId("noticeModal"); if (!m) { showToast(descText || titleText || ""); return; }
     byId("noticeModalTitle").textContent = titleText || "안내"; byId("noticeModalDesc").textContent = descText || "";
-    byId("noticeModalOkBtn").onclick = function () { m.classList.remove("show"); }; m.classList.add("show");
+    byId("noticeModalOkBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); };
+    m.classList.add("show"); syncBodyScrollLock();
   }
 
   function applyJogakModalKindUi(kind, isEdit) {
@@ -1423,7 +1551,7 @@ window.nightApp = (function () {
       if (byId("jogakFemaleCur")) byId("jogakFemaleCur").value = prof.gender === "female" ? "1" : "0";
     }
     applyJogakModalKindUi(mode, false);
-    m.classList.add("show");
+    m.classList.add("show"); syncBodyScrollLock();
     setTimeout(function () { var t = byId("jogakTitle"); if (t) t.focus(); }, 30);
   }
 
@@ -1448,10 +1576,10 @@ window.nightApp = (function () {
     byId("jogakLink").value = post.link || "";
     byId("jogakContent").value = post.content || "";
     applyJogakModalKindUi(mode, true);
-    m.classList.add("show");
+    m.classList.add("show"); syncBodyScrollLock();
   }
 
-  function closeJogakCreateModal() { var m = byId("jogakCreateModal"); if (m) m.classList.remove("show"); }
+  function closeJogakCreateModal() { var m = byId("jogakCreateModal"); if (m) m.classList.remove("show"); syncBodyScrollLock(); }
   function confirmCancelJogakCreate() {
     openConnectModal("작성 중인 내용이 사라집니다.\n취소하시겠습니까?", function () { closeJogakCreateModal(); resetJogakCreateForm(); openNoticeModal("취소 안내", "취소되었습니다."); }, "취소 확인");
   }
@@ -1572,7 +1700,7 @@ window.nightApp = (function () {
   function readLikedMap() { return readJsonStorage(LIKE_STORAGE_KEY); }
   function writeLikedMap(map) { writeJsonStorage(LIKE_STORAGE_KEY, map); }
 
-  function cycleCategory(direction) { var len = CATEGORIES.length, idx = CATEGORIES.indexOf(activeCategory); activeCategory = CATEGORIES[((idx === -1 ? 0 : idx) + direction + len) % len]; render(); showToast("카테고리: " + activeCategory); }
+  function cycleCategory(direction) { var len = CATEGORIES.length, idx = CATEGORIES.indexOf(activeCategory); activeCategory = CATEGORIES[((idx === -1 ? 0 : idx) + direction + len) % len]; guidePageState = 1; render(); showToast("카테고리: " + activeCategory); }
   function initVenueSwipe() {
     var listEl = byId("venueList"); if (!listEl) return;
     var startX = 0, startY = 0, deltaX = 0, tracking = false;
@@ -1640,8 +1768,14 @@ window.nightApp = (function () {
 
   function toggleMenuDrawer(show) {
     byId("menuBackdrop").classList.toggle("show", Boolean(show));
-    byId("menuDrawer").classList.toggle("show", Boolean(show));
-    if (show) { syncProfileUi(); toggleMyInfoEditor(false); }
+    var drawer = byId("menuDrawer");
+    drawer.classList.toggle("show", Boolean(show));
+    if (show) {
+      drawer.scrollTop = 0;
+      syncProfileUi();
+      toggleMyInfoEditor(false);
+    }
+    syncBodyScrollLock();
   }
   function openTalkFromMenu() { toggleMenuDrawer(false); switchMainTab("talk"); }
   function switchMainTab(tab) {
@@ -1652,6 +1786,7 @@ window.nightApp = (function () {
     byId("tabPanelTalk").classList.toggle("active", activeMainTab === "talk");
     ["guide","jogak","feed"].forEach(function (t) { var b = byId("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1)); if (b) { b.classList.toggle("active", activeMainTab === t); b.setAttribute("aria-selected", activeMainTab === t ? "true" : "false"); } });
     window.scrollTo({ top: 0, behavior: "instant" });
+    syncStickySearchTop();
     if (activeMainTab === "jogak") { updateJogakNowMeta(); loadBoardPosts("jogak"); }
     else if (activeMainTab === "feed") loadBoardPosts("feed");
     else if (activeMainTab === "talk") loadBoardPosts("talk");
@@ -1723,17 +1858,57 @@ window.nightApp = (function () {
     if (!obj || typeof obj !== "object") return [];
     return Object.keys(obj).map(function (rk) { var r = obj[rk] || {}; return { _key: rk, author: r.author || "회원", content: r.content || "", authorUid: r.authorUid || "", replyToKey: r.replyToKey || "", replyToAuthor: r.replyToAuthor || "", createdAt: Number(r.createdAt) || 0, updatedAt: Number(r.updatedAt) || 0 }; }).sort(function (a, b) { return a.createdAt - b.createdAt; });
   }
+  function buildPaginationButtons(pag, total, cur, onSelect) {
+    if (!pag) return;
+    pag.innerHTML = "";
+    var totalPages = Math.ceil(total / BOARD_PAGE_SIZE);
+    if (totalPages <= 1) return;
+    var prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "page-btn";
+    prevBtn.textContent = "‹";
+    prevBtn.disabled = cur <= 1;
+    prevBtn.onclick = function () { onSelect(cur - 1); };
+    pag.appendChild(prevBtn);
+
+    for (var p = 1; p <= totalPages; p++) {
+      (function (pn) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "page-btn" + (pn === cur ? " active" : "");
+        btn.textContent = String(pn);
+        btn.onclick = function () { onSelect(pn); };
+        pag.appendChild(btn);
+      })(p);
+    }
+
+    var nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "page-btn";
+    nextBtn.textContent = "›";
+    nextBtn.disabled = cur >= totalPages;
+    nextBtn.onclick = function () { onSelect(cur + 1); };
+    pag.appendChild(nextBtn);
+  }
   function goBoardPage(t, page) {
     var totalPages = Math.max(1, Math.ceil(Object.keys(boardCache[t] || {}).length / BOARD_PAGE_SIZE));
     boardPageState[t] = Math.max(1, Math.min(totalPages, Number(page) || 1));
     renderBoardList(t, boardCache[t]);
+    var listEl = byId(t === "jogak" ? "jogakPostList" : (t === "feed" ? "feedPostList" : "talkPostList"));
+    if (listEl) listEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function renderBoardPagination(t, total, cur) {
-    var pag = byId(t === "jogak" ? "jogakPagination" : (t === "feed" ? "feedPagination" : "talkPagination")); if (!pag) return; pag.innerHTML = "";
-    var totalPages = Math.ceil(total / BOARD_PAGE_SIZE); if (totalPages <= 1) return;
-    for (var p = 1; p <= totalPages; p++) {
-      (function (pn) { var btn = document.createElement("button"); btn.type = "button"; btn.className = "page-btn" + (pn === cur ? " active" : ""); btn.textContent = String(pn); btn.onclick = function () { goBoardPage(t, pn); }; pag.appendChild(btn); })(p);
-    }
+    var pag = byId(t === "jogak" ? "jogakPagination" : (t === "feed" ? "feedPagination" : "talkPagination"));
+    buildPaginationButtons(pag, total, cur, function (pn) { goBoardPage(t, pn); });
+  }
+  function goGuidePage(page) {
+    var q = ((byId("searchInput") && byId("searchInput").value) || "").trim(), nq = norm(q);
+    var filteredCount = VENUES.filter(function (v) { return (activeCategory === "전체" || v.category === activeCategory) && (activeRegion === "전체" || v.region === activeRegion) && (!nq || matchesQuery(getVenueSearchText(v), q)); }).length;
+    var totalPages = Math.max(1, Math.ceil(filteredCount / GUIDE_PAGE_SIZE));
+    guidePageState = Math.max(1, Math.min(totalPages, Number(page) || 1));
+    render();
+    var panel = document.querySelector("#tabPanelGuide > .panel");
+    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function toggleBoardLike(t, key) {
     var post = boardCache[t] && boardCache[t][key]; if (!post) return;
@@ -2024,21 +2199,26 @@ window.nightApp = (function () {
     }, "삭제하시겠습니까?");
   }
 
-  function renderCategoryFilters() { var wrap = byId("categoryFilters"); if (!wrap) return; wrap.innerHTML = ""; var counts = getCategoryCounts(); CATEGORIES.forEach(function (cat) { var on = activeCategory === cat, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (cat === "전체" ? " all-chip" : (" " + getCategoryAccentClass(cat))) + (on ? " on" : ""); b.innerHTML = (on ? '<span>✓</span>' : '') + '<span>' + escapeHtml(cat) + '</span><span class="chip-count">' + (counts[cat] || 0) + '</span>'; b.onclick = function () { activeCategory = cat; render(); }; wrap.appendChild(b); }); }
-  function renderFilters() { renderCategoryFilters(); var wrap = byId("regionFilters"); if (!wrap) return; wrap.innerHTML = ""; getRegions().forEach(function (reg) { var on = activeRegion === reg, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (reg === "전체" ? " all-chip" : "") + (on ? " on" : ""); b.innerHTML = (on ? '<span>✓</span>' : '') + '<span>' + escapeHtml(reg) + '</span>'; b.onclick = function () { activeRegion = reg; render(); }; wrap.appendChild(b); }); }
+  function renderCategoryFilters() { var wrap = byId("categoryFilters"); if (!wrap) return; wrap.innerHTML = ""; var counts = getCategoryCounts(); CATEGORIES.forEach(function (cat) { var on = activeCategory === cat, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (cat === "전체" ? " all-chip" : (" " + getCategoryAccentClass(cat))) + (on ? " on" : ""); b.innerHTML = (on ? '<span>✓</span>' : '') + '<span>' + escapeHtml(cat) + '</span><span class="chip-count">' + (counts[cat] || 0) + '</span>'; b.onclick = function () { activeCategory = cat; guidePageState = 1; render(); }; wrap.appendChild(b); }); }
+  function renderFilters() { renderCategoryFilters(); var wrap = byId("regionFilters"); if (!wrap) return; wrap.innerHTML = ""; getRegions().forEach(function (reg) { var on = activeRegion === reg, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (reg === "전체" ? " all-chip" : "") + (on ? " on" : ""); b.innerHTML = (on ? '<span>✓</span>' : '') + '<span>' + escapeHtml(reg) + '</span>'; b.onclick = function () { activeRegion = reg; guidePageState = 1; render(); }; wrap.appendChild(b); }); }
   function render() {
     renderFilters();
-    var q = ((byId("searchInput") && byId("searchInput").value) || "").trim(), nq = norm(q), listWrap = byId("venueList"); if (!listWrap) return; listWrap.innerHTML = "";
+    syncStickySearchTop();
+    var q = ((byId("searchInput") && byId("searchInput").value) || "").trim(), nq = norm(q), listWrap = byId("venueList"), pagWrap = byId("guidePagination"); if (!listWrap) return; listWrap.innerHTML = "";
     var filtered = VENUES.filter(function (v) { return (activeCategory === "전체" || v.category === activeCategory) && (activeRegion === "전체" || v.region === activeRegion) && (!nq || matchesQuery(getVenueSearchText(v), q)); });
-    if (!filtered.length) { listWrap.innerHTML = '<div class="empty-state">선택한 조건에 맞는 업소 정보가 없습니다.</div>'; return; }
-    filtered.forEach(function (v) {
+    if (!filtered.length) { buildPaginationButtons(pagWrap, 0, 1, goGuidePage); listWrap.innerHTML = '<div class="empty-state">선택한 조건에 맞는 업소 정보가 없습니다.</div>'; return; }
+    var totalPages = Math.max(1, Math.ceil(filtered.length / GUIDE_PAGE_SIZE));
+    var currentPage = Math.max(1, Math.min(totalPages, Number(guidePageState) || 1)); guidePageState = currentPage;
+    buildPaginationButtons(pagWrap, filtered.length, currentPage, goGuidePage);
+
+    filtered.slice((currentPage - 1) * GUIDE_PAGE_SIZE, currentPage * GUIDE_PAGE_SIZE).forEach(function (v) {
       var card = document.createElement("article"); card.className = "venue-card " + getCategoryAccentClass(v.category);
-      card.innerHTML = '<div class="venue-top"><div class="badges-row"><span class="region-badge">' + escapeHtml(v.region) + '</span><span class="cat-badge">' + escapeHtml(valOrNoInfo(v.category)) + '</span></div><div class="venue-title-row"><h2 class="venue-name">' + escapeHtml(v.name) + '</h2></div></div>';
+      card.innerHTML = '<div class="venue-top"><div class="badges-row"><span class="region-badge">' + escapeHtml(v.region) + '</span><span class="cat-badge">' + escapeHtml(valOrNoInfo(v.category)) + '</span></div><div class="venue-title-row"><h2 class="venue-name"><span class="venue-cat-dot" aria-hidden="true"></span><span>' + escapeHtml(v.name) + '</span></h2></div></div>';
       var wList = document.createElement("div"); wList.className = "waiter-list";
       if (v.waiters && v.waiters.length) {
         v.waiters.forEach(function (w) {
           var row = document.createElement("div"); row.className = "waiter-row";
-          row.innerHTML = '<div class="waiter-info"><div class="waiter-name">담당: ' + escapeHtml(w.name) + '</div><div class="waiter-phone">' + escapeHtml(w.phone) + '</div></div>';
+          row.innerHTML = '<div class="waiter-info"><div class="waiter-name"><span class="online-dot" aria-hidden="true"></span><span>담당: ' + escapeHtml(w.name) + '</span></div><div class="waiter-phone">' + escapeHtml(w.phone) + '</div></div>';
           var btns = document.createElement("div"); btns.className = "waiter-btns";
           if (w.insta) { var il = document.createElement("a"); il.className = "insta-btn"; il.href = w.insta; il.target = "_blank"; il.rel = "noopener noreferrer"; il.textContent = "📷 인스타"; btns.appendChild(il); }
           if (w.kakao) { var kl = document.createElement("a"); kl.className = "kakao-btn"; kl.href = w.kakao; kl.textContent = "💬 카톡"; kl.onclick = function (ev) { ev.preventDefault(); openConnectModal(KAKAO_MENT, function () { window.location.href = w.kakao; }); }; btns.appendChild(kl); }
@@ -2067,35 +2247,54 @@ window.nightApp = (function () {
     });
   }
 
-  function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; render(); }
+  function onSearchInput() { guidePageState = 1; render(); }
+  function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; guidePageState = 1; render(); }
   function copyAddress(addr) { copyTextFallback(addr); }
   function openTmap(address, name) { window.location.href = "tmap://search?name=" + encodeURIComponent(name || address) + "&query=" + encodeURIComponent(address); }
   function sharePage() { var url = window.location.href; if (navigator.share) navigator.share({ text: url }).catch(function () {}); else copyTextFallback(url); }
   function confirmJogakOpen(ev, roomName, url) { if (ev && ev.preventDefault) ev.preventDefault(); toggleMenuDrawer(false); openConnectModal(roomName + "에 입장하시겠습니까?", function () { window.location.href = url; }, "입장하시겠습니까?"); return false; }
 
   var pendingConnectAction = null;
-  function hideConnectModal() { byId("connectModal").classList.remove("show"); pendingConnectAction = null; }
+  function hideConnectModal() { byId("connectModal").classList.remove("show"); pendingConnectAction = null; syncBodyScrollLock(); }
   function openConnectModal(msg, onConfirm, titleText) {
     pendingConnectAction = onConfirm; byId("connectModalTitle").textContent = titleText || "연결하시겠습니까?"; byId("connectModalDesc").textContent = msg || "";
     byId("connectNoBtn").textContent = "아니요"; byId("connectYesBtn").textContent = "예";
     byId("connectNoBtn").onclick = hideConnectModal; byId("connectYesBtn").onclick = function () { var a = pendingConnectAction; hideConnectModal(); if (a) a(); };
-    byId("connectModal").classList.add("show");
+    byId("connectModal").classList.add("show"); syncBodyScrollLock();
   }
-  function hidePriceModal() { byId("priceModal").classList.remove("show"); }
+  function hidePriceModal() { byId("priceModal").classList.remove("show"); syncBodyScrollLock(); }
   function openPriceModal(venueName, label, infoText, noticeText) {
     byId("priceModalTitle").textContent = venueName + " " + label; byId("priceModalContent").textContent = infoText || NO_INFO; byId("priceModalNotice").textContent = noticeText || DEFAULT_NOTICE;
-    byId("priceModalCloseBtn").onclick = hidePriceModal; byId("priceModalOkBtn").onclick = hidePriceModal; byId("priceModal").classList.add("show");
+    byId("priceModalCloseBtn").onclick = hidePriceModal; byId("priceModalOkBtn").onclick = hidePriceModal;
+    byId("priceModal").classList.add("show"); syncBodyScrollLock();
   }
   var DOC_DATA = {
-    guide: { title: "📖 사용가이드", sections: [{ heading: "1. 검색·스와이프", text: "검색창으로 업소·담당자·초성을 찾고, 목록을 좌우로 스와이프해 카테고리를 순환할 수 있습니다." }, { heading: "2. 조각·번개모임", text: "모집 일시가 지나면 자동 마감되며, 만들기·수정 팝업에서 현재/총 인원과 연락처/오픈채팅을 관리할 수 있습니다." }] },
-    terms: { title: "📜 이용약관", sections: [{ heading: "제1조 (목적)", text: "본 약관은 제작자(저기)가 운영하는 나이트·클럽 가이드 웹 도구의 이용 기준을 안내합니다." }, { heading: "제2조 (책임 범위)", text: "업소 정보는 현장 상황에 따라 변동될 수 있으므로 방문 전 담당자에게 확인해 주세요." }] }
+    guide: {
+      title: "📖 사용가이드",
+      sections: [
+        { heading: "1. 업소가이드 검색·필터·이동", text: "검색창에 업소명, 담당자, 연락처, 한글 초성을 입력해 바로 찾을 수 있습니다.\n업종·지역 칩을 누르거나 목록을 좌우로 스와이프해 카테고리를 순환할 수 있으며, 주소 복사·티맵 길안내·담당자 카톡/전화 연결이 가능합니다." },
+        { heading: "2. 조각모임 · 번개모임", text: "+남자조각, +여자조각, +번개모임 버튼으로 모집글을 올릴 수 있습니다.\n모집 일시가 지나면 자동 마감되며, 작성자 본인은 수정·마감·모집재개·삭제 및 공유 링크 복사가 가능합니다." },
+        { heading: "3. 실시간 한줄 피드 · 소통 게시판", text: "현장 분위기 공유는 피드, 긴 글과 사진 첨부(자동 압축)는 소통 게시판을 이용해 주세요.\n댓글 및 대댓글(답글) 기능을 지원하며, 아래로 당겨 새로고침(Pull-to-Refresh)할 수 있습니다." },
+        { heading: "4. 계정 · 내 정보 · 외부 링크", text: "우측 상단 ☰ 메뉴에서 Google 로그인, 닉네임/성별 설정, 방문자 통계 확인이 가능합니다.\n정산이 필요할 때는 엔빵계산기, 지역 모임은 오픈채팅 조각방, 커뮤니티 공지는 꿀밤카페로 바로 이동할 수 있습니다." }
+      ]
+    },
+    terms: {
+      title: "📜 이용약관",
+      sections: [
+        { heading: "제1조 (목적 및 라이선스 범위)", text: "본 서비스(나이트·클럽 가이드, Project by 저기)는 꿀밤 커뮤니티 및 방문자를 위한 정보 조회·소통 도구입니다.\n모든 저작물(코드, UI 구성, 편집된 업소 DB, 로고/문구 등)의 권리는 제작자(저기)에게 있으며, 개인 열람 목적 외 무단 복제·미러링·크롤링·상업적 재배포·2차 라이선스 부여를 금합니다." },
+        { heading: "제2조 (정보 정확성 및 책임 한계)", text: "주대, 입장 혜택, 이벤트, 영업일, 주차 정보는 업소 및 현장 사정에 따라 수시로 변동될 수 있습니다.\n방문·예약·결제 전 반드시 담당자에게 직접 확인하시기 바라며, 이용자 간 모임 및 외부 거래로 발생한 분쟁·손해에 대해 운영자는 책임을 지지 않습니다." },
+        { heading: "제3조 (계정 및 게시물 관리)", text: "게시물·댓글 작성, 수정, 삭제, 마감은 Google 로그인 후 본인 계정에 한해 가능합니다.\n타인 사칭, 허위 정보 유포, 불법 촬영물·광고 도배, 개인정보 노출 등 부적절한 게시물은 사전 고지 없이 숨김 또는 삭제될 수 있습니다." },
+        { heading: "제4조 (서비스 변경 및 문의)", text: "운영자는 서버 점검, 제휴 변동, 정책 변경에 따라 기능이나 안내 내용을 수정·중단할 수 있습니다.\n오류 제보, 정보 수정 요청 및 문의는 메뉴의 [문의하기] 오픈채팅을 이용해 주세요." }
+      ]
+    }
   };
-  function hideDocModal() { byId("infoDocModal").classList.remove("show"); }
+  function hideDocModal() { byId("infoDocModal").classList.remove("show"); syncBodyScrollLock(); }
   function openDocModal(key) {
     var doc = DOC_DATA[key]; if (!doc) return;
     byId("infoDocTitle").textContent = doc.title;
     byId("infoDocBody").innerHTML = doc.sections.map(function (s) { return '<div class="info-doc-sec"><div class="info-doc-sec-title">' + escapeHtml(s.heading) + '</div><p class="info-doc-sec-desc">' + escapeHtml(s.text) + '</p></div>'; }).join("");
-    byId("infoDocCloseBtn").onclick = hideDocModal; byId("infoDocOkBtn").onclick = hideDocModal; byId("infoDocModal").classList.add("show");
+    byId("infoDocCloseBtn").onclick = hideDocModal; byId("infoDocOkBtn").onclick = hideDocModal;
+    byId("infoDocModal").classList.add("show"); syncBodyScrollLock();
   }
   function openInquiryModal() { openConnectModal("문의하기 카카오톡 오픈채팅에 연결하시겠습니까?", function () { window.open("https://open.kakao.com/o/sWTpEK2g", "_blank", "noopener,noreferrer"); }); }
 
@@ -2112,7 +2311,7 @@ window.nightApp = (function () {
   function initTopFloatButton() {
     var btn = byId("topFloatBtn"); if (!btn) return;
     btn.onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
-    window.addEventListener("scroll", function () { btn.classList.toggle("show", (window.scrollY || 0) > 300); }, { passive: true });
+    window.addEventListener("scroll", function () { if (isBodyScrollLocked) return; btn.classList.toggle("show", (window.scrollY || 0) > 300); }, { passive: true });
   }
   function startReplyPolling() {
     if (replyPollTimer) clearInterval(replyPollTimer); replyPollTimer = setInterval(function () { if (!document.hidden) refreshAllBoardCounts(); }, 30000);
@@ -2121,12 +2320,14 @@ window.nightApp = (function () {
 
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstallPrompt = e; });
   window.addEventListener("hashchange", focusJogakFromHash);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshAllBoardCounts(); });
+  window.addEventListener("resize", syncStickySearchTop, { passive: true });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { refreshAllBoardCounts(); syncStickySearchTop(); } });
 
+  initScrollLockGuards();
   initFirebaseAuth(); syncProfileUi(); render(); initVenueSwipe(); initPullToRefresh("jogak"); initPullToRefresh("feed"); initTopFloatButton(); initFirebaseCounter(); refreshAllBoardCounts(); startReplyPolling(); updateJogakNowMeta();
   var initialTab = getSavedTab(); if (initialTab !== "guide") switchMainTab(initialTab);
 
-  return { render: render, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal, switchMainTab: switchMainTab, loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, submitJogakModalForm: submitJogakModalForm, toggleMenuDrawer: toggleMenuDrawer, openTalkFromMenu: openTalkFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage, setJogakFilter: setJogakFilter, openJogakCreateModal: openJogakCreateModal, confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut, loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, toggleMyInfoEditor: toggleMyInfoEditor, saveProfileSettings: saveProfileSettings, triggerTalkPhotoSelect: triggerTalkPhotoSelect, handleTalkPhotoChange: handleTalkPhotoChange, clearTalkPhoto: clearTalkPhoto };
+  return { render: render, onSearchInput: onSearchInput, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal, switchMainTab: switchMainTab, loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, submitJogakModalForm: submitJogakModalForm, toggleMenuDrawer: toggleMenuDrawer, openTalkFromMenu: openTalkFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage, goGuidePage: goGuidePage, setJogakFilter: setJogakFilter, openJogakCreateModal: openJogakCreateModal, confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut, loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, toggleMyInfoEditor: toggleMyInfoEditor, saveProfileSettings: saveProfileSettings, triggerTalkPhotoSelect: triggerTalkPhotoSelect, handleTalkPhotoChange: handleTalkPhotoChange, clearTalkPhoto: clearTalkPhoto };
 })();
 </script>
 </body>
