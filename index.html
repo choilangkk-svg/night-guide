@@ -230,8 +230,12 @@ h1{
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border-soft)}
 .drawer-title{font-size:15.5px;font-weight:800;color:var(--text);margin:0}
 .drawer-close-btn{width:30px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.drawer-visitor-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fdf2f8;border:1px solid #f5b8d0;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:12px;font-variant-numeric:tabular-nums}
+.drawer-visitor-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fdf2f8;border:1px solid #f5b8d0;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
 .drawer-visitor-box strong{color:var(--ig-rose-dark)}
+.drawer-auth-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px}
+.drawer-auth-info{font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer-auth-btn{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:#ffffff;color:var(--text);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.drawer-auth-btn.logout{border-color:#fecdd3;background:#fff1f2;color:#be123c}
 .drawer-group-label{font-size:11px;font-weight:800;color:var(--text-muted);margin:10px 2px 6px}
 .drawer-list{display:grid;gap:6px}
 .drawer-item{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--border-soft);background:var(--surface-2);color:var(--text);font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;text-align:left}
@@ -523,6 +527,13 @@ h1{
     <span>|</span>
     <span>누적 <strong id="totalCount">-</strong></span>
   </div>
+  <div id="authBox" class="drawer-auth-box" aria-label="Google 계정 로그인">
+    <span id="authUserInfo" class="drawer-auth-info">비로그인 상태</span>
+    <span style="display:inline-flex;gap:6px;flex-shrink:0;">
+      <button type="button" id="googleLoginBtn" class="drawer-auth-btn" onclick="nightApp.loginWithGoogle()">Google 로그인</button>
+      <button type="button" id="googleLogoutBtn" class="drawer-auth-btn logout" style="display:none;" onclick="nightApp.logoutGoogle()">로그아웃</button>
+    </span>
+  </div>
 
   <div class="drawer-group-label">커뮤니티 · 소통</div>
   <div class="drawer-list">
@@ -572,7 +583,7 @@ h1{
         <button type="button" class="board-refresh-btn" onclick="nightApp.loadBoardPosts('jogak')">↻ 새로고침</button>
       </div>
     </div>
-    <p class="board-desc" style="margin-bottom:8px;">모집 날짜·시간이 지나면 자동 마감됩니다. 아래 버튼으로 새 조각모임을 만들어 보세요.</p>
+    <p class="board-desc" style="margin-bottom:8px;">모집 날짜·시간이 지나면 자동 마감됩니다. Google 로그인 후 새 조각모임을 만들어 보세요.</p>
 
     <div class="jogak-toolbar">
       <div class="jogak-status-tabs" role="tablist" aria-label="조각모임 상태 필터">
@@ -774,6 +785,8 @@ h1{
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 window.nightApp = (function () {
   var NO_INFO = "정보 없음";
@@ -790,6 +803,17 @@ window.nightApp = (function () {
   var ACTIVE_TAB_STORAGE_KEY = "nightGuideActiveTabV1";
   var BADGE_DAY_STORAGE_KEY = "nightGuideBadgeDayKstV1";
   var BOARD_PAGE_SIZE = 10;
+
+  var firebaseConfig = {
+    apiKey: "여기에_apiKey",
+    authDomain: "night-guide-stats.firebaseapp.com",
+    databaseURL: FIREBASE_DB_URL,
+    projectId: "night-guide-stats",
+    appId: "여기에_appId"
+  };
+
+  var firebaseAuth = null;
+  var currentUser = null;
 
   var CHOSUNG_LIST = [
     "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ",
@@ -1015,7 +1039,11 @@ window.nightApp = (function () {
   }
 
   function getPostStorageId(boardType, key) { return boardType + ":" + key; }
-  function isMyPost(boardType, key) { return Boolean(readJsonStorage(MY_POSTS_STORAGE_KEY)[getPostStorageId(boardType, key)]); }
+  function isMyPost(boardType, key) {
+    var post = boardCache[boardType] && boardCache[boardType][key];
+    if (currentUser && post && post.authorUid && post.authorUid === currentUser.uid) return true;
+    return Boolean(readJsonStorage(MY_POSTS_STORAGE_KEY)[getPostStorageId(boardType, key)]);
+  }
   function markAsMyPost(boardType, key) {
     var map = readJsonStorage(MY_POSTS_STORAGE_KEY);
     map[getPostStorageId(boardType, key)] = Date.now();
@@ -1069,6 +1097,64 @@ window.nightApp = (function () {
     if (boardType === "jogak") return "조각모임";
     if (boardType === "feed") return "피드";
     return "소통 게시판";
+  }
+
+  /* Firebase Auth */
+  function syncAuthUi() {
+    var infoEl = byId("authUserInfo");
+    var loginBtn = byId("googleLoginBtn");
+    var logoutBtn = byId("googleLogoutBtn");
+    var nick = currentUser ? (currentUser.displayName || currentUser.email || "회원") : "";
+    if (infoEl) infoEl.textContent = currentUser ? (nick + "님") : "비로그인 상태";
+    if (loginBtn) loginBtn.style.display = currentUser ? "none" : "inline-flex";
+    if (logoutBtn) logoutBtn.style.display = currentUser ? "inline-flex" : "none";
+    ["jogakAuthor", "feedAuthor", "talkAuthor"].forEach(function (id) {
+      var el = byId(id);
+      if (el && currentUser && currentUser.displayName) el.value = currentUser.displayName;
+    });
+  }
+
+  function initFirebaseAuth() {
+    if (!window.firebase || !window.firebase.auth) return;
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    firebaseAuth = firebase.auth();
+    firebaseAuth.onAuthStateChanged(function (user) {
+      currentUser = user || null;
+      if (currentUser && currentUser.displayName) rememberMyNickname(currentUser.displayName);
+      syncAuthUi();
+    });
+  }
+
+  function requireGoogleLogin(actionLabel) {
+    if (currentUser) return true;
+    openConnectModal(
+      (actionLabel || "이 기능") + "은 Google 로그인 후 이용할 수 있습니다.\n지금 Google 계정으로 로그인하시겠습니까?",
+      function () { loginWithGoogle(); },
+      "로그인 필요"
+    );
+    return false;
+  }
+
+  function loginWithGoogle() {
+    if (!firebaseAuth) {
+      openNoticeModal("로그인 안내", "Firebase Authentication이 아직 준비되지 않았습니다.");
+      return;
+    }
+    var provider = new firebase.auth.GoogleAuthProvider();
+    firebaseAuth.signInWithPopup(provider)
+      .then(function () { openNoticeModal("로그인 완료", "Google 계정으로 로그인되었습니다."); })
+      .catch(function (err) {
+        if (err && err.code === "auth/popup-blocked") {
+          firebaseAuth.signInWithRedirect(provider);
+        } else {
+          openNoticeModal("로그인 실패", "로그인에 실패했습니다.\n(" + ((err && err.code) || "unknown") + ")");
+        }
+      });
+  }
+
+  function logoutGoogle() {
+    if (!firebaseAuth) return;
+    firebaseAuth.signOut().then(function () { openNoticeModal("로그아웃", "로그아웃되었습니다."); });
   }
 
   /* 조각모임 시간·마감 계산 */
@@ -1154,11 +1240,14 @@ window.nightApp = (function () {
     });
     if (byId("jogakMaleCur")) byId("jogakMaleCur").value = "0";
     if (byId("jogakFemaleCur")) byId("jogakFemaleCur").value = "0";
+    syncAuthUi();
   }
 
   function openJogakCreateModal() {
+    if (!requireGoogleLogin("조각모임 만들기")) return;
     var m = byId("jogakCreateModal");
     if (!m) return;
+    syncAuthUi();
     m.classList.add("show");
     setTimeout(function () {
       var el = byId("jogakTitle");
@@ -1180,6 +1269,7 @@ window.nightApp = (function () {
   }
 
   function toggleJogakClose(key) {
+    if (!requireGoogleLogin("마감/모집재개")) return;
     var post = (boardCache.jogak && boardCache.jogak[key]) || null;
     if (!post) return;
     var nextClosed = !Boolean(post.closed);
@@ -1198,7 +1288,9 @@ window.nightApp = (function () {
         })
         .catch(function () { openNoticeModal(actionLabel + " 실패", "처리 중 오류가 발생했습니다."); });
     };
-    if (String(post.password || "").trim()) {
+    if (currentUser && post.authorUid && post.authorUid === currentUser.uid) {
+      openConnectModal(nextClosed ? "이 조각모임을 마감하시겠습니까?" : "이 조각모임을 다시 모집중으로 전환하시겠습니까?", runUpdate, actionLabel);
+    } else if (String(post.password || "").trim()) {
       verifyPostPassword(post, actionLabel).then(function (ok) { if (ok) runUpdate(); });
     } else {
       openConnectModal(nextClosed ? "이 조각모임을 마감하시겠습니까?" : "이 조각모임을 다시 모집중으로 전환하시겠습니까?", runUpdate, actionLabel);
@@ -1206,6 +1298,7 @@ window.nightApp = (function () {
   }
 
   function applyJogakSlot(key, gender) {
+    if (!requireGoogleLogin("조각모임 신청")) return;
     var post = (boardCache.jogak && boardCache.jogak[key]) || null;
     if (!post) return;
     var st = getJogakStatus(post);
@@ -1231,6 +1324,7 @@ window.nightApp = (function () {
   }
 
   function openJogakApplyModal(key) {
+    if (!requireGoogleLogin("조각모임 신청")) return;
     var post = (boardCache.jogak && boardCache.jogak[key]) || null;
     if (!post) return;
     var st = getJogakStatus(post);
@@ -1313,7 +1407,7 @@ window.nightApp = (function () {
       var replies = normalizeReplies(post.replies);
       var count = replies.length;
       var storageId = getPostStorageId(boardType, key);
-      var isMine = Boolean(myMap[storageId]);
+      var isMine = Boolean(myMap[storageId]) || (currentUser && post.authorUid && post.authorUid === currentUser.uid);
       var hasSeen = Object.prototype.hasOwnProperty.call(seenMap, storageId);
       var prevSeen = Number(seenMap[storageId]) || 0;
 
@@ -1566,6 +1660,7 @@ window.nightApp = (function () {
         author: r.author || "익명",
         content: r.content || "",
         password: r.password || "",
+        authorUid: r.authorUid || "",
         replyToKey: r.replyToKey || "",
         replyToAuthor: r.replyToAuthor || "",
         createdAt: Number(r.createdAt) || 0,
@@ -1636,7 +1731,8 @@ window.nightApp = (function () {
       var contentEl = byId("replyContent_" + safeId);
       if (authorEl && !authorEl.value.trim()) {
         var nicks = getMyNicknames();
-        if (nicks.length) authorEl.value = nicks[nicks.length - 1];
+        if (currentUser && currentUser.displayName) authorEl.value = currentUser.displayName;
+        else if (nicks.length) authorEl.value = nicks[nicks.length - 1];
       }
       if (contentEl) {
         var mention = "@" + cleanAuthor + " ";
@@ -1656,11 +1752,13 @@ window.nightApp = (function () {
 
   function submitReply(ev, boardType, key) {
     if (ev && ev.preventDefault) ev.preventDefault();
+    if (!requireGoogleLogin("댓글 등록")) return false;
     var safeId = boardType + "_" + key;
     var storageId = getPostStorageId(boardType, key);
     var authorEl = byId("replyAuthor_" + safeId), pwEl = byId("replyPassword_" + safeId), contentEl = byId("replyContent_" + safeId);
-    var author = (authorEl && authorEl.value || "").trim(), password = (pwEl && pwEl.value || "").trim(), content = (contentEl && contentEl.value || "").trim();
-    if (!author || !password || !content) { showToast("닉네임, 비밀번호, 댓글을 입력해 주세요."); return false; }
+    var author = (authorEl && authorEl.value || "").trim() || (currentUser && currentUser.displayName) || "회원";
+    var password = (pwEl && pwEl.value || "").trim(), content = (contentEl && contentEl.value || "").trim();
+    if (!content) { showToast("댓글을 입력해 주세요."); return false; }
 
     var target = replyTargetState[storageId] || null;
     rememberMyNickname(author);
@@ -1669,6 +1767,7 @@ window.nightApp = (function () {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         author: author, password: password, content: content,
+        authorUid: currentUser.uid, authorEmail: currentUser.email || "",
         replyToKey: target ? target.key : "", replyToAuthor: target ? target.author : "",
         createdAt: Date.now()
       })
@@ -1690,13 +1789,15 @@ window.nightApp = (function () {
   }
 
   function startEditReply(boardType, postKey, replyKey) {
+    if (!requireGoogleLogin("댓글 수정")) return;
     var reply = boardCache[boardType] && boardCache[boardType][postKey] && boardCache[boardType][postKey].replies && boardCache[boardType][postKey].replies[replyKey];
     if (!reply) return;
-    verifyPostPassword(reply, "댓글 수정").then(function (ok) {
-      if (!ok) return;
+    var runEdit = function () {
       editingReplyState = { boardType: boardType, postKey: postKey, replyKey: replyKey };
       renderBoardList(boardType, boardCache[boardType]);
-    });
+    };
+    if (currentUser && reply.authorUid && reply.authorUid === currentUser.uid) runEdit();
+    else verifyPostPassword(reply, "댓글 수정").then(function (ok) { if (ok) runEdit(); });
   }
   function cancelEditReply(boardType) { editingReplyState = { boardType: "", postKey: "", replyKey: "" }; renderBoardList(boardType, boardCache[boardType]); }
   function saveEditReply(ev, boardType, postKey, replyKey) {
@@ -1711,6 +1812,7 @@ window.nightApp = (function () {
     return false;
   }
   function deleteReply(boardType, postKey, replyKey) {
+    if (!requireGoogleLogin("댓글 삭제")) return;
     var reply = boardCache[boardType] && boardCache[boardType][postKey] && boardCache[boardType][postKey].replies && boardCache[boardType][postKey].replies[replyKey];
     if (!reply) return;
     var proceedDelete = function () {
@@ -1718,7 +1820,8 @@ window.nightApp = (function () {
         .then(function (res) { if (!res.ok) throw new Error("reply delete failed"); showToast("댓글이 삭제되었습니다."); loadBoardPosts(boardType, true); })
         .catch(function () { showToast("댓글 삭제에 실패했습니다."); });
     };
-    if (String(reply.password || "").trim()) verifyPostPassword(reply, "댓글 삭제").then(function (ok) { if (ok) proceedDelete(); });
+    if (currentUser && reply.authorUid && reply.authorUid === currentUser.uid) openConnectModal("이 댓글을 삭제하시겠습니까?", proceedDelete, "삭제하시겠습니까?");
+    else if (String(reply.password || "").trim()) verifyPostPassword(reply, "댓글 삭제").then(function (ok) { if (ok) proceedDelete(); });
     else openConnectModal("이 댓글을 삭제하시겠습니까?", proceedDelete, "삭제하시겠습니까?");
   }
 
@@ -1986,11 +2089,11 @@ window.nightApp = (function () {
           var rForm = document.createElement("form"); rForm.className = "reply-form";
           rForm.onsubmit = function (ev) { return submitReply(ev, boardType, post._key); };
           var nicks = getMyNicknames();
-          var defaultNick = nicks.length ? nicks[nicks.length - 1] : "";
+          var defaultNick = (currentUser && currentUser.displayName) ? currentUser.displayName : (nicks.length ? nicks[nicks.length - 1] : "");
           rForm.innerHTML =
             '<div class="reply-form-top">' +
               '<input id="replyAuthor_' + escapeHtml(safeId) + '" class="board-input" type="text" maxlength="12" placeholder="닉네임 (필수)" value="' + escapeHtml(defaultNick) + '" required>' +
-              '<input id="replyPassword_' + escapeHtml(safeId) + '" class="board-input" type="password" maxlength="12" placeholder="비밀번호 (필수)" required>' +
+              '<input id="replyPassword_' + escapeHtml(safeId) + '" class="board-input" type="password" maxlength="12" placeholder="비밀번호 (선택)">' +
             '</div>' +
             '<div class="reply-form-bottom">' +
               '<input id="replyContent_' + escapeHtml(safeId) + '" class="board-input" type="text" maxlength="200" placeholder="댓글 또는 @닉네임 멘션 입력" required>' +
@@ -2048,10 +2151,14 @@ window.nightApp = (function () {
   }
 
   function startEditBoardPost(boardType, key) {
+    if (!requireGoogleLogin("글 수정")) return;
     var post = (boardCache[boardType] && boardCache[boardType][key]) || null; if (!post) return;
-    verifyPostPassword(post, "수정").then(function (ok) {
-      if (!ok) return; editingPostState = { boardType: boardType, key: key }; renderBoardList(boardType, boardCache[boardType]);
-    });
+    var runEdit = function () {
+      editingPostState = { boardType: boardType, key: key };
+      renderBoardList(boardType, boardCache[boardType]);
+    };
+    if (currentUser && post.authorUid && post.authorUid === currentUser.uid) runEdit();
+    else verifyPostPassword(post, "수정").then(function (ok) { if (ok) runEdit(); });
   }
   function cancelEditBoardPost(boardType) { editingPostState = { boardType: "", key: "" }; renderBoardList(boardType, boardCache[boardType]); }
 
@@ -2090,7 +2197,13 @@ window.nightApp = (function () {
 
   function submitBoardPost(ev, boardType) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    var payload = { createdAt: Date.now(), likes: 0 }, submitBtn = null, authorNick = "";
+    if (!requireGoogleLogin("글 등록")) return false;
+    var payload = {
+      createdAt: Date.now(),
+      likes: 0,
+      authorUid: currentUser.uid,
+      authorEmail: currentUser.email || ""
+    }, submitBtn = null, authorNick = "";
     if (boardType === "jogak") {
       var title = (byId("jogakTitle") && byId("jogakTitle").value || "").trim();
       var date = (byId("jogakDate") && byId("jogakDate").value || "").trim();
@@ -2101,11 +2214,11 @@ window.nightApp = (function () {
       var maleMax = Math.max(0, Number((byId("jogakMaleMax") && byId("jogakMaleMax").value) || 0));
       var femaleMax = Math.max(0, Number((byId("jogakFemaleMax") && byId("jogakFemaleMax").value) || 0));
       var link = (byId("jogakLink") && byId("jogakLink").value || "").trim();
-      var author = (byId("jogakAuthor") && byId("jogakAuthor").value || "").trim();
+      var author = (byId("jogakAuthor") && byId("jogakAuthor").value || "").trim() || currentUser.displayName || "회원";
       var password = (byId("jogakPassword") && byId("jogakPassword").value || "").trim();
       var content = (byId("jogakContent") && byId("jogakContent").value || "").trim();
       submitBtn = byId("jogakSubmitBtn"); authorNick = author;
-      if (!title || !date || !time || !region || !link || !author || !password) {
+      if (!title || !date || !time || !region || !link) {
         openNoticeModal("입력 안내", "필수 항목을 모두 입력해 주세요.");
         return false;
       }
@@ -2143,15 +2256,19 @@ window.nightApp = (function () {
     }
 
     if (boardType === "feed") {
-      var fa = (byId("feedAuthor") && byId("feedAuthor").value || "").trim(), fp = (byId("feedPassword") && byId("feedPassword").value || "").trim(), fc = (byId("feedContent") && byId("feedContent").value || "").trim();
+      var fa = (byId("feedAuthor") && byId("feedAuthor").value || "").trim() || currentUser.displayName || "회원";
+      var fp = (byId("feedPassword") && byId("feedPassword").value || "").trim();
+      var fc = (byId("feedContent") && byId("feedContent").value || "").trim();
       submitBtn = byId("feedSubmitBtn"); authorNick = fa;
-      if (!fa || !fp || !fc) { showToast("닉네임, 비밀번호, 내용을 입력해 주세요."); return false; }
+      if (!fc) { showToast("내용을 입력해 주세요."); return false; }
       payload.author = fa; payload.password = fp; payload.content = fc;
     } else {
-      var ta = (byId("talkAuthor") && byId("talkAuthor").value || "").trim(), tp = (byId("talkPassword") && byId("talkPassword").value || "").trim();
-      var tt = (byId("talkTitle") && byId("talkTitle").value || "").trim(), tc = (byId("talkContent") && byId("talkContent").value || "").trim();
+      var ta = (byId("talkAuthor") && byId("talkAuthor").value || "").trim() || currentUser.displayName || "회원";
+      var tp = (byId("talkPassword") && byId("talkPassword").value || "").trim();
+      var tt = (byId("talkTitle") && byId("talkTitle").value || "").trim();
+      var tc = (byId("talkContent") && byId("talkContent").value || "").trim();
       submitBtn = byId("talkSubmitBtn"); authorNick = ta;
-      if (!ta || !tp || !tc) { showToast("닉네임, 비밀번호, 내용을 입력해 주세요."); return false; }
+      if (!tc) { showToast("내용을 입력해 주세요."); return false; }
       payload.author = ta; payload.password = tp; payload.title = tt; payload.content = tc;
     }
     if (submitBtn) submitBtn.disabled = true;
@@ -2162,7 +2279,8 @@ window.nightApp = (function () {
         if (created && created.name) { markAsMyPost(boardType, created.name); setSeenReplyCount(boardType, created.name, 0); }
         requestNotificationPermissionOnce();
         if (boardType === "feed") { var fcEl = byId("feedContent"); if (fcEl) fcEl.value = ""; var fpEl = byId("feedPassword"); if (fpEl) fpEl.value = ""; }
-        else ["talkAuthor","talkPassword","talkTitle","talkContent"].forEach(function (id) { var el = byId(id); if (el) el.value = ""; });
+        else ["talkPassword","talkTitle","talkContent"].forEach(function (id) { var el = byId(id); if (el) el.value = ""; });
+        syncAuthUi();
         boardPageState[boardType] = 1;
         showToast("등록되었습니다. 댓글·@멘션 알림이 활성화됩니다.");
         loadBoardPosts(boardType);
@@ -2174,13 +2292,15 @@ window.nightApp = (function () {
 
   function deleteBoardPost(boardType, key, savedPassword) {
     if (!key) return;
+    if (!requireGoogleLogin("글 삭제")) return;
     var post = (boardCache[boardType] && boardCache[boardType][key]) || { password: savedPassword };
     var proceedDelete = function () {
       fetch(getBoardItemEndpoint(boardType, key), { method: "DELETE" })
         .then(function (res) { if (!res.ok) throw new Error("delete failed"); removeMyPost(boardType, key); showToast("삭제되었습니다."); loadBoardPosts(boardType); })
         .catch(function () { showToast("삭제에 실패했습니다."); });
     };
-    if (String((post && post.password) || "").trim()) verifyPostPassword(post, "삭제").then(function (ok) { if (ok) proceedDelete(); });
+    if (currentUser && post && post.authorUid && post.authorUid === currentUser.uid) openConnectModal("이 글을 삭제하시겠습니까?", proceedDelete, "삭제하시겠습니까?");
+    else if (String((post && post.password) || "").trim()) verifyPostPassword(post, "삭제").then(function (ok) { if (ok) proceedDelete(); });
     else openConnectModal("이 글을 삭제하시겠습니까?", proceedDelete, "삭제하시겠습니까?");
   }
 
@@ -2287,7 +2407,7 @@ window.nightApp = (function () {
     byId("priceModalCloseBtn").onclick = hidePriceModal; byId("priceModalOkBtn").onclick = hidePriceModal; m.classList.add("show");
   }
   var DOC_DATA = {
-    guide: { title: "📖 사용가이드", sections: [{ heading: "1. 검색·스와이프", text: "검색창으로 업소·담당자·초성을 찾고, 목록을 좌우로 스와이프해 전체·나이트·클럽·감성주점을 순환할 수 있습니다." }, { heading: "2. 조각모임 자동·수동 마감", text: "모집 일시가 지나면 자동 마감되며, 작성자 비밀번호로 카드에서 직접 마감 또는 모집재개를 할 수 있습니다." }] },
+    guide: { title: "📖 사용가이드", sections: [{ heading: "1. 검색·스와이프", text: "검색창으로 업소·담당자·초성을 찾고, 목록을 좌우로 스와이프해 전체·나이트·클럽·감성주점을 순환할 수 있습니다." }, { heading: "2. 조각모임 자동·수동 마감", text: "모집 일시가 지나면 자동 마감되며, 작성자 계정 또는 비밀번호로 카드에서 직접 마감 또는 모집재개를 할 수 있습니다." }] },
     terms: { title: "📜 이용약관", sections: [{ heading: "제1조 (목적)", text: "본 약관은 제작자(저기)가 운영하는 나이트·클럽 가이드 웹 도구의 이용 기준을 안내합니다." }, { heading: "제2조 (책임 범위)", text: "업소 주대·입장·이벤트·영업일 정보는 현장 상황에 따라 변동될 수 있으므로 방문 전 담당자에게 확인해 주세요." }] }
   };
   function hideDocModal() { var m = byId("infoDocModal"); if (m) m.classList.remove("show"); }
@@ -2335,6 +2455,7 @@ window.nightApp = (function () {
   window.addEventListener("hashchange", focusJogakFromHash);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshAllBoardCounts(); });
 
+  initFirebaseAuth();
   render(); initVenueSwipe(); initTopFloatButton(); initFirebaseCounter(); refreshAllBoardCounts(); startReplyPolling(); updateJogakNowMeta();
   var initialTab = getSavedTab();
   if (initialTab !== "guide") switchMainTab(initialTab);
@@ -2345,7 +2466,8 @@ window.nightApp = (function () {
     loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, toggleMenuDrawer: toggleMenuDrawer,
     openTalkFromMenu: openTalkFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage,
     setJogakFilter: setJogakFilter, openJogakCreateModal: openJogakCreateModal,
-    confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut
+    confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut,
+    loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle
   };
 })();
 </script>
