@@ -144,6 +144,22 @@ h1{
 }
 .drawer-count-badge.show{display:inline-flex}
 
+.ptr-indicator{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:0;
+  overflow:hidden;
+  font-size:12px;
+  font-weight:700;
+  color:var(--text-muted);
+  transition:height .15s ease;
+}
+.ptr-indicator.show{
+  display:flex;
+}
+
 .drawer-backdrop{position:fixed;inset:0;background:rgba(24,24,27,0.42);backdrop-filter:blur(2px);z-index:990;display:none}
 .drawer-backdrop.show{display:block}
 .drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);background:var(--surface);box-shadow:-10px 0 30px rgba(24,24,27,0.18);z-index:995;transform:translateX(100%);transition:transform .22s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:14px 14px 20px;overflow-y:auto}
@@ -219,7 +235,6 @@ h1{
 .region-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f4f4f6;border:1px solid #e4e4e7;color:#3f3f46}
 .cat-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#fdf2f8;border:1px solid #fbcfe8;color:var(--ig-rose-dark)}
 .mine-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;height:22px;padding:0 8px;border-radius:999px;background:#f4f4f6;border:1px solid #e4e4e7;color:#3f3f46;white-space:nowrap}
-.new-reply-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;height:22px;padding:0 8px;border-radius:999px;background:#ffe4e6;border:1px solid #fda4af;color:#be123c;white-space:nowrap}
 .status-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;height:22px;padding:0 9px;border-radius:999px;white-space:nowrap}
 .status-badge.open{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857}
 .status-badge.closed{background:#f4f4f6;border:1px solid #d4d4d8;color:#52525b}
@@ -243,7 +258,8 @@ h1{
 .board-textarea{min-height:76px;resize:vertical;line-height:1.45;font-weight:500}
 .board-submit-btn{width:100%;height:42px;border:0;border-radius:11px;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(225,48,108,0.22)}
 .board-submit-btn:disabled{opacity:0.55;cursor:not-allowed}
-.board-list{display:grid;gap:10px;margin-top:8px;scroll-margin-top:108px}
+.board-list{display:grid;gap:10px;margin-top:8px;scroll-margin-top:108px;transition:transform .16s ease}
+.board-list.pulling{transition:none}
 
 .photo-attach-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .photo-attach-btn{
@@ -285,7 +301,6 @@ h1{
 .jogak-status-chip.on{background:#18181b;border-color:#18181b;color:#ffffff}
 .jogak-now-meta{font-size:11.5px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}
 
-/* 전문가 스타일 조각모임 카드 */
 .jogak-body{display:grid;gap:9px;margin:2px 0 8px}
 .jogak-card-title{
   margin:0;
@@ -391,20 +406,19 @@ h1{
   background:var(--surface);
   border:1px solid var(--border);
   border-radius:16px;
-  padding:13px 14px;
+  padding:13px 14px 12px;
   box-shadow:var(--ig-shadow);
   scroll-margin-top:104px;
   transition:border-color .2s,box-shadow .2s;
 }
 .post-card.is-closed-card{opacity:0.88;border-color:#d4d4d8}
-.post-card.has-new-reply{border-color:#fb7185;box-shadow:0 0 0 2px rgba(225,29,72,0.12),var(--ig-shadow)}
 .post-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.2),var(--ig-shadow)}
 .post-head{
   display:flex;
   flex-direction:column;
   gap:6px;
-  margin-bottom:10px;
-  padding-bottom:9px;
+  margin-bottom:8px;
+  padding-bottom:8px;
   border-bottom:1px solid var(--border-soft);
 }
 .post-head-top{
@@ -422,6 +436,7 @@ h1{
   gap:8px;
   width:100%;
   min-width:0;
+  padding:0 2px;
   font-size:11.5px;
   font-weight:700;
   color:var(--text-muted);
@@ -464,7 +479,7 @@ h1{
 .post-del-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
 .post-title{font-size:14.5px;font-weight:800;color:var(--text);margin:0 0 4px}
 .post-content{font-size:13.5px;font-weight:450;color:#27272a;line-height:1.48;margin:0;white-space:pre-wrap;word-break:break-word}
-.post-engage-bar{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft)}
+.post-engage-bar{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;padding-bottom:2px;border-top:1px solid var(--border-soft)}
 .like-btn,.reply-toggle-btn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .like-btn.liked{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .reply-box{margin-top:8px;padding:8px 10px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border-soft);display:grid;gap:6px}
@@ -682,6 +697,7 @@ h1{
       </div>
     </div>
   </div>
+  <div id="jogakPtrIndicator" class="ptr-indicator" aria-hidden="true">↓ 아래로 당겨서 새로고침</div>
   <div id="jogakPostList" class="board-list"></div>
   <nav id="jogakPagination" class="board-pagination" aria-label="조각모임 페이지"></nav>
 </section>
@@ -698,6 +714,7 @@ h1{
       <button type="submit" id="feedSubmitBtn" class="board-submit-btn">등록</button>
     </form>
   </div>
+  <div id="feedPtrIndicator" class="ptr-indicator" aria-hidden="true">↓ 아래로 당겨서 새로고침</div>
   <div id="feedPostList" class="board-list"></div>
   <nav id="feedPagination" class="board-pagination" aria-label="피드 페이지"></nav>
 </section>
@@ -1472,7 +1489,6 @@ window.nightApp = (function () {
       if (!hasSeen) { seenMap[storageId] = count; seenChanged = true; }
       else if (isMine && count > prevSeen) {
         var diff = count - prevSeen;
-        newReplyDiffCache[boardType][key] = (Number(newReplyDiffCache[boardType][key]) || 0) + diff;
         seenMap[storageId] = count; seenChanged = true;
         if (!isInitialLoad) replyAlerts.push({ key: key, post: post, diff: diff, latest: replies[replies.length - 1] || null });
       } else if (count < prevSeen) { seenMap[storageId] = count; seenChanged = true; }
@@ -1496,6 +1512,62 @@ window.nightApp = (function () {
     listEl.addEventListener("touchmove", function (e) { if (!tracking || !e.touches || e.touches.length !== 1) return; var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY; if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) { deltaX = dx; listEl.style.transform = "translateX(" + Math.max(-64, Math.min(64, dx * 0.35)) + "px)"; listEl.style.opacity = String(Math.max(0.72, 1 - Math.abs(dx) / 420)); } }, { passive: true });
     function finishSwipe() { if (!tracking) return; tracking = false; listEl.classList.remove("swiping"); listEl.style.transform = ""; listEl.style.opacity = ""; if (Math.abs(deltaX) >= 55) cycleCategory(deltaX < 0 ? -1 : 1); deltaX = 0; }
     listEl.addEventListener("touchend", finishSwipe, { passive: true }); listEl.addEventListener("touchcancel", finishSwipe, { passive: true });
+  }
+
+  function initPullToRefresh(boardType) {
+    var listEl = byId(boardType === "jogak" ? "jogakPostList" : "feedPostList");
+    var indEl = byId(boardType === "jogak" ? "jogakPtrIndicator" : "feedPtrIndicator");
+    if (!listEl || !indEl) return;
+    var startY = 0, pullDist = 0, tracking = false, refreshing = false;
+
+    listEl.addEventListener("touchstart", function (e) {
+      if (refreshing || activeMainTab !== boardType || !e.touches || e.touches.length !== 1) return;
+      if ((window.scrollY || window.pageYOffset || 0) > 2) return;
+      startY = e.touches[0].clientY;
+      pullDist = 0;
+      tracking = true;
+      listEl.classList.add("pulling");
+    }, { passive: true });
+
+    listEl.addEventListener("touchmove", function (e) {
+      if (!tracking || refreshing || !e.touches || e.touches.length !== 1) return;
+      if ((window.scrollY || window.pageYOffset || 0) > 2) { tracking = false; return; }
+      var dy = e.touches[0].clientY - startY;
+      if (dy > 8) {
+        pullDist = Math.min(96, dy * 0.55);
+        listEl.style.transform = "translateY(" + pullDist + "px)";
+        indEl.classList.add("show");
+        indEl.style.height = Math.min(44, Math.round(pullDist * 0.65)) + "px";
+        indEl.textContent = pullDist >= 64 ? "↑ 놓으면 새로고침" : "↓ 아래로 당겨서 새로고침";
+      }
+    }, { passive: true });
+
+    function finishPull() {
+      if (!tracking) return;
+      tracking = false;
+      listEl.classList.remove("pulling");
+      if (pullDist >= 64 && !refreshing) {
+        refreshing = true;
+        listEl.style.transform = "translateY(38px)";
+        indEl.classList.add("show");
+        indEl.style.height = "38px";
+        indEl.textContent = "↻ 새로고침 중...";
+        loadBoardPosts(boardType, true).finally(function () {
+          refreshing = false;
+          listEl.style.transform = "";
+          indEl.style.height = "0px";
+          setTimeout(function () { if (!refreshing) indEl.classList.remove("show"); }, 160);
+        });
+      } else {
+        listEl.style.transform = "";
+        indEl.style.height = "0px";
+        indEl.classList.remove("show");
+      }
+      pullDist = 0;
+    }
+
+    listEl.addEventListener("touchend", finishPull, { passive: true });
+    listEl.addEventListener("touchcancel", finishPull, { passive: true });
   }
 
   function toggleMenuDrawer(show) { byId("menuBackdrop").classList.toggle("show", Boolean(show)); byId("menuDrawer").classList.toggle("show", Boolean(show)); if (show) syncProfileUi(); }
@@ -1665,10 +1737,10 @@ window.nightApp = (function () {
     renderBoardPagination(boardType, posts.length, currentPage);
 
     posts.slice((currentPage - 1) * BOARD_PAGE_SIZE, currentPage * BOARD_PAGE_SIZE).forEach(function (post) {
-      var mine = isMyPost(boardType, post._key), newDiff = mine ? (Number(newReplyDiffCache[boardType][post._key]) || 0) : 0;
+      var mine = isMyPost(boardType, post._key);
       var jogakStatus = boardType === "jogak" ? getJogakStatus(post, nowMs) : null;
       var card = document.createElement("article");
-      card.className = "post-card" + (jogakStatus && jogakStatus.isClosed ? " is-closed-card" : "") + (newDiff > 0 ? " has-new-reply" : "");
+      card.className = "post-card" + (jogakStatus && jogakStatus.isClosed ? " is-closed-card" : "");
       if (boardType === "jogak") card.setAttribute("data-jogak-key", post._key);
 
       var head = document.createElement("div"); head.className = "post-head";
@@ -1676,7 +1748,6 @@ window.nightApp = (function () {
       var meta = document.createElement("div"); meta.className = "post-meta";
       if (boardType === "jogak") { var sb = document.createElement("span"); sb.className = "status-badge " + jogakStatus.code; sb.textContent = (post.kind === "bungae" ? "⚡ 번개 · " : (post.kind === "male" ? "🔵 남자조각 · " : (post.kind === "female" ? "🩷 여자조각 · " : ""))) + jogakStatus.label; meta.appendChild(sb); }
       if (mine) { var mb = document.createElement("span"); mb.className = "mine-badge"; mb.textContent = "내 글"; meta.appendChild(mb); }
-      if (newDiff > 0) { var nb = document.createElement("span"); nb.className = "new-reply-badge"; nb.textContent = "NEW +" + newDiff; meta.appendChild(nb); }
 
       var actions = document.createElement("div"); actions.className = "post-actions";
       var isPostOwner = isAuthorOwner(post);
@@ -1982,7 +2053,7 @@ window.nightApp = (function () {
   window.addEventListener("hashchange", focusJogakFromHash);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshAllBoardCounts(); });
 
-  initFirebaseAuth(); syncProfileUi(); render(); initVenueSwipe(); initTopFloatButton(); initFirebaseCounter(); refreshAllBoardCounts(); startReplyPolling(); updateJogakNowMeta();
+  initFirebaseAuth(); syncProfileUi(); render(); initVenueSwipe(); initPullToRefresh("jogak"); initPullToRefresh("feed"); initTopFloatButton(); initFirebaseCounter(); refreshAllBoardCounts(); startReplyPolling(); updateJogakNowMeta();
   var initialTab = getSavedTab(); if (initialTab !== "guide") switchMainTab(initialTab);
 
   return { render: render, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal, switchMainTab: switchMainTab, loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, submitJogakModalForm: submitJogakModalForm, toggleMenuDrawer: toggleMenuDrawer, openTalkFromMenu: openTalkFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage, setJogakFilter: setJogakFilter, openJogakCreateModal: openJogakCreateModal, confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut, loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, saveProfileSettings: saveProfileSettings, triggerTalkPhotoSelect: triggerTalkPhotoSelect, handleTalkPhotoChange: handleTalkPhotoChange, clearTalkPhoto: clearTalkPhoto };
