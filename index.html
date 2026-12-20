@@ -252,7 +252,7 @@ h1{
 .status-badge.expired{background:#fff1f2;border:1px solid #fecdd3;color:#be123c}
 .venue-card.cat-night .cat-badge{background:#fffbeb;border-color:#fde68a;color:#b45309}
 .venue-card.cat-club .cat-badge{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
-.venue-card.cat-pub .cat-badge{background:#fdf2f8;border-color:#fbcfe8;color:#be185d}
+.venue-card.cat-pub .cat-badge{background:#fdf2f8;border:1px solid #fbcfe8;color:#be185d}
 .venue-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .venue-name{font-size:18px;font-weight:800;color:var(--text);margin:0;line-height:1.3;word-break:keep-all}
 
@@ -333,10 +333,26 @@ h1{
 .jogak-meta-row{
   display:flex;
   align-items:center;
+  justify-content:space-between;
   flex-wrap:wrap;
   gap:6px;
   font-size:12.5px;
   line-height:1.4;
+}
+.jogak-meta-left{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  min-width:0;
+}
+.jogak-meta-right{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-left:auto;
 }
 .jogak-meta-label{
   flex-shrink:0;
@@ -352,8 +368,7 @@ h1{
 .jogak-deadline-pill{
   display:inline-flex;
   align-items:center;
-  margin-left:auto;
-  padding:1px 7px;
+  padding:2px 8px;
   border-radius:999px;
   background:#ffffff;
   border:1px solid var(--border);
@@ -368,11 +383,12 @@ h1{
   align-items:center;
   gap:4px;
   flex-wrap:wrap;
+  justify-content:flex-end;
 }
 .quota-pill{
   display:inline-flex;align-items:center;gap:3px;
-  height:22px;padding:0 8px;border-radius:999px;
-  font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;
+  height:23px;padding:0 9px;border-radius:999px;
+  font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 .quota-pill.male{background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8}
 .quota-pill.female{background:#fdf2f8;border:1px solid #fbcfe8;color:#be185d}
@@ -447,19 +463,21 @@ h1{
   gap:8px;
   width:100%;
   min-width:0;
-  padding:0 2px;
-  font-size:11.5px;
+  padding:2px 2px 0;
+  font-size:13px;
   font-weight:700;
   color:var(--text-muted);
 }
 .post-author-nick{
+  font-size:13.5px;
   font-weight:800;
-  color:#3f3f46;
+  color:#18181b;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
 .post-created-at{
+  font-size:12.5px;
   flex-shrink:0;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
@@ -793,12 +811,28 @@ h1{
         <input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 인천 주안역 / 수원 인계동" required>
       </div>
       <div id="jogakMaleGroup">
-        <label class="field-label" for="jogakMaleTotal">남자 모집 총 인원 (필수)</label>
-        <input id="jogakMaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 3">
+        <div class="board-row-2">
+          <div>
+            <label class="field-label" for="jogakMaleCur">남자 현재 인원</label>
+            <input id="jogakMaleCur" class="board-input" type="number" min="0" max="20" placeholder="예: 1">
+          </div>
+          <div>
+            <label class="field-label" for="jogakMaleTotal">남자 총 인원 (필수)</label>
+            <input id="jogakMaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 3">
+          </div>
+        </div>
       </div>
       <div id="jogakFemaleGroup">
-        <label class="field-label" for="jogakFemaleTotal">여자 모집 총 인원 (필수)</label>
-        <input id="jogakFemaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 2">
+        <div class="board-row-2">
+          <div>
+            <label class="field-label" for="jogakFemaleCur">여자 현재 인원</label>
+            <input id="jogakFemaleCur" class="board-input" type="number" min="0" max="20" placeholder="예: 0">
+          </div>
+          <div>
+            <label class="field-label" for="jogakFemaleTotal">여자 총 인원 (필수)</label>
+            <input id="jogakFemaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 2">
+          </div>
+        </div>
       </div>
       <div>
         <label class="field-label" for="jogakLink">오픈채팅 링크 또는 전화번호 (필수)</label>
@@ -950,7 +984,7 @@ window.nightApp = (function () {
     { id:"bundang-pongpong", category:"나이트", region:"경기", name:"분당 퐁퐁 나이트", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"경기 성남시 분당구 야탑동 352-4" },
     { id:"bucheon-gorae", category:"나이트", region:"경기", name:"부천 고래 나이트", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"경기 부천시 원미구 중동로248번길 105" },
     { id:"ansan-byeolbam", category:"감성주점", region:"경기", name:"안산 별이빛나는밤에", phone:"031-405-3987", naverUrl:"https://naver.me/5GpY8Lbw", waiters:[], entry:"영업시간: 월~금 18:00~06:00 / 토 18:00~06:00", events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"경기 안산시 단원구 고잔1길 63 4층" },
-    { id:"seongnam-byeolbam-remix", category:"감성주점", region:"경기", name:"성남 별밤", phone:"031-626-6330", naverUrl:"https://naver.me/FuzrwU0C", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"경기 성남시 중원구 모란역 인근" },
+    { id:"seongnam-byeolbam-remix", category:"감성주점", region:"경기", name:"성남 별밤", phone:"031-626-6330", naverUrl:"https://naver.me/FuzrwU0C", waiters:[], entry:NO_INFO, events:NO_INFO, parking:NO_INFO, address:"경기 성남시 중원구 모란역 인근" },
     { id:"indeokwon-gukbingwan", category:"나이트", region:"경기", name:"인덕원 국빈관 나이트", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"" },
     { id:"ilsan-shampoo", category:"나이트", region:"경기", name:"일산 샴푸 나이트", prices:"평일 테이블5 맥부15 양부28.4 룸38.2\n주말 테이블5 양부28(양주大 안주1), 양부34(양주大1 안주2) 룸43.2", waiters:[{name:"쌀",phone:"010-5502-7528",kakao:"https://open.kakao.com/o/s2BMnNZi"}], entry:"여성 무료 입장\n여성 입장 무료", events:"수·목요일 이벤트 (로또 200만원, 풍선)", holiday:"일요일 제외 영업", parking:"지하 주차장 5시간", address:"경기 고양시 일산동구 마두동 805-1" },
     { id:"suwon-chancedome", category:"나이트", region:"경기", name:"수원 찬스돔 나이트", prices:"평일 테이블5 맥부19 양부27 룸34\n주말 테이블5 양부27 맥부33 룸39 VIP룸54", waiters:[{name:"철이",phone:"010-9766-0871",kakao:"https://open.kakao.com/o/si82WZzi"},{name:"박찬호",phone:"010-7117-5077",kakao:""}], entry:"여성 무료 입장\n평일: 1시까지 3만원 지급 (1인은 11시 전까지 3만원 / 11~1시 사이 2만원 지급)\n주말: 11시 30분까지 3만원 지급 (1인은 2만원 지급)", events:"화·수 이벤트 진행", holiday:"연중 영업", parking:"5시간 무료 (티켓 요청해야 함)", address:"경기도 수원시 권선구 권선로 673" },
@@ -1299,7 +1333,22 @@ window.nightApp = (function () {
   function getJogakTotals(post) {
     var maleTotal = Math.max(0, Number(post.maleMax !== undefined ? post.maleMax : post.maleTotal) || 0);
     var femaleTotal = Math.max(0, Number(post.femaleMax !== undefined ? post.femaleMax : post.femaleTotal) || 0);
-    return { maleTotal: maleTotal, femaleTotal: femaleTotal };
+    var maleCur = Math.max(0, Number(post.maleCur) || 0);
+    var femaleCur = Math.max(0, Number(post.femaleCur) || 0);
+    if (maleTotal > 0 && maleCur > maleTotal) maleCur = maleTotal;
+    if (femaleTotal > 0 && femaleCur > femaleTotal) femaleCur = femaleTotal;
+    return { maleCur: maleCur, maleTotal: maleTotal, femaleCur: femaleCur, femaleTotal: femaleTotal };
+  }
+  function formatGenderQuotaText(label, cur, total) {
+    var left = Math.max(0, total - cur);
+    return label + " " + cur + "/" + total + "명 · " + left + "명 남음";
+  }
+  function buildJogakQuotaSummary(post) {
+    var q = getJogakTotals(post);
+    var parts = [];
+    if (post.kind !== "female" && q.maleTotal > 0) parts.push(formatGenderQuotaText("남자", q.maleCur, q.maleTotal));
+    if (post.kind !== "male" && q.femaleTotal > 0) parts.push(formatGenderQuotaText("여자", q.femaleCur, q.femaleTotal));
+    return parts.join(" · ");
   }
   function updateJogakNowMeta() {
     var el = byId("jogakNowMeta"); if (!el) return;
@@ -1353,7 +1402,7 @@ window.nightApp = (function () {
   }
 
   function resetJogakCreateForm() {
-    ["jogakEditKey","jogakTitle","jogakDate","jogakTime","jogakRegion","jogakMaleTotal","jogakFemaleTotal","jogakLink","jogakContent"].forEach(function (id) {
+    ["jogakEditKey","jogakTitle","jogakDate","jogakTime","jogakRegion","jogakMaleCur","jogakMaleTotal","jogakFemaleCur","jogakFemaleTotal","jogakLink","jogakContent"].forEach(function (id) {
       var el = byId(id); if (el) el.value = "";
     });
     if (byId("jogakKind")) byId("jogakKind").value = "jogak";
@@ -1366,6 +1415,13 @@ window.nightApp = (function () {
     resetJogakCreateForm();
     var mode = kind || "jogak";
     if (byId("jogakKind")) byId("jogakKind").value = mode;
+    if (mode === "male" && byId("jogakMaleCur")) byId("jogakMaleCur").value = "1";
+    if (mode === "female" && byId("jogakFemaleCur")) byId("jogakFemaleCur").value = "1";
+    if (mode === "bungae") {
+      var prof = getSavedProfile();
+      if (byId("jogakMaleCur")) byId("jogakMaleCur").value = prof.gender === "female" ? "0" : "1";
+      if (byId("jogakFemaleCur")) byId("jogakFemaleCur").value = prof.gender === "female" ? "1" : "0";
+    }
     applyJogakModalKindUi(mode, false);
     m.classList.add("show");
     setTimeout(function () { var t = byId("jogakTitle"); if (t) t.focus(); }, 30);
@@ -1385,7 +1441,9 @@ window.nightApp = (function () {
     byId("jogakDate").value = post.date || "";
     byId("jogakTime").value = post.time || "";
     byId("jogakRegion").value = post.region || "";
+    byId("jogakMaleCur").value = totals.maleTotal > 0 ? String(totals.maleCur) : "";
     byId("jogakMaleTotal").value = totals.maleTotal > 0 ? String(totals.maleTotal) : "";
+    byId("jogakFemaleCur").value = totals.femaleTotal > 0 ? String(totals.femaleCur) : "";
     byId("jogakFemaleTotal").value = totals.femaleTotal > 0 ? String(totals.femaleTotal) : "";
     byId("jogakLink").value = post.link || "";
     byId("jogakContent").value = post.content || "";
@@ -1412,21 +1470,31 @@ window.nightApp = (function () {
 
     var maleTotal = kind === "female" ? 0 : (Number(byId("jogakMaleTotal").value) || 0);
     var femaleTotal = kind === "male" ? 0 : (Number(byId("jogakFemaleTotal").value) || 0);
+    var maleCur = kind === "female" ? 0 : Math.max(0, Number(byId("jogakMaleCur").value) || 0);
+    var femaleCur = kind === "male" ? 0 : Math.max(0, Number(byId("jogakFemaleCur").value) || 0);
 
     if (!title || !date || !time || !region || !linkRaw || !content) {
       openNoticeModal("입력 안내", "모든 항목을 빠짐없이 입력해 주세요.");
       return false;
     }
     if (kind === "male" && maleTotal < 1) {
-      openNoticeModal("입력 안내", "남자 모집 총 인원을 1명 이상 입력해 주세요.");
+      openNoticeModal("입력 안내", "남자 총 인원을 1명 이상 입력해 주세요.");
       return false;
     }
     if (kind === "female" && femaleTotal < 1) {
-      openNoticeModal("입력 안내", "여자 모집 총 인원을 1명 이상 입력해 주세요.");
+      openNoticeModal("입력 안내", "여자 총 인원을 1명 이상 입력해 주세요.");
       return false;
     }
     if (kind === "bungae" && (maleTotal < 1 || femaleTotal < 1)) {
-      openNoticeModal("입력 안내", "남자·여자 모집 총 인원을 모두 1명 이상 입력해 주세요.");
+      openNoticeModal("입력 안내", "남자·여자 총 인원을 모두 1명 이상 입력해 주세요.");
+      return false;
+    }
+    if (maleTotal > 0 && maleCur > maleTotal) {
+      openNoticeModal("입력 안내", "남자 현재 인원은 총 인원을 넘을 수 없습니다.");
+      return false;
+    }
+    if (femaleTotal > 0 && femaleCur > femaleTotal) {
+      openNoticeModal("입력 안내", "여자 현재 인원은 총 인원을 넘을 수 없습니다.");
       return false;
     }
     if (!normalizeContactTarget(linkRaw)) {
@@ -1441,7 +1509,7 @@ window.nightApp = (function () {
       if (!isAuthorOwner(targetPost)) { if (btn) btn.disabled = false; openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return false; }
       var patch = {
         kind: kind, title: title, date: date, time: time, region: region,
-        maleCur: 0, maleMax: maleTotal, femaleCur: 0, femaleMax: femaleTotal,
+        maleCur: maleCur, maleMax: maleTotal, femaleCur: femaleCur, femaleMax: femaleTotal,
         count: maleTotal + femaleTotal, link: linkRaw, content: content, updatedAt: Date.now()
       };
       openConnectModal("수정된 내용으로\n저장하시겠습니까?", function () {
@@ -1459,7 +1527,7 @@ window.nightApp = (function () {
     var payload = {
       createdAt: Date.now(), likes: 0, authorUid: currentUser.uid, authorEmail: currentUser.email || "",
       kind: kind, title: title, date: date, time: time, region: region,
-      maleCur: 0, maleMax: maleTotal, femaleCur: 0, femaleMax: femaleTotal,
+      maleCur: maleCur, maleMax: maleTotal, femaleCur: femaleCur, femaleMax: femaleTotal,
       count: maleTotal + femaleTotal, closed: false, link: linkRaw, author: author, content: content
     };
     openConnectModal("입력하신 내용으로\n등록하시겠습니까?", function () {
@@ -1600,8 +1668,8 @@ window.nightApp = (function () {
     return window.location.origin + window.location.pathname + "?tab=" + encodeURIComponent(boardType);
   }
   function buildJogakShareText(post, shareUrl) {
-    var q = getJogakTotals(post), st = getJogakStatus(post);
-    var quotaText = post.kind === "male" ? ("남 " + q.maleTotal + "명 모집") : (post.kind === "female" ? ("여 " + q.femaleTotal + "명 모집") : ("남 " + q.maleTotal + "명 · 여 " + q.femaleTotal + "명 모집"));
+    var st = getJogakStatus(post);
+    var quotaText = buildJogakQuotaSummary(post) || "인원 정보 없음";
     var lines = ["[꿀밤 " + (post.kind === "bungae" ? "번개모임" : "조각모임") + " · " + st.label + "]", "작성자: " + (post.author || "회원"), "제목: " + (post.title || (post.region + " 모임")), "장소: " + (post.region || "-"), "일정: " + (post.date || "-") + " " + (post.time || ""), "모집인원: " + quotaText];
     if (post.content) lines.push("한마디: " + post.content);
     var target = normalizeContactTarget(post.link);
@@ -1785,19 +1853,19 @@ window.nightApp = (function () {
         body.appendChild(jt);
 
         var q = getJogakTotals(post);
-        var pills = [];
-        if (post.kind !== "female" && q.maleTotal > 0) pills.push('<span class="quota-pill male">남자 ' + q.maleTotal + '명 모집</span>');
-        if (post.kind !== "male" && q.femaleTotal > 0) pills.push('<span class="quota-pill female">여자 ' + q.femaleTotal + '명 모집</span>');
-        var quotaHtml = pills.length ? '<span class="jogak-quota-inline">' + pills.join("") + '</span>' : '';
+        var quotaPills = [];
+        if (post.kind !== "female" && q.maleTotal > 0) quotaPills.push('<span class="quota-pill male">' + escapeHtml(formatGenderQuotaText("남자", q.maleCur, q.maleTotal)) + '</span>');
+        if (post.kind !== "male" && q.femaleTotal > 0) quotaPills.push('<span class="quota-pill female">' + escapeHtml(formatGenderQuotaText("여자", q.femaleCur, q.femaleTotal)) + '</span>');
 
         var metaGrid = document.createElement("div"); metaGrid.className = "jogak-meta-grid";
         var rem = formatRemainingLabel(post, nowMs);
+        var quotaHtml = quotaPills.length ? '<span class="jogak-meta-right"><span class="jogak-quota-inline">' + quotaPills.join("") + '</span></span>' : '';
         var regionRow = document.createElement("div"); regionRow.className = "jogak-meta-row";
-        regionRow.innerHTML = '<span class="jogak-meta-label">📍 장소</span><span class="jogak-meta-value">' + escapeHtml(post.region || "-") + '</span>' + quotaHtml;
+        regionRow.innerHTML = '<span class="jogak-meta-left"><span class="jogak-meta-label">📍 장소</span><span class="jogak-meta-value">' + escapeHtml(post.region || "-") + '</span></span>' + quotaHtml;
         metaGrid.appendChild(regionRow);
 
         var timeRow = document.createElement("div"); timeRow.className = "jogak-meta-row";
-        timeRow.innerHTML = '<span class="jogak-meta-label">🕒 일정</span><span class="jogak-meta-value">' + escapeHtml((post.date || "-") + " " + (post.time || "")) + '</span>' + (rem ? '<span class="jogak-deadline-pill">' + escapeHtml(rem) + '</span>' : '');
+        timeRow.innerHTML = '<span class="jogak-meta-left"><span class="jogak-meta-label">🕒 일정</span><span class="jogak-meta-value">' + escapeHtml((post.date || "-") + " " + (post.time || "")) + '</span></span>' + (rem ? '<span class="jogak-meta-right"><span class="jogak-deadline-pill">' + escapeHtml(rem) + '</span></span>' : '');
         metaGrid.appendChild(timeRow);
         body.appendChild(metaGrid);
 
@@ -2019,7 +2087,7 @@ window.nightApp = (function () {
     byId("priceModalCloseBtn").onclick = hidePriceModal; byId("priceModalOkBtn").onclick = hidePriceModal; byId("priceModal").classList.add("show");
   }
   var DOC_DATA = {
-    guide: { title: "📖 사용가이드", sections: [{ heading: "1. 검색·스와이프", text: "검색창으로 업소·담당자·초성을 찾고, 목록을 좌우로 스와이프해 카테고리를 순환할 수 있습니다." }, { heading: "2. 조각·번개모임", text: "모집 일시가 지나면 자동 마감되며, 만들기·수정 팝업에서 모집 총 인원과 연락처/오픈채팅을 관리할 수 있습니다." }] },
+    guide: { title: "📖 사용가이드", sections: [{ heading: "1. 검색·스와이프", text: "검색창으로 업소·담당자·초성을 찾고, 목록을 좌우로 스와이프해 카테고리를 순환할 수 있습니다." }, { heading: "2. 조각·번개모임", text: "모집 일시가 지나면 자동 마감되며, 만들기·수정 팝업에서 현재/총 인원과 연락처/오픈채팅을 관리할 수 있습니다." }] },
     terms: { title: "📜 이용약관", sections: [{ heading: "제1조 (목적)", text: "본 약관은 제작자(저기)가 운영하는 나이트·클럽 가이드 웹 도구의 이용 기준을 안내합니다." }, { heading: "제2조 (책임 범위)", text: "업소 정보는 현장 상황에 따라 변동될 수 있으므로 방문 전 담당자에게 확인해 주세요." }] }
   };
   function hideDocModal() { byId("infoDocModal").classList.remove("show"); }
