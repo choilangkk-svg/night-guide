@@ -140,7 +140,7 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
 .mode-badge.male_only{background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8}
 .mode-badge.female_only{background:#fdf2f8;border:1px solid #fbcfe8;color:#be185d}
 .mode-badge.lightning{background:#fffbeb;border:1px solid #fde68a;color:#b45309}
-.mine-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eef2ff;border:1px solid #c7d2fe;color:#4338ca}
+.author-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#eef2ff;border:1px solid #c7d2fe;color:#4338ca;line-height:1.1}
 .new-reply-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#ffe4e6;border:1px solid #fda4af;color:#be123c}
 .mention-alert-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fdf2f8;border:1px solid #f472b6;color:#be185d}
 .status-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px}
@@ -159,7 +159,8 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
 .board-title{margin:0;font-size:15.5px;font-weight:800;color:var(--text)}
 .board-desc{margin:0 0 11px;font-size:12px;font-weight:500;color:var(--text-muted);line-height:1.45}
 .board-write-form{display:grid;gap:8px}
-.board-row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.board-row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.board-row-2.single-col{grid-template-columns:minmax(0,1fr)}
 .field-label{display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin:0 0 3px 2px}
 .board-input,.board-select,.board-textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;outline:none}
 .board-input:focus,.board-select:focus,.board-textarea:focus{background:#ffffff;border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.1)}
@@ -168,12 +169,22 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
 .board-submit-btn:disabled{opacity:0.55;cursor:not-allowed}
 .board-list{display:grid;gap:9px;margin-top:10px;scroll-margin-top:108px}
 
-.jogak-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:2px}
-.jogak-status-tabs{display:inline-flex;gap:6px;flex-wrap:wrap}
-.jogak-status-chip{display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:11.5px;font-weight:700;line-height:1;cursor:pointer}
+/* 모임 필터 & 3종 모임 만들기 버튼 정렬 */
+.jogak-toolbar{display:grid;gap:8px;margin-top:4px}
+.jogak-status-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:100%}
+.jogak-status-chip{display:inline-flex;align-items:center;justify-content:center;width:100%;height:34px;padding:0 4px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:11.5px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
 .jogak-status-chip.on{background:#18181b;border-color:#18181b;color:#ffffff}
-.jogak-create-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 13px;border:0;border-radius:999px;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(225,48,108,0.22)}
-.jogak-create-btn:active{transform:scale(0.96)}
+.jogak-create-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+.jogak-create-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;width:100%;height:38px;padding:0 6px;border:0;border-radius:11px;color:#ffffff;font:inherit;font-size:11.5px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap}
+.jogak-create-btn.male{background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%);box-shadow:0 3px 10px rgba(37,99,235,0.22)}
+.jogak-create-btn.female{background:linear-gradient(135deg,#ec4899 0%,#be185d 100%);box-shadow:0 3px 10px rgba(219,39,119,0.22)}
+.jogak-create-btn.lightning{background:var(--ig-grad);box-shadow:0 3px 10px rgba(225,48,108,0.22)}
+.jogak-create-btn:active{transform:scale(0.98)}
+@media (max-width:440px){
+  .jogak-status-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .jogak-create-grid{grid-template-columns:1fr}
+}
+
 .jogak-now-meta{font-size:11.5px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .jogak-card-title{margin:4px 0 6px;font-size:16.5px;font-weight:800;color:var(--text);line-height:1.35;word-break:keep-all}
 .jogak-sub-lines{display:grid;gap:3px;margin-bottom:9px;font-size:12.5px;font-weight:700;color:var(--text-muted)}
@@ -241,6 +252,7 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
 .post-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.2),var(--ig-shadow)}
 .post-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .post-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.post-author-wrap{display:inline-flex;align-items:center;gap:4px}
 .post-author{font-size:13px;font-weight:800;color:var(--text)}
 .post-date{font-size:11px;font-weight:600;color:var(--text-muted)}
 .post-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex-shrink:0}
@@ -464,7 +476,11 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
         <button type="button" class="jogak-status-chip" data-jogak-filter="open" onclick="nightApp.setJogakFilter('open')">모집중</button>
         <button type="button" class="jogak-status-chip" data-jogak-filter="closed" onclick="nightApp.setJogakFilter('closed')">마감</button>
       </div>
-      <button type="button" class="jogak-create-btn" onclick="nightApp.openJogakCreateModal()">+ 모임 만들기</button>
+      <div class="jogak-create-grid" aria-label="유형별 모임 만들기">
+        <button type="button" class="jogak-create-btn male" onclick="nightApp.openJogakCreateModal('male_only')">+ 남자조각 만들기</button>
+        <button type="button" class="jogak-create-btn female" onclick="nightApp.openJogakCreateModal('female_only')">+ 여자조각 만들기</button>
+        <button type="button" class="jogak-create-btn lightning" onclick="nightApp.openJogakCreateModal('lightning')">+ 번개모임 만들기</button>
+      </div>
     </div>
   </div>
   <div id="jogakPostList" class="board-list"></div>
@@ -541,7 +557,7 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
       </div>
       <div>
         <label class="field-label" for="jogakTitle">제목 (필수)</label>
-        <input id="jogakTitle" class="board-input" type="text" maxlength="40" placeholder="예: 저녁에 한잔 같이 하실 분" required>
+        <input id="jogakTitle" class="board-input" type="text" maxlength="40" placeholder="예: 수원 찬스나이트 가실분" required>
       </div>
       <div class="board-row-2">
         <div>
@@ -557,22 +573,22 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
         <label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label>
         <input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 수원 인계동 / 인천 주안역 2번 출구" required>
       </div>
-      <div class="board-row-2">
-        <div>
+      <div id="createCurQuotaRow" class="board-row-2">
+        <div id="createMaleCurWrap">
           <label class="field-label" for="jogakMaleCur">남 · 현재 인원 (선택)</label>
           <input id="jogakMaleCur" class="board-input" type="number" min="0" max="10" placeholder="미입력 시 0">
         </div>
-        <div>
+        <div id="createFemaleCurWrap">
           <label class="field-label" for="jogakFemaleCur">여 · 현재 인원 (선택)</label>
           <input id="jogakFemaleCur" class="board-input" type="number" min="0" max="10" placeholder="미입력 시 0">
         </div>
       </div>
-      <div class="board-row-2">
-        <div>
+      <div id="createMaxQuotaRow" class="board-row-2">
+        <div id="createMaleMaxWrap">
           <label class="field-label" for="jogakMaleMax">남 · 목표 인원 (0~10)</label>
           <input id="jogakMaleMax" class="board-input" type="number" min="0" max="10" placeholder="예: 2" required>
         </div>
-        <div>
+        <div id="createFemaleMaxWrap">
           <label class="field-label" for="jogakFemaleMax">여 · 목표 인원 (0~10)</label>
           <input id="jogakFemaleMax" class="board-input" type="number" min="0" max="10" placeholder="예: 2" required>
         </div>
@@ -616,7 +632,7 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
         </div>
         <div>
           <label class="field-label" for="editModalJogakTitle">제목 (필수 · 최대 40자)</label>
-          <input id="editModalJogakTitle" class="board-input" type="text" maxlength="40" required>
+          <input id="editModalJogakTitle" class="board-input" type="text" maxlength="40" placeholder="예: 수원 찬스나이트 가실분" required>
         </div>
         <div class="board-row-2">
           <div>
@@ -632,12 +648,12 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
           <label class="field-label" for="editModalJogakRegion">장소 / 지역 (필수 · 최대 30자)</label>
           <input id="editModalJogakRegion" class="board-input" type="text" maxlength="30" required>
         </div>
-        <div class="board-row-2">
-          <div>
+        <div id="editMaxQuotaRow" class="board-row-2">
+          <div id="editMaleMaxWrap">
             <label class="field-label" for="editModalJogakMaleMax">남 · 목표 인원 (0~10)</label>
             <input id="editModalJogakMaleMax" class="board-input" type="number" min="0" max="10" required>
           </div>
-          <div>
+          <div id="editFemaleMaxWrap">
             <label class="field-label" for="editModalJogakFemaleMax">여 · 목표 인원 (0~10)</label>
             <input id="editModalJogakFemaleMax" class="board-input" type="number" min="0" max="10" required>
           </div>
@@ -771,6 +787,7 @@ window.nightApp = (function () {
 
   var CHOSUNG_LIST = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 
+  // ※ 이전 대화에 62개 업소 전체 원본이 없어 현재 보유된 12개 항목을 유지합니다.
   var RAW_VENUES = [
     { id:"sangbong-hankook", category:"나이트", region:"서울", name:"상봉 한국관 나이트", prices:"평일 테이블4.9 소부스12.8 대부스17.8 룸36.3\n주말 테이블4.9 소부스18.9 대부스23.9 (3시간) 룸39.3 (3시간) 풀룸78.6", waiters:[{name:"막내",phone:"010-5243-7994",kakao:"https://open.kakao.com/o/s2tYI2uh"},{name:"까치",phone:"010-6342-1860",kakao:"https://open.kakao.com/o/skK2wNJi"}], entry:"여성 무료 입장\n평일 11시 이전 / 금·토 1시 30분 이전", events:"수·목 여성 화장품 및 현금 이벤트 / 남성 양주 이벤트", holiday:"연중 무휴 영업", parking:"시간 제한 없이 무료", address:"서울 중랑구 망우로 326" },
     { id:"sillim-grandprix", category:"나이트", region:"서울", name:"신림 그랑프리 나이트", prices:"평일 테이블3.9 부스20 룸32\n주말 테이블4.9 부스35 룸45(룸턴3시간)\n금요일 풀룸69 토요일 풀룸80", waiters:[{name:"엄지",phone:"010-6851-9949",kakao:"https://open.kakao.com/o/sYwKhE5g"},{name:"오십원",phone:"010-4831-7971",kakao:"https://open.kakao.com/o/s1zGYSLi"}], entry:"여성 무료 입장\n일·화·수·목: 11시 이전 여성(1인 가능) 방문 시 하이볼 무제한\n일~토: 시간 상관없이 올입장 가능 (1인 포함)", events:"수요일 11시 전 여성 2분 이상 입장 시 교통비 꽝 없는 룰렛\n목요일 가위바위보 랜덤박스 (우승자 10명 증정: 술, 올리브영 기프트카드, 현금)", holiday:"월요일 제외 영업", parking:"4시간까지 등록 가능", address:"서울특별시 관악구 신림로 340" },
@@ -892,27 +909,71 @@ window.nightApp = (function () {
     var fMaxEl = byId(isEdit ? "editModalJogakFemaleMax" : "jogakFemaleMax");
     var mCurEl = byId("jogakMaleCur");
     var fCurEl = byId("jogakFemaleCur");
+    var cCurRow = byId("createCurQuotaRow");
+    var cCurMaleWrap = byId("createMaleCurWrap");
+    var cCurFemaleWrap = byId("createFemaleCurWrap");
+    var cMaxRow = byId("createMaxQuotaRow");
+    var cMaxMaleWrap = byId("createMaleMaxWrap");
+    var cMaxFemaleWrap = byId("createFemaleMaxWrap");
+    var eMaxRow = byId("editMaxQuotaRow");
+    var eMaxMaleWrap = byId("editMaleMaxWrap");
+    var eMaxFemaleWrap = byId("editFemaleMaxWrap");
     if (!sel || !mMaxEl || !fMaxEl) return;
     var mode = sel.value || "lightning";
+
     if (mode === "male_only") {
-      fMaxEl.value = "0";
-      fMaxEl.disabled = true;
-      mMaxEl.disabled = false;
+      fMaxEl.value = "0"; fMaxEl.disabled = true; fMaxEl.required = false;
+      mMaxEl.disabled = false; mMaxEl.required = true;
       if (Number(mMaxEl.value || 0) <= 0) mMaxEl.value = "2";
       if (!isEdit && fCurEl) { fCurEl.value = "0"; fCurEl.disabled = true; }
       if (!isEdit && mCurEl) mCurEl.disabled = false;
+      if (!isEdit) {
+        if (cCurMaleWrap) cCurMaleWrap.style.display = "block";
+        if (cCurFemaleWrap) cCurFemaleWrap.style.display = "none";
+        if (cCurRow) cCurRow.classList.add("single-col");
+        if (cMaxMaleWrap) cMaxMaleWrap.style.display = "block";
+        if (cMaxFemaleWrap) cMaxFemaleWrap.style.display = "none";
+        if (cMaxRow) cMaxRow.classList.add("single-col");
+      } else {
+        if (eMaxMaleWrap) eMaxMaleWrap.style.display = "block";
+        if (eMaxFemaleWrap) eMaxFemaleWrap.style.display = "none";
+        if (eMaxRow) eMaxRow.classList.add("single-col");
+      }
     } else if (mode === "female_only") {
-      mMaxEl.value = "0";
-      mMaxEl.disabled = true;
-      fMaxEl.disabled = false;
+      mMaxEl.value = "0"; mMaxEl.disabled = true; mMaxEl.required = false;
+      fMaxEl.disabled = false; fMaxEl.required = true;
       if (Number(fMaxEl.value || 0) <= 0) fMaxEl.value = "2";
       if (!isEdit && mCurEl) { mCurEl.value = "0"; mCurEl.disabled = true; }
       if (!isEdit && fCurEl) fCurEl.disabled = false;
+      if (!isEdit) {
+        if (cCurMaleWrap) cCurMaleWrap.style.display = "none";
+        if (cCurFemaleWrap) cCurFemaleWrap.style.display = "block";
+        if (cCurRow) cCurRow.classList.add("single-col");
+        if (cMaxMaleWrap) cMaxMaleWrap.style.display = "none";
+        if (cMaxFemaleWrap) cMaxFemaleWrap.style.display = "block";
+        if (cMaxRow) cMaxRow.classList.add("single-col");
+      } else {
+        if (eMaxMaleWrap) eMaxMaleWrap.style.display = "none";
+        if (eMaxFemaleWrap) eMaxFemaleWrap.style.display = "block";
+        if (eMaxRow) eMaxRow.classList.add("single-col");
+      }
     } else {
-      mMaxEl.disabled = false;
-      fMaxEl.disabled = false;
+      mMaxEl.disabled = false; mMaxEl.required = true;
+      fMaxEl.disabled = false; fMaxEl.required = true;
       if (!isEdit && mCurEl) mCurEl.disabled = false;
       if (!isEdit && fCurEl) fCurEl.disabled = false;
+      if (!isEdit) {
+        if (cCurMaleWrap) cCurMaleWrap.style.display = "block";
+        if (cCurFemaleWrap) cCurFemaleWrap.style.display = "block";
+        if (cCurRow) cCurRow.classList.remove("single-col");
+        if (cMaxMaleWrap) cMaxMaleWrap.style.display = "block";
+        if (cMaxFemaleWrap) cMaxFemaleWrap.style.display = "block";
+        if (cMaxRow) cMaxRow.classList.remove("single-col");
+      } else {
+        if (eMaxMaleWrap) eMaxMaleWrap.style.display = "block";
+        if (eMaxFemaleWrap) eMaxFemaleWrap.style.display = "block";
+        if (eMaxRow) eMaxRow.classList.remove("single-col");
+      }
     }
   }
 
@@ -1105,8 +1166,8 @@ window.nightApp = (function () {
     var hasExplicitQuota = (post.maleMax !== undefined && post.maleMax !== null && post.maleMax !== "") || (post.femaleMax !== undefined && post.femaleMax !== null && post.femaleMax !== "");
     var maleMax = hasExplicitQuota ? Math.max(0, Number(post.maleMax) || 0) : Math.max(maleCur, Math.ceil((Number(post.count) || 2) / 2));
     var femaleMax = hasExplicitQuota ? Math.max(0, Number(post.femaleMax) || 0) : Math.max(femaleCur, Math.floor((Number(post.count) || 2) / 2));
-    if (mode === "male_only") femaleMax = 0;
-    if (mode === "female_only") maleMax = 0;
+    if (mode === "male_only") { femaleMax = 0; femaleCur = 0; }
+    if (mode === "female_only") { maleMax = 0; maleCur = 0; }
     return { mode: mode, maleCur: maleCur, maleMax: maleMax, femaleCur: femaleCur, femaleMax: femaleMax, applicants: roster.applicants };
   }
 
@@ -1128,13 +1189,30 @@ window.nightApp = (function () {
     byId("noticeModalOkBtn").onclick = function () { m.classList.remove("show"); }; m.classList.add("show");
   }
 
-  function resetJogakCreateForm() {
+  function resetJogakCreateForm(presetMode) {
     ["jogakTitle","jogakDate","jogakTime","jogakRegion","jogakMaleCur","jogakFemaleCur","jogakMaleMax","jogakFemaleMax","jogakLink","jogakContent"].forEach(function (id) { var el = byId(id); if (el) { el.value = ""; el.disabled = false; } });
-    var modeSel = byId("jogakMode"); if (modeSel) modeSel.value = "lightning";
+    var modeSel = byId("jogakMode");
+    if (modeSel) modeSel.value = (presetMode === "male_only" || presetMode === "female_only" || presetMode === "lightning") ? presetMode : "lightning";
     syncJogakModeInputs("create");
     syncAuthUi();
   }
-  function openJogakCreateModal() { if (!requireGoogleLogin("모임 만들기")) return; var m = byId("jogakCreateModal"); if (!m) return; syncJogakModeInputs("create"); syncAuthUi(); m.classList.add("show"); setTimeout(function () { var el = byId("jogakTitle"); if (el) el.focus(); }, 30); }
+  function openJogakCreateModal(presetMode) {
+    if (!requireGoogleLogin("모임 만들기")) return;
+    var m = byId("jogakCreateModal"); if (!m) return;
+    var modeSel = byId("jogakMode");
+    if (modeSel && (presetMode === "male_only" || presetMode === "female_only" || presetMode === "lightning")) {
+      modeSel.value = presetMode;
+    }
+    var titleEl = byId("jogakCreateModalTitle");
+    if (titleEl) {
+      var curMode = modeSel ? modeSel.value : "lightning";
+      titleEl.textContent = curMode === "male_only" ? "💙 남자조각 만들기" : (curMode === "female_only" ? "💗 여자조각 만들기" : "⚡ 번개모임 만들기");
+    }
+    syncJogakModeInputs("create");
+    syncAuthUi();
+    m.classList.add("show");
+    setTimeout(function () { var el = byId("jogakTitle"); if (el) el.focus(); }, 30);
+  }
   function closeJogakCreateModal() { var m = byId("jogakCreateModal"); if (m) m.classList.remove("show"); }
   function confirmCancelJogakCreate() { openConnectModal("작성 중인 내용이 사라집니다.\n모임 만들기를 취소하시겠습니까?", function () { closeJogakCreateModal(); resetJogakCreateForm(); openNoticeModal("취소 안내", "모임 만들기가 취소되었습니다."); }, "작성 취소"); }
 
@@ -1420,7 +1498,9 @@ window.nightApp = (function () {
       if (maleMax + femaleMax < 1 || maleMax + femaleMax > 10) { openNoticeModal("인원 안내", "목표 인원 합계는 1~10명 사이로 입력해 주세요."); return false; }
       var roster = getRosterGenderCounts(existingPost), candidate = Object.assign({}, existingPost || {}, { date: date, time: time });
       if (existingPost && isJogakExpired(existingPost) && !isJogakExpired(candidate)) { patch.closed = false; reopenedByExtension = true; }
-      patch.mode = mode; patch.title = title; patch.date = date; patch.time = time; patch.region = region; patch.maleCur = roster.maleCur; patch.femaleCur = roster.femaleCur; patch.maleMax = maleMax; patch.femaleMax = femaleMax; patch.count = maleMax + femaleMax; patch.link = link; patch.content = content;
+      var maleCur = mode === "female_only" ? 0 : roster.maleCur;
+      var femaleCur = mode === "male_only" ? 0 : roster.femaleCur;
+      patch.mode = mode; patch.title = title; patch.date = date; patch.time = time; patch.region = region; patch.maleCur = maleCur; patch.femaleCur = femaleCur; patch.maleMax = maleMax; patch.femaleMax = femaleMax; patch.count = maleMax + femaleMax; patch.link = link; patch.content = content;
     } else {
       var fContent = (byId("editModalFeedContent").value || "").trim(); if (!fContent) { showToast("내용을 입력해 주세요."); return false; } patch.content = fContent;
     }
@@ -1461,10 +1541,12 @@ window.nightApp = (function () {
         var modeBadge = document.createElement("span"); modeBadge.className = "mode-badge " + modeCode; modeBadge.textContent = getJogakModeLabel(modeCode); meta.appendChild(modeBadge);
         var stBadge = document.createElement("span"); stBadge.className = "status-badge " + jogakStatus.code; stBadge.textContent = jogakStatus.label; meta.appendChild(stBadge);
       }
-      if (mine) { var mineBadge = document.createElement("span"); mineBadge.className = "mine-badge"; mineBadge.textContent = "내 글"; meta.appendChild(mineBadge); }
       if (newDiff > 0) { var newBadge = document.createElement("span"); newBadge.className = "new-reply-badge"; newBadge.textContent = "NEW +" + newDiff; meta.appendChild(newBadge); }
       if (hasMentionAlert) { var mBadge = document.createElement("span"); mBadge.className = "mention-alert-badge"; mBadge.textContent = "@멘션"; meta.appendChild(mBadge); }
-      var author = document.createElement("span"); author.className = "post-author"; author.textContent = post.author || "회원"; meta.appendChild(author);
+      var authorWrap = document.createElement("span"); authorWrap.className = "post-author-wrap";
+      var author = document.createElement("span"); author.className = "post-author"; author.textContent = post.author || "회원"; authorWrap.appendChild(author);
+      if (mine) { var authorBadge = document.createElement("span"); authorBadge.className = "author-badge"; authorBadge.textContent = "작성자"; authorWrap.appendChild(authorBadge); }
+      meta.appendChild(authorWrap);
       var dt = document.createElement("span"); dt.className = "post-date"; dt.textContent = formatKstDateTime(post.createdAt) + (post.updatedAt ? " · 수정됨" : ""); meta.appendChild(dt); head.appendChild(meta);
 
       var actions = document.createElement("div"); actions.className = "post-actions";
