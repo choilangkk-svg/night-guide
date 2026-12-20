@@ -60,7 +60,6 @@ body{
   color:var(--text);
 }
 
-/* 최상단 고정 헤더 */
 .sticky-top{
   position:sticky;
   top:0;
@@ -99,130 +98,52 @@ h1{
 }
 .title-main{line-height:1.25}
 .maker-sub{font-size:11.5px;font-weight:700;color:var(--ig-rose)}
-.header-actions{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex-shrink:0;
-}
+.header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .header-share-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  height:32px;
-  padding:0 11px;
-  border-radius:999px;
-  border:0;
-  background:var(--ig-grad);
-  color:#ffffff;
-  font:inherit;
-  font-size:11.5px;
-  font-weight:700;
-  cursor:pointer;
-  white-space:nowrap;
-  touch-action:manipulation;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:32px;padding:0 11px;border-radius:999px;border:0;
+  background:var(--ig-grad);color:#ffffff;font:inherit;font-size:11.5px;font-weight:700;
+  cursor:pointer;white-space:nowrap;touch-action:manipulation;
   box-shadow:0 3px 10px rgba(225,48,108,0.22);
 }
 .header-share-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .header-share-btn:active{transform:scale(0.96)}
-
 .menu-trigger-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:34px;
-  height:32px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:var(--surface-2);
-  color:var(--text);
-  font:inherit;
-  font-size:18px;
-  line-height:1;
-  cursor:pointer;
-  touch-action:manipulation;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:32px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);font:inherit;font-size:18px;line-height:1;
+  cursor:pointer;touch-action:manipulation;
 }
 .menu-trigger-btn:hover{background:var(--surface-3)}
 .menu-trigger-btn:active{transform:scale(0.95)}
 
-/* 고정 메인 탭 바 */
 .main-tab-bar{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  width:100%;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:4px;
-  box-shadow:var(--ig-shadow);
+  display:flex;align-items:center;gap:6px;width:100%;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:4px;box-shadow:var(--ig-shadow);
 }
 .main-tab-btn{
-  flex:1;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  height:34px;
-  padding:0 6px;
-  border:0;
-  border-radius:9px;
-  background:transparent;
-  color:var(--text-muted);
-  font:inherit;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:-0.01em;
-  cursor:pointer;
-  white-space:nowrap;
-  touch-action:manipulation;
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  height:34px;padding:0 6px;border:0;border-radius:9px;background:transparent;
+  color:var(--text-muted);font:inherit;font-size:12px;font-weight:700;
+  letter-spacing:-0.01em;cursor:pointer;white-space:nowrap;touch-action:manipulation;
   transition:background-color .15s,color .15s;
 }
-.main-tab-btn.active{
-  background:var(--ig-grad);
-  color:#ffffff;
-  box-shadow:0 2px 8px rgba(225,48,108,0.22);
-}
+.main-tab-btn.active{background:var(--ig-grad);color:#ffffff;box-shadow:0 2px 8px rgba(225,48,108,0.22)}
 .tab-count-badge{
-  display:none;
-  align-items:center;
-  justify-content:center;
-  min-width:17px;
-  height:17px;
-  padding:0 5px;
-  border-radius:999px;
-  background:rgba(225,48,108,0.14);
-  color:var(--ig-rose-dark);
-  font-size:10.5px;
-  font-weight:800;
-  font-variant-numeric:tabular-nums;
-  line-height:1;
+  display:none;align-items:center;justify-content:center;min-width:17px;height:17px;
+  padding:0 5px;border-radius:999px;background:rgba(225,48,108,0.14);color:var(--ig-rose-dark);
+  font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;
 }
 .tab-count-badge.show{display:inline-flex}
-.main-tab-btn.active .tab-count-badge{
-  background:rgba(255,255,255,0.28);
-  color:#ffffff;
-}
+.main-tab-btn.active .tab-count-badge{background:rgba(255,255,255,0.28);color:#ffffff}
 .drawer-count-badge{
-  display:none;
-  margin-left:auto;
-  min-width:18px;
-  height:18px;
-  padding:0 6px;
-  border-radius:999px;
-  background:#fdf2f8;
-  border:1px solid #f5b8d0;
-  color:var(--ig-rose-dark);
-  font-size:11px;
-  font-weight:800;
-  font-variant-numeric:tabular-nums;
-  align-items:center;
-  justify-content:center;
+  display:none;margin-left:auto;min-width:18px;height:18px;padding:0 6px;border-radius:999px;
+  background:#fdf2f8;border:1px solid #f5b8d0;color:var(--ig-rose-dark);
+  font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;align-items:center;justify-content:center;
 }
 .drawer-count-badge.show{display:inline-flex}
 
-/* 우측 ☰ 드로어 메뉴 */
 .drawer-backdrop{position:fixed;inset:0;background:rgba(24,24,27,0.42);backdrop-filter:blur(2px);z-index:990;display:none}
 .drawer-backdrop.show{display:block}
 .drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);background:var(--surface);box-shadow:-10px 0 30px rgba(24,24,27,0.18);z-index:995;transform:translateX(100%);transition:transform .22s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:14px 14px 20px;overflow-y:auto}
@@ -232,10 +153,27 @@ h1{
 .drawer-close-btn{width:30px;height:30px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .drawer-visitor-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fdf2f8;border:1px solid #f5b8d0;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
 .drawer-visitor-box strong{color:var(--ig-rose-dark)}
-.drawer-auth-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:10px}
-.drawer-auth-info{font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.drawer-auth-btn{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:#ffffff;color:var(--text);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.drawer-auth-btn.logout{border-color:#fecdd3;background:#fff1f2;color:#be123c}
+
+/* 균형 맞춘 로그인 박스 */
+.drawer-auth-box{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:48px;padding:8px 10px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--border);margin-bottom:10px;
+}
+.drawer-auth-info{
+  flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--text-muted);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.drawer-auth-actions{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.drawer-auth-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:32px;min-width:96px;padding:0 12px;border-radius:10px;border:0;
+  background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12px;font-weight:800;
+  cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(225,48,108,0.2);
+}
+.drawer-auth-btn.logout{
+  min-width:76px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;box-shadow:none;
+}
 
 .drawer-profile-card{display:grid;gap:7px;padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:10px}
 .drawer-profile-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -253,25 +191,17 @@ h1{
 .drawer-item.cafe{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
 .drawer-item.calc{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 
-/* 패널 공통 */
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin:8px 0 10px;box-shadow:var(--ig-shadow)}
-
-/* 검색창 */
-.search-box{position:relative;display:flex;align-items:center;margin-bottom:10px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2);transition:background-color .15s,border-color .15s,box-shadow .15s}
+.search-box{position:relative;display:flex;align-items:center;margin-bottom:10px;border:1px solid var(--border);border-radius:13px;background:var(--surface-2)}
 .search-box:focus-within{background:#ffffff;border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.12)}
 .search-box input{flex:1;min-width:0;height:44px;padding:0 4px 0 14px;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:700;color:var(--text);outline:none}
-.search-box input::placeholder{color:#8e8e93;font-size:13.5px;font-weight:700}
 .search-box input::-webkit-search-cancel-button{display:none}
 .clear-btn-inline{display:inline-flex;align-items:center;justify-content:center;width:38px;height:44px;border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0}
 .clear-btn-inline:hover{color:var(--ig-rose)}
-
 .filter-guide-note{margin:2px 0 8px;padding:2px 2px;font-size:11.5px;font-weight:700;color:var(--text-muted)}
-
-/* 가로 드래그 스크롤 필터 행 */
 .filter-row{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;margin-top:7px;padding-bottom:2px;user-select:none}
 .filter-row::-webkit-scrollbar{display:none}
 .filter-row:first-of-type{margin-top:0}
-
 .filter-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;min-height:33px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .filter-chip.on{background:var(--ig-rose);border-color:var(--ig-rose);color:#ffffff;box-shadow:0 2px 8px rgba(225,48,108,0.22)}
 .chip-count{font-size:10.5px;font-weight:700;opacity:0.78}
@@ -284,7 +214,6 @@ h1{
 #venueList{will-change:transform,opacity;touch-action:pan-y;transition:transform .18s ease,opacity .18s ease}
 #venueList.swiping{transition:none}
 
-/* 업소 카드 */
 .venue-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:15px;margin:10px 0;box-shadow:var(--ig-shadow);scroll-margin-top:96px}
 .venue-top{margin-bottom:10px}
 .badges-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px}
@@ -306,7 +235,6 @@ h1{
 .venue-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .venue-name{font-size:18px;font-weight:800;color:var(--text);margin:0;line-height:1.3;word-break:keep-all}
 
-/* 게시판 / 피드 영역 */
 .board-section{display:none}
 .board-section.active{display:block}
 .board-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
@@ -322,58 +250,18 @@ h1{
 .board-submit-btn:disabled{opacity:0.55;cursor:not-allowed}
 .board-list{display:grid;gap:9px;margin-top:10px;scroll-margin-top:108px}
 
-/* 조각모임 툴바·3단 균형 버튼·카드 */
-.jogak-create-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:6px;
-  width:100%;
-  margin-top:4px;
-}
+.jogak-create-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;margin-top:4px}
 .jogak-create-btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:2px;
-  width:100%;
-  min-width:0;
-  min-height:38px;
-  padding:0 5px;
-  border:0;
-  border-radius:11px;
-  color:#ffffff;
-  font:inherit;
-  font-size:11.2px;
-  font-weight:800;
-  letter-spacing:-0.025em;
-  cursor:pointer;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  touch-action:manipulation;
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;min-height:38px;
+  padding:0 5px;border:0;border-radius:11px;color:#ffffff;font:inherit;font-size:11.2px;font-weight:800;
+  letter-spacing:-0.025em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation;
 }
-.jogak-create-btn.male-btn{
-  background:linear-gradient(135deg,#3b82f6 0%,#2563eb 100%);
-  box-shadow:0 3px 10px rgba(37,99,235,0.22);
-}
-.jogak-create-btn.female-btn{
-  background:linear-gradient(135deg,#f472b6 0%,#db2777 100%);
-  box-shadow:0 3px 10px rgba(219,39,119,0.22);
-}
-.jogak-create-btn.bungae-btn{
-  background:var(--ig-grad);
-  box-shadow:0 3px 10px rgba(225,48,108,0.22);
-}
+.jogak-create-btn.male-btn{background:linear-gradient(135deg,#3b82f6 0%,#2563eb 100%);box-shadow:0 3px 10px rgba(37,99,235,0.22)}
+.jogak-create-btn.female-btn{background:linear-gradient(135deg,#f472b6 0%,#db2777 100%);box-shadow:0 3px 10px rgba(219,39,119,0.22)}
+.jogak-create-btn.bungae-btn{background:var(--ig-grad);box-shadow:0 3px 10px rgba(225,48,108,0.22)}
 .jogak-create-btn:active{transform:scale(0.97)}
 
-.jogak-filter-bar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:8px;
-}
+.jogak-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
 .jogak-status-tabs{display:inline-flex;gap:6px;flex-wrap:wrap}
 .jogak-status-chip{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
 .jogak-status-chip.on{background:#18181b;border-color:#18181b;color:#ffffff}
@@ -397,19 +285,9 @@ h1{
 .post-close-btn{padding:3px 9px;border-radius:999px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .post-close-btn.reopen{border-color:#a7f3d0;background:#ecfdf5;color:#047857}
 
-.jogak-modal-foot{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;
-  padding-top:10px;border-top:1px solid var(--border-soft);
-}
-.jogak-modal-cancel{
-  height:42px;border-radius:11px;border:1px solid var(--border);
-  background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
-}
-.jogak-modal-submit{
-  height:42px;border-radius:11px;border:0;
-  background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
-  box-shadow:0 3px 10px rgba(225,48,108,0.22);
-}
+.jogak-modal-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-soft)}
+.jogak-modal-cancel{height:42px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.jogak-modal-submit{height:42px;border-radius:11px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(225,48,108,0.22)}
 .jogak-modal-submit:disabled{opacity:0.55;cursor:not-allowed}
 
 .post-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:13px;box-shadow:var(--ig-shadow);scroll-margin-top:104px;transition:border-color .2s,box-shadow .2s}
@@ -423,7 +301,6 @@ h1{
 .post-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex-shrink:0}
 .post-share-btn,.post-edit-btn,.post-del-btn{padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .post-share-btn{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
-.post-share-btn:hover{background:#fce7f3}
 .post-edit-btn:hover{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .post-del-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
 .post-title{font-size:14.5px;font-weight:800;color:var(--text);margin:0 0 4px}
@@ -443,7 +320,6 @@ h1{
 .reply-time{font-size:10.5px;color:var(--text-muted)}
 .reply-item-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .reply-action-btn{padding:2px 7px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:10.5px;font-weight:700;cursor:pointer}
-.reply-action-btn:hover{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .reply-action-btn.reply-child{background:#fdf2f8;border-color:#f9a8d4;color:#be185d}
 .reply-action-btn.del:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
 .reply-text{color:#27272a;white-space:pre-wrap;word-break:break-word}
@@ -470,14 +346,11 @@ h1{
 .edit-cancel-btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text)}
 .edit-save-btn{border:0;background:var(--ig-grad);color:#ffffff}
 
-/* 게시판 페이지네이션 */
 .board-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:12px;padding:6px 4px}
 .page-btn{min-width:34px;height:34px;padding:0 9px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
-.page-btn:hover:not(:disabled){background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .page-btn.active{background:var(--ig-grad);border-color:transparent;color:#ffffff;box-shadow:0 2px 8px rgba(225,48,108,0.22)}
 .page-btn:disabled{opacity:0.4;cursor:not-allowed}
 
-/* 3단 정보 버튼 */
 .triple-info-box{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:13px;padding:8px}
 .triple-info-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .triple-info-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 4px;border-radius:10px;background:#fdf2f8;border:1px solid #f5b8d0;color:var(--ig-rose-dark);font:inherit;font-size:11.5px;font-weight:700;text-align:center;cursor:pointer;word-break:keep-all}
@@ -486,7 +359,6 @@ h1{
 .venue-card.cat-pub .triple-info-btn:not(.is-empty){background:#fdf2f8;border-color:#f9a8d4;color:#be185d}
 .triple-info-btn.is-empty{background:#f4f4f6;border-color:#e4e4e7;color:#a1a1aa;opacity:0.78}
 
-/* 담당자 영역 */
 .waiter-list{display:grid;gap:8px;margin-bottom:10px}
 .waiter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:13px;padding:9px 11px;flex-wrap:wrap}
 .waiter-info{min-width:0;flex:1}
@@ -498,7 +370,6 @@ h1{
 .kakao-btn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
 .call-btn{background:#f5f3ff;border:1px solid #ddd6fe;color:#6d28d9}
 
-/* 주소/메타 박스 */
 .info-grid{display:grid;gap:8px}
 .info-box{position:relative;background:var(--surface-2);border:1px solid var(--border-soft);border-radius:13px;padding:10px 12px}
 .addr-box{padding-right:88px}
@@ -514,7 +385,6 @@ h1{
 
 .empty-state{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 14px;text-align:center;color:var(--text-muted);font-size:13px;font-weight:700;line-height:1.6;white-space:pre-line;margin:10px 0;box-shadow:var(--ig-shadow)}
 
-/* 모달 */
 .exit-modal-backdrop{position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:24px;z-index:1005}
 .exit-modal-backdrop.show{display:flex}
 .exit-modal-card{width:100%;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px 18px 16px;box-shadow:0 16px 36px rgba(24,24,27,.18);text-align:center}
@@ -528,7 +398,6 @@ h1{
 .password-field-wrap:focus-within{background:#ffffff;border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.12)}
 .password-modal-input{flex:1;min-width:0;height:44px;padding:0 8px 0 12px;border:0;background:transparent;color:var(--text);font:inherit;font-size:14.5px;font-weight:700;text-align:center;outline:none}
 .password-toggle-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:44px;border:0;background:transparent;color:var(--text-muted);font:inherit;font-size:16px;cursor:pointer;flex-shrink:0}
-.password-toggle-btn:hover{color:var(--ig-rose-dark)}
 
 .info-doc-modal{position:fixed;inset:0;background:rgba(24,24,27,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px;z-index:998}
 .info-doc-modal.show{display:flex}
@@ -577,7 +446,6 @@ h1{
   </nav>
 </header>
 
-<!-- 우측 ☰ 메뉴 드로어 -->
 <div id="menuBackdrop" class="drawer-backdrop" onclick="nightApp.toggleMenuDrawer(false)"></div>
 <aside id="menuDrawer" class="drawer-panel" aria-label="전체 메뉴">
   <div class="drawer-head">
@@ -591,13 +459,12 @@ h1{
   </div>
   <div id="authBox" class="drawer-auth-box" aria-label="Google 계정 로그인">
     <span id="authUserInfo" class="drawer-auth-info">비로그인 상태</span>
-    <span style="display:inline-flex;gap:6px;flex-shrink:0;">
+    <span class="drawer-auth-actions">
       <button type="button" id="googleLoginBtn" class="drawer-auth-btn" onclick="nightApp.loginWithGoogle()">Google 로그인</button>
       <button type="button" id="googleLogoutBtn" class="drawer-auth-btn logout" style="display:none;" onclick="nightApp.logoutGoogle()">로그아웃</button>
     </span>
   </div>
 
-  <!-- 닉네임 · 성별 변경 -->
   <form class="drawer-profile-card" onsubmit="return nightApp.saveProfileSettings(event)" aria-label="닉네임 및 성별 설정">
     <div class="drawer-profile-head">
       <span class="drawer-profile-title">✏️ 닉네임 · 성별 변경</span>
@@ -638,7 +505,6 @@ h1{
 </aside>
 
 <main>
-<!-- 1. 업소가이드 -->
 <div id="tabPanelGuide">
   <section class="panel" aria-label="업소 검색 및 필터">
     <div class="search-box">
@@ -652,7 +518,6 @@ h1{
   <section id="venueList" aria-label="업소 목록"></section>
 </div>
 
-<!-- 2. 조각모임 -->
 <section id="tabPanelJogak" class="board-section" aria-label="조각모임">
   <div class="panel">
     <div class="board-head">
@@ -663,14 +528,11 @@ h1{
       </div>
     </div>
     <p class="board-desc" style="margin-bottom:8px;">모집 날짜·시간이 지나면 자동 마감됩니다. 닉네임·성별은 우측 ☰ 메뉴에서 언제든 수정할 수 있어요.</p>
-
-    <!-- 모바일 가로 1줄 3버튼 균형 -->
     <div class="jogak-create-grid" aria-label="모임 만들기">
       <button type="button" class="jogak-create-btn male-btn" onclick="nightApp.openJogakCreateModal('male')">남자조각 만들기</button>
       <button type="button" class="jogak-create-btn female-btn" onclick="nightApp.openJogakCreateModal('female')">여자조각 만들기</button>
       <button type="button" class="jogak-create-btn bungae-btn" onclick="nightApp.openJogakCreateModal('bungae')">번개모임 만들기</button>
     </div>
-
     <div class="jogak-filter-bar">
       <div class="jogak-status-tabs" role="tablist" aria-label="조각모임 상태 필터">
         <button type="button" class="jogak-status-chip on" data-jogak-filter="all" onclick="nightApp.setJogakFilter('all')">전체</button>
@@ -683,7 +545,6 @@ h1{
   <nav id="jogakPagination" class="board-pagination" aria-label="조각모임 페이지"></nav>
 </section>
 
-<!-- 3. 실시간 한줄 피드 -->
 <section id="tabPanelFeed" class="board-section" aria-label="실시간 한줄 피드">
   <div class="panel">
     <div class="board-head">
@@ -706,7 +567,6 @@ h1{
   <nav id="feedPagination" class="board-pagination" aria-label="피드 페이지"></nav>
 </section>
 
-<!-- 4. 소통 게시판 -->
 <section id="tabPanelTalk" class="board-section" aria-label="소통 게시판">
   <div class="panel">
     <div class="board-head">
@@ -731,7 +591,6 @@ h1{
 
 <button type="button" id="topFloatBtn" class="top-float-btn" aria-label="맨 위로 이동" title="맨 위로">▲</button>
 
-<!-- 조각모임·번개모임 만들기 팝업 -->
 <div id="jogakCreateModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="jogakCreateModalTitle">
   <div class="info-doc-card">
     <div class="info-doc-head">
@@ -809,7 +668,6 @@ h1{
   </div>
 </div>
 
-<!-- 공통 안내 팝업 (확인 1버튼) -->
 <div id="noticeModal" class="exit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
   <div class="exit-modal-card">
     <h2 id="noticeModalTitle" class="exit-modal-title">안내</h2>
@@ -906,7 +764,7 @@ window.nightApp = (function () {
   var BOARD_PAGE_SIZE = 10;
 
   var firebaseConfig = {
-    apiKey: "AIzaSyBputlHW98AYcZ0ENtB9x4AzQvmN8dyw84",
+    apiKey: "여기에_apiKey",
     authDomain: "night-guide-stats.firebaseapp.com",
     databaseURL: FIREBASE_DB_URL,
     projectId: "night-guide-stats",
@@ -1026,17 +884,12 @@ window.nightApp = (function () {
   function valOrNoInfo(val) { return hasActualInfo(val) ? String(val).trim() : NO_INFO; }
 
   function showToast(msg) {
-    var el = byId("toast");
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add("show");
+    var el = byId("toast"); if (!el) return;
+    el.textContent = msg; el.classList.add("show");
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
   }
-
-  function escapeHtml(str) {
-    return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  }
+  function escapeHtml(str) { return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function norm(str) { return String(str || "").replace(/\s+/g, "").toLowerCase(); }
   function toChosung(str) {
     var s = norm(str), out = "";
@@ -1047,164 +900,87 @@ window.nightApp = (function () {
     return out;
   }
   function isChosungOnly(str) {
-    var s = norm(str);
-    if (!s) return false;
+    var s = norm(str); if (!s) return false;
     for (var i = 0; i < s.length; i++) { if (CHOSUNG_LIST.indexOf(s.charAt(i)) === -1) return false; }
     return true;
   }
   function matchesQuery(text, rawQuery) {
-    var nq = norm(rawQuery);
-    if (!nq) return true;
-    var nt = norm(text);
-    if (nt.indexOf(nq) !== -1) return true;
+    var nq = norm(rawQuery); if (!nq) return true;
+    var nt = norm(text); if (nt.indexOf(nq) !== -1) return true;
     return isChosungOnly(nq) ? toChosung(nt).indexOf(nq) !== -1 : false;
   }
-  function getCategoryAccentClass(cat) {
-    if (cat === "클럽") return "cat-club";
-    if (cat === "감성주점") return "cat-pub";
-    return "cat-night";
-  }
-  function getVenueSearchText(v) {
-    var waiterHay = (v.waiters || []).map(function (w) { return w.name + " " + w.phone; }).join(" ");
-    return [v.name, v.phone || "", waiterHay].join(" ");
-  }
-  function getRegions() {
-    var set = ["전체"];
-    VENUES.forEach(function (v) { if (v.region && set.indexOf(v.region) === -1) set.push(v.region); });
-    return set;
-  }
-  function getCategoryCounts() {
-    var counts = { "전체": VENUES.length };
-    VENUES.forEach(function (v) { if (v.category) counts[v.category] = (counts[v.category] || 0) + 1; });
-    return counts;
-  }
+  function getCategoryAccentClass(cat) { return cat === "클럽" ? "cat-club" : (cat === "감성주점" ? "cat-pub" : "cat-night"); }
+  function getVenueSearchText(v) { return [v.name, v.phone || "", (v.waiters || []).map(function (w) { return w.name + " " + w.phone; }).join(" ")].join(" "); }
+  function getRegions() { var set = ["전체"]; VENUES.forEach(function (v) { if (v.region && set.indexOf(v.region) === -1) set.push(v.region); }); return set; }
+  function getCategoryCounts() { var counts = { "전체": VENUES.length }; VENUES.forEach(function (v) { if (v.category) counts[v.category] = (counts[v.category] || 0) + 1; }); return counts; }
 
-  function readJsonStorage(key) {
-    try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; }
-    catch (e) { return {}; }
-  }
-  function writeJsonStorage(key, map) {
-    try { localStorage.setItem(key, JSON.stringify(map || {})); }
-    catch (e) {}
-  }
+  function readJsonStorage(key) { try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; } }
+  function writeJsonStorage(key, map) { try { localStorage.setItem(key, JSON.stringify(map || {})); } catch (e) {} }
 
   function getSavedProfile() {
     var p = readJsonStorage(PROFILE_STORAGE_KEY);
-    return {
-      nickname: String(p.nickname || "").trim(),
-      gender: (p.gender === "male" || p.gender === "female") ? p.gender : ""
-    };
+    return { nickname: String(p.nickname || "").trim(), gender: (p.gender === "male" || p.gender === "female") ? p.gender : "" };
   }
   function saveProfileToStorage(nickname, gender) {
-    writeJsonStorage(PROFILE_STORAGE_KEY, {
-      nickname: String(nickname || "").trim(),
-      gender: (gender === "male" || gender === "female") ? gender : ""
-    });
+    writeJsonStorage(PROFILE_STORAGE_KEY, { nickname: String(nickname || "").trim(), gender: (gender === "male" || gender === "female") ? gender : "" });
   }
-  function getGenderLabel(gender) {
-    if (gender === "male") return "남성";
-    if (gender === "female") return "여성";
-    return "미선택";
-  }
+  function getGenderLabel(gender) { return gender === "male" ? "남성" : (gender === "female" ? "여성" : "미선택"); }
 
   function syncProfileUi() {
     var prof = getSavedProfile();
-    var nickInput = byId("profileNicknameInput");
-    var genderSelect = byId("profileGenderSelect");
-    var badge = byId("drawerGenderBadge");
-    var jogakGender = byId("jogakGender");
-
+    var nickInput = byId("profileNicknameInput"), genderSelect = byId("profileGenderSelect"), badge = byId("drawerGenderBadge"), jogakGender = byId("jogakGender");
     var defaultNick = prof.nickname || (currentUser && currentUser.displayName) || "";
     if (nickInput) nickInput.value = defaultNick;
     if (genderSelect) genderSelect.value = prof.gender || "";
-    if (badge) {
-      badge.textContent = getGenderLabel(prof.gender);
-      badge.className = "gender-pill" + (prof.gender ? " " + prof.gender : "");
-    }
-    if (jogakGender && !jogakGender.dataset.locked) {
-      jogakGender.value = prof.gender || "";
-    }
-
+    if (badge) { badge.textContent = getGenderLabel(prof.gender); badge.className = "gender-pill" + (prof.gender ? " " + prof.gender : ""); }
+    if (jogakGender && !jogakGender.dataset.locked) jogakGender.value = prof.gender || "";
     ["jogakAuthor", "feedAuthor", "talkAuthor"].forEach(function (id) {
-      var el = byId(id);
-      if (el && !el.value.trim() && defaultNick) el.value = defaultNick;
+      var el = byId(id); if (el && !el.value.trim() && defaultNick) el.value = defaultNick;
     });
   }
 
   function saveProfileSettings(ev) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    var nickInput = byId("profileNicknameInput");
-    var genderSelect = byId("profileGenderSelect");
-    var nick = (nickInput && nickInput.value || "").trim();
-    var gender = (genderSelect && genderSelect.value) || "";
-    if (!nick) {
-      openNoticeModal("입력 안내", "변경할 닉네임을 입력해 주세요.");
-      return false;
-    }
+    var nick = ((byId("profileNicknameInput") && byId("profileNicknameInput").value) || "").trim();
+    var gender = ((byId("profileGenderSelect") && byId("profileGenderSelect").value) || "");
+    if (!nick) { openNoticeModal("입력 안내", "변경할 닉네임을 입력해 주세요."); return false; }
     saveProfileToStorage(nick, gender);
     rememberMyNickname(nick);
-    ["jogakAuthor", "feedAuthor", "talkAuthor"].forEach(function (id) {
-      var el = byId(id);
-      if (el) el.value = nick;
-    });
+    ["jogakAuthor", "feedAuthor", "talkAuthor"].forEach(function (id) { var el = byId(id); if (el) el.value = nick; });
     var jogakGender = byId("jogakGender");
-    if (jogakGender) {
-      delete jogakGender.dataset.locked;
-      jogakGender.value = gender;
-    }
+    if (jogakGender) { delete jogakGender.dataset.locked; jogakGender.value = gender; }
     syncProfileUi();
     showToast("닉네임·성별이 저장되었습니다.");
     return false;
   }
 
-  function getKstDateString() {
-    return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  }
-
+  function getKstDateString() { return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10); }
   function resetBadgesIfNewKstDay() {
-    var todayKst = getKstDateString();
-    var savedDay = "";
+    var todayKst = getKstDateString(), savedDay = "";
     try { savedDay = localStorage.getItem(BADGE_DAY_STORAGE_KEY) || ""; } catch (e) {}
     if (savedDay === todayKst) return false;
     try { localStorage.setItem(BADGE_DAY_STORAGE_KEY, todayKst); } catch (e) {}
     newReplyDiffCache = { jogak: {}, feed: {}, talk: {} };
     mentionAlertPosts = { jogak: {}, feed: {}, talk: {} };
-    updateBoardCountBadge("jogak", 0);
-    updateBoardCountBadge("feed", 0);
-    updateBoardCountBadge("talk", 0);
+    updateBoardCountBadge("jogak", 0); updateBoardCountBadge("feed", 0); updateBoardCountBadge("talk", 0);
     return true;
   }
-
   function countTodayBoardPosts(boardType, mapData) {
     var todayKst = getKstDateString();
     return Object.keys(mapData || {}).filter(function (k) {
       var p = mapData[k] || {};
       var pDay = new Date((Number(p.createdAt) || 0) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-      if (boardType === "jogak") return pDay === todayKst && !getJogakStatus(p).isClosed;
-      return pDay === todayKst;
+      return boardType === "jogak" ? (pDay === todayKst && !getJogakStatus(p).isClosed) : (pDay === todayKst);
     }).length;
   }
-
   function saveActiveTab(tab) {
     try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, tab); } catch (e) {}
-    try {
-      var url = new URL(window.location.href);
-      if (tab === "guide") url.searchParams.delete("tab");
-      else url.searchParams.set("tab", tab);
-      window.history.replaceState(null, "", url.toString());
-    } catch (e) {}
+    try { var url = new URL(window.location.href); if (tab === "guide") url.searchParams.delete("tab"); else url.searchParams.set("tab", tab); window.history.replaceState(null, "", url.toString()); } catch (e) {}
   }
-
   function getSavedTab() {
     if (getTargetJogakKey()) return "jogak";
-    try {
-      var qTab = new URLSearchParams(window.location.search || "").get("tab");
-      if (qTab && ["guide", "jogak", "feed", "talk"].indexOf(qTab) !== -1) return qTab;
-    } catch (e) {}
-    try {
-      var sTab = localStorage.getItem(ACTIVE_TAB_STORAGE_KEY);
-      if (sTab && ["guide", "jogak", "feed", "talk"].indexOf(sTab) !== -1) return sTab;
-    } catch (e) {}
+    try { var qTab = new URLSearchParams(window.location.search || "").get("tab"); if (qTab && ["guide","jogak","feed","talk"].indexOf(qTab) !== -1) return qTab; } catch (e) {}
+    try { var sTab = localStorage.getItem(ACTIVE_TAB_STORAGE_KEY); if (sTab && ["guide","jogak","feed","talk"].indexOf(sTab) !== -1) return sTab; } catch (e) {}
     return "guide";
   }
 
@@ -1214,66 +990,27 @@ window.nightApp = (function () {
     if (currentUser && post && post.authorUid && post.authorUid === currentUser.uid) return true;
     return Boolean(readJsonStorage(MY_POSTS_STORAGE_KEY)[getPostStorageId(boardType, key)]);
   }
-  function markAsMyPost(boardType, key) {
-    var map = readJsonStorage(MY_POSTS_STORAGE_KEY);
-    map[getPostStorageId(boardType, key)] = Date.now();
-    writeJsonStorage(MY_POSTS_STORAGE_KEY, map);
-  }
-  function removeMyPost(boardType, key) {
-    var map = readJsonStorage(MY_POSTS_STORAGE_KEY);
-    delete map[getPostStorageId(boardType, key)];
-    writeJsonStorage(MY_POSTS_STORAGE_KEY, map);
-  }
-
-  function rememberMyNickname(nick) {
-    var t = String(nick || "").trim();
-    if (!t) return;
-    var map = readJsonStorage(MY_NICKNAMES_STORAGE_KEY);
-    map[t] = Date.now();
-    writeJsonStorage(MY_NICKNAMES_STORAGE_KEY, map);
-  }
-  function getMyNicknames() {
-    return Object.keys(readJsonStorage(MY_NICKNAMES_STORAGE_KEY) || {}).filter(Boolean);
-  }
-  function isMentioningMe(text) {
-    var myNicks = getMyNicknames();
-    var src = String(text || "");
-    return myNicks.some(function (nick) { return src.indexOf("@" + nick) !== -1; });
-  }
-
+  function markAsMyPost(boardType, key) { var map = readJsonStorage(MY_POSTS_STORAGE_KEY); map[getPostStorageId(boardType, key)] = Date.now(); writeJsonStorage(MY_POSTS_STORAGE_KEY, map); }
+  function removeMyPost(boardType, key) { var map = readJsonStorage(MY_POSTS_STORAGE_KEY); delete map[getPostStorageId(boardType, key)]; writeJsonStorage(MY_POSTS_STORAGE_KEY, map); }
+  function rememberMyNickname(nick) { var t = String(nick || "").trim(); if (!t) return; var map = readJsonStorage(MY_NICKNAMES_STORAGE_KEY); map[t] = Date.now(); writeJsonStorage(MY_NICKNAMES_STORAGE_KEY, map); }
+  function getMyNicknames() { return Object.keys(readJsonStorage(MY_NICKNAMES_STORAGE_KEY) || {}).filter(Boolean); }
+  function isMentioningMe(text) { var myNicks = getMyNicknames(), src = String(text || ""); return myNicks.some(function (nick) { return src.indexOf("@" + nick) !== -1; }); }
   function appendMentionNodes(container, text) {
     var myNicks = getMyNicknames();
-    var parts = String(text || "").split(/(@[0-9A-Za-z가-힣_-]{1,20})/g);
-    parts.forEach(function (part) {
+    String(text || "").split(/(@[0-9A-Za-z가-힣_-]{1,20})/g).forEach(function (part) {
       if (/^@[0-9A-Za-z가-힣_-]{1,20}$/.test(part)) {
-        var nick = part.slice(1);
         var span = document.createElement("span");
-        span.className = "mention-tag" + (myNicks.indexOf(nick) !== -1 ? " is-me" : "");
-        span.textContent = part;
-        container.appendChild(span);
-      } else if (part) {
-        container.appendChild(document.createTextNode(part));
-      }
+        span.className = "mention-tag" + (myNicks.indexOf(part.slice(1)) !== -1 ? " is-me" : "");
+        span.textContent = part; container.appendChild(span);
+      } else if (part) container.appendChild(document.createTextNode(part));
     });
   }
-
-  function setSeenReplyCount(boardType, key, count) {
-    var map = readJsonStorage(SEEN_REPLIES_STORAGE_KEY);
-    map[getPostStorageId(boardType, key)] = Math.max(0, Number(count) || 0);
-    writeJsonStorage(SEEN_REPLIES_STORAGE_KEY, map);
-  }
-
-  function getBoardLabel(boardType) {
-    if (boardType === "jogak") return "조각모임";
-    if (boardType === "feed") return "피드";
-    return "소통 게시판";
-  }
+  function setSeenReplyCount(boardType, key, count) { var map = readJsonStorage(SEEN_REPLIES_STORAGE_KEY); map[getPostStorageId(boardType, key)] = Math.max(0, Number(count) || 0); writeJsonStorage(SEEN_REPLIES_STORAGE_KEY, map); }
+  function getBoardLabel(boardType) { return boardType === "jogak" ? "조각모임" : (boardType === "feed" ? "피드" : "소통 게시판"); }
 
   /* Firebase Auth */
   function syncAuthUi() {
-    var infoEl = byId("authUserInfo");
-    var loginBtn = byId("googleLoginBtn");
-    var logoutBtn = byId("googleLogoutBtn");
+    var infoEl = byId("authUserInfo"), loginBtn = byId("googleLoginBtn"), logoutBtn = byId("googleLogoutBtn");
     var nick = currentUser ? (currentUser.displayName || currentUser.email || "회원") : "";
     if (infoEl) infoEl.textContent = currentUser ? (nick + "님") : "비로그인 상태";
     if (loginBtn) loginBtn.style.display = currentUser ? "none" : "inline-flex";
@@ -1285,6 +1022,7 @@ window.nightApp = (function () {
     if (!window.firebase || !window.firebase.auth) return;
     if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
     firebaseAuth = firebase.auth();
+    firebaseAuth.getRedirectResult().catch(function () {});
     firebaseAuth.onAuthStateChanged(function (user) {
       currentUser = user || null;
       if (currentUser && currentUser.displayName) rememberMyNickname(currentUser.displayName);
@@ -1294,28 +1032,23 @@ window.nightApp = (function () {
 
   function requireGoogleLogin(actionLabel) {
     if (currentUser) return true;
-    openConnectModal(
-      (actionLabel || "이 기능") + "은 Google 로그인 후 이용할 수 있습니다.\n지금 Google 계정으로 로그인하시겠습니까?",
-      function () { loginWithGoogle(); },
-      "로그인 필요"
-    );
+    openConnectModal((actionLabel || "이 기능") + "은 Google 로그인 후 이용할 수 있습니다.\n지금 Google 계정으로 로그인하시겠습니까?", function () { loginWithGoogle(); }, "로그인 필요");
     return false;
   }
 
   function loginWithGoogle() {
-    if (!firebaseAuth) {
-      openNoticeModal("로그인 안내", "Firebase Authentication이 아직 준비되지 않았습니다.");
-      return;
-    }
+    if (!firebaseAuth) { openNoticeModal("로그인 안내", "Firebase Authentication이 아직 준비되지 않았습니다."); return; }
     var provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
     firebaseAuth.signInWithPopup(provider)
       .then(function () { openNoticeModal("로그인 완료", "Google 계정으로 로그인되었습니다."); })
       .catch(function (err) {
-        if (err && err.code === "auth/popup-blocked") {
+        var code = (err && err.code) || "unknown";
+        if (code === "auth/popup-blocked") {
           firebaseAuth.signInWithRedirect(provider);
-        } else {
-          openNoticeModal("로그인 실패", "로그인에 실패했습니다.\n(" + ((err && err.code) || "unknown") + ")");
+          return;
         }
+        openNoticeModal("로그인 실패", "로그인에 실패했습니다.\n(" + code + ")");
       });
   }
 
@@ -1326,241 +1059,130 @@ window.nightApp = (function () {
 
   /* 조각모임 시간·마감 계산 */
   function parseJogakDeadlineMs(post) {
-    var d = String((post && post.date) || "").trim();
-    var t = String((post && post.time) || "").trim();
+    var d = String((post && post.date) || "").trim(), t = String((post && post.time) || "").trim();
     if (!d) return null;
-    var timePart = /^\d{2}:\d{2}$/.test(t) ? (t + ":00") : "23:59:59";
-    var ms = Date.parse(d + "T" + timePart + "+09:00");
+    var ms = Date.parse(d + "T" + (/^\d{2}:\d{2}$/.test(t) ? (t + ":00") : "23:59:59") + "+09:00");
     return Number.isFinite(ms) ? ms : null;
   }
-
-  function isJogakExpired(post, nowMs) {
-    var deadline = parseJogakDeadlineMs(post);
-    if (!deadline) return false;
-    return (nowMs || Date.now()) >= deadline;
-  }
-
+  function isJogakExpired(post, nowMs) { var deadline = parseJogakDeadlineMs(post); return deadline ? ((nowMs || Date.now()) >= deadline) : false; }
   function getJogakStatus(post, nowMs) {
-    var expired = isJogakExpired(post, nowMs);
-    var manualClosed = Boolean(post && post.closed);
-    if (manualClosed) return { code: "closed", label: "마감", isClosed: true };
-    if (expired) return { code: "expired", label: "자동 마감", isClosed: true };
+    if (post && post.closed) return { code: "closed", label: "마감", isClosed: true };
+    if (isJogakExpired(post, nowMs)) return { code: "expired", label: "자동 마감", isClosed: true };
     return { code: "open", label: "모집중", isClosed: false };
   }
-
   function formatRemainingLabel(post, nowMs) {
-    var deadline = parseJogakDeadlineMs(post);
-    if (!deadline) return "";
-    var diff = deadline - (nowMs || Date.now());
-    if (diff <= 0) return "모집 시간 경과";
-    var mins = Math.floor(diff / 60000);
-    var hours = Math.floor(mins / 60);
-    var remMins = mins % 60;
+    var deadline = parseJogakDeadlineMs(post); if (!deadline) return "";
+    var diff = deadline - (nowMs || Date.now()); if (diff <= 0) return "모집 시간 경과";
+    var mins = Math.floor(diff / 60000), hours = Math.floor(mins / 60), remMins = mins % 60;
     if (hours >= 24) return Math.floor(hours / 24) + "일 " + (hours % 24) + "시간 후 마감";
     if (hours > 0) return hours + "시간 " + remMins + "분 후 마감";
     return Math.max(1, mins) + "분 후 마감";
   }
-
   function getJogakQuota(post) {
-    var maleCur = Math.max(0, Number(post.maleCur) || 0);
-    var femaleCur = Math.max(0, Number(post.femaleCur) || 0);
-    var hasExplicitQuota = (post.maleMax !== undefined && post.maleMax !== null && post.maleMax !== "") ||
-      (post.femaleMax !== undefined && post.femaleMax !== null && post.femaleMax !== "");
-    var maleMax = hasExplicitQuota ? Math.max(0, Number(post.maleMax) || 0) : Math.max(maleCur, Math.ceil((Number(post.count) || 2) / 2));
-    var femaleMax = hasExplicitQuota ? Math.max(0, Number(post.femaleMax) || 0) : Math.max(femaleCur, Math.floor((Number(post.count) || 2) / 2));
+    var maleCur = Math.max(0, Number(post.maleCur) || 0), femaleCur = Math.max(0, Number(post.femaleCur) || 0);
+    var hasExplicit = (post.maleMax !== undefined && post.maleMax !== null && post.maleMax !== "") || (post.femaleMax !== undefined && post.femaleMax !== null && post.femaleMax !== "");
+    var maleMax = hasExplicit ? Math.max(0, Number(post.maleMax) || 0) : Math.max(maleCur, Math.ceil((Number(post.count) || 2) / 2));
+    var femaleMax = hasExplicit ? Math.max(0, Number(post.femaleMax) || 0) : Math.max(femaleCur, Math.floor((Number(post.count) || 2) / 2));
     return { maleCur: maleCur, maleMax: maleMax, femaleCur: femaleCur, femaleMax: femaleMax };
   }
-
   function updateJogakNowMeta() {
-    var el = byId("jogakNowMeta");
-    if (!el) return;
-    var now = new Date(Date.now() + 9 * 60 * 60 * 1000);
-    var days = ["일","월","화","수","목","금","토"];
-    var mm = String(now.getUTCMonth() + 1).padStart(2, "0");
-    var dd = String(now.getUTCDate()).padStart(2, "0");
-    var hh = String(now.getUTCHours()).padStart(2, "0");
-    var mi = String(now.getUTCMinutes()).padStart(2, "0");
-    el.textContent = mm + "/" + dd + "(" + days[now.getUTCDay()] + ") " + hh + ":" + mi + " KST";
+    var el = byId("jogakNowMeta"); if (!el) return;
+    var now = new Date(Date.now() + 9 * 60 * 60 * 1000), days = ["일","월","화","수","목","금","토"];
+    el.textContent = String(now.getUTCMonth()+1).padStart(2,"0") + "/" + String(now.getUTCDate()).padStart(2,"0") + "(" + days[now.getUTCDay()] + ") " + String(now.getUTCHours()).padStart(2,"0") + ":" + String(now.getUTCMinutes()).padStart(2,"0") + " KST";
   }
-
   function setJogakFilter(filter) {
-    jogakFilter = filter || "all";
-    boardPageState.jogak = 1;
-    document.querySelectorAll("[data-jogak-filter]").forEach(function (btn) {
-      btn.classList.toggle("on", btn.getAttribute("data-jogak-filter") === jogakFilter);
-    });
+    jogakFilter = filter || "all"; boardPageState.jogak = 1;
+    document.querySelectorAll("[data-jogak-filter]").forEach(function (btn) { btn.classList.toggle("on", btn.getAttribute("data-jogak-filter") === jogakFilter); });
     renderBoardList("jogak", boardCache.jogak);
   }
-
   function openNoticeModal(titleText, descText) {
-    var m = byId("noticeModal");
-    if (!m) { showToast(descText || titleText || ""); return; }
-    byId("noticeModalTitle").textContent = titleText || "안내";
-    byId("noticeModalDesc").textContent = descText || "";
-    byId("noticeModalOkBtn").onclick = function () { m.classList.remove("show"); };
-    m.classList.add("show");
+    var m = byId("noticeModal"); if (!m) { showToast(descText || titleText || ""); return; }
+    byId("noticeModalTitle").textContent = titleText || "안내"; byId("noticeModalDesc").textContent = descText || "";
+    byId("noticeModalOkBtn").onclick = function () { m.classList.remove("show"); }; m.classList.add("show");
   }
-
   function resetJogakCreateForm() {
-    ["jogakTitle","jogakDate","jogakTime","jogakRegion","jogakMaleMax","jogakFemaleMax","jogakLink","jogakAuthor","jogakPassword","jogakContent"].forEach(function (id) {
-      var el = byId(id); if (el) el.value = "";
-    });
+    ["jogakTitle","jogakDate","jogakTime","jogakRegion","jogakMaleMax","jogakFemaleMax","jogakLink","jogakAuthor","jogakPassword","jogakContent"].forEach(function (id) { var el = byId(id); if (el) el.value = ""; });
     if (byId("jogakKind")) byId("jogakKind").value = "jogak";
     if (byId("jogakMaleCur")) byId("jogakMaleCur").value = "0";
     if (byId("jogakFemaleCur")) byId("jogakFemaleCur").value = "0";
-    var jogakGender = byId("jogakGender");
-    if (jogakGender) delete jogakGender.dataset.locked;
+    var jogakGender = byId("jogakGender"); if (jogakGender) delete jogakGender.dataset.locked;
     syncAuthUi();
   }
-
   function openJogakCreateModal(kind) {
     if (!requireGoogleLogin("모임 만들기")) return;
-    var m = byId("jogakCreateModal");
-    if (!m) return;
+    var m = byId("jogakCreateModal"); if (!m) return;
     resetJogakCreateForm();
-
-    var mode = kind || "jogak";
-    var titleEl = byId("jogakModalTitle") || byId("jogakCreateModalTitle");
-    var titleInput = byId("jogakTitle");
-    var regionInput = byId("jogakRegion");
-    var mCurInput = byId("jogakMaleCur");
-    var fCurInput = byId("jogakFemaleCur");
-    var mMaxInput = byId("jogakMaleMax");
-    var fMaxInput = byId("jogakFemaleMax");
-    var genderSelect = byId("jogakGender");
-    var prof = getSavedProfile();
-
+    var mode = kind || "jogak", titleEl = byId("jogakCreateModalTitle"), titleInput = byId("jogakTitle"), genderSelect = byId("jogakGender"), prof = getSavedProfile();
     if (byId("jogakKind")) byId("jogakKind").value = mode;
-
     if (mode === "male") {
       if (titleEl) titleEl.textContent = "🔵 남자조각 만들기";
       if (titleInput) titleInput.placeholder = "예: 주안역 남자 2조각 구합니다";
-      if (mCurInput) mCurInput.value = "1";
-      if (fCurInput) fCurInput.value = "0";
-      if (mMaxInput) mMaxInput.value = "2";
-      if (fMaxInput) fMaxInput.value = "2";
+      if (byId("jogakMaleCur")) byId("jogakMaleCur").value = "1";
+      if (byId("jogakMaleMax")) byId("jogakMaleMax").value = "2";
+      if (byId("jogakFemaleMax")) byId("jogakFemaleMax").value = "2";
       if (genderSelect) { genderSelect.value = "male"; genderSelect.dataset.locked = "1"; }
     } else if (mode === "female") {
       if (titleEl) titleEl.textContent = "🩷 여자조각 만들기";
       if (titleInput) titleInput.placeholder = "예: 인계동 여자 2조각 구합니다";
-      if (mCurInput) mCurInput.value = "0";
-      if (fCurInput) fCurInput.value = "1";
-      if (mMaxInput) mMaxInput.value = "2";
-      if (fMaxInput) fMaxInput.value = "2";
+      if (byId("jogakFemaleCur")) byId("jogakFemaleCur").value = "1";
+      if (byId("jogakMaleMax")) byId("jogakMaleMax").value = "2";
+      if (byId("jogakFemaleMax")) byId("jogakFemaleMax").value = "2";
       if (genderSelect) { genderSelect.value = "female"; genderSelect.dataset.locked = "1"; }
     } else {
       if (titleEl) titleEl.textContent = "⚡ 번개모임 만들기";
       if (titleInput) titleInput.placeholder = "예: 인천에서 삼겹살에 소주 한잔 하실분";
-      if (regionInput) regionInput.placeholder = "예: 인천 주안역 / 구월동";
-      if (mCurInput) mCurInput.value = "1";
-      if (fCurInput) fCurInput.value = "0";
-      if (mMaxInput) mMaxInput.value = "3";
-      if (fMaxInput) fMaxInput.value = "3";
+      if (byId("jogakMaleCur")) byId("jogakMaleCur").value = "1";
+      if (byId("jogakMaleMax")) byId("jogakMaleMax").value = "3";
+      if (byId("jogakFemaleMax")) byId("jogakFemaleMax").value = "3";
       if (genderSelect) genderSelect.value = prof.gender || "";
     }
-
     m.classList.add("show");
-    setTimeout(function () {
-      if (titleInput) titleInput.focus();
-    }, 30);
+    setTimeout(function () { if (titleInput) titleInput.focus(); }, 30);
   }
-
-  function closeJogakCreateModal() {
-    var m = byId("jogakCreateModal");
-    if (m) m.classList.remove("show");
-  }
-
+  function closeJogakCreateModal() { var m = byId("jogakCreateModal"); if (m) m.classList.remove("show"); }
   function confirmCancelJogakCreate() {
-    openConnectModal("작성 중인 내용이 사라집니다.\n만들기를 취소하시겠습니까?", function () {
-      closeJogakCreateModal();
-      resetJogakCreateForm();
-      openNoticeModal("취소 안내", "만들기가 취소되었습니다.");
-    }, "작성 취소");
+    openConnectModal("작성 중인 내용이 사라집니다.\n만들기를 취소하시겠습니까?", function () { closeJogakCreateModal(); resetJogakCreateForm(); openNoticeModal("취소 안내", "만들기가 취소되었습니다."); }, "작성 취소");
   }
-
   function toggleJogakClose(key) {
     if (!requireGoogleLogin("마감/모집재개")) return;
-    var post = (boardCache.jogak && boardCache.jogak[key]) || null;
-    if (!post) return;
-    var nextClosed = !Boolean(post.closed);
-    var actionLabel = nextClosed ? "마감" : "모집재개";
+    var post = (boardCache.jogak && boardCache.jogak[key]) || null; if (!post) return;
+    var nextClosed = !Boolean(post.closed), actionLabel = nextClosed ? "마감" : "모집재개";
     var runUpdate = function () {
-      fetch(getBoardItemEndpoint("jogak", key), {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ closed: nextClosed, updatedAt: Date.now() })
-      })
+      fetch(getBoardItemEndpoint("jogak", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ closed: nextClosed, updatedAt: Date.now() }) })
         .then(function (res) { if (!res.ok) throw new Error("close failed"); return res.json(); })
-        .then(function () {
-          post.closed = nextClosed;
-          openNoticeModal(actionLabel + " 완료", nextClosed ? "마감되었습니다." : "모집이 재개되었습니다.");
-          renderBoardList("jogak", boardCache.jogak);
-        })
+        .then(function () { post.closed = nextClosed; openNoticeModal(actionLabel + " 완료", nextClosed ? "마감되었습니다." : "모집이 재개되었습니다."); renderBoardList("jogak", boardCache.jogak); })
         .catch(function () { openNoticeModal(actionLabel + " 실패", "처리 중 오류가 발생했습니다."); });
     };
-    if (currentUser && post.authorUid && post.authorUid === currentUser.uid) {
-      openConnectModal(nextClosed ? "이 모임을 마감하시겠습니까?" : "이 모임을 다시 모집중으로 전환하시겠습니까?", runUpdate, actionLabel);
-    } else if (String(post.password || "").trim()) {
-      verifyPostPassword(post, actionLabel).then(function (ok) { if (ok) runUpdate(); });
-    } else {
-      openConnectModal(nextClosed ? "이 모임을 마감하시겠습니까?" : "이 모임을 다시 모집중으로 전환하시겠습니까?", runUpdate, actionLabel);
-    }
+    if (currentUser && post.authorUid && post.authorUid === currentUser.uid) openConnectModal(nextClosed ? "이 모임을 마감하시겠습니까?" : "이 모임을 다시 모집중으로 전환하시겠습니까?", runUpdate, actionLabel);
+    else if (String(post.password || "").trim()) verifyPostPassword(post, actionLabel).then(function (ok) { if (ok) runUpdate(); });
+    else openConnectModal(nextClosed ? "이 모임을 마감하시겠습니까?" : "이 모임을 다시 모집중으로 전환하시겠습니까?", runUpdate, actionLabel);
   }
-
   function applyJogakSlot(key, gender) {
     if (!requireGoogleLogin("모임 신청")) return;
-    var post = (boardCache.jogak && boardCache.jogak[key]) || null;
-    if (!post) return;
-    var st = getJogakStatus(post);
-    if (st.isClosed) { openNoticeModal("신청 불가", "마감된 모임입니다."); return; }
+    var post = (boardCache.jogak && boardCache.jogak[key]) || null; if (!post) return;
+    if (getJogakStatus(post).isClosed) { openNoticeModal("신청 불가", "마감된 모임입니다."); return; }
     var q = getJogakQuota(post);
-    if (gender === "male") {
-      if (q.maleMax <= 0 || q.maleCur >= q.maleMax) { openNoticeModal("정원 초과", "남성 모집 인원이 가득 찼습니다."); return; }
-      q.maleCur += 1;
-    } else {
-      if (q.femaleMax <= 0 || q.femaleCur >= q.femaleMax) { openNoticeModal("정원 초과", "여성 모집 인원이 가득 찼습니다."); return; }
-      q.femaleCur += 1;
-    }
+    if (gender === "male") { if (q.maleMax <= 0 || q.maleCur >= q.maleMax) { openNoticeModal("정원 초과", "남성 모집 인원이 가득 찼습니다."); return; } q.maleCur += 1; }
+    else { if (q.femaleMax <= 0 || q.femaleCur >= q.femaleMax) { openNoticeModal("정원 초과", "여성 모집 인원이 가득 찼습니다."); return; } q.femaleCur += 1; }
     var patch = { maleCur: q.maleCur, femaleCur: q.femaleCur, maleMax: q.maleMax, femaleMax: q.femaleMax };
-    post.maleCur = q.maleCur; post.femaleCur = q.femaleCur; post.maleMax = q.maleMax; post.femaleMax = q.femaleMax;
-    renderBoardList("jogak", boardCache.jogak);
-    fetch(getBoardItemEndpoint("jogak", key), {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(patch)
-    })
+    Object.assign(post, patch); renderBoardList("jogak", boardCache.jogak);
+    fetch(getBoardItemEndpoint("jogak", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) })
       .then(function () { openNoticeModal("신청 완료", (gender === "male" ? "남성" : "여성") + " 신청이 반영되었습니다."); })
       .catch(function () { openNoticeModal("신청 실패", "신청 반영에 실패했습니다."); });
   }
-
   function openJogakApplyModal(key) {
     if (!requireGoogleLogin("모임 신청")) return;
-    var post = (boardCache.jogak && boardCache.jogak[key]) || null;
-    if (!post) return;
-    var st = getJogakStatus(post);
-    if (st.isClosed) { openNoticeModal("신청 불가", "마감된 모임입니다."); return; }
-    var q = getJogakQuota(post);
-    var maleAvail = q.maleMax > 0 && q.maleCur < q.maleMax;
-    var femaleAvail = q.femaleMax > 0 && q.femaleCur < q.femaleMax;
+    var post = (boardCache.jogak && boardCache.jogak[key]) || null; if (!post) return;
+    if (getJogakStatus(post).isClosed) { openNoticeModal("신청 불가", "마감된 모임입니다."); return; }
+    var q = getJogakQuota(post), maleAvail = q.maleMax > 0 && q.maleCur < q.maleMax, femaleAvail = q.femaleMax > 0 && q.femaleCur < q.femaleMax;
     if (!maleAvail && !femaleAvail) { openNoticeModal("모집 완료", "모집 인원이 모두 찼습니다."); return; }
     var desc = "남 " + q.maleCur + "/" + q.maleMax + " · 여 " + q.femaleCur + "/" + q.femaleMax + "\n어느 성별로 신청하시겠습니까?";
-    if (maleAvail && !femaleAvail) {
-      openConnectModal(desc + "\n(여성 마감 · 남성으로 신청)", function () { applyJogakSlot(key, "male"); }, "남성 신청");
-      return;
-    }
-    if (!maleAvail && femaleAvail) {
-      openConnectModal(desc + "\n(남성 마감 · 여성으로 신청)", function () { applyJogakSlot(key, "female"); }, "여성 신청");
-      return;
-    }
-    var m = byId("connectModal");
-    if (!m) { applyJogakSlot(key, "male"); return; }
-    pendingConnectAction = null;
-    byId("connectModalTitle").textContent = "모임 신청하기";
-    byId("connectModalDesc").textContent = desc;
-    var noBtn = byId("connectNoBtn"), yesBtn = byId("connectYesBtn");
-    var origNo = noBtn.textContent, origYes = yesBtn.textContent;
-    noBtn.textContent = "남성 신청";
-    yesBtn.textContent = "여성 신청";
+    if (maleAvail && !femaleAvail) { openConnectModal(desc + "\n(여성 마감 · 남성으로 신청)", function () { applyJogakSlot(key, "male"); }, "남성 신청"); return; }
+    if (!maleAvail && femaleAvail) { openConnectModal(desc + "\n(남성 마감 · 여성으로 신청)", function () { applyJogakSlot(key, "female"); }, "여성 신청"); return; }
+    var m = byId("connectModal"); if (!m) { applyJogakSlot(key, "male"); return; }
+    pendingConnectAction = null; byId("connectModalTitle").textContent = "모임 신청하기"; byId("connectModalDesc").textContent = desc;
+    var noBtn = byId("connectNoBtn"), yesBtn = byId("connectYesBtn"), origNo = noBtn.textContent, origYes = yesBtn.textContent;
+    noBtn.textContent = "남성 신청"; yesBtn.textContent = "여성 신청";
     var restore = function () { noBtn.textContent = origNo; yesBtn.textContent = origYes; };
     noBtn.onclick = function () { restore(); hideConnectModal(); applyJogakSlot(key, "male"); };
     yesBtn.onclick = function () { restore(); hideConnectModal(); applyJogakSlot(key, "female"); };
@@ -1568,200 +1190,100 @@ window.nightApp = (function () {
   }
 
   function requestNotificationPermissionOnce() {
-    if (!("Notification" in window)) return;
-    if (Notification.permission !== "default") return;
-    try {
-      if (localStorage.getItem(NOTIF_PERM_ASKED_KEY)) return;
-      localStorage.setItem(NOTIF_PERM_ASKED_KEY, "1");
-    } catch (e) {}
-    try { Notification.requestPermission().catch(function () {}); }
-    catch (e) {}
+    if (!("Notification" in window) || Notification.permission !== "default") return;
+    try { if (localStorage.getItem(NOTIF_PERM_ASKED_KEY)) return; localStorage.setItem(NOTIF_PERM_ASKED_KEY, "1"); } catch (e) {}
+    try { Notification.requestPermission().catch(function () {}); } catch (e) {}
   }
-
   function focusBoardPost(boardType, key) {
-    window.focus();
-    if (boardType === "talk") openTalkFromMenu();
-    else switchMainTab(boardType);
+    window.focus(); if (boardType === "talk") openTalkFromMenu(); else switchMainTab(boardType);
     openReplyBoxes[getPostStorageId(boardType, key)] = true;
-    delete newReplyDiffCache[boardType][key];
-    delete mentionAlertPosts[boardType][key];
+    delete newReplyDiffCache[boardType][key]; delete mentionAlertPosts[boardType][key];
     var post = boardCache[boardType] && boardCache[boardType][key];
     if (post) setSeenReplyCount(boardType, key, normalizeReplies(post.replies).length);
     renderBoardList(boardType, boardCache[boardType]);
   }
-
   function triggerBrowserNotification(title, body, tag, boardType, key) {
     showToast(title + " · " + body);
     if (!("Notification" in window)) return;
     if (Notification.permission === "granted") {
-      try {
-        var n = new Notification(title, { body: String(body || "").slice(0, 120), tag: tag });
-        n.onclick = function () { focusBoardPost(boardType, key); };
-      } catch (e) {}
-    } else {
-      requestNotificationPermissionOnce();
-    }
+      try { var n = new Notification(title, { body: String(body || "").slice(0, 120), tag: tag }); n.onclick = function () { focusBoardPost(boardType, key); }; } catch (e) {}
+    } else requestNotificationPermissionOnce();
   }
-
   function detectAndNotifyMyNewReplies(boardType, mapData, isInitialLoad) {
-    var myMap = readJsonStorage(MY_POSTS_STORAGE_KEY);
-    var seenMap = readJsonStorage(SEEN_REPLIES_STORAGE_KEY);
-    var seenMentions = readJsonStorage(SEEN_MENTIONS_STORAGE_KEY);
-    var seenChanged = false;
-    var mentionChanged = false;
-    var replyAlerts = [];
-    var mentionAlerts = [];
-
+    var myMap = readJsonStorage(MY_POSTS_STORAGE_KEY), seenMap = readJsonStorage(SEEN_REPLIES_STORAGE_KEY), seenMentions = readJsonStorage(SEEN_MENTIONS_STORAGE_KEY);
+    var seenChanged = false, mentionChanged = false, replyAlerts = [], mentionAlerts = [];
     Object.keys(mapData || {}).forEach(function (key) {
-      var post = mapData[key] || {};
-      var replies = normalizeReplies(post.replies);
-      var count = replies.length;
-      var storageId = getPostStorageId(boardType, key);
+      var post = mapData[key] || {}, replies = normalizeReplies(post.replies), count = replies.length, storageId = getPostStorageId(boardType, key);
       var isMine = Boolean(myMap[storageId]) || (currentUser && post.authorUid && post.authorUid === currentUser.uid);
-      var hasSeen = Object.prototype.hasOwnProperty.call(seenMap, storageId);
-      var prevSeen = Number(seenMap[storageId]) || 0;
-
-      if (!hasSeen) {
-        seenMap[storageId] = count;
-        seenChanged = true;
-      } else if (isMine && count > prevSeen) {
+      var hasSeen = Object.prototype.hasOwnProperty.call(seenMap, storageId), prevSeen = Number(seenMap[storageId]) || 0;
+      if (!hasSeen) { seenMap[storageId] = count; seenChanged = true; }
+      else if (isMine && count > prevSeen) {
         var diff = count - prevSeen;
         newReplyDiffCache[boardType][key] = (Number(newReplyDiffCache[boardType][key]) || 0) + diff;
-        seenMap[storageId] = count;
-        seenChanged = true;
-        if (!isInitialLoad) {
-          replyAlerts.push({ key: key, post: post, diff: diff, latest: replies[replies.length - 1] || null });
-        }
-      } else if (count < prevSeen) {
-        seenMap[storageId] = count;
-        seenChanged = true;
-      }
-
+        seenMap[storageId] = count; seenChanged = true;
+        if (!isInitialLoad) replyAlerts.push({ key: key, post: post, diff: diff, latest: replies[replies.length - 1] || null });
+      } else if (count < prevSeen) { seenMap[storageId] = count; seenChanged = true; }
       replies.forEach(function (r) {
         var mId = storageId + ":r:" + r._key;
-        if (isMentioningMe(r.content) && !seenMentions[mId]) {
-          seenMentions[mId] = Date.now();
-          mentionChanged = true;
-          mentionAlertPosts[boardType][key] = true;
-          if (!isInitialLoad) mentionAlerts.push({ key: key, reply: r });
-        }
+        if (isMentioningMe(r.content) && !seenMentions[mId]) { seenMentions[mId] = Date.now(); mentionChanged = true; mentionAlertPosts[boardType][key] = true; if (!isInitialLoad) mentionAlerts.push({ key: key, reply: r }); }
       });
-
       if (isMentioningMe(post.content)) {
         var pId = storageId + ":p";
-        if (!seenMentions[pId]) {
-          seenMentions[pId] = Date.now();
-          mentionChanged = true;
-          mentionAlertPosts[boardType][key] = true;
-          if (!isInitialLoad) mentionAlerts.push({ key: key, reply: { author: post.author || "익명", content: post.content } });
-        }
+        if (!seenMentions[pId]) { seenMentions[pId] = Date.now(); mentionChanged = true; mentionAlertPosts[boardType][key] = true; if (!isInitialLoad) mentionAlerts.push({ key: key, reply: { author: post.author || "익명", content: post.content } }); }
       }
     });
-
     if (seenChanged) writeJsonStorage(SEEN_REPLIES_STORAGE_KEY, seenMap);
     if (mentionChanged) writeJsonStorage(SEEN_MENTIONS_STORAGE_KEY, seenMentions);
-
     var label = getBoardLabel(boardType);
-    if (mentionAlerts.length) {
-      var mOne = mentionAlerts[mentionAlerts.length - 1];
-      triggerBrowserNotification("[" + label + "] @" + (mOne.reply.author || "익명") + "님이 멘션했어요", mOne.reply.content || "", "night-mention-" + boardType + "-" + mOne.key, boardType, mOne.key);
-    } else if (replyAlerts.length) {
-      var rOne = replyAlerts[replyAlerts.length - 1];
-      var totalDiff = replyAlerts.reduce(function (acc, item) { return acc + item.diff; }, 0);
-      var snippet = rOne.latest ? (rOne.latest.author + ": " + rOne.latest.content) : (rOne.post.content || "새 댓글이 달렸습니다.");
-      triggerBrowserNotification("[" + label + "] 내 글에 새 댓글 +" + totalDiff, snippet, "night-reply-" + boardType + "-" + rOne.key, boardType, rOne.key);
-    }
+    if (mentionAlerts.length) { var mOne = mentionAlerts[mentionAlerts.length - 1]; triggerBrowserNotification("[" + label + "] @" + (mOne.reply.author || "익명") + "님이 멘션했어요", mOne.reply.content || "", "night-mention-" + boardType + "-" + mOne.key, boardType, mOne.key); }
+    else if (replyAlerts.length) { var rOne = replyAlerts[replyAlerts.length - 1], totalDiff = replyAlerts.reduce(function (a, b) { return a + b.diff; }, 0); triggerBrowserNotification("[" + label + "] 내 글에 새 댓글 +" + totalDiff, rOne.latest ? (rOne.latest.author + ": " + rOne.latest.content) : (rOne.post.content || "새 댓글이 달렸습니다."), "night-reply-" + boardType + "-" + rOne.key, boardType, rOne.key); }
   }
 
   function readLikedMap() { return readJsonStorage(LIKE_STORAGE_KEY); }
   function writeLikedMap(map) { writeJsonStorage(LIKE_STORAGE_KEY, map); }
-
   function setPasswordVisibility(visible) {
-    var inp = byId("passwordModalInput"), btn = byId("passwordToggleBtn");
-    if (!inp || !btn) return;
-    inp.type = visible ? "text" : "password";
-    btn.textContent = visible ? "🙈" : "👁";
-    btn.setAttribute("aria-label", visible ? "비밀번호 숨기기" : "비밀번호 보기");
-    btn.setAttribute("title", visible ? "비밀번호 숨기기" : "비밀번호 보기");
+    var inp = byId("passwordModalInput"), btn = byId("passwordToggleBtn"); if (!inp || !btn) return;
+    inp.type = visible ? "text" : "password"; btn.textContent = visible ? "🙈" : "👁";
   }
   function closePasswordModal(result) {
-    var m = byId("passwordModal"); if (m) m.classList.remove("show");
-    setPasswordVisibility(false);
-    var resolver = pendingPasswordResolver; pendingPasswordResolver = null;
-    if (resolver) resolver(result);
+    var m = byId("passwordModal"); if (m) m.classList.remove("show"); setPasswordVisibility(false);
+    var resolver = pendingPasswordResolver; pendingPasswordResolver = null; if (resolver) resolver(result);
   }
   function requestPasswordModal(modeLabel) {
     return new Promise(function (resolve) {
-      var m = byId("passwordModal"), title = byId("passwordModalTitle"), desc = byId("passwordModalDesc");
-      var inp = byId("passwordModalInput"), toggleBtn = byId("passwordToggleBtn"), cancelBtn = byId("passwordModalCancelBtn"), form = byId("passwordModalForm");
+      var m = byId("passwordModal"), inp = byId("passwordModalInput"), form = byId("passwordModalForm");
       if (!m || !inp || !form) { resolve(null); return; }
       if (pendingPasswordResolver) closePasswordModal(null);
       pendingPasswordResolver = resolve;
-      if (title) title.textContent = (modeLabel || "확인") + " 비밀번호 입력";
-      if (desc) desc.textContent = "작성 시 입력한 비밀번호를 입력해 주세요.";
+      byId("passwordModalTitle").textContent = (modeLabel || "확인") + " 비밀번호 입력";
       inp.value = ""; setPasswordVisibility(false);
-      if (toggleBtn) toggleBtn.onclick = function () { setPasswordVisibility(inp.type === "password"); inp.focus(); };
-      cancelBtn.onclick = function () { closePasswordModal(null); };
+      byId("passwordToggleBtn").onclick = function () { setPasswordVisibility(inp.type === "password"); inp.focus(); };
+      byId("passwordModalCancelBtn").onclick = function () { closePasswordModal(null); };
       form.onsubmit = function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); closePasswordModal(inp.value); return false; };
       m.classList.add("show"); setTimeout(function () { inp.focus(); }, 30);
     });
   }
 
-  function cycleCategory(direction) {
-    var len = CATEGORIES.length, idx = CATEGORIES.indexOf(activeCategory);
-    if (idx === -1) idx = 0;
-    activeCategory = CATEGORIES[(idx + direction + len) % len];
-    render(); showToast("카테고리: " + activeCategory);
-  }
+  function cycleCategory(direction) { var len = CATEGORIES.length, idx = CATEGORIES.indexOf(activeCategory); activeCategory = CATEGORIES[((idx === -1 ? 0 : idx) + direction + len) % len]; render(); showToast("카테고리: " + activeCategory); }
   function initVenueSwipe() {
     var listEl = byId("venueList"); if (!listEl) return;
     var startX = 0, startY = 0, deltaX = 0, tracking = false;
-    listEl.addEventListener("touchstart", function (e) {
-      if (activeMainTab !== "guide" || !e.touches || e.touches.length !== 1) return;
-      startX = e.touches[0].clientX; startY = e.touches[0].clientY; deltaX = 0; tracking = true;
-      listEl.classList.add("swiping");
-    }, { passive: true });
-    listEl.addEventListener("touchmove", function (e) {
-      if (!tracking || !e.touches || e.touches.length !== 1) return;
-      var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
-        deltaX = dx;
-        listEl.style.transform = "translateX(" + Math.max(-64, Math.min(64, dx * 0.35)) + "px)";
-        listEl.style.opacity = String(Math.max(0.72, 1 - Math.abs(dx) / 420));
-      }
-    }, { passive: true });
-    function finishSwipe() {
-      if (!tracking) return;
-      tracking = false; listEl.classList.remove("swiping"); listEl.style.transform = ""; listEl.style.opacity = "";
-      if (Math.abs(deltaX) >= 55) cycleCategory(deltaX < 0 ? -1 : 1);
-      deltaX = 0;
-    }
-    listEl.addEventListener("touchend", finishSwipe, { passive: true });
-    listEl.addEventListener("touchcancel", finishSwipe, { passive: true });
+    listEl.addEventListener("touchstart", function (e) { if (activeMainTab !== "guide" || !e.touches || e.touches.length !== 1) return; startX = e.touches[0].clientX; startY = e.touches[0].clientY; deltaX = 0; tracking = true; listEl.classList.add("swiping"); }, { passive: true });
+    listEl.addEventListener("touchmove", function (e) { if (!tracking || !e.touches || e.touches.length !== 1) return; var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY; if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) { deltaX = dx; listEl.style.transform = "translateX(" + Math.max(-64, Math.min(64, dx * 0.35)) + "px)"; listEl.style.opacity = String(Math.max(0.72, 1 - Math.abs(dx) / 420)); } }, { passive: true });
+    function finishSwipe() { if (!tracking) return; tracking = false; listEl.classList.remove("swiping"); listEl.style.transform = ""; listEl.style.opacity = ""; if (Math.abs(deltaX) >= 55) cycleCategory(deltaX < 0 ? -1 : 1); deltaX = 0; }
+    listEl.addEventListener("touchend", finishSwipe, { passive: true }); listEl.addEventListener("touchcancel", finishSwipe, { passive: true });
   }
 
-  function toggleMenuDrawer(show) {
-    var b = byId("menuBackdrop"), p = byId("menuDrawer");
-    if (b) b.classList.toggle("show", Boolean(show));
-    if (p) p.classList.toggle("show", Boolean(show));
-    if (show) syncProfileUi();
-  }
+  function toggleMenuDrawer(show) { byId("menuBackdrop").classList.toggle("show", Boolean(show)); byId("menuDrawer").classList.toggle("show", Boolean(show)); if (show) syncProfileUi(); }
   function openTalkFromMenu() { toggleMenuDrawer(false); switchMainTab("talk"); }
-
   function switchMainTab(tab) {
-    activeMainTab = tab || "guide";
-    saveActiveTab(activeMainTab);
-    editingPostState = { boardType: "", key: "" };
-    editingReplyState = { boardType: "", postKey: "", replyKey: "" };
-    var guidePanel = byId("tabPanelGuide"), jogakPanel = byId("tabPanelJogak"), feedPanel = byId("tabPanelFeed"), talkPanel = byId("tabPanelTalk");
-    var btnGuide = byId("tabBtnGuide"), btnJogak = byId("tabBtnJogak"), btnFeed = byId("tabBtnFeed");
-    if (guidePanel) guidePanel.style.display = activeMainTab === "guide" ? "block" : "none";
-    if (jogakPanel) jogakPanel.classList.toggle("active", activeMainTab === "jogak");
-    if (feedPanel) feedPanel.classList.toggle("active", activeMainTab === "feed");
-    if (talkPanel) talkPanel.classList.toggle("active", activeMainTab === "talk");
-    if (btnGuide) { btnGuide.classList.toggle("active", activeMainTab === "guide"); btnGuide.setAttribute("aria-selected", activeMainTab === "guide" ? "true" : "false"); }
-    if (btnJogak) { btnJogak.classList.toggle("active", activeMainTab === "jogak"); btnJogak.setAttribute("aria-selected", activeMainTab === "jogak" ? "true" : "false"); }
-    if (btnFeed) { btnFeed.classList.toggle("active", activeMainTab === "feed"); btnFeed.setAttribute("aria-selected", activeMainTab === "feed" ? "true" : "false"); }
+    activeMainTab = tab || "guide"; saveActiveTab(activeMainTab);
+    editingPostState = { boardType: "", key: "" }; editingReplyState = { boardType: "", postKey: "", replyKey: "" };
+    byId("tabPanelGuide").style.display = activeMainTab === "guide" ? "block" : "none";
+    byId("tabPanelJogak").classList.toggle("active", activeMainTab === "jogak");
+    byId("tabPanelFeed").classList.toggle("active", activeMainTab === "feed");
+    byId("tabPanelTalk").classList.toggle("active", activeMainTab === "talk");
+    ["guide","jogak","feed"].forEach(function (t) { var b = byId("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1)); if (b) { b.classList.toggle("active", activeMainTab === t); b.setAttribute("aria-selected", activeMainTab === t ? "true" : "false"); } });
     window.scrollTo({ top: 0, behavior: "instant" });
     if (activeMainTab === "jogak") { updateJogakNowMeta(); loadBoardPosts("jogak"); }
     else if (activeMainTab === "feed") loadBoardPosts("feed");
@@ -1770,556 +1292,229 @@ window.nightApp = (function () {
 
   function installShortcut() {
     toggleMenuDrawer(false);
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      deferredInstallPrompt.userChoice.then(function (res) {
-        deferredInstallPrompt = null;
-        if (res && res.outcome === "accepted") openNoticeModal("추가 완료", "홈 화면에 바로가기가 추가되었습니다.");
-      }).catch(function () {});
-      return;
-    }
-    var ua = navigator.userAgent || "";
-    if (/iphone|ipad|ipod/i.test(ua)) {
-      openNoticeModal("홈 화면에 추가", "Safari 하단 공유(□↑) 버튼 → [홈 화면에 추가]를 눌러 주세요.");
-    } else {
-      openNoticeModal("홈 화면에 추가", "브라우저 우측 상단 메뉴(⋮) → [홈 화면에 추가] 또는 [앱 설치]를 눌러 주세요.");
-    }
+    if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt.userChoice.then(function (res) { deferredInstallPrompt = null; if (res && res.outcome === "accepted") openNoticeModal("추가 완료", "홈 화면에 바로가기가 추가되었습니다."); }).catch(function () {}); return; }
+    openNoticeModal("홈 화면에 추가", /iphone|ipad|ipod/i.test(navigator.userAgent || "") ? "Safari 하단 공유 버튼 → [홈 화면에 추가]를 눌러 주세요." : "브라우저 메뉴 → [홈 화면에 추가] 또는 [앱 설치]를 눌러 주세요.");
   }
 
   function getJogakShareUrl(key) { return window.location.origin + window.location.pathname + "?jogak=" + encodeURIComponent(key) + "#jogak-" + encodeURIComponent(key); }
   function buildJogakShareText(post, shareUrl) {
-    var q = getJogakQuota(post);
-    var st = getJogakStatus(post);
-    var lines = [
-      "[꿀밤 " + (post.kind === "bungae" ? "번개모임" : "조각모임") + " · " + st.label + "]",
-      "제목: " + (post.title || (post.region + " 모임")),
-      "장소: " + (post.region || "-"),
-      "일정: " + (post.date || "-") + " " + (post.time || ""),
-      "인원: 남 " + q.maleCur + "/" + q.maleMax + " · 여 " + q.femaleCur + "/" + q.femaleMax,
-      "작성자: " + (post.author || "익명") + (post.gender ? " (" + getGenderLabel(post.gender) + ")" : "")
-    ];
-    if (post.content) lines.push("한마디: " + post.content);
-    if (post.link) lines.push("오픈채팅: " + post.link);
-    lines.push(shareUrl);
+    var q = getJogakQuota(post), st = getJogakStatus(post);
+    var lines = ["[꿀밤 " + (post.kind === "bungae" ? "번개모임" : "조각모임") + " · " + st.label + "]", "제목: " + (post.title || (post.region + " 모임")), "장소: " + (post.region || "-"), "일정: " + (post.date || "-") + " " + (post.time || ""), "인원: 남 " + q.maleCur + "/" + q.maleMax + " · 여 " + q.femaleCur + "/" + q.femaleMax, "작성자: " + (post.author || "익명") + (post.gender ? " (" + getGenderLabel(post.gender) + ")" : "")];
+    if (post.content) lines.push("한마디: " + post.content); if (post.link) lines.push("오픈채팅: " + post.link); lines.push(shareUrl);
     return lines.join("\n");
   }
   function copyTextFallback(text, okMsg) {
-    var notify = function () { if (okMsg) showToast(okMsg); };
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(notify).catch(function () {}); return; }
-    try {
-      var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); notify();
-    } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { if (okMsg) showToast(okMsg); }).catch(function () {}); return; }
+    try { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch (e) {}
   }
-  function shareJogakPost(key) {
-    var post = (boardCache.jogak && boardCache.jogak[key]) || null;
-    if (!post) return;
-    var shareText = buildJogakShareText(post, getJogakShareUrl(key));
-    if (navigator.share) navigator.share({ text: shareText }).catch(function (err) { if (!err || err.name !== "AbortError") copyTextFallback(shareText); });
-    else copyTextFallback(shareText);
-  }
+  function shareJogakPost(key) { var post = boardCache.jogak && boardCache.jogak[key]; if (!post) return; var t = buildJogakShareText(post, getJogakShareUrl(key)); if (navigator.share) navigator.share({ text: t }).catch(function () {}); else copyTextFallback(t, "복사되었습니다."); }
 
-  function getTargetJogakKey() {
-    try { var qKey = new URLSearchParams(window.location.search || "").get("jogak"); if (qKey) return qKey; } catch (e) {}
-    var h = String(window.location.hash || "");
-    return h.indexOf("#jogak-") === 0 ? decodeURIComponent(h.slice(7)) : "";
-  }
+  function getTargetJogakKey() { try { var qKey = new URLSearchParams(window.location.search || "").get("jogak"); if (qKey) return qKey; } catch (e) {} var h = String(window.location.hash || ""); return h.indexOf("#jogak-") === 0 ? decodeURIComponent(h.slice(7)) : ""; }
   function focusJogakFromHash() {
-    var targetKey = getTargetJogakKey();
-    if (!targetKey) return;
+    var targetKey = getTargetJogakKey(); if (!targetKey) return;
     if (activeMainTab !== "jogak") { switchMainTab("jogak"); return; }
     var mapData = boardCache.jogak || {};
     var sortedKeys = Object.keys(mapData).sort(function (a, b) { return (Number((mapData[b] && mapData[b].createdAt) || 0)) - (Number((mapData[a] && mapData[a].createdAt) || 0)); });
     var idx = sortedKeys.indexOf(targetKey);
-    if (idx !== -1) {
-      var targetPage = Math.floor(idx / BOARD_PAGE_SIZE) + 1;
-      if (boardPageState.jogak !== targetPage) { boardPageState.jogak = targetPage; renderBoardList("jogak", mapData); }
-    }
-    var el = null;
-    document.querySelectorAll("#jogakPostList .post-card").forEach(function (c) { if (c.getAttribute("data-jogak-key") === targetKey) el = c; });
-    if (!el) return;
-    el.classList.add("highlight-target");
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (hashFocusTimer) clearTimeout(hashFocusTimer);
-    hashFocusTimer = setTimeout(function () { el.classList.remove("highlight-target"); }, 2400);
+    if (idx !== -1) { var tp = Math.floor(idx / BOARD_PAGE_SIZE) + 1; if (boardPageState.jogak !== tp) { boardPageState.jogak = tp; renderBoardList("jogak", mapData); } }
+    var el = null; document.querySelectorAll("#jogakPostList .post-card").forEach(function (c) { if (c.getAttribute("data-jogak-key") === targetKey) el = c; });
+    if (!el) return; el.classList.add("highlight-target"); el.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (hashFocusTimer) clearTimeout(hashFocusTimer); hashFocusTimer = setTimeout(function () { el.classList.remove("highlight-target"); }, 2400);
   }
 
-  function getBoardNode(boardType) { return boardType === "jogak" ? "nightGuideJogakPosts" : (boardType === "feed" ? "nightGuideFeedPosts" : "nightGuideTalkPosts"); }
-  function getBoardEndpoint(boardType) { return String(FIREBASE_DB_URL || "").replace(/\/+$/, "") + "/" + getBoardNode(boardType) + ".json"; }
-  function getBoardItemEndpoint(boardType, key) { return String(FIREBASE_DB_URL || "").replace(/\/+$/, "") + "/" + getBoardNode(boardType) + "/" + encodeURIComponent(key) + ".json"; }
-  function getReplyItemEndpoint(boardType, postKey, replyKey) { return String(FIREBASE_DB_URL || "").replace(/\/+$/, "") + "/" + getBoardNode(boardType) + "/" + encodeURIComponent(postKey) + "/replies/" + encodeURIComponent(replyKey) + ".json"; }
-
-  function updateBoardCountBadge(boardType, count) {
-    var badgeId = boardType === "jogak" ? "jogakCountBadge" : (boardType === "feed" ? "feedCountBadge" : "talkCountBadge");
-    var badge = byId(badgeId); if (!badge) return;
-    var n = Number(count) || 0;
-    if (n > 0) { badge.textContent = String(n); badge.classList.add("show"); badge.setAttribute("aria-hidden", "false"); }
-    else { badge.textContent = ""; badge.classList.remove("show"); badge.setAttribute("aria-hidden", "true"); }
+  function getBoardNode(t) { return t === "jogak" ? "nightGuideJogakPosts" : (t === "feed" ? "nightGuideFeedPosts" : "nightGuideTalkPosts"); }
+  function getBoardEndpoint(t) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/" + getBoardNode(t) + ".json"; }
+  function getBoardItemEndpoint(t, k) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/" + getBoardNode(t) + "/" + encodeURIComponent(k) + ".json"; }
+  function getReplyItemEndpoint(t, pk, rk) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/" + getBoardNode(t) + "/" + encodeURIComponent(pk) + "/replies/" + encodeURIComponent(rk) + ".json"; }
+  function updateBoardCountBadge(t, count) {
+    var b = byId(t === "jogak" ? "jogakCountBadge" : (t === "feed" ? "feedCountBadge" : "talkCountBadge")); if (!b) return;
+    var n = Number(count) || 0; b.textContent = n > 0 ? String(n) : ""; b.classList.toggle("show", n > 0);
   }
-
-  function formatKstDateTime(ts) {
-    var d = new Date((Number(ts) || Date.now()) + 9 * 60 * 60 * 1000);
-    return d.toISOString().slice(5, 16).replace("T", " ");
+  function formatKstDateTime(ts) { return new Date((Number(ts) || Date.now()) + 9 * 60 * 60 * 1000).toISOString().slice(5, 16).replace("T", " "); }
+  function normalizeReplies(obj) {
+    if (!obj || typeof obj !== "object") return [];
+    return Object.keys(obj).map(function (rk) { var r = obj[rk] || {}; return { _key: rk, author: r.author || "익명", content: r.content || "", password: r.password || "", authorUid: r.authorUid || "", replyToKey: r.replyToKey || "", replyToAuthor: r.replyToAuthor || "", createdAt: Number(r.createdAt) || 0, updatedAt: Number(r.updatedAt) || 0 }; }).sort(function (a, b) { return a.createdAt - b.createdAt; });
   }
-
-  function normalizeReplies(repliesObj) {
-    if (!repliesObj || typeof repliesObj !== "object") return [];
-    return Object.keys(repliesObj).map(function (rk) {
-      var r = repliesObj[rk] || {};
-      return {
-        _key: rk,
-        author: r.author || "익명",
-        content: r.content || "",
-        password: r.password || "",
-        authorUid: r.authorUid || "",
-        replyToKey: r.replyToKey || "",
-        replyToAuthor: r.replyToAuthor || "",
-        createdAt: Number(r.createdAt) || 0,
-        updatedAt: Number(r.updatedAt) || 0
-      };
-    }).sort(function (a, b) { return a.createdAt - b.createdAt; });
+  function goBoardPage(t, page) {
+    var totalPages = Math.max(1, Math.ceil(Object.keys(boardCache[t] || {}).length / BOARD_PAGE_SIZE));
+    boardPageState[t] = Math.max(1, Math.min(totalPages, Number(page) || 1));
+    editingPostState = { boardType: "", key: "" }; editingReplyState = { boardType: "", postKey: "", replyKey: "" };
+    renderBoardList(t, boardCache[t]);
   }
-
-  function goBoardPage(boardType, page) {
-    var totalPages = Math.max(1, Math.ceil(Object.keys(boardCache[boardType] || {}).length / BOARD_PAGE_SIZE));
-    boardPageState[boardType] = Math.max(1, Math.min(totalPages, Number(page) || 1));
-    editingPostState = { boardType: "", key: "" };
-    editingReplyState = { boardType: "", postKey: "", replyKey: "" };
-    renderBoardList(boardType, boardCache[boardType]);
-    var listEl = byId(boardType === "jogak" ? "jogakPostList" : (boardType === "feed" ? "feedPostList" : "talkPostList"));
-    if (listEl) listEl.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function renderBoardPagination(boardType, totalPosts, currentPage) {
-    var pagEl = byId(boardType === "jogak" ? "jogakPagination" : (boardType === "feed" ? "feedPagination" : "talkPagination"));
-    if (!pagEl) return; pagEl.innerHTML = "";
-    var totalPages = Math.ceil(totalPosts / BOARD_PAGE_SIZE);
-    if (totalPages <= 1) return;
-    var prevBtn = document.createElement("button"); prevBtn.type = "button"; prevBtn.className = "page-btn"; prevBtn.textContent = "‹"; prevBtn.disabled = currentPage <= 1;
-    prevBtn.onclick = function () { goBoardPage(boardType, currentPage - 1); }; pagEl.appendChild(prevBtn);
+  function renderBoardPagination(t, total, cur) {
+    var pag = byId(t === "jogak" ? "jogakPagination" : (t === "feed" ? "feedPagination" : "talkPagination")); if (!pag) return; pag.innerHTML = "";
+    var totalPages = Math.ceil(total / BOARD_PAGE_SIZE); if (totalPages <= 1) return;
     for (var p = 1; p <= totalPages; p++) {
-      (function (pageNum) {
-        var btn = document.createElement("button"); btn.type = "button"; btn.className = "page-btn" + (pageNum === currentPage ? " active" : ""); btn.textContent = String(pageNum);
-        btn.onclick = function () { goBoardPage(boardType, pageNum); }; pagEl.appendChild(btn);
-      })(p);
+      (function (pn) { var btn = document.createElement("button"); btn.type = "button"; btn.className = "page-btn" + (pn === cur ? " active" : ""); btn.textContent = String(pn); btn.onclick = function () { goBoardPage(t, pn); }; pag.appendChild(btn); })(p);
     }
-    var nextBtn = document.createElement("button"); nextBtn.type = "button"; nextBtn.className = "page-btn"; nextBtn.textContent = "›"; nextBtn.disabled = currentPage >= totalPages;
-    nextBtn.onclick = function () { goBoardPage(boardType, currentPage + 1); }; pagEl.appendChild(nextBtn);
   }
-
-  function toggleBoardLike(boardType, key) {
-    var post = (boardCache[boardType] && boardCache[boardType][key]) || null; if (!post) return;
-    var likedMap = readLikedMap(), storageId = getPostStorageId(boardType, key);
-    var alreadyLiked = Boolean(likedMap[storageId]);
-    var nextLikes = alreadyLiked ? Math.max(0, (Number(post.likes) || 0) - 1) : (Number(post.likes) || 0) + 1;
-    likedMap[storageId] = !alreadyLiked; writeLikedMap(likedMap);
-    post.likes = nextLikes; renderBoardList(boardType, boardCache[boardType]);
-    fetch(getBoardItemEndpoint(boardType, key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: nextLikes }) }).catch(function () {});
+  function toggleBoardLike(t, key) {
+    var post = boardCache[t] && boardCache[t][key]; if (!post) return;
+    var likedMap = readLikedMap(), sid = getPostStorageId(t, key), already = Boolean(likedMap[sid]);
+    var nextLikes = already ? Math.max(0, (Number(post.likes) || 0) - 1) : (Number(post.likes) || 0) + 1;
+    likedMap[sid] = !already; writeLikedMap(likedMap); post.likes = nextLikes; renderBoardList(t, boardCache[t]);
+    fetch(getBoardItemEndpoint(t, key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: nextLikes }) }).catch(function () {});
   }
-
-  function toggleReplyBox(boardType, key) {
-    var storageId = getPostStorageId(boardType, key);
-    var nextOpen = !openReplyBoxes[storageId];
-    openReplyBoxes[storageId] = nextOpen;
-    if (nextOpen) {
-      delete newReplyDiffCache[boardType][key];
-      delete mentionAlertPosts[boardType][key];
-      var post = boardCache[boardType] && boardCache[boardType][key];
-      if (post) setSeenReplyCount(boardType, key, normalizeReplies(post.replies).length);
-    }
-    renderBoardList(boardType, boardCache[boardType]);
+  function toggleReplyBox(t, key) {
+    var sid = getPostStorageId(t, key), nextOpen = !openReplyBoxes[sid]; openReplyBoxes[sid] = nextOpen;
+    if (nextOpen) { delete newReplyDiffCache[t][key]; delete mentionAlertPosts[t][key]; var post = boardCache[t] && boardCache[t][key]; if (post) setSeenReplyCount(t, key, normalizeReplies(post.replies).length); }
+    renderBoardList(t, boardCache[t]);
   }
-
-  function setReplyMention(boardType, postKey, targetAuthor, targetReplyKey) {
-    var storageId = getPostStorageId(boardType, postKey);
-    var cleanAuthor = String(targetAuthor || "익명").trim();
-    replyTargetState[storageId] = { key: targetReplyKey || "", author: cleanAuthor };
-    openReplyBoxes[storageId] = true;
-    renderBoardList(boardType, boardCache[boardType]);
+  function setReplyMention(t, postKey, targetAuthor, targetReplyKey) {
+    var sid = getPostStorageId(t, postKey); replyTargetState[sid] = { key: targetReplyKey || "", author: String(targetAuthor || "익명").trim() }; openReplyBoxes[sid] = true;
+    renderBoardList(t, boardCache[t]);
     setTimeout(function () {
-      var safeId = boardType + "_" + postKey;
-      var authorEl = byId("replyAuthor_" + safeId);
-      var contentEl = byId("replyContent_" + safeId);
-      if (authorEl && !authorEl.value.trim()) {
-        var prof = getSavedProfile();
-        var nicks = getMyNicknames();
-        if (prof.nickname) authorEl.value = prof.nickname;
-        else if (currentUser && currentUser.displayName) authorEl.value = currentUser.displayName;
-        else if (nicks.length) authorEl.value = nicks[nicks.length - 1];
-      }
-      if (contentEl) {
-        var mention = "@" + cleanAuthor + " ";
-        if (contentEl.value.indexOf(mention) !== 0) {
-          contentEl.value = mention + contentEl.value.replace(/^@[^\s]+\s*/, "");
-        }
-        contentEl.focus();
-      }
+      var el = byId("replyContent_" + t + "_" + postKey);
+      if (el) { var m = "@" + replyTargetState[sid].author + " "; if (el.value.indexOf(m) !== 0) el.value = m + el.value.replace(/^@[^\s]+\s*/, ""); el.focus(); }
     }, 30);
   }
-
-  function clearReplyTarget(boardType, postKey) {
-    var storageId = getPostStorageId(boardType, postKey);
-    delete replyTargetState[storageId];
-    renderBoardList(boardType, boardCache[boardType]);
-  }
-
-  function submitReply(ev, boardType, key) {
-    if (ev && ev.preventDefault) ev.preventDefault();
-    if (!requireGoogleLogin("댓글 등록")) return false;
-    var safeId = boardType + "_" + key;
-    var storageId = getPostStorageId(boardType, key);
+  function clearReplyTarget(t, postKey) { delete replyTargetState[getPostStorageId(t, postKey)]; renderBoardList(t, boardCache[t]); }
+  function submitReply(ev, t, key) {
+    if (ev && ev.preventDefault) ev.preventDefault(); if (!requireGoogleLogin("댓글 등록")) return false;
+    var safeId = t + "_" + key, sid = getPostStorageId(t, key);
     var authorEl = byId("replyAuthor_" + safeId), pwEl = byId("replyPassword_" + safeId), contentEl = byId("replyContent_" + safeId);
-    var prof = getSavedProfile();
-    var author = (authorEl && authorEl.value || "").trim() || prof.nickname || (currentUser && currentUser.displayName) || "회원";
-    var password = (pwEl && pwEl.value || "").trim(), content = (contentEl && contentEl.value || "").trim();
+    var prof = getSavedProfile(), author = (authorEl && authorEl.value || "").trim() || prof.nickname || currentUser.displayName || "회원", content = (contentEl && contentEl.value || "").trim();
     if (!content) { showToast("댓글을 입력해 주세요."); return false; }
-
-    var target = replyTargetState[storageId] || null;
-    rememberMyNickname(author);
-
-    fetch(getBoardItemEndpoint(boardType, key).replace(/\.json$/, "/replies.json"), {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        author: author, password: password, content: content,
-        authorUid: currentUser.uid, authorEmail: currentUser.email || "",
-        replyToKey: target ? target.key : "", replyToAuthor: target ? target.author : "",
-        createdAt: Date.now()
-      })
-    })
-      .then(function (res) { if (!res.ok) throw new Error("reply failed"); return res.json(); })
-      .then(function () {
-        if (pwEl) pwEl.value = ""; if (contentEl) contentEl.value = "";
-        delete replyTargetState[storageId];
-        openReplyBoxes[storageId] = true;
-        var post = boardCache[boardType] && boardCache[boardType][key];
-        setSeenReplyCount(boardType, key, normalizeReplies(post && post.replies).length + 1);
-        delete newReplyDiffCache[boardType][key];
-        delete mentionAlertPosts[boardType][key];
-        showToast("댓글이 등록되었습니다.");
-        loadBoardPosts(boardType, true);
-      })
+    var target = replyTargetState[sid] || null; rememberMyNickname(author);
+    fetch(getBoardItemEndpoint(t, key).replace(/\.json$/, "/replies.json"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ author: author, password: (pwEl && pwEl.value || "").trim(), content: content, authorUid: currentUser.uid, authorEmail: currentUser.email || "", replyToKey: target ? target.key : "", replyToAuthor: target ? target.author : "", createdAt: Date.now() }) })
+      .then(function (r) { if (!r.ok) throw new Error("reply failed"); return r.json(); })
+      .then(function () { if (pwEl) pwEl.value = ""; if (contentEl) contentEl.value = ""; delete replyTargetState[sid]; openReplyBoxes[sid] = true; showToast("댓글이 등록되었습니다."); loadBoardPosts(t, true); })
       .catch(function () { showToast("댓글 등록에 실패했습니다."); });
     return false;
   }
-
-  function startEditReply(boardType, postKey, replyKey) {
+  function startEditReply(t, pk, rk) {
     if (!requireGoogleLogin("댓글 수정")) return;
-    var reply = boardCache[boardType] && boardCache[boardType][postKey] && boardCache[boardType][postKey].replies && boardCache[boardType][postKey].replies[replyKey];
-    if (!reply) return;
-    var runEdit = function () {
-      editingReplyState = { boardType: boardType, postKey: postKey, replyKey: replyKey };
-      renderBoardList(boardType, boardCache[boardType]);
-    };
-    if (currentUser && reply.authorUid && reply.authorUid === currentUser.uid) runEdit();
-    else verifyPostPassword(reply, "댓글 수정").then(function (ok) { if (ok) runEdit(); });
+    var reply = boardCache[t] && boardCache[t][pk] && boardCache[t][pk].replies && boardCache[t][pk].replies[rk]; if (!reply) return;
+    var run = function () { editingReplyState = { boardType: t, postKey: pk, replyKey: rk }; renderBoardList(t, boardCache[t]); };
+    if (currentUser && reply.authorUid && reply.authorUid === currentUser.uid) run(); else verifyPostPassword(reply, "댓글 수정").then(function (ok) { if (ok) run(); });
   }
-  function cancelEditReply(boardType) { editingReplyState = { boardType: "", postKey: "", replyKey: "" }; renderBoardList(boardType, boardCache[boardType]); }
-  function saveEditReply(ev, boardType, postKey, replyKey) {
+  function cancelEditReply(t) { editingReplyState = { boardType: "", postKey: "", replyKey: "" }; renderBoardList(t, boardCache[t]); }
+  function saveEditReply(ev, t, pk, rk) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    var inputEl = byId("editReplyContent_" + boardType + "_" + postKey + "_" + replyKey);
-    var nextContent = (inputEl && inputEl.value || "").trim();
-    if (!nextContent) { showToast("댓글 내용을 입력해 주세요."); return false; }
-    fetch(getReplyItemEndpoint(boardType, postKey, replyKey), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: nextContent, updatedAt: Date.now() }) })
-      .then(function (res) { if (!res.ok) throw new Error("reply patch failed"); return res.json(); })
-      .then(function () { editingReplyState = { boardType: "", postKey: "", replyKey: "" }; showToast("댓글이 수정되었습니다."); loadBoardPosts(boardType, true); })
-      .catch(function () { showToast("댓글 수정에 실패했습니다."); });
+    var c = ((byId("editReplyContent_" + t + "_" + pk + "_" + rk) && byId("editReplyContent_" + t + "_" + pk + "_" + rk).value) || "").trim(); if (!c) return false;
+    fetch(getReplyItemEndpoint(t, pk, rk), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: c, updatedAt: Date.now() }) })
+      .then(function () { editingReplyState = { boardType: "", postKey: "", replyKey: "" }; showToast("댓글이 수정되었습니다."); loadBoardPosts(t, true); });
     return false;
   }
-  function deleteReply(boardType, postKey, replyKey) {
+  function deleteReply(t, pk, rk) {
     if (!requireGoogleLogin("댓글 삭제")) return;
-    var reply = boardCache[boardType] && boardCache[boardType][postKey] && boardCache[boardType][postKey].replies && boardCache[boardType][postKey].replies[replyKey];
-    if (!reply) return;
-    var proceedDelete = function () {
-      fetch(getReplyItemEndpoint(boardType, postKey, replyKey), { method: "DELETE" })
-        .then(function (res) { if (!res.ok) throw new Error("reply delete failed"); showToast("댓글이 삭제되었습니다."); loadBoardPosts(boardType, true); })
-        .catch(function () { showToast("댓글 삭제에 실패했습니다."); });
-    };
-    if (currentUser && reply.authorUid && reply.authorUid === currentUser.uid) openConnectModal("이 댓글을 삭제하시겠습니까?", proceedDelete, "삭제하시겠습니까?");
-    else if (String(reply.password || "").trim()) verifyPostPassword(reply, "댓글 삭제").then(function (ok) { if (ok) proceedDelete(); });
-    else openConnectModal("이 댓글을 삭제하시겠습니까?", proceedDelete, "삭제하시겠습니까?");
+    var reply = boardCache[t] && boardCache[t][pk] && boardCache[t][pk].replies && boardCache[t][pk].replies[rk]; if (!reply) return;
+    var del = function () { fetch(getReplyItemEndpoint(t, pk, rk), { method: "DELETE" }).then(function () { showToast("댓글이 삭제되었습니다."); loadBoardPosts(t, true); }); };
+    if (currentUser && reply.authorUid && reply.authorUid === currentUser.uid) openConnectModal("이 댓글을 삭제하시겠습니까?", del, "삭제하시겠습니까?");
+    else verifyPostPassword(reply, "댓글 삭제").then(function (ok) { if (ok) del(); });
   }
 
   function renderBoardList(boardType, data) {
-    var wrap = byId(boardType === "jogak" ? "jogakPostList" : (boardType === "feed" ? "feedPostList" : "talkPostList"));
-    if (!wrap) return; wrap.innerHTML = "";
-
+    var wrap = byId(boardType === "jogak" ? "jogakPostList" : (boardType === "feed" ? "feedPostList" : "talkPostList")); if (!wrap) return; wrap.innerHTML = "";
     resetBadgesIfNewKstDay();
-    var mapData = (data && typeof data === "object") ? data : {};
-    boardCache[boardType] = mapData;
-    var likedMap = readLikedMap();
-    var nowMs = Date.now();
-
-    var posts = Object.keys(mapData).map(function (key) {
-      var item = Object.assign({}, mapData[key] || {}); item._key = key; return item;
-    }).sort(function (a, b) { return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0); });
-
+    var mapData = (data && typeof data === "object") ? data : {}; boardCache[boardType] = mapData;
+    var likedMap = readLikedMap(), nowMs = Date.now();
+    var posts = Object.keys(mapData).map(function (k) { var o = Object.assign({}, mapData[k] || {}); o._key = k; return o; }).sort(function (a, b) { return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0); });
     updateBoardCountBadge(boardType, countTodayBoardPosts(boardType, mapData));
-
     if (boardType === "jogak") {
       updateJogakNowMeta();
-      if (jogakFilter === "open") {
-        posts = posts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; });
-      } else if (jogakFilter === "closed") {
-        posts = posts.filter(function (p) { return getJogakStatus(p, nowMs).isClosed; });
-      }
+      if (jogakFilter === "open") posts = posts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; });
+      else if (jogakFilter === "closed") posts = posts.filter(function (p) { return getJogakStatus(p, nowMs).isClosed; });
     }
-
-    if (!posts.length) {
-      boardPageState[boardType] = 1; renderBoardPagination(boardType, 0, 1);
-      wrap.innerHTML = '<div class="empty-state">표시할 글이 없습니다.\n첫 글을 작성해 보세요!</div>';
-      return;
-    }
-
+    if (!posts.length) { boardPageState[boardType] = 1; renderBoardPagination(boardType, 0, 1); wrap.innerHTML = '<div class="empty-state">표시할 글이 없습니다.\n첫 글을 작성해 보세요!</div>'; return; }
     var totalPages = Math.max(1, Math.ceil(posts.length / BOARD_PAGE_SIZE));
-    var currentPage = Math.max(1, Math.min(totalPages, Number(boardPageState[boardType]) || 1));
-    boardPageState[boardType] = currentPage;
-    var pagePosts = posts.slice((currentPage - 1) * BOARD_PAGE_SIZE, currentPage * BOARD_PAGE_SIZE);
+    var currentPage = Math.max(1, Math.min(totalPages, Number(boardPageState[boardType]) || 1)); boardPageState[boardType] = currentPage;
     renderBoardPagination(boardType, posts.length, currentPage);
 
-    pagePosts.forEach(function (post) {
-      var mine = isMyPost(boardType, post._key);
-      var newDiff = mine ? (Number(newReplyDiffCache[boardType][post._key]) || 0) : 0;
-      var hasMentionAlert = Boolean(mentionAlertPosts[boardType][post._key]);
+    posts.slice((currentPage - 1) * BOARD_PAGE_SIZE, currentPage * BOARD_PAGE_SIZE).forEach(function (post) {
+      var mine = isMyPost(boardType, post._key), newDiff = mine ? (Number(newReplyDiffCache[boardType][post._key]) || 0) : 0, hasMentionAlert = Boolean(mentionAlertPosts[boardType][post._key]);
       var jogakStatus = boardType === "jogak" ? getJogakStatus(post, nowMs) : null;
-
       var card = document.createElement("article");
-      card.className = "post-card" +
-        (jogakStatus && jogakStatus.isClosed ? " is-closed-card" : "") +
-        (newDiff > 0 || hasMentionAlert ? " has-new-reply" : "");
+      card.className = "post-card" + (jogakStatus && jogakStatus.isClosed ? " is-closed-card" : "") + (newDiff > 0 || hasMentionAlert ? " has-new-reply" : "");
       if (boardType === "jogak") card.setAttribute("data-jogak-key", post._key);
 
       var head = document.createElement("div"); head.className = "post-head";
       var meta = document.createElement("div"); meta.className = "post-meta";
-
-      if (boardType === "jogak") {
-        var stBadge = document.createElement("span");
-        stBadge.className = "status-badge " + jogakStatus.code;
-        stBadge.textContent = (post.kind === "bungae" ? "⚡ 번개 · " : "") + jogakStatus.label;
-        meta.appendChild(stBadge);
-      }
-      if (post.gender === "male" || post.gender === "female") {
-        var gBadge = document.createElement("span");
-        gBadge.className = "gender-badge " + post.gender;
-        gBadge.textContent = getGenderLabel(post.gender);
-        meta.appendChild(gBadge);
-      }
-      if (mine) { var mineBadge = document.createElement("span"); mineBadge.className = "mine-badge"; mineBadge.textContent = "내 글"; meta.appendChild(mineBadge); }
-      if (newDiff > 0) { var newBadge = document.createElement("span"); newBadge.className = "new-reply-badge"; newBadge.textContent = "NEW +" + newDiff; meta.appendChild(newBadge); }
-      if (hasMentionAlert) { var mBadge = document.createElement("span"); mBadge.className = "mention-alert-badge"; mBadge.textContent = "@멘션"; meta.appendChild(mBadge); }
-
-      var author = document.createElement("span"); author.className = "post-author"; author.textContent = post.author || "익명"; meta.appendChild(author);
+      if (boardType === "jogak") { var sb = document.createElement("span"); sb.className = "status-badge " + jogakStatus.code; sb.textContent = (post.kind === "bungae" ? "⚡ 번개 · " : "") + jogakStatus.label; meta.appendChild(sb); }
+      if (post.gender === "male" || post.gender === "female") { var gb = document.createElement("span"); gb.className = "gender-badge " + post.gender; gb.textContent = getGenderLabel(post.gender); meta.appendChild(gb); }
+      if (mine) { var mb = document.createElement("span"); mb.className = "mine-badge"; mb.textContent = "내 글"; meta.appendChild(mb); }
+      if (newDiff > 0) { var nb = document.createElement("span"); nb.className = "new-reply-badge"; nb.textContent = "NEW +" + newDiff; meta.appendChild(nb); }
+      if (hasMentionAlert) { var mnb = document.createElement("span"); mnb.className = "mention-alert-badge"; mnb.textContent = "@멘션"; meta.appendChild(mnb); }
+      var au = document.createElement("span"); au.className = "post-author"; au.textContent = post.author || "익명"; meta.appendChild(au);
       var dt = document.createElement("span"); dt.className = "post-date"; dt.textContent = formatKstDateTime(post.createdAt) + (post.updatedAt ? " · 수정됨" : ""); meta.appendChild(dt);
       head.appendChild(meta);
 
       var actions = document.createElement("div"); actions.className = "post-actions";
       if (boardType === "jogak") {
-        var closeBtn = document.createElement("button");
-        closeBtn.type = "button";
-        closeBtn.className = "post-close-btn" + (post.closed ? " reopen" : "");
-        closeBtn.textContent = post.closed ? "모집재개" : "마감";
-        closeBtn.onclick = function () { toggleJogakClose(post._key); };
-        actions.appendChild(closeBtn);
-
-        var shareBtn = document.createElement("button"); shareBtn.type = "button"; shareBtn.className = "post-share-btn"; shareBtn.textContent = "공유";
-        shareBtn.onclick = function (ev) { if (ev) { ev.preventDefault(); ev.stopPropagation(); } shareJogakPost(post._key); return false; };
-        actions.appendChild(shareBtn);
+        var cb = document.createElement("button"); cb.type = "button"; cb.className = "post-close-btn" + (post.closed ? " reopen" : ""); cb.textContent = post.closed ? "모집재개" : "마감"; cb.onclick = function () { toggleJogakClose(post._key); }; actions.appendChild(cb);
+        var shb = document.createElement("button"); shb.type = "button"; shb.className = "post-share-btn"; shb.textContent = "공유"; shb.onclick = function () { shareJogakPost(post._key); }; actions.appendChild(shb);
       }
-      var editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "post-edit-btn"; editBtn.textContent = "수정";
-      editBtn.onclick = function () { startEditBoardPost(boardType, post._key); }; actions.appendChild(editBtn);
-      var delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "post-del-btn"; delBtn.textContent = "삭제";
-      delBtn.onclick = function () { deleteBoardPost(boardType, post._key, post.password || ""); }; actions.appendChild(delBtn);
+      var eb = document.createElement("button"); eb.type = "button"; eb.className = "post-edit-btn"; eb.textContent = "수정"; eb.onclick = function () { startEditBoardPost(boardType, post._key); }; actions.appendChild(eb);
+      var db = document.createElement("button"); db.type = "button"; db.className = "post-del-btn"; db.textContent = "삭제"; db.onclick = function () { deleteBoardPost(boardType, post._key, post.password || ""); }; actions.appendChild(db);
       head.appendChild(actions); card.appendChild(head);
 
       var isEditing = editingPostState.boardType === boardType && editingPostState.key === post._key;
       if (isEditing) {
-        var editForm = document.createElement("form"); editForm.className = "edit-form-grid";
-        editForm.onsubmit = function (ev) { return saveEditBoardPost(ev, boardType, post._key); };
+        var ef = document.createElement("form"); ef.className = "edit-form-grid"; ef.onsubmit = function (ev) { return saveEditBoardPost(ev, boardType, post._key); };
         if (boardType === "jogak") {
-          var qEdit = getJogakQuota(post);
-          var titleInp = document.createElement("input"); titleInp.type = "text"; titleInp.className = "board-input"; titleInp.id = "editJogakTitle"; titleInp.maxLength = 40; titleInp.value = post.title || ""; titleInp.required = true; editForm.appendChild(titleInp);
-          var row1 = document.createElement("div"); row1.className = "board-row-2";
-          var dateInp = document.createElement("input"); dateInp.type = "date"; dateInp.className = "board-input"; dateInp.id = "editJogakDate"; dateInp.value = post.date || ""; dateInp.required = true;
-          var timeInp = document.createElement("input"); timeInp.type = "time"; dateInp.className = "board-input"; timeInp.id = "editJogakTime"; timeInp.value = post.time || ""; timeInp.required = true;
-          row1.appendChild(dateInp); row1.appendChild(timeInp); editForm.appendChild(row1);
-          var regInp = document.createElement("input"); regInp.type = "text"; regInp.className = "board-input"; regInp.id = "editJogakRegion"; regInp.maxLength = 30; regInp.value = post.region || ""; regInp.required = true; editForm.appendChild(regInp);
-          var row2 = document.createElement("div"); row2.className = "board-row-2";
-          var mCur = document.createElement("input"); mCur.type = "number"; mCur.className = "board-input"; mCur.id = "editJogakMaleCur"; mCur.min = 0; mCur.max = 10; mCur.value = qEdit.maleCur; mCur.placeholder = "남 현재";
-          var mMax = document.createElement("input"); mMax.type = "number"; mMax.className = "board-input"; mMax.id = "editJogakMaleMax"; mMax.min = 0; mMax.max = 10; mMax.value = qEdit.maleMax; mMax.placeholder = "남 목표";
-          row2.appendChild(mCur); row2.appendChild(mMax); editForm.appendChild(row2);
-          var row3 = document.createElement("div"); row3.className = "board-row-2";
-          var fCur = document.createElement("input"); fCur.type = "number"; fCur.className = "board-input"; fCur.id = "editJogakFemaleCur"; fCur.min = 0; fCur.max = 10; fCur.value = qEdit.femaleCur; fCur.placeholder = "여 현재";
-          var fMax = document.createElement("input"); fMax.type = "number"; fMax.className = "board-input"; fMax.id = "editJogakFemaleMax"; fMax.min = 0; fMax.max = 10; fMax.value = qEdit.femaleMax; fMax.placeholder = "여 목표";
-          row3.appendChild(fCur); row3.appendChild(fMax); editForm.appendChild(row3);
-          var linkInp = document.createElement("input"); linkInp.type = "url"; linkInp.className = "board-input"; linkInp.id = "editJogakLink"; linkInp.value = post.link || ""; linkInp.required = true; editForm.appendChild(linkInp);
-          var contTa = document.createElement("textarea"); contTa.className = "board-textarea"; contTa.id = "editJogakContent"; contTa.maxLength = 400; contTa.value = post.content || ""; editForm.appendChild(contTa);
+          var qe = getJogakQuota(post);
+          ef.innerHTML = '<input id="editJogakTitle" class="board-input" value="' + escapeHtml(post.title || "") + '" required><div class="board-row-2"><input id="editJogakDate" type="date" class="board-input" value="' + escapeHtml(post.date || "") + '" required><input id="editJogakTime" type="time" class="board-input" value="' + escapeHtml(post.time || "") + '" required></div><input id="editJogakRegion" class="board-input" value="' + escapeHtml(post.region || "") + '" required><div class="board-row-2"><input id="editJogakMaleCur" type="number" class="board-input" value="' + qe.maleCur + '"><input id="editJogakMaleMax" type="number" class="board-input" value="' + qe.maleMax + '"></div><div class="board-row-2"><input id="editJogakFemaleCur" type="number" class="board-input" value="' + qe.femaleCur + '"><input id="editJogakFemaleMax" type="number" class="board-input" value="' + qe.femaleMax + '"></div><input id="editJogakLink" type="url" class="board-input" value="' + escapeHtml(post.link || "") + '" required><textarea id="editJogakContent" class="board-textarea">' + escapeHtml(post.content || "") + '</textarea>';
         } else if (boardType === "feed") {
-          var fInp = document.createElement("input"); fInp.type = "text"; fInp.className = "board-input"; fInp.id = "editFeedContent"; fInp.maxLength = 100; fInp.value = post.content || ""; fInp.required = true; editForm.appendChild(fInp);
+          ef.innerHTML = '<input id="editFeedContent" class="board-input" value="' + escapeHtml(post.content || "") + '" required>';
         } else {
-          var tInp = document.createElement("input"); tInp.type = "text"; tInp.className = "board-input"; tInp.id = "editTalkTitle"; tInp.maxLength = 40; tInp.placeholder = "제목 (선택)"; tInp.value = post.title || ""; editForm.appendChild(tInp);
-          var tTa = document.createElement("textarea"); tTa.className = "board-textarea"; tTa.id = "editTalkContent"; tTa.maxLength = 400; tTa.value = post.content || ""; tTa.required = true; editForm.appendChild(tTa);
+          ef.innerHTML = '<input id="editTalkTitle" class="board-input" value="' + escapeHtml(post.title || "") + '"><textarea id="editTalkContent" class="board-textarea" required>' + escapeHtml(post.content || "") + '</textarea>';
         }
         var btns = document.createElement("div"); btns.className = "edit-form-btns";
-        var cancelBtn = document.createElement("button"); cancelBtn.type = "button"; cancelBtn.className = "edit-cancel-btn"; cancelBtn.textContent = "취소"; cancelBtn.onclick = function () { cancelEditBoardPost(boardType); };
-        var saveBtn = document.createElement("button"); saveBtn.type = "submit"; saveBtn.className = "edit-save-btn"; saveBtn.textContent = "저장";
-        btns.appendChild(cancelBtn); btns.appendChild(saveBtn); editForm.appendChild(btns); card.appendChild(editForm);
+        btns.innerHTML = '<button type="button" class="edit-cancel-btn" onclick="void(0)">취소</button><button type="submit" class="edit-save-btn">저장</button>';
+        btns.firstChild.onclick = function () { cancelEditBoardPost(boardType); };
+        ef.appendChild(btns); card.appendChild(ef);
       } else if (boardType === "jogak") {
-        var jTitle = document.createElement("h3");
-        jTitle.className = "jogak-card-title";
-        jTitle.textContent = post.title || ((post.region || "조각모임") + " 같이 하실 분");
-        card.appendChild(jTitle);
-
-        var subLines = document.createElement("div");
-        subLines.className = "jogak-sub-lines";
-        var locLine = document.createElement("div");
-        locLine.textContent = "📍 " + (post.region || "-");
-        var timeLine = document.createElement("div");
-        var rem = formatRemainingLabel(post, nowMs);
-        timeLine.textContent = "🕒 " + (post.date || "-") + " " + (post.time || "") + (rem ? " · " + rem : "");
-        subLines.appendChild(locLine);
-        subLines.appendChild(timeLine);
-        card.appendChild(subLines);
-
-        if (post.content) {
-          var qBox = document.createElement("div");
-          qBox.className = "jogak-quote-box";
-          appendMentionNodes(qBox, post.content);
-          card.appendChild(qBox);
-        }
-
-        var quota = getJogakQuota(post);
-        var qWrap = document.createElement("div");
-        qWrap.className = "jogak-quota-box";
-        var mPct = quota.maleMax > 0 ? Math.min(100, Math.round((quota.maleCur / quota.maleMax) * 100)) : 0;
-        var fPct = quota.femaleMax > 0 ? Math.min(100, Math.round((quota.femaleCur / quota.femaleMax) * 100)) : 0;
-        qWrap.innerHTML =
-          '<div class="quota-row"><span class="quota-label male">남</span><div class="quota-bar"><div class="quota-fill male" style="width:' + mPct + '%"></div></div><span class="quota-num">' + quota.maleCur + '/' + quota.maleMax + '</span></div>' +
-          '<div class="quota-row"><span class="quota-label female">여</span><div class="quota-bar"><div class="quota-fill female" style="width:' + fPct + '%"></div></div><span class="quota-num">' + quota.femaleCur + '/' + quota.femaleMax + '</span></div>';
-        card.appendChild(qWrap);
-
-        var ctaGrid = document.createElement("div");
-        ctaGrid.className = "jogak-cta-grid";
-        var applyBtn = document.createElement("button");
-        applyBtn.type = "button";
-        applyBtn.className = "jogak-apply-btn";
-        var isFull = (quota.maleCur >= quota.maleMax && quota.femaleCur >= quota.femaleMax);
-        applyBtn.disabled = jogakStatus.isClosed || isFull;
-        applyBtn.textContent = jogakStatus.isClosed ? "마감됨" : (isFull ? "모집 완료" : "신청하기");
-        applyBtn.onclick = function () { openJogakApplyModal(post._key); };
-        ctaGrid.appendChild(applyBtn);
-
-        if (post.link && /^https?:\/\//i.test(post.link)) {
-          var chatLink = document.createElement("a");
-          chatLink.className = "jogak-openchat-btn";
-          chatLink.href = post.link;
-          chatLink.target = "_blank";
-          chatLink.rel = "noopener noreferrer";
-          chatLink.textContent = "💬 오픈채팅";
-          ctaGrid.appendChild(chatLink);
-        }
-        card.appendChild(ctaGrid);
+        var jt = document.createElement("h3"); jt.className = "jogak-card-title"; jt.textContent = post.title || ((post.region || "조각모임") + " 같이 하실 분"); card.appendChild(jt);
+        var sl = document.createElement("div"); sl.className = "jogak-sub-lines";
+        sl.innerHTML = '<div>📍 ' + escapeHtml(post.region || "-") + '</div><div>🕒 ' + escapeHtml((post.date || "-") + " " + (post.time || "")) + (formatRemainingLabel(post, nowMs) ? ' · ' + escapeHtml(formatRemainingLabel(post, nowMs)) : '') + '</div>';
+        card.appendChild(sl);
+        if (post.content) { var qb = document.createElement("div"); qb.className = "jogak-quote-box"; appendMentionNodes(qb, post.content); card.appendChild(qb); }
+        var q = getJogakQuota(post), qw = document.createElement("div"); qw.className = "jogak-quota-box";
+        var mp = q.maleMax > 0 ? Math.min(100, Math.round(q.maleCur / q.maleMax * 100)) : 0, fp = q.femaleMax > 0 ? Math.min(100, Math.round(q.femaleCur / q.femaleMax * 100)) : 0;
+        qw.innerHTML = '<div class="quota-row"><span class="quota-label male">남</span><div class="quota-bar"><div class="quota-fill male" style="width:' + mp + '%"></div></div><span class="quota-num">' + q.maleCur + '/' + q.maleMax + '</span></div><div class="quota-row"><span class="quota-label female">여</span><div class="quota-bar"><div class="quota-fill female" style="width:' + fp + '%"></div></div><span class="quota-num">' + q.femaleCur + '/' + q.femaleMax + '</span></div>';
+        card.appendChild(qw);
+        var cg = document.createElement("div"); cg.className = "jogak-cta-grid";
+        var ab = document.createElement("button"); ab.type = "button"; ab.className = "jogak-apply-btn"; ab.disabled = jogakStatus.isClosed || (q.maleCur >= q.maleMax && q.femaleCur >= q.femaleMax);
+        ab.textContent = jogakStatus.isClosed ? "마감됨" : ((q.maleCur >= q.maleMax && q.femaleCur >= q.femaleMax) ? "모집 완료" : "신청하기");
+        ab.onclick = function () { openJogakApplyModal(post._key); }; cg.appendChild(ab);
+        if (post.link && /^https?:\/\//i.test(post.link)) { var ol = document.createElement("a"); ol.className = "jogak-openchat-btn"; ol.href = post.link; ol.target = "_blank"; ol.rel = "noopener noreferrer"; ol.textContent = "💬 오픈채팅"; cg.appendChild(ol); }
+        card.appendChild(cg);
       } else {
-        if (post.title) { var titleEl = document.createElement("h3"); titleEl.className = "post-title"; titleEl.textContent = post.title; card.appendChild(titleEl); }
-        if (post.content) {
-          var contentEl = document.createElement("p"); contentEl.className = "post-content";
-          appendMentionNodes(contentEl, post.content);
-          card.appendChild(contentEl);
-        }
+        if (post.title) { var te = document.createElement("h3"); te.className = "post-title"; te.textContent = post.title; card.appendChild(te); }
+        if (post.content) { var ce = document.createElement("p"); ce.className = "post-content"; appendMentionNodes(ce, post.content); card.appendChild(ce); }
       }
 
-      var replies = normalizeReplies(post.replies);
-      var storageId = getPostStorageId(boardType, post._key);
-      var isLiked = Boolean(likedMap[storageId]);
-      var likeCount = Number(post.likes) || 0;
+      var replies = normalizeReplies(post.replies), sid = getPostStorageId(boardType, post._key), isLiked = Boolean(likedMap[sid]);
+      var ebBar = document.createElement("div"); ebBar.className = "post-engage-bar";
+      var lb = document.createElement("button"); lb.type = "button"; lb.className = "like-btn" + (isLiked ? " liked" : ""); lb.textContent = (isLiked ? "♥ 좋아요 " : "♡ 좋아요 ") + (Number(post.likes) || 0); lb.onclick = function () { toggleBoardLike(boardType, post._key); };
+      var rb = document.createElement("button"); rb.type = "button"; rb.className = "reply-toggle-btn"; rb.textContent = "💬 댓글 " + replies.length; rb.onclick = function () { toggleReplyBox(boardType, post._key); };
+      ebBar.appendChild(lb); ebBar.appendChild(rb); card.appendChild(ebBar);
 
-      var engageBar = document.createElement("div"); engageBar.className = "post-engage-bar";
-      var likeBtn = document.createElement("button"); likeBtn.type = "button"; likeBtn.className = "like-btn" + (isLiked ? " liked" : "");
-      likeBtn.textContent = (isLiked ? "♥ 좋아요 " : "♡ 좋아요 ") + likeCount;
-      likeBtn.onclick = function () { toggleBoardLike(boardType, post._key); };
-
-      var replyToggleBtn = document.createElement("button"); replyToggleBtn.type = "button"; replyToggleBtn.className = "reply-toggle-btn";
-      replyToggleBtn.textContent = "💬 댓글 " + replies.length;
-      replyToggleBtn.onclick = function () { toggleReplyBox(boardType, post._key); };
-
-      engageBar.appendChild(likeBtn); engageBar.appendChild(replyToggleBtn); card.appendChild(engageBar);
-
-      if (openReplyBoxes[storageId] || replies.length > 0) {
+      if (openReplyBoxes[sid] || replies.length) {
         var rBox = document.createElement("div"); rBox.className = "reply-box";
         if (replies.length) {
           var rList = document.createElement("div"); rList.className = "reply-list";
           replies.forEach(function (r) {
-            var isNested = Boolean(r.replyToKey || r.replyToAuthor);
-            var isMentionMe = isMentioningMe(r.content);
-            var rItem = document.createElement("div");
-            rItem.className = "reply-item" + (isNested ? " is-nested" : "") + (isMentionMe ? " is-mention-me" : "");
-
-            if (isNested) {
-              var quote = document.createElement("div"); quote.className = "reply-quote";
-              quote.textContent = "↳ @" + (r.replyToAuthor || "댓글") + " 님에게 답글";
-              rItem.appendChild(quote);
-            }
-
-            var rHead = document.createElement("div"); rHead.className = "reply-item-head";
-            var rMeta = document.createElement("div"); rMeta.className = "reply-item-meta";
-            var rAuth = document.createElement("span"); rAuth.className = "reply-author"; rAuth.textContent = r.author;
-            var rTime = document.createElement("span"); rTime.className = "reply-time"; rTime.textContent = formatKstDateTime(r.createdAt) + (r.updatedAt ? " · 수정" : "");
-            rMeta.appendChild(rAuth); rMeta.appendChild(rTime);
-
-            var rActions = document.createElement("div"); rActions.className = "reply-item-actions";
-            var rChildBtn = document.createElement("button"); rChildBtn.type = "button"; rChildBtn.className = "reply-action-btn reply-child"; rChildBtn.textContent = "답글";
-            rChildBtn.onclick = function () { setReplyMention(boardType, post._key, r.author, r._key); };
-            var rEditBtn = document.createElement("button"); rEditBtn.type = "button"; rEditBtn.className = "reply-action-btn"; rEditBtn.textContent = "수정";
-            rEditBtn.onclick = function () { startEditReply(boardType, post._key, r._key); };
-            var rDelBtn = document.createElement("button"); rDelBtn.type = "button"; rDelBtn.className = "reply-action-btn del"; rDelBtn.textContent = "삭제";
-            rDelBtn.onclick = function () { deleteReply(boardType, post._key, r._key); };
-            rActions.appendChild(rChildBtn); rActions.appendChild(rEditBtn); rActions.appendChild(rDelBtn);
-
-            rHead.appendChild(rMeta); rHead.appendChild(rActions); rItem.appendChild(rHead);
-
-            var isEditingReply = editingReplyState.boardType === boardType && editingReplyState.postKey === post._key && editingReplyState.replyKey === r._key;
-            if (isEditingReply) {
-              var reForm = document.createElement("form"); reForm.className = "reply-edit-form";
-              reForm.onsubmit = function (ev) { return saveEditReply(ev, boardType, post._key, r._key); };
-              var reInput = document.createElement("input"); reInput.type = "text"; reInput.className = "board-input"; reInput.maxLength = 200;
-              reInput.id = "editReplyContent_" + boardType + "_" + post._key + "_" + r._key; reInput.value = r.content || ""; reInput.required = true;
-              var reCancel = document.createElement("button"); reCancel.type = "button"; reCancel.className = "edit-cancel-btn"; reCancel.style.height = "32px"; reCancel.textContent = "취소"; reCancel.onclick = function () { cancelEditReply(boardType); };
-              var reSave = document.createElement("button"); reSave.type = "submit"; reSave.className = "edit-save-btn"; reSave.style.height = "32px"; reSave.textContent = "저장";
-              reForm.appendChild(reInput); reForm.appendChild(reCancel); reForm.appendChild(reSave); rItem.appendChild(reForm);
-            } else {
-              var rText = document.createElement("div"); rText.className = "reply-text";
-              appendMentionNodes(rText, r.content);
-              rItem.appendChild(rText);
-            }
-            rList.appendChild(rItem);
+            var rItem = document.createElement("div"); rItem.className = "reply-item" + (r.replyToKey || r.replyToAuthor ? " is-nested" : "") + (isMentioningMe(r.content) ? " is-mention-me" : "");
+            if (r.replyToKey || r.replyToAuthor) { var qd = document.createElement("div"); qd.className = "reply-quote"; qd.textContent = "↳ @" + (r.replyToAuthor || "댓글") + " 님에게 답글"; rItem.appendChild(qd); }
+            var rh = document.createElement("div"); rh.className = "reply-item-head";
+            rh.innerHTML = '<div class="reply-item-meta"><span class="reply-author">' + escapeHtml(r.author) + '</span><span class="reply-time">' + formatKstDateTime(r.createdAt) + '</span></div>';
+            var ra = document.createElement("div"); ra.className = "reply-item-actions";
+            var b1 = document.createElement("button"); b1.type = "button"; b1.className = "reply-action-btn reply-child"; b1.textContent = "답글"; b1.onclick = function () { setReplyMention(boardType, post._key, r.author, r._key); };
+            var b2 = document.createElement("button"); b2.type = "button"; b2.className = "reply-action-btn"; b2.textContent = "수정"; b2.onclick = function () { startEditReply(boardType, post._key, r._key); };
+            var b3 = document.createElement("button"); b3.type = "button"; b3.className = "reply-action-btn del"; b3.textContent = "삭제"; b3.onclick = function () { deleteReply(boardType, post._key, r._key); };
+            ra.appendChild(b1); ra.appendChild(b2); ra.appendChild(b3); rh.appendChild(ra); rItem.appendChild(rh);
+            var rt = document.createElement("div"); rt.className = "reply-text"; appendMentionNodes(rt, r.content); rItem.appendChild(rt); rList.appendChild(rItem);
           });
           rBox.appendChild(rList);
         }
-        if (openReplyBoxes[storageId]) {
-          var targetInfo = replyTargetState[storageId] || null;
-          var banner = document.createElement("div");
-          banner.className = "reply-target-banner" + (targetInfo ? " show" : "");
-          if (targetInfo) {
-            var bSpan = document.createElement("span"); bSpan.textContent = "↳ @" + targetInfo.author + " 님에게 답글 작성 중";
-            var bClear = document.createElement("button"); bClear.type = "button"; bClear.className = "reply-target-clear"; bClear.textContent = "취소 ✕";
-            bClear.onclick = function () { clearReplyTarget(boardType, post._key); };
-            banner.appendChild(bSpan); banner.appendChild(bClear);
-          }
+        if (openReplyBoxes[sid]) {
+          var targetInfo = replyTargetState[sid] || null, banner = document.createElement("div"); banner.className = "reply-target-banner" + (targetInfo ? " show" : "");
+          if (targetInfo) { banner.innerHTML = '<span>↳ @' + escapeHtml(targetInfo.author) + ' 님에게 답글 작성 중</span>'; var cl = document.createElement("button"); cl.type = "button"; cl.className = "reply-target-clear"; cl.textContent = "취소 ✕"; cl.onclick = function () { clearReplyTarget(boardType, post._key); }; banner.appendChild(cl); }
           rBox.appendChild(banner);
-
-          var safeId = boardType + "_" + post._key;
-          var rForm = document.createElement("form"); rForm.className = "reply-form";
-          rForm.onsubmit = function (ev) { return submitReply(ev, boardType, post._key); };
-          var prof = getSavedProfile();
-          var nicks = getMyNicknames();
-          var defaultNick = prof.nickname || ((currentUser && currentUser.displayName) ? currentUser.displayName : (nicks.length ? nicks[nicks.length - 1] : ""));
-          rForm.innerHTML =
-            '<div class="reply-form-top">' +
-              '<input id="replyAuthor_' + escapeHtml(safeId) + '" class="board-input" type="text" maxlength="12" placeholder="닉네임 (필수)" value="' + escapeHtml(defaultNick) + '" required>' +
-              '<input id="replyPassword_' + escapeHtml(safeId) + '" class="board-input" type="password" maxlength="12" placeholder="비밀번호 (선택)">' +
-            '</div>' +
-            '<div class="reply-form-bottom">' +
-              '<input id="replyContent_' + escapeHtml(safeId) + '" class="board-input" type="text" maxlength="200" placeholder="댓글 또는 @닉네임 멘션 입력" required>' +
-              '<button type="submit" class="reply-submit-btn">등록</button>' +
-            '</div>';
+          var safeId = boardType + "_" + post._key, rForm = document.createElement("form"); rForm.className = "reply-form"; rForm.onsubmit = function (ev) { return submitReply(ev, boardType, post._key); };
+          var prof = getSavedProfile(), defaultNick = prof.nickname || (currentUser && currentUser.displayName) || "";
+          rForm.innerHTML = '<div class="reply-form-top"><input id="replyAuthor_' + escapeHtml(safeId) + '" class="board-input" maxlength="12" placeholder="닉네임 (필수)" value="' + escapeHtml(defaultNick) + '" required><input id="replyPassword_' + escapeHtml(safeId) + '" type="password" class="board-input" maxlength="12" placeholder="비밀번호 (선택)"></div><div class="reply-form-bottom"><input id="replyContent_' + escapeHtml(safeId) + '" class="board-input" maxlength="200" placeholder="댓글 또는 @닉네임 멘션 입력" required><button type="submit" class="reply-submit-btn">등록</button></div>';
           rBox.appendChild(rForm);
         }
         card.appendChild(rBox);
@@ -2332,239 +1527,95 @@ window.nightApp = (function () {
     var wrap = byId(boardType === "jogak" ? "jogakPostList" : (boardType === "feed" ? "feedPostList" : "talkPostList"));
     var isInitialLoad = !Object.keys(boardCache[boardType] || {}).length;
     if (!silent && wrap) wrap.innerHTML = '<div class="empty-state">불러오는 중입니다...</div>';
-
     return fetch(getBoardEndpoint(boardType), { cache: "no-store" })
-      .then(function (res) { if (!res.ok) throw new Error("read failed"); return res.json(); })
-      .then(function (data) {
-        var mapData = (data && typeof data === "object") ? data : {};
-        detectAndNotifyMyNewReplies(boardType, mapData, isInitialLoad);
-        renderBoardList(boardType, mapData);
-        if (boardType === "jogak") focusJogakFromHash();
-      })
-      .catch(function () { if (!silent && wrap) wrap.innerHTML = '<div class="empty-state">불러오지 못했습니다.\n잠시 후 새로고침을 눌러주세요.</div>'; });
+      .then(function (r) { if (!r.ok) throw new Error("read failed"); return r.json(); })
+      .then(function (data) { var mapData = (data && typeof data === "object") ? data : {}; detectAndNotifyMyNewReplies(boardType, mapData, isInitialLoad); renderBoardList(boardType, mapData); if (boardType === "jogak") focusJogakFromHash(); })
+      .catch(function () { if (!silent && wrap) wrap.innerHTML = '<div class="empty-state">불러오지 못했습니다.</div>'; });
   }
-
   function refreshAllBoardCounts() {
     resetBadgesIfNewKstDay();
-    ["jogak", "feed", "talk"].forEach(function (type) {
+    ["jogak","feed","talk"].forEach(function (type) {
       var isInitialLoad = !Object.keys(boardCache[type] || {}).length;
-      fetch(getBoardEndpoint(type), { cache: "no-store" })
-        .then(function (res) { return res.ok ? res.json() : null; })
-        .then(function (data) {
-          var mapData = (data && typeof data === "object") ? data : {};
-          detectAndNotifyMyNewReplies(type, mapData, isInitialLoad);
-          boardCache[type] = mapData;
-          updateBoardCountBadge(type, countTodayBoardPosts(type, mapData));
-          if (activeMainTab === type) renderBoardList(type, mapData);
-        })
-        .catch(function () {});
+      fetch(getBoardEndpoint(type), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+        var mapData = (data && typeof data === "object") ? data : {};
+        detectAndNotifyMyNewReplies(type, mapData, isInitialLoad); boardCache[type] = mapData;
+        updateBoardCountBadge(type, countTodayBoardPosts(type, mapData));
+        if (activeMainTab === type) renderBoardList(type, mapData);
+      }).catch(function () {});
     });
   }
 
   function verifyPostPassword(post, modeLabel) {
-    var savedPw = String((post && post.password) || "").trim();
-    if (!savedPw) return Promise.resolve(true);
-    return requestPasswordModal(modeLabel || "확인").then(function (inputPw) {
-      if (inputPw === null) return false;
-      if (String(inputPw).trim() !== savedPw) { showToast("비밀번호가 일치하지 않습니다."); return false; }
-      return true;
-    });
+    var savedPw = String((post && post.password) || "").trim(); if (!savedPw) return Promise.resolve(true);
+    return requestPasswordModal(modeLabel || "확인").then(function (inp) { if (inp === null) return false; if (String(inp).trim() !== savedPw) { showToast("비밀번호가 일치하지 않습니다."); return false; } return true; });
   }
-
   function startEditBoardPost(boardType, key) {
     if (!requireGoogleLogin("글 수정")) return;
-    var post = (boardCache[boardType] && boardCache[boardType][key]) || null; if (!post) return;
-    var runEdit = function () {
-      editingPostState = { boardType: boardType, key: key };
-      renderBoardList(boardType, boardCache[boardType]);
-    };
-    if (currentUser && post.authorUid && post.authorUid === currentUser.uid) runEdit();
-    else verifyPostPassword(post, "수정").then(function (ok) { if (ok) runEdit(); });
+    var post = boardCache[boardType] && boardCache[boardType][key]; if (!post) return;
+    var run = function () { editingPostState = { boardType: boardType, key: key }; renderBoardList(boardType, boardCache[boardType]); };
+    if (currentUser && post.authorUid && post.authorUid === currentUser.uid) run(); else verifyPostPassword(post, "수정").then(function (ok) { if (ok) run(); });
   }
   function cancelEditBoardPost(boardType) { editingPostState = { boardType: "", key: "" }; renderBoardList(boardType, boardCache[boardType]); }
-
   function saveEditBoardPost(ev, boardType, key) {
     if (ev && ev.preventDefault) ev.preventDefault();
     var patch = { updatedAt: Date.now() };
     if (boardType === "jogak") {
-      var title = ((byId("editJogakTitle") && byId("editJogakTitle").value) || "").trim();
-      var date = ((byId("editJogakDate") && byId("editJogakDate").value) || "").trim();
-      var time = ((byId("editJogakTime") && byId("editJogakTime").value) || "").trim();
-      var region = ((byId("editJogakRegion") && byId("editJogakRegion").value) || "").trim();
-      var maleCur = Math.max(0, Number((byId("editJogakMaleCur") && byId("editJogakMaleCur").value) || 0));
-      var maleMax = Math.max(0, Number((byId("editJogakMaleMax") && byId("editJogakMaleMax").value) || 0));
-      var femaleCur = Math.max(0, Number((byId("editJogakFemaleCur") && byId("editJogakFemaleCur").value) || 0));
-      var femaleMax = Math.max(0, Number((byId("editJogakFemaleMax") && byId("editJogakFemaleMax").value) || 0));
-      var link = ((byId("editJogakLink") && byId("editJogakLink").value) || "").trim();
-      var content = ((byId("editJogakContent") && byId("editJogakContent").value) || "").trim();
-      if (!title || !date || !time || !region || !link) { openNoticeModal("입력 안내", "필수 항목을 모두 입력해 주세요."); return false; }
-      if (!/^https?:\/\//i.test(link)) { openNoticeModal("링크 안내", "오픈채팅 링크는 https:// 로 시작해야 합니다."); return false; }
-      patch.title = title; patch.date = date; patch.time = time; patch.region = region;
-      patch.maleCur = maleCur; patch.maleMax = maleMax; patch.femaleCur = femaleCur; patch.femaleMax = femaleMax;
-      patch.count = maleMax + femaleMax; patch.link = link; patch.content = content;
-    } else if (boardType === "feed") {
-      var fContent = ((byId("editFeedContent") && byId("editFeedContent").value) || "").trim();
-      if (!fContent) { showToast("내용을 입력해 주세요."); return false; } patch.content = fContent;
-    } else {
-      var tTitle = ((byId("editTalkTitle") && byId("editTalkTitle").value) || "").trim(), tContent = ((byId("editTalkContent") && byId("editTalkContent").value) || "").trim();
-      if (!tContent) { showToast("내용을 입력해 주세요."); return false; } patch.title = tTitle; patch.content = tContent;
-    }
+      patch.title = byId("editJogakTitle").value.trim(); patch.date = byId("editJogakDate").value.trim(); patch.time = byId("editJogakTime").value.trim();
+      patch.region = byId("editJogakRegion").value.trim(); patch.maleCur = Number(byId("editJogakMaleCur").value) || 0; patch.maleMax = Number(byId("editJogakMaleMax").value) || 0;
+      patch.femaleCur = Number(byId("editJogakFemaleCur").value) || 0; patch.femaleMax = Number(byId("editJogakFemaleMax").value) || 0;
+      patch.count = patch.maleMax + patch.femaleMax; patch.link = byId("editJogakLink").value.trim(); patch.content = byId("editJogakContent").value.trim();
+    } else if (boardType === "feed") patch.content = byId("editFeedContent").value.trim();
+    else { patch.title = byId("editTalkTitle").value.trim(); patch.content = byId("editTalkContent").value.trim(); }
     fetch(getBoardItemEndpoint(boardType, key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) })
-      .then(function (res) { if (!res.ok) throw new Error("patch failed"); return res.json(); })
-      .then(function () { editingPostState = { boardType: "", key: "" }; showToast("수정되었습니다."); loadBoardPosts(boardType); })
-      .catch(function () { showToast("수정에 실패했습니다."); });
+      .then(function () { editingPostState = { boardType: "", key: "" }; showToast("수정되었습니다."); loadBoardPosts(boardType); });
     return false;
   }
-
   function submitBoardPost(ev, boardType) {
-    if (ev && ev.preventDefault) ev.preventDefault();
-    if (!requireGoogleLogin("글 등록")) return false;
-    var payload = {
-      createdAt: Date.now(),
-      likes: 0,
-      authorUid: currentUser.uid,
-      authorEmail: currentUser.email || ""
-    }, submitBtn = null, authorNick = "";
+    if (ev && ev.preventDefault) ev.preventDefault(); if (!requireGoogleLogin("글 등록")) return false;
+    var payload = { createdAt: Date.now(), likes: 0, authorUid: currentUser.uid, authorEmail: currentUser.email || "" };
     if (boardType === "jogak") {
-      var kind = (byId("jogakKind") && byId("jogakKind").value) || "jogak";
-      var title = (byId("jogakTitle") && byId("jogakTitle").value || "").trim();
-      var date = (byId("jogakDate") && byId("jogakDate").value || "").trim();
-      var time = (byId("jogakTime") && byId("jogakTime").value || "").trim();
-      var region = (byId("jogakRegion") && byId("jogakRegion").value || "").trim();
-      var maleCur = Math.max(0, Number((byId("jogakMaleCur") && byId("jogakMaleCur").value) || 0));
-      var femaleCur = Math.max(0, Number((byId("jogakFemaleCur") && byId("jogakFemaleCur").value) || 0));
-      var maleMax = Math.max(0, Number((byId("jogakMaleMax") && byId("jogakMaleMax").value) || 0));
-      var femaleMax = Math.max(0, Number((byId("jogakFemaleMax") && byId("jogakFemaleMax").value) || 0));
-      var link = (byId("jogakLink") && byId("jogakLink").value || "").trim();
-      var author = (byId("jogakAuthor") && byId("jogakAuthor").value || "").trim() || currentUser.displayName || "회원";
-      var gender = (byId("jogakGender") && byId("jogakGender").value) || "";
-      var password = (byId("jogakPassword") && byId("jogakPassword").value || "").trim();
-      var content = (byId("jogakContent") && byId("jogakContent").value || "").trim();
-      submitBtn = byId("jogakSubmitBtn"); authorNick = author;
-      if (!title || !date || !time || !region || !link) {
-        openNoticeModal("입력 안내", "필수 항목을 모두 입력해 주세요.");
-        return false;
-      }
-      if (maleMax + femaleMax < 1 || maleMax + femaleMax > 10) {
-        openNoticeModal("인원 안내", "남/여 목표 인원 합계는 1~10명 사이로 입력해 주세요.");
-        return false;
-      }
-      if (!/^https?:\/\//i.test(link)) {
-        openNoticeModal("링크 안내", "오픈채팅 링크는 https:// 로 시작해야 합니다.");
-        return false;
-      }
-      payload.kind = kind;
-      payload.gender = gender;
-      payload.title = title; payload.date = date; payload.time = time; payload.region = region;
-      payload.maleCur = maleCur; payload.femaleCur = femaleCur; payload.maleMax = maleMax; payload.femaleMax = femaleMax;
-      payload.count = maleMax + femaleMax; payload.closed = false;
-      payload.link = link; payload.author = author; payload.password = password; payload.content = content;
-
+      var kind = byId("jogakKind").value || "jogak", title = byId("jogakTitle").value.trim(), date = byId("jogakDate").value.trim(), time = byId("jogakTime").value.trim(), region = byId("jogakRegion").value.trim();
+      var maleCur = Number(byId("jogakMaleCur").value) || 0, femaleCur = Number(byId("jogakFemaleCur").value) || 0, maleMax = Number(byId("jogakMaleMax").value) || 0, femaleMax = Number(byId("jogakFemaleMax").value) || 0;
+      var link = byId("jogakLink").value.trim(), author = byId("jogakAuthor").value.trim() || currentUser.displayName || "회원", gender = byId("jogakGender").value || "", password = byId("jogakPassword").value.trim(), content = byId("jogakContent").value.trim();
+      if (!title || !date || !time || !region || !link) { openNoticeModal("입력 안내", "필수 항목을 모두 입력해 주세요."); return false; }
+      payload = Object.assign(payload, { kind: kind, gender: gender, title: title, date: date, time: time, region: region, maleCur: maleCur, femaleCur: femaleCur, maleMax: maleMax, femaleMax: femaleMax, count: maleMax + femaleMax, closed: false, link: link, author: author, password: password, content: content });
       openConnectModal("입력하신 내용으로\n등록하시겠습니까?", function () {
-        if (submitBtn) submitBtn.disabled = true;
+        var btn = byId("jogakSubmitBtn"); if (btn) btn.disabled = true;
         fetch(getBoardEndpoint("jogak"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-          .then(function (res) { if (!res.ok) throw new Error("write failed"); return res.json(); })
-          .then(function (created) {
-            saveProfileToStorage(authorNick, gender);
-            rememberMyNickname(authorNick);
-            if (created && created.name) { markAsMyPost("jogak", created.name); setSeenReplyCount("jogak", created.name, 0); }
-            requestNotificationPermissionOnce();
-            resetJogakCreateForm();
-            closeJogakCreateModal();
-            boardPageState.jogak = 1;
-            openNoticeModal("등록 완료", "등록되었습니다.\n모집 시간이 지나면 자동으로 마감됩니다.");
-            loadBoardPosts("jogak");
-          })
-          .catch(function () { openNoticeModal("등록 실패", "등록에 실패했습니다. 잠시 후 다시 시도해 주세요."); })
-          .finally(function () { if (submitBtn) submitBtn.disabled = false; });
+          .then(function (r) { return r.json(); })
+          .then(function (created) { saveProfileToStorage(author, gender); rememberMyNickname(author); if (created && created.name) { markAsMyPost("jogak", created.name); setSeenReplyCount("jogak", created.name, 0); } requestNotificationPermissionOnce(); resetJogakCreateForm(); closeJogakCreateModal(); boardPageState.jogak = 1; openNoticeModal("등록 완료", "등록되었습니다."); loadBoardPosts("jogak"); })
+          .finally(function () { if (btn) btn.disabled = false; });
       }, "등록 확인");
       return false;
     }
-
-    if (boardType === "feed") {
-      var fa = (byId("feedAuthor") && byId("feedAuthor").value || "").trim() || currentUser.displayName || "회원";
-      var fp = (byId("feedPassword") && byId("feedPassword").value || "").trim();
-      var fc = (byId("feedContent") && byId("feedContent").value || "").trim();
-      submitBtn = byId("feedSubmitBtn"); authorNick = fa;
-      if (!fc) { showToast("내용을 입력해 주세요."); return false; }
-      payload.author = fa; payload.password = fp; payload.content = fc;
-    } else {
-      var ta = (byId("talkAuthor") && byId("talkAuthor").value || "").trim() || currentUser.displayName || "회원";
-      var tp = (byId("talkPassword") && byId("talkPassword").value || "").trim();
-      var tt = (byId("talkTitle") && byId("talkTitle").value || "").trim();
-      var tc = (byId("talkContent") && byId("talkContent").value || "").trim();
-      submitBtn = byId("talkSubmitBtn"); authorNick = ta;
-      if (!tc) { showToast("내용을 입력해 주세요."); return false; }
-      payload.author = ta; payload.password = tp; payload.title = tt; payload.content = tc;
-    }
-    if (submitBtn) submitBtn.disabled = true;
+    var btn = byId(boardType === "feed" ? "feedSubmitBtn" : "talkSubmitBtn");
+    if (boardType === "feed") { payload.author = byId("feedAuthor").value.trim() || currentUser.displayName || "회원"; payload.password = byId("feedPassword").value.trim(); payload.content = byId("feedContent").value.trim(); }
+    else { payload.author = byId("talkAuthor").value.trim() || currentUser.displayName || "회원"; payload.password = byId("talkPassword").value.trim(); payload.title = byId("talkTitle").value.trim(); payload.content = byId("talkContent").value.trim(); }
+    if (btn) btn.disabled = true;
     fetch(getBoardEndpoint(boardType), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-      .then(function (res) { if (!res.ok) throw new Error("write failed"); return res.json(); })
-      .then(function (created) {
-        rememberMyNickname(authorNick);
-        if (created && created.name) { markAsMyPost(boardType, created.name); setSeenReplyCount(boardType, created.name, 0); }
-        requestNotificationPermissionOnce();
-        if (boardType === "feed") { var fcEl = byId("feedContent"); if (fcEl) fcEl.value = ""; var fpEl = byId("feedPassword"); if (fpEl) fpEl.value = ""; }
-        else ["talkPassword","talkTitle","talkContent"].forEach(function (id) { var el = byId(id); if (el) el.value = ""; });
-        syncAuthUi();
-        boardPageState[boardType] = 1;
-        showToast("등록되었습니다. 댓글·@멘션 알림이 활성화됩니다.");
-        loadBoardPosts(boardType);
-      })
-      .catch(function () { showToast("등록에 실패했습니다. 잠시 후 다시 시도해 주세요."); })
-      .finally(function () { if (submitBtn) submitBtn.disabled = false; });
+      .then(function (r) { return r.json(); })
+      .then(function (created) { rememberMyNickname(payload.author); if (created && created.name) { markAsMyPost(boardType, created.name); setSeenReplyCount(boardType, created.name, 0); } requestNotificationPermissionOnce(); if (boardType === "feed") { byId("feedContent").value = ""; byId("feedPassword").value = ""; } else { byId("talkPassword").value = ""; byId("talkTitle").value = ""; byId("talkContent").value = ""; } syncAuthUi(); boardPageState[boardType] = 1; showToast("등록되었습니다."); loadBoardPosts(boardType); })
+      .finally(function () { if (btn) btn.disabled = false; });
     return false;
   }
-
   function deleteBoardPost(boardType, key, savedPassword) {
-    if (!key) return;
     if (!requireGoogleLogin("글 삭제")) return;
     var post = (boardCache[boardType] && boardCache[boardType][key]) || { password: savedPassword };
-    var proceedDelete = function () {
-      fetch(getBoardItemEndpoint(boardType, key), { method: "DELETE" })
-        .then(function (res) { if (!res.ok) throw new Error("delete failed"); removeMyPost(boardType, key); showToast("삭제되었습니다."); loadBoardPosts(boardType); })
-        .catch(function () { showToast("삭제에 실패했습니다."); });
-    };
-    if (currentUser && post && post.authorUid && post.authorUid === currentUser.uid) openConnectModal("이 글을 삭제하시겠습니까?", proceedDelete, "삭제하시겠습니까?");
-    else if (String((post && post.password) || "").trim()) verifyPostPassword(post, "삭제").then(function (ok) { if (ok) proceedDelete(); });
-    else openConnectModal("이 글을 삭제하시겠습니까?", proceedDelete, "삭제하시겠습니까?");
+    var del = function () { fetch(getBoardItemEndpoint(boardType, key), { method: "DELETE" }).then(function () { removeMyPost(boardType, key); showToast("삭제되었습니다."); loadBoardPosts(boardType); }); };
+    if (currentUser && post && post.authorUid && post.authorUid === currentUser.uid) openConnectModal("이 글을 삭제하시겠습니까?", del, "삭제하시겠습니까?");
+    else verifyPostPassword(post, "삭제").then(function (ok) { if (ok) del(); });
   }
 
-  function renderCategoryFilters() {
-    var wrap = byId("categoryFilters"); if (!wrap) return; wrap.innerHTML = "";
-    var counts = getCategoryCounts();
-    CATEGORIES.forEach(function (cat) {
-      var isSelected = activeCategory === cat, btn = document.createElement("button");
-      btn.type = "button"; btn.className = "filter-chip" + (cat === "전체" ? " all-chip" : (" " + getCategoryAccentClass(cat))) + (isSelected ? " on" : "");
-      btn.innerHTML = (isSelected ? '<span aria-hidden="true">✓</span>' : '') + '<span>' + escapeHtml(cat) + '</span><span class="chip-count">' + (counts[cat] || 0) + '</span>';
-      btn.onclick = function () { activeCategory = cat; render(); }; wrap.appendChild(btn);
-    });
-  }
-  function renderFilters() {
-    renderCategoryFilters();
-    var wrap = byId("regionFilters"); if (!wrap) return; wrap.innerHTML = "";
-    getRegions().forEach(function (reg) {
-      var isSelected = activeRegion === reg, btn = document.createElement("button");
-      btn.type = "button"; btn.className = "filter-chip" + (reg === "전체" ? " all-chip" : "") + (isSelected ? " on" : "");
-      btn.innerHTML = (isSelected ? '<span aria-hidden="true">✓</span>' : '') + '<span>' + escapeHtml(reg) + '</span>';
-      btn.onclick = function () { activeRegion = reg; render(); }; wrap.appendChild(btn);
-    });
-  }
+  function renderCategoryFilters() { var wrap = byId("categoryFilters"); if (!wrap) return; wrap.innerHTML = ""; var counts = getCategoryCounts(); CATEGORIES.forEach(function (cat) { var on = activeCategory === cat, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (cat === "전체" ? " all-chip" : (" " + getCategoryAccentClass(cat))) + (on ? " on" : ""); b.innerHTML = (on ? '<span>✓</span>' : '') + '<span>' + escapeHtml(cat) + '</span><span class="chip-count">' + (counts[cat] || 0) + '</span>'; b.onclick = function () { activeCategory = cat; render(); }; wrap.appendChild(b); }); }
+  function renderFilters() { renderCategoryFilters(); var wrap = byId("regionFilters"); if (!wrap) return; wrap.innerHTML = ""; getRegions().forEach(function (reg) { var on = activeRegion === reg, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (reg === "전체" ? " all-chip" : "") + (on ? " on" : ""); b.innerHTML = (on ? '<span>✓</span>' : '') + '<span>' + escapeHtml(reg) + '</span>'; b.onclick = function () { activeRegion = reg; render(); }; wrap.appendChild(b); }); }
   function render() {
     renderFilters();
-    var q = ((byId("searchInput") && byId("searchInput").value) || "").trim(), nq = norm(q), listWrap = byId("venueList");
-    if (!listWrap) return; listWrap.innerHTML = "";
-    var filtered = VENUES.filter(function (v) {
-      if (activeCategory !== "전체" && v.category !== activeCategory) return false;
-      if (activeRegion !== "전체" && v.region !== activeRegion) return false;
-      return !nq || matchesQuery(getVenueSearchText(v), q);
-    });
+    var q = ((byId("searchInput") && byId("searchInput").value) || "").trim(), nq = norm(q), listWrap = byId("venueList"); if (!listWrap) return; listWrap.innerHTML = "";
+    var filtered = VENUES.filter(function (v) { return (activeCategory === "전체" || v.category === activeCategory) && (activeRegion === "전체" || v.region === activeRegion) && (!nq || matchesQuery(getVenueSearchText(v), q)); });
     if (!filtered.length) { listWrap.innerHTML = '<div class="empty-state">선택한 조건에 맞는 업소 정보가 없습니다.</div>'; return; }
     filtered.forEach(function (v) {
       var card = document.createElement("article"); card.className = "venue-card " + getCategoryAccentClass(v.category);
-      var top = document.createElement("div"); top.className = "venue-top";
-      top.innerHTML = '<div class="badges-row"><span class="region-badge">' + escapeHtml(v.region) + '</span><span class="cat-badge">' + escapeHtml(valOrNoInfo(v.category)) + '</span></div><div class="venue-title-row"><h2 class="venue-name">' + escapeHtml(v.name) + '</h2></div>';
-      card.appendChild(top);
+      card.innerHTML = '<div class="venue-top"><div class="badges-row"><span class="region-badge">' + escapeHtml(v.region) + '</span><span class="cat-badge">' + escapeHtml(valOrNoInfo(v.category)) + '</span></div><div class="venue-title-row"><h2 class="venue-name">' + escapeHtml(v.name) + '</h2></div></div>';
       var wList = document.createElement("div"); wList.className = "waiter-list";
       if (v.waiters && v.waiters.length) {
         v.waiters.forEach(function (w) {
@@ -2577,11 +1628,7 @@ window.nightApp = (function () {
           var cl = document.createElement("a"); cl.className = "call-btn"; cl.href = "tel:" + tel; cl.textContent = "📞 전화"; cl.onclick = function (ev) { ev.preventDefault(); openConnectModal(KAKAO_MENT, function () { window.location.href = "tel:" + tel; }); }; btns.appendChild(cl);
           row.appendChild(btns); wList.appendChild(row);
         });
-      } else {
-        var emptyW = document.createElement("div"); emptyW.className = "waiter-row";
-        emptyW.innerHTML = '<div class="waiter-info"><div class="waiter-name">' + (v.category === "감성주점" ? "업소 연락처 및 링크" : "담당: 정보 없음") + '</div>' + (v.phone ? '<div class="waiter-phone">' + escapeHtml(v.phone) + '</div>' : '') + '</div>';
-        wList.appendChild(emptyW);
-      }
+      } else { wList.innerHTML = '<div class="waiter-row"><div class="waiter-info"><div class="waiter-name">' + (v.category === "감성주점" ? "업소 연락처 및 링크" : "담당: 정보 없음") + '</div>' + (v.phone ? '<div class="waiter-phone">' + escapeHtml(v.phone) + '</div>' : '') + '</div></div>'; }
       card.appendChild(wList);
       var grid = document.createElement("div"); grid.className = "info-grid";
       var addrBox = document.createElement("div"); addrBox.className = "info-box addr-box";
@@ -2592,14 +1639,8 @@ window.nightApp = (function () {
       }
       grid.appendChild(addrBox);
       var tripleBox = document.createElement("div"); tripleBox.className = "triple-info-box"; var tripleBtns = document.createElement("div"); tripleBtns.className = "triple-info-btns";
-      [
-        { label: "주대 정보", hasData: hasActualInfo(v.prices), text: valOrNoInfo(v.prices), notice: PRICE_NOTICE },
-        { label: "입장 정보", hasData: hasActualInfo(v.entry), text: valOrNoInfo(v.entry), notice: DEFAULT_NOTICE },
-        { label: "이벤트 정보", hasData: hasActualInfo(v.events), text: valOrNoInfo(v.events), notice: DEFAULT_NOTICE }
-      ].forEach(function (item) {
-        var b = document.createElement("button"); b.type = "button"; b.className = "triple-info-btn" + (item.hasData ? "" : " is-empty");
-        b.textContent = item.hasData ? item.label : (item.label + " 없음");
-        b.onclick = function () { openPriceModal(v.name, item.label, item.text, item.notice); }; tripleBtns.appendChild(b);
+      [{ label: "주대 정보", hasData: hasActualInfo(v.prices), text: valOrNoInfo(v.prices), notice: PRICE_NOTICE }, { label: "입장 정보", hasData: hasActualInfo(v.entry), text: valOrNoInfo(v.entry), notice: DEFAULT_NOTICE }, { label: "이벤트 정보", hasData: hasActualInfo(v.events), text: valOrNoInfo(v.events), notice: DEFAULT_NOTICE }].forEach(function (item) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "triple-info-btn" + (item.hasData ? "" : " is-empty"); b.textContent = item.hasData ? item.label : (item.label + " 없음"); b.onclick = function () { openPriceModal(v.name, item.label, item.text, item.notice); }; tripleBtns.appendChild(b);
       });
       tripleBox.appendChild(tripleBtns); grid.appendChild(tripleBox);
       var meta = document.createElement("div"); meta.className = "meta-grid two-col";
@@ -2608,45 +1649,40 @@ window.nightApp = (function () {
     });
   }
 
-  function clearSearch() { var inp = byId("searchInput"); if (inp) inp.value = ""; activeCategory = "전체"; activeRegion = "전체"; render(); }
+  function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; render(); }
   function copyAddress(addr) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).catch(function () {}); showToast("주소가 복사되었습니다."); }
   function openTmap(address, name) { window.location.href = "tmap://search?name=" + encodeURIComponent(name || address) + "&query=" + encodeURIComponent(address); }
   function sharePage() { var url = window.location.href; if (navigator.share) navigator.share({ text: url }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { showToast("링크가 복사되었습니다."); }); }
   function confirmJogakOpen(ev, roomName, url) { if (ev && ev.preventDefault) ev.preventDefault(); toggleMenuDrawer(false); openConnectModal(roomName + "에 입장하시겠습니까?", function () { window.location.href = url; }, "입장하시겠습니까?"); return false; }
 
   var pendingConnectAction = null;
-  function hideConnectModal() { var m = byId("connectModal"); if (m) m.classList.remove("show"); pendingConnectAction = null; }
+  function hideConnectModal() { byId("connectModal").classList.remove("show"); pendingConnectAction = null; }
   function openConnectModal(msg, onConfirm, titleText) {
-    var m = byId("connectModal"), t = byId("connectModalTitle"), d = byId("connectModalDesc");
-    if (!m) { if (onConfirm) onConfirm(); return; }
-    pendingConnectAction = onConfirm; if (t) t.textContent = titleText || "연결하시겠습니까?"; if (d) d.textContent = msg || "";
-    byId("connectNoBtn").textContent = "아니요";
-    byId("connectYesBtn").textContent = "예";
-    byId("connectNoBtn").onclick = hideConnectModal;
-    byId("connectYesBtn").onclick = function () { var a = pendingConnectAction; hideConnectModal(); if (a) a(); };
-    m.classList.add("show");
+    pendingConnectAction = onConfirm; byId("connectModalTitle").textContent = titleText || "연결하시겠습니까?"; byId("connectModalDesc").textContent = msg || "";
+    byId("connectNoBtn").textContent = "아니요"; byId("connectYesBtn").textContent = "예";
+    byId("connectNoBtn").onclick = hideConnectModal; byId("connectYesBtn").onclick = function () { var a = pendingConnectAction; hideConnectModal(); if (a) a(); };
+    byId("connectModal").classList.add("show");
   }
-  function hidePriceModal() { var m = byId("priceModal"); if (m) m.classList.remove("show"); }
+  function hidePriceModal() { byId("priceModal").classList.remove("show"); }
   function openPriceModal(venueName, label, infoText, noticeText) {
-    var m = byId("priceModal"); if (!m) return;
     byId("priceModalTitle").textContent = venueName + " " + label; byId("priceModalContent").textContent = infoText || NO_INFO; byId("priceModalNotice").textContent = noticeText || DEFAULT_NOTICE;
-    byId("priceModalCloseBtn").onclick = hidePriceModal; byId("priceModalOkBtn").onclick = hidePriceModal; m.classList.add("show");
+    byId("priceModalCloseBtn").onclick = hidePriceModal; byId("priceModalOkBtn").onclick = hidePriceModal; byId("priceModal").classList.add("show");
   }
   var DOC_DATA = {
-    guide: { title: "📖 사용가이드", sections: [{ heading: "1. 검색·스와이프", text: "검색창으로 업소·담당자·초성을 찾고, 목록을 좌우로 스와이프해 전체·나이트·클럽·감성주점을 순환할 수 있습니다." }, { heading: "2. 조각·번개모임 자동/수동 마감", text: "모집 일시가 지나면 자동 마감되며, 우측 ☰ 메뉴에서 닉네임과 성별을 언제든 수정할 수 있습니다." }] },
-    terms: { title: "📜 이용약관", sections: [{ heading: "제1조 (목적)", text: "본 약관은 제작자(저기)가 운영하는 나이트·클럽 가이드 웹 도구의 이용 기준을 안내합니다." }, { heading: "제2조 (책임 범위)", text: "업소 주대·입장·이벤트·영업일 정보는 현장 상황에 따라 변동될 수 있으므로 방문 전 담당자에게 확인해 주세요." }] }
+    guide: { title: "📖 사용가이드", sections: [{ heading: "1. 검색·스와이프", text: "검색창으로 업소·담당자·초성을 찾고, 목록을 좌우로 스와이프해 카테고리를 순환할 수 있습니다." }, { heading: "2. 조각·번개모임", text: "모집 일시가 지나면 자동 마감되며, 우측 ☰ 메뉴에서 닉네임과 성별을 수정할 수 있습니다." }] },
+    terms: { title: "📜 이용약관", sections: [{ heading: "제1조 (목적)", text: "본 약관은 제작자(저기)가 운영하는 나이트·클럽 가이드 웹 도구의 이용 기준을 안내합니다." }, { heading: "제2조 (책임 범위)", text: "업소 정보는 현장 상황에 따라 변동될 수 있으므로 방문 전 담당자에게 확인해 주세요." }] }
   };
-  function hideDocModal() { var m = byId("infoDocModal"); if (m) m.classList.remove("show"); }
+  function hideDocModal() { byId("infoDocModal").classList.remove("show"); }
   function openDocModal(key) {
-    var doc = DOC_DATA[key], m = byId("infoDocModal"); if (!doc || !m) return;
+    var doc = DOC_DATA[key]; if (!doc) return;
     byId("infoDocTitle").textContent = doc.title;
     byId("infoDocBody").innerHTML = doc.sections.map(function (s) { return '<div class="info-doc-sec"><div class="info-doc-sec-title">' + escapeHtml(s.heading) + '</div><p class="info-doc-sec-desc">' + escapeHtml(s.text) + '</p></div>'; }).join("");
-    byId("infoDocCloseBtn").onclick = hideDocModal; byId("infoDocOkBtn").onclick = hideDocModal; m.classList.add("show");
+    byId("infoDocCloseBtn").onclick = hideDocModal; byId("infoDocOkBtn").onclick = hideDocModal; byId("infoDocModal").classList.add("show");
   }
   function openInquiryModal() { openConnectModal("문의하기 카카오톡 오픈채팅에 연결하시겠습니까?", function () { window.open("https://open.kakao.com/o/sWTpEK2g", "_blank", "noopener,noreferrer"); }); }
 
   function initFirebaseCounter() {
-    var baseUrl = String(FIREBASE_DB_URL || "").replace(/\/+$/, ""), kst = getKstDateString(), ep = baseUrl + "/nightGuideCounter.json";
+    var ep = String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideCounter.json", kst = getKstDateString();
     fetch(ep, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (curr) {
       var d = curr && typeof curr === "object" ? curr : {};
       return fetch(ep, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ date: kst, today: (d.date === kst ? (Number(d.today) || 0) : 0) + 1, total: (Number(d.total) || 0) + 1 }) });
@@ -2655,47 +1691,24 @@ window.nightApp = (function () {
       if (byId("totalCount")) byId("totalCount").textContent = (saved.total || 0).toLocaleString("ko-KR");
     }).catch(function () {});
   }
-
   function initTopFloatButton() {
     var btn = byId("topFloatBtn"); if (!btn) return;
     btn.onclick = function () { window.scrollTo({ top: 0, behavior: "smooth" }); };
     window.addEventListener("scroll", function () { btn.classList.toggle("show", (window.scrollY || 0) > 300); }, { passive: true });
   }
-
   function startReplyPolling() {
-    if (replyPollTimer) clearInterval(replyPollTimer);
-    replyPollTimer = setInterval(function () { if (document.hidden) return; refreshAllBoardCounts(); }, 30000);
-    if (jogakTickTimer) clearInterval(jogakTickTimer);
-    jogakTickTimer = setInterval(function () {
-      updateJogakNowMeta();
-      if (activeMainTab === "jogak" && Object.keys(boardCache.jogak || {}).length) {
-        renderBoardList("jogak", boardCache.jogak);
-      }
-    }, 60000);
+    if (replyPollTimer) clearInterval(replyPollTimer); replyPollTimer = setInterval(function () { if (!document.hidden) refreshAllBoardCounts(); }, 30000);
+    if (jogakTickTimer) clearInterval(jogakTickTimer); jogakTickTimer = setInterval(function () { updateJogakNowMeta(); if (activeMainTab === "jogak" && Object.keys(boardCache.jogak || {}).length) renderBoardList("jogak", boardCache.jogak); }, 60000);
   }
 
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-  });
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstallPrompt = e; });
   window.addEventListener("hashchange", focusJogakFromHash);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refreshAllBoardCounts(); });
 
-  initFirebaseAuth();
-  syncProfileUi();
-  render(); initVenueSwipe(); initTopFloatButton(); initFirebaseCounter(); refreshAllBoardCounts(); startReplyPolling(); updateJogakNowMeta();
-  var initialTab = getSavedTab();
-  if (initialTab !== "guide") switchMainTab(initialTab);
+  initFirebaseAuth(); syncProfileUi(); render(); initVenueSwipe(); initTopFloatButton(); initFirebaseCounter(); refreshAllBoardCounts(); startReplyPolling(); updateJogakNowMeta();
+  var initialTab = getSavedTab(); if (initialTab !== "guide") switchMainTab(initialTab);
 
-  return {
-    render: render, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen,
-    openDocModal: openDocModal, openInquiryModal: openInquiryModal, switchMainTab: switchMainTab,
-    loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, toggleMenuDrawer: toggleMenuDrawer,
-    openTalkFromMenu: openTalkFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage,
-    setJogakFilter: setJogakFilter, openJogakCreateModal: openJogakCreateModal,
-    confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut,
-    loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, saveProfileSettings: saveProfileSettings
-  };
+  return { render: render, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal, switchMainTab: switchMainTab, loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, toggleMenuDrawer: toggleMenuDrawer, openTalkFromMenu: openTalkFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage, setJogakFilter: setJogakFilter, openJogakCreateModal: openJogakCreateModal, confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut, loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, saveProfileSettings: saveProfileSettings };
 })();
 </script>
 </body>
