@@ -154,7 +154,6 @@ h1{
 .drawer-visitor-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fdf2f8;border:1px solid #f5b8d0;font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
 .drawer-visitor-box strong{color:var(--ig-rose-dark)}
 
-/* 균형 맞춘 로그인 박스 */
 .drawer-auth-box{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   min-height:48px;padding:8px 10px;border-radius:12px;
@@ -764,11 +763,14 @@ window.nightApp = (function () {
   var BOARD_PAGE_SIZE = 10;
 
   var firebaseConfig = {
-    apiKey: "여기에_apiKey",
+    apiKey: "AIzaSyBputlHW98AYcZ0ENtB9x4AzQvmN8dyw84",
     authDomain: "night-guide-stats.firebaseapp.com",
     databaseURL: FIREBASE_DB_URL,
     projectId: "night-guide-stats",
-    appId: "여기에_appId"
+    storageBucket: "night-guide-stats.firebasestorage.app",
+    messagingSenderId: "1024647101738",
+    appId: "1:1024647101738:web:07825fdaf3ef84b5ff7253",
+    measurementId: "G-V7YHT4DDWY"
   };
 
   var firebaseAuth = null;
@@ -1008,7 +1010,6 @@ window.nightApp = (function () {
   function setSeenReplyCount(boardType, key, count) { var map = readJsonStorage(SEEN_REPLIES_STORAGE_KEY); map[getPostStorageId(boardType, key)] = Math.max(0, Number(count) || 0); writeJsonStorage(SEEN_REPLIES_STORAGE_KEY, map); }
   function getBoardLabel(boardType) { return boardType === "jogak" ? "조각모임" : (boardType === "feed" ? "피드" : "소통 게시판"); }
 
-  /* Firebase Auth */
   function syncAuthUi() {
     var infoEl = byId("authUserInfo"), loginBtn = byId("googleLoginBtn"), logoutBtn = byId("googleLogoutBtn");
     var nick = currentUser ? (currentUser.displayName || currentUser.email || "회원") : "";
@@ -1057,7 +1058,6 @@ window.nightApp = (function () {
     firebaseAuth.signOut().then(function () { openNoticeModal("로그아웃", "로그아웃되었습니다."); });
   }
 
-  /* 조각모임 시간·마감 계산 */
   function parseJogakDeadlineMs(post) {
     var d = String((post && post.date) || "").trim(), t = String((post && post.time) || "").trim();
     if (!d) return null;
