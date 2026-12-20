@@ -805,11 +805,11 @@ window.nightApp = (function () {
   var BOARD_PAGE_SIZE = 10;
 
   var firebaseConfig = {
-    apiKey: "여기에_apiKey",
+    apiKey: "AIzaSyBputlHW98AYCZ0ENtB9x4AzQvmN8dyw84",
     authDomain: "night-guide-stats.firebaseapp.com",
     databaseURL: FIREBASE_DB_URL,
     projectId: "night-guide-stats",
-    appId: "여기에_appId"
+    appId: "1:1024647101738:web:07825fdaf3ef84b5ff7253"
   };
 
   var firebaseAuth = null;
@@ -1928,7 +1928,7 @@ window.nightApp = (function () {
           row2.appendChild(mCur); row2.appendChild(mMax); editForm.appendChild(row2);
           var row3 = document.createElement("div"); row3.className = "board-row-2";
           var fCur = document.createElement("input"); fCur.type = "number"; fCur.className = "board-input"; fCur.id = "editJogakFemaleCur"; fCur.min = 0; fCur.max = 10; fCur.value = qEdit.femaleCur; fCur.placeholder = "여 현재";
-          var fMax = document.createElement("input"); fMax.type = "number"; fMax.className = "board-input"; fMax.id = "editJogakFemaleMax"; fMax.min = 0; fMax.max = 10; fMax.value = qEdit.femaleMax; fMax.placeholder = "여 목표";
+          var fMax = document.createElement("input"); fMax.type = "number"; fMax.className = "board-input"; fMax.id = "editJogakFemaleMax"; fMax.min = 0; fMax.max = 10; fMax.value = qEdit.femaleMax; fCur.placeholder = "여 목표";
           row3.appendChild(fCur); row3.appendChild(fMax); editForm.appendChild(row3);
           var linkInp = document.createElement("input"); linkInp.type = "url"; linkInp.className = "board-input"; linkInp.id = "editJogakLink"; linkInp.value = post.link || ""; linkInp.required = true; editForm.appendChild(linkInp);
           var contTa = document.createElement("textarea"); contTa.className = "board-textarea"; contTa.id = "editJogakContent"; contTa.maxLength = 400; contTa.value = post.content || ""; editForm.appendChild(contTa);
