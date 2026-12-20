@@ -190,7 +190,18 @@ h1{
   min-width:76px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;box-shadow:none;
 }
 
-.drawer-profile-card{display:grid;gap:7px;padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:10px}
+.drawer-myinfo-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  font:inherit;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:8px;text-align:left;
+}
+.drawer-myinfo-toggle:hover{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
+.drawer-myinfo-meta{display:inline-flex;align-items:center;gap:6px}
+.drawer-myinfo-caret{font-size:11px;color:var(--text-muted)}
+
+.drawer-profile-card{display:none;gap:7px;padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:10px}
+.drawer-profile-card.open{display:grid}
 .drawer-profile-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .drawer-profile-title{font-size:12px;font-weight:800;color:var(--text)}
 .gender-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;border:1px solid var(--border);background:#ffffff;color:var(--text-muted)}
@@ -621,10 +632,16 @@ h1{
     </span>
   </div>
 
-  <form class="drawer-profile-card" onsubmit="return nightApp.saveProfileSettings(event)" aria-label="닉네임 및 성별 설정">
-    <div class="drawer-profile-head">
-      <span class="drawer-profile-title">✏️ 닉네임 · 성별 변경</span>
+  <button type="button" id="myInfoToggleBtn" class="drawer-myinfo-toggle" aria-expanded="false" aria-controls="myInfoCard" onclick="nightApp.toggleMyInfoEditor()">
+    <span>👤 내 정보</span>
+    <span class="drawer-myinfo-meta">
       <span id="drawerGenderBadge" class="gender-pill">미선택</span>
+      <span id="myInfoCaret" class="drawer-myinfo-caret">▼</span>
+    </span>
+  </button>
+  <form id="myInfoCard" class="drawer-profile-card" onsubmit="return nightApp.saveProfileSettings(event)" aria-label="내 정보 입력 및 수정">
+    <div class="drawer-profile-head">
+      <span class="drawer-profile-title">닉네임 · 성별 입력/수정</span>
     </div>
     <div class="drawer-profile-row">
       <input id="profileNicknameInput" class="board-input" type="text" maxlength="16" placeholder="닉네임 입력" style="padding:7px 9px;font-size:12.5px;">
@@ -634,7 +651,7 @@ h1{
         <option value="female">여성</option>
       </select>
     </div>
-    <button type="submit" class="drawer-profile-save">닉네임·성별 저장</button>
+    <button type="submit" class="drawer-profile-save">저장</button>
   </form>
 
   <div class="drawer-group-label">커뮤니티 · 소통</div>
@@ -873,7 +890,6 @@ window.nightApp = (function () {
   var MY_NICKNAMES_STORAGE_KEY = "nightGuideMyNicknamesV1";
   var PROFILE_STORAGE_KEY = "nightGuideProfileV1";
   var SEEN_REPLIES_STORAGE_KEY = "nightGuideSeenReplyCountsV1";
-  var NOTIF_PERM_ASKED_KEY = "nightGuideNotifPermAskedV1";
   var ACTIVE_TAB_STORAGE_KEY = "nightGuideActiveTabV1";
   var BADGE_DAY_STORAGE_KEY = "nightGuideBadgeDayKstV1";
   var BOARD_PAGE_SIZE = 10;
@@ -986,7 +1002,6 @@ window.nightApp = (function () {
   var openReplyBoxes = {};
   var boardCache = { jogak: {}, feed: {}, talk: {} };
   var boardPageState = { jogak: 1, feed: 1, talk: 1 };
-  var newReplyDiffCache = { jogak: {}, feed: {}, talk: {} };
   var talkPhotoDraft = { dataUrl: "", name: "" };
   var toastTimer = null;
   var hashFocusTimer = null;
@@ -1061,6 +1076,21 @@ window.nightApp = (function () {
     return (prof.nickname || (currentUser && (currentUser.displayName || currentUser.email)) || "회원").trim();
   }
 
+  function toggleMyInfoEditor(forceOpen) {
+    var card = byId("myInfoCard");
+    var btn = byId("myInfoToggleBtn");
+    var caret = byId("myInfoCaret");
+    if (!card) return;
+    var nextOpen = typeof forceOpen === "boolean" ? forceOpen : !card.classList.contains("open");
+    card.classList.toggle("open", nextOpen);
+    if (btn) btn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+    if (caret) caret.textContent = nextOpen ? "▲" : "▼";
+    if (nextOpen) {
+      syncProfileUi();
+      setTimeout(function () { var input = byId("profileNicknameInput"); if (input) input.focus(); }, 30);
+    }
+  }
+
   function syncProfileUi() {
     var prof = getSavedProfile();
     var nickInput = byId("profileNicknameInput"), genderSelect = byId("profileGenderSelect"), badge = byId("drawerGenderBadge");
@@ -1074,11 +1104,12 @@ window.nightApp = (function () {
     if (ev && ev.preventDefault) ev.preventDefault();
     var nick = ((byId("profileNicknameInput") && byId("profileNicknameInput").value) || "").trim();
     var gender = ((byId("profileGenderSelect") && byId("profileGenderSelect").value) || "");
-    if (!nick) { openNoticeModal("입력 안내", "변경할 닉네임을 입력해 주세요."); return false; }
+    if (!nick) { openNoticeModal("입력 안내", "닉네임을 입력해 주세요."); return false; }
     saveProfileToStorage(nick, gender);
     rememberMyNickname(nick);
     syncProfileUi();
-    showToast("닉네임·성별이 저장되었습니다.");
+    toggleMyInfoEditor(false);
+    showToast("내 정보가 저장되었습니다.");
     return false;
   }
 
@@ -1088,7 +1119,6 @@ window.nightApp = (function () {
     try { savedDay = localStorage.getItem(BADGE_DAY_STORAGE_KEY) || ""; } catch (e) {}
     if (savedDay === todayKst) return false;
     try { localStorage.setItem(BADGE_DAY_STORAGE_KEY, todayKst); } catch (e) {}
-    newReplyDiffCache = { jogak: {}, feed: {}, talk: {} };
     updateBoardCountBadge("jogak", 0); updateBoardCountBadge("feed", 0); updateBoardCountBadge("talk", 0);
     return true;
   }
@@ -1438,7 +1468,7 @@ window.nightApp = (function () {
         if (err) { openNoticeModal("등록 실패", "Firebase 규칙 또는 네트워크를 확인해 주세요."); return; }
         rememberMyNickname(author);
         if (created && created.name) { markAsMyPost("jogak", created.name); setSeenReplyCount("jogak", created.name, 0); }
-        requestNotificationPermissionOnce(); resetJogakCreateForm(); closeJogakCreateModal(); boardPageState.jogak = 1;
+        resetJogakCreateForm(); closeJogakCreateModal(); boardPageState.jogak = 1;
         openNoticeModal("등록 완료", "등록되었습니다."); loadBoardPosts("jogak");
       });
     }, "등록 확인");
@@ -1459,46 +1489,16 @@ window.nightApp = (function () {
     }, actionLabel);
   }
 
-  function requestNotificationPermissionOnce() {
-    if (!("Notification" in window) || Notification.permission !== "default") return;
-    try { if (localStorage.getItem(NOTIF_PERM_ASKED_KEY)) return; localStorage.setItem(NOTIF_PERM_ASKED_KEY, "1"); } catch (e) {}
-    try { Notification.requestPermission().catch(function () {}); } catch (e) {}
-  }
-  function focusBoardPost(boardType, key) {
-    window.focus(); if (boardType === "talk") openTalkFromMenu(); else switchMainTab(boardType);
-    openReplyBoxes[getPostStorageId(boardType, key)] = true;
-    delete newReplyDiffCache[boardType][key];
-    var post = boardCache[boardType] && boardCache[boardType][key];
-    if (post) setSeenReplyCount(boardType, key, normalizeReplies(post.replies).length);
-    renderBoardList(boardType, boardCache[boardType]);
-  }
-  function triggerBrowserNotification(title, body, tag, boardType, key) {
-    showToast(title + " · " + body);
-    if (!("Notification" in window)) return;
-    if (Notification.permission === "granted") {
-      try { var n = new Notification(title, { body: String(body || "").slice(0, 120), tag: tag }); n.onclick = function () { focusBoardPost(boardType, key); }; } catch (e) {}
-    } else requestNotificationPermissionOnce();
-  }
-  function detectAndNotifyMyNewReplies(boardType, mapData, isInitialLoad) {
-    var myMap = readJsonStorage(MY_POSTS_STORAGE_KEY), seenMap = readJsonStorage(SEEN_REPLIES_STORAGE_KEY);
-    var seenChanged = false, replyAlerts = [];
+  function syncSeenReplyCounts(boardType, mapData) {
+    var seenMap = readJsonStorage(SEEN_REPLIES_STORAGE_KEY), seenChanged = false;
     Object.keys(mapData || {}).forEach(function (key) {
-      var post = mapData[key] || {}, replies = normalizeReplies(post.replies), count = replies.length, storageId = getPostStorageId(boardType, key);
-      var isMine = Boolean(myMap[storageId]) || (currentUser && post.authorUid && post.authorUid === currentUser.uid);
-      var hasSeen = Object.prototype.hasOwnProperty.call(seenMap, storageId), prevSeen = Number(seenMap[storageId]) || 0;
-      if (!hasSeen) { seenMap[storageId] = count; seenChanged = true; }
-      else if (isMine && count > prevSeen) {
-        var diff = count - prevSeen;
-        seenMap[storageId] = count; seenChanged = true;
-        if (!isInitialLoad) replyAlerts.push({ key: key, post: post, diff: diff, latest: replies[replies.length - 1] || null });
-      } else if (count < prevSeen) { seenMap[storageId] = count; seenChanged = true; }
+      var post = mapData[key] || {}, count = normalizeReplies(post.replies).length, storageId = getPostStorageId(boardType, key);
+      if (!Object.prototype.hasOwnProperty.call(seenMap, storageId) || Number(seenMap[storageId]) !== count) {
+        seenMap[storageId] = count;
+        seenChanged = true;
+      }
     });
     if (seenChanged) writeJsonStorage(SEEN_REPLIES_STORAGE_KEY, seenMap);
-    var label = getBoardLabel(boardType);
-    if (replyAlerts.length) {
-      var rOne = replyAlerts[replyAlerts.length - 1], totalDiff = replyAlerts.reduce(function (a, b) { return a + b.diff; }, 0);
-      triggerBrowserNotification("[" + label + "] 내 글에 새 댓글 +" + totalDiff, rOne.latest ? (rOne.latest.author + ": " + rOne.latest.content) : (rOne.post.content || "새 댓글이 달렸습니다."), "night-reply-" + boardType + "-" + rOne.key, boardType, rOne.key);
-    }
   }
 
   function readLikedMap() { return readJsonStorage(LIKE_STORAGE_KEY); }
@@ -1570,7 +1570,11 @@ window.nightApp = (function () {
     listEl.addEventListener("touchcancel", finishPull, { passive: true });
   }
 
-  function toggleMenuDrawer(show) { byId("menuBackdrop").classList.toggle("show", Boolean(show)); byId("menuDrawer").classList.toggle("show", Boolean(show)); if (show) syncProfileUi(); }
+  function toggleMenuDrawer(show) {
+    byId("menuBackdrop").classList.toggle("show", Boolean(show));
+    byId("menuDrawer").classList.toggle("show", Boolean(show));
+    if (show) { syncProfileUi(); toggleMyInfoEditor(false); }
+  }
   function openTalkFromMenu() { toggleMenuDrawer(false); switchMainTab("talk"); }
   function switchMainTab(tab) {
     activeMainTab = tab || "guide"; saveActiveTab(activeMainTab);
@@ -1672,7 +1676,7 @@ window.nightApp = (function () {
   }
   function toggleReplyBox(t, key) {
     var sid = getPostStorageId(t, key), nextOpen = !openReplyBoxes[sid]; openReplyBoxes[sid] = nextOpen;
-    if (nextOpen) { delete newReplyDiffCache[t][key]; var post = boardCache[t] && boardCache[t][key]; if (post) setSeenReplyCount(t, key, normalizeReplies(post.replies).length); }
+    if (nextOpen) { var post = boardCache[t] && boardCache[t][key]; if (post) setSeenReplyCount(t, key, normalizeReplies(post.replies).length); }
     renderBoardList(t, boardCache[t]);
   }
   function setReplyMention(t, postKey, targetAuthor, targetReplyKey) {
@@ -1690,7 +1694,7 @@ window.nightApp = (function () {
     var target = replyTargetState[sid] || null; rememberMyNickname(author);
     authedFetch(getBoardItemEndpoint(t, key).replace(/\.json$/, "/replies.json"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ author: author, content: content, authorUid: currentUser.uid, authorEmail: currentUser.email || "", replyToKey: target ? target.key : "", replyToAuthor: target ? target.author : "", createdAt: Date.now() }) }, function (err) {
       if (err) { showToast("댓글 등록에 실패했습니다."); return; }
-      if (contentEl) contentEl.value = ""; delete replyTargetState[sid]; openReplyBoxes[sid] = true; showToast("댓글이 등록되었습니다."); loadBoardPosts(t, true);
+      if (contentEl) contentEl.value = ""; delete replyTargetState[sid]; openReplyBoxes[sid] = true; loadBoardPosts(t, true);
     });
     return false;
   }
@@ -1704,7 +1708,7 @@ window.nightApp = (function () {
     if (!trimmed) { showToast("댓글 내용을 입력해 주세요."); return; }
     authedFetch(getReplyItemEndpoint(t, pk, rk), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: trimmed, updatedAt: Date.now() }) }, function (err) {
       if (err) { showToast("댓글 수정에 실패했습니다."); return; }
-      showToast("댓글이 수정되었습니다."); loadBoardPosts(t, true);
+      loadBoardPosts(t, true);
     });
   }
   function deleteReply(t, pk, rk) {
@@ -1714,7 +1718,7 @@ window.nightApp = (function () {
     openConnectModal("이 댓글을 삭제하시겠습니까?", function () {
       authedFetch(getReplyItemEndpoint(t, pk, rk), { method: "DELETE" }, function (err) {
         if (err) { showToast("댓글 삭제에 실패했습니다."); return; }
-        showToast("댓글이 삭제되었습니다."); loadBoardPosts(t, true);
+        loadBoardPosts(t, true);
       });
     }, "삭제하시겠습니까?");
   }
@@ -1887,20 +1891,18 @@ window.nightApp = (function () {
 
   function loadBoardPosts(boardType, silent) {
     var wrap = byId(boardType === "jogak" ? "jogakPostList" : (boardType === "feed" ? "feedPostList" : "talkPostList"));
-    var isInitialLoad = !Object.keys(boardCache[boardType] || {}).length;
     if (!silent && wrap) wrap.innerHTML = '<div class="empty-state">불러오는 중입니다...</div>';
     return fetch(getBoardEndpoint(boardType), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("read failed"); return r.json(); })
-      .then(function (data) { var mapData = (data && typeof data === "object") ? data : {}; detectAndNotifyMyNewReplies(boardType, mapData, isInitialLoad); renderBoardList(boardType, mapData); if (boardType === "jogak") focusJogakFromHash(); })
+      .then(function (data) { var mapData = (data && typeof data === "object") ? data : {}; syncSeenReplyCounts(boardType, mapData); renderBoardList(boardType, mapData); if (boardType === "jogak") focusJogakFromHash(); })
       .catch(function () { if (!silent && wrap) wrap.innerHTML = '<div class="empty-state">불러오지 못했습니다.</div>'; });
   }
   function refreshAllBoardCounts() {
     resetBadgesIfNewKstDay();
     ["jogak","feed","talk"].forEach(function (type) {
-      var isInitialLoad = !Object.keys(boardCache[type] || {}).length;
       fetch(getBoardEndpoint(type), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
         var mapData = (data && typeof data === "object") ? data : {};
-        detectAndNotifyMyNewReplies(type, mapData, isInitialLoad); boardCache[type] = mapData;
+        syncSeenReplyCounts(type, mapData); boardCache[type] = mapData;
         updateBoardCountBadge(type, countTodayBoardPosts(type, mapData));
         if (activeMainTab === type) renderBoardList(type, mapData);
       }).catch(function () {});
@@ -1922,7 +1924,7 @@ window.nightApp = (function () {
     authedFetch(getBoardEndpoint(boardType), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err, created) {
       if (btn) btn.disabled = false;
       if (err) { openNoticeModal("등록 실패", "Firebase 규칙 또는 네트워크를 확인해 주세요."); return; }
-      rememberMyNickname(author); if (created && created.name) { markAsMyPost(boardType, created.name); setSeenReplyCount(boardType, created.name, 0); } requestNotificationPermissionOnce();
+      rememberMyNickname(author); if (created && created.name) { markAsMyPost(boardType, created.name); setSeenReplyCount(boardType, created.name, 0); }
       if (boardType === "feed") byId("feedContent").value = "";
       else { byId("talkTitle").value = ""; byId("talkContent").value = ""; clearTalkPhoto(); }
       boardPageState[boardType] = 1; showToast("등록되었습니다."); loadBoardPosts(boardType);
@@ -2056,7 +2058,7 @@ window.nightApp = (function () {
   initFirebaseAuth(); syncProfileUi(); render(); initVenueSwipe(); initPullToRefresh("jogak"); initPullToRefresh("feed"); initTopFloatButton(); initFirebaseCounter(); refreshAllBoardCounts(); startReplyPolling(); updateJogakNowMeta();
   var initialTab = getSavedTab(); if (initialTab !== "guide") switchMainTab(initialTab);
 
-  return { render: render, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal, switchMainTab: switchMainTab, loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, submitJogakModalForm: submitJogakModalForm, toggleMenuDrawer: toggleMenuDrawer, openTalkFromMenu: openTalkFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage, setJogakFilter: setJogakFilter, openJogakCreateModal: openJogakCreateModal, confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut, loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, saveProfileSettings: saveProfileSettings, triggerTalkPhotoSelect: triggerTalkPhotoSelect, handleTalkPhotoChange: handleTalkPhotoChange, clearTalkPhoto: clearTalkPhoto };
+  return { render: render, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal, switchMainTab: switchMainTab, loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, submitJogakModalForm: submitJogakModalForm, toggleMenuDrawer: toggleMenuDrawer, openTalkFromMenu: openTalkFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage, setJogakFilter: setJogakFilter, openJogakCreateModal: openJogakCreateModal, confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut, loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, toggleMyInfoEditor: toggleMyInfoEditor, saveProfileSettings: saveProfileSettings, triggerTalkPhotoSelect: triggerTalkPhotoSelect, handleTalkPhotoChange: handleTalkPhotoChange, clearTalkPhoto: clearTalkPhoto };
 })();
 </script>
 </body>
