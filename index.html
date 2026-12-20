@@ -1601,7 +1601,7 @@ window.nightApp = (function () {
     function finishSwipe() {
       if (!tracking) return;
       tracking = false; mainEl.classList.remove("swiping"); mainEl.style.transform = ""; mainEl.style.opacity = "";
-      if (Math.abs(deltaX) >= 65) cycleMainTab(1);
+      if (Math.abs(deltaX) >= 65) cycleMainTab(deltaX > 0 ? 1 : -1);
       deltaX = 0;
     }
     mainEl.addEventListener("touchend", finishSwipe, { passive: true });
