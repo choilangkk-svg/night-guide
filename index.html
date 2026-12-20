@@ -385,13 +385,47 @@ h1{
   padding-bottom:9px;
   border-bottom:1px solid var(--border-soft);
 }
+.post-head.jogak-head{
+  gap:6px;
+}
+.jogak-head-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  min-width:0;
+}
+.jogak-head-sub{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--text-muted);
+}
+.jogak-author-name{
+  font-weight:800;
+  color:#3f3f46;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.jogak-created-at{
+  flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
 .post-meta{
   display:flex;
   align-items:center;
   flex-wrap:wrap;
   gap:6px;
-  width:100%;
   min-width:0;
+  flex:1;
 }
 .post-author{font-size:12.5px;font-weight:800;color:var(--text)}
 .post-date{margin-left:auto;display:inline-flex;align-items:center;height:22px;font-size:11px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -402,6 +436,11 @@ h1{
   gap:6px;
   flex-wrap:wrap;
   width:100%;
+}
+.post-head.jogak-head .post-actions{
+  width:auto;
+  justify-content:flex-end;
+  flex-shrink:0;
 }
 .post-share-btn,.post-edit-btn,.post-del-btn{
   display:inline-flex;align-items:center;height:24px;padding:0 9px;
@@ -515,6 +554,7 @@ h1{
   body{padding:6px 8px 74px}
   .jogak-create-grid{gap:4px}
   .jogak-create-btn{font-size:11.2px;padding:0 4px;border-radius:10px}
+  .post-close-btn,.post-share-btn,.post-edit-btn,.post-del-btn{padding:0 7px;font-size:10.5px}
 }
 </style>
 </head>
@@ -1445,11 +1485,11 @@ window.nightApp = (function () {
     lines.push(shareUrl);
     return lines.join("\n");
   }
-  function copyTextFallback(text, okMsg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { if (okMsg) showToast(okMsg); }).catch(function () {}); return; }
+  function copyTextFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(function () {}); return; }
     try { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch (e) {}
   }
-  function shareJogakPost(key) { var post = boardCache.jogak && boardCache.jogak[key]; if (!post) return; var t = buildJogakShareText(post, getJogakShareUrl(key)); if (navigator.share) navigator.share({ text: t }).catch(function () {}); else copyTextFallback(t, "복사되었습니다."); }
+  function shareJogakPost(key) { var post = boardCache.jogak && boardCache.jogak[key]; if (!post) return; var t = buildJogakShareText(post, getJogakShareUrl(key)); if (navigator.share) navigator.share({ text: t }).catch(function () {}); else copyTextFallback(t); }
 
   function getTargetJogakKey() { try { var qKey = new URLSearchParams(window.location.search || "").get("jogak"); if (qKey) return qKey; } catch (e) {} var h = String(window.location.hash || ""); return h.indexOf("#jogak-") === 0 ? decodeURIComponent(h.slice(7)) : ""; }
   function focusJogakFromHash() {
@@ -1572,7 +1612,7 @@ window.nightApp = (function () {
       card.className = "post-card" + (jogakStatus && jogakStatus.isClosed ? " is-closed-card" : "") + (newDiff > 0 || hasMentionAlert ? " has-new-reply" : "");
       if (boardType === "jogak") card.setAttribute("data-jogak-key", post._key);
 
-      var head = document.createElement("div"); head.className = "post-head";
+      var head = document.createElement("div"); head.className = "post-head" + (boardType === "jogak" ? " jogak-head" : "");
       var meta = document.createElement("div"); meta.className = "post-meta";
       if (boardType === "jogak") { var sb = document.createElement("span"); sb.className = "status-badge " + jogakStatus.code; sb.textContent = (post.kind === "bungae" ? "⚡ 번개 · " : (post.kind === "male" ? "🔵 남자조각 · " : (post.kind === "female" ? "🩷 여자조각 · " : ""))) + jogakStatus.label; meta.appendChild(sb); }
       if (mine) { var mb = document.createElement("span"); mb.className = "mine-badge"; mb.textContent = "내 글"; meta.appendChild(mb); }
@@ -1580,9 +1620,8 @@ window.nightApp = (function () {
       if (hasMentionAlert) { var mnb = document.createElement("span"); mnb.className = "mention-alert-badge"; mnb.textContent = "@멘션"; meta.appendChild(mnb); }
       if (boardType !== "jogak") {
         var au = document.createElement("span"); au.className = "post-author"; au.textContent = post.author || "회원"; meta.appendChild(au);
+        var dt = document.createElement("span"); dt.className = "post-date"; dt.textContent = formatKstDateTime(post.createdAt) + (post.updatedAt ? " · 수정됨" : ""); meta.appendChild(dt);
       }
-      var dt = document.createElement("span"); dt.className = "post-date"; dt.textContent = formatKstDateTime(post.createdAt) + (post.updatedAt ? " · 수정됨" : ""); meta.appendChild(dt);
-      head.appendChild(meta);
 
       var actions = document.createElement("div"); actions.className = "post-actions";
       var isPostOwner = isAuthorOwner(post);
@@ -1598,7 +1637,23 @@ window.nightApp = (function () {
         actions.appendChild(eb);
         var db = document.createElement("button"); db.type = "button"; db.className = "post-del-btn"; db.textContent = "삭제"; db.onclick = function () { deleteBoardPost(boardType, post._key); }; actions.appendChild(db);
       }
-      if (actions.childNodes.length) head.appendChild(actions);
+
+      if (boardType === "jogak") {
+        var topRow = document.createElement("div"); topRow.className = "jogak-head-top";
+        topRow.appendChild(meta);
+        if (actions.childNodes.length) topRow.appendChild(actions);
+        head.appendChild(topRow);
+
+        var subRow = document.createElement("div"); subRow.className = "jogak-head-sub";
+        var authorSpan = document.createElement("span"); authorSpan.className = "jogak-author-name"; authorSpan.textContent = post.author || "회원";
+        var dateSpan = document.createElement("span"); dateSpan.className = "jogak-created-at"; dateSpan.textContent = formatKstDateTime(post.createdAt) + (post.updatedAt ? " · 수정됨" : "");
+        subRow.appendChild(authorSpan);
+        subRow.appendChild(dateSpan);
+        head.appendChild(subRow);
+      } else {
+        head.appendChild(meta);
+        if (actions.childNodes.length) head.appendChild(actions);
+      }
       card.appendChild(head);
 
       if (boardType === "jogak") {
@@ -1811,9 +1866,9 @@ window.nightApp = (function () {
   }
 
   function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; render(); }
-  function copyAddress(addr) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).catch(function () {}); showToast("주소가 복사되었습니다."); }
+  function copyAddress(addr) { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).catch(function () {}); }
   function openTmap(address, name) { window.location.href = "tmap://search?name=" + encodeURIComponent(name || address) + "&query=" + encodeURIComponent(address); }
-  function sharePage() { var url = window.location.href; if (navigator.share) navigator.share({ text: url }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { showToast("링크가 복사되었습니다."); }); }
+  function sharePage() { var url = window.location.href; if (navigator.share) navigator.share({ text: url }).catch(function () {}); else copyTextFallback(url); }
   function confirmJogakOpen(ev, roomName, url) { if (ev && ev.preventDefault) ev.preventDefault(); toggleMenuDrawer(false); openConnectModal(roomName + "에 입장하시겠습니까?", function () { window.location.href = url; }, "입장하시겠습니까?"); return false; }
 
   var pendingConnectAction = null;
