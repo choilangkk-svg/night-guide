@@ -72,7 +72,6 @@ html{overflow-x:clip}
 html.modal-locked,
 html.modal-locked body{
   overflow:hidden !important;
-  height:100% !important;
   overscroll-behavior:none !important;
 }
 body{
@@ -1006,35 +1005,56 @@ window.nightApp = (function () {
     return false;
   }
 
+  function restoreScrollImmediate(y) {
+    var targetY = Math.max(0, Number(y) || 0);
+    var htmlEl = document.documentElement;
+    var prevBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = "auto";
+    window.scrollTo(0, targetY);
+    document.documentElement.scrollTop = targetY;
+    document.body.scrollTop = targetY;
+    requestAnimationFrame(function () {
+      window.scrollTo(0, targetY);
+      htmlEl.style.scrollBehavior = prevBehavior || "";
+      syncStickySearchTop();
+    });
+  }
+
   function syncBodyScrollLock() {
     var shouldLock = isAnyModalOrDrawerOpen();
-    if (shouldLock && !isBodyScrollLocked) {
-      lockedScrollY = window.scrollY || window.pageYOffset || 0;
-      document.documentElement.classList.add("modal-locked");
-      document.body.style.top = "-" + lockedScrollY + "px";
-      document.body.classList.add("modal-locked");
-      isBodyScrollLocked = true;
-    } else if (!shouldLock) {
-      var restoreY = lockedScrollY;
-      document.documentElement.classList.remove("modal-locked");
-      document.body.style.position = "";
-      document.body.style.left = "";
-      document.body.style.right = "";
-      document.body.style.width = "";
-      document.body.style.top = "";
-      document.body.style.overflow = "";
-      document.body.style.touchAction = "";
-      if (isBodyScrollLocked) {
-        isBodyScrollLocked = false;
-        window.scrollTo({ top: restoreY, behavior: "instant" });
+    if (shouldLock) {
+      if (!isBodyScrollLocked) {
+        lockedScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        document.documentElement.classList.add("modal-locked");
+        document.body.style.top = "-" + lockedScrollY + "px";
+        document.body.classList.add("modal-locked");
+        isBodyScrollLocked = true;
       }
+      return;
+    }
+
+    var restoreY = lockedScrollY;
+    var wasLocked = isBodyScrollLocked || document.body.classList.contains("modal-locked") || document.documentElement.classList.contains("modal-locked");
+    document.documentElement.classList.remove("modal-locked");
+    document.body.classList.remove("modal-locked");
+    document.body.style.position = "";
+    document.body.style.left = "";
+    document.body.style.right = "";
+    document.body.style.width = "";
+    document.body.style.top = "";
+    document.body.style.overflow = "";
+    document.body.style.touchAction = "";
+    isBodyScrollLocked = false;
+    if (wasLocked) {
+      restoreScrollImmediate(restoreY);
+    } else {
       syncStickySearchTop();
     }
   }
 
   function initScrollLockGuards() {
     var blockOutside = function (e) {
-      if (!isBodyScrollLocked) return;
+      if (!isBodyScrollLocked && !isAnyModalOrDrawerOpen()) return;
       var target = e.target;
       var drawer = byId("menuDrawer");
       if (drawer && drawer.classList.contains("show") && drawer.contains(target)) return;
@@ -1728,8 +1748,7 @@ window.nightApp = (function () {
     byId("tabPanelJogak").classList.toggle("active", activeMainTab === "jogak");
     byId("tabPanelFeed").classList.toggle("active", activeMainTab === "feed");
     ["guide","jogak","feed"].forEach(function (t) { var b = byId("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1)); if (b) { b.classList.toggle("active", activeMainTab === t); b.setAttribute("aria-selected", activeMainTab === t ? "true" : "false"); } });
-    window.scrollTo({ top: 0, behavior: "instant" });
-    syncStickySearchTop();
+    restoreScrollImmediate(0);
     if (activeMainTab === "jogak") { updateJogakNowMeta(); syncJogakFilterUi(); loadBoardPosts("jogak"); }
     else if (activeMainTab === "feed") { syncBoardMineFilterUi("feed"); loadBoardPosts("feed"); }
   }
