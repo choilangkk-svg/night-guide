@@ -816,6 +816,7 @@ window.nightApp = (function () {
   var KAKAO_MENT = "꿀밤 보고 연락드린다고 말씀해 주세요";
   var DEFAULT_NOTICE = "※ 업소 상황에 따라서 변동 될 수도 있으니 방문 전 담당자에게 문의해 주세요.";
   var PRICE_NOTICE = "※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.";
+  var DEFAULT_SHARE_BASE_URL = "https://choilangkk-svg.github.io/night-guide/";
   var FIREBASE_DB_URL = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
   var LIKE_STORAGE_KEY = "nightGuideLikedPostsV1";
   var MY_POSTS_STORAGE_KEY = "nightGuideMyPostsV1";
@@ -1016,6 +1017,12 @@ window.nightApp = (function () {
       return { type: "tel", href: "tel:" + phoneDigits, label: "📞 전화 연결" };
     }
     return null;
+  }
+
+  function formatPhoneDisplay(raw) {
+    var digits = String(raw || "").replace(/^tel:/i, "").replace(/[^0-9]/g, "");
+    if (!digits) return String(raw || "").trim();
+    return digits.replace(/^(\d{2,3})(\d{3,4})(\d{4})$/, "$1-$2-$3");
   }
 
   function showToast(msg) {
@@ -1679,19 +1686,38 @@ window.nightApp = (function () {
     openNoticeModal("홈 화면에 추가", /iphone|ipad|ipod/i.test(navigator.userAgent || "") ? "Safari 하단 공유 버튼 → [홈 화면에 추가]를 눌러 주세요." : "브라우저 메뉴 → [홈 화면에 추가] 또는 [앱 설치]를 눌러 주세요.");
   }
 
+  function getSafeShareBaseUrl() {
+    try {
+      var origin = String(window.location.origin || "");
+      var pathname = String(window.location.pathname || "");
+      if (/^https?:\/\//i.test(origin) && pathname) return origin + pathname;
+    } catch (e) {}
+    return DEFAULT_SHARE_BASE_URL;
+  }
   function getPostShareUrl(boardType, key) {
-    if (boardType === "jogak") return window.location.origin + window.location.pathname + "?jogak=" + encodeURIComponent(key) + "#jogak-" + encodeURIComponent(key);
-    return window.location.origin + window.location.pathname + "?tab=" + encodeURIComponent(boardType);
+    var base = getSafeShareBaseUrl();
+    if (boardType === "jogak") return base + "?jogak=" + encodeURIComponent(key) + "#jogak-" + encodeURIComponent(key);
+    return base + "?tab=" + encodeURIComponent(boardType);
   }
   function buildJogakShareText(post, shareUrl) {
     var st = getJogakStatus(post);
     var quotaText = buildJogakQuotaSummary(post) || "인원 정보 없음";
     var kindLabel = post.kind === "female" ? "여자조각" : "남자조각";
-    var lines = ["[꿀밤 " + kindLabel + " · " + st.label + "]", "작성자: " + formatAuthorWithGender(post.author || "회원", post.authorGender, post.kind), "제목: " + (post.title || (post.region + " 모임")), "장소: " + (post.region || "-"), "일정: " + (post.date || "-") + " " + (post.time || ""), "모집인원: " + quotaText];
+    var lines = [
+      "[꿀밤 " + kindLabel + " · " + st.label + "]",
+      "작성자: " + formatAuthorWithGender(post.author || "회원", post.authorGender, post.kind),
+      "제목: " + (post.title || (post.region + " 모임")),
+      "장소: " + (post.region || "-"),
+      "일정: " + (post.date || "-") + " " + (post.time || ""),
+      "모집인원: " + quotaText
+    ];
     if (post.content) lines.push("한마디: " + post.content);
     var target = normalizeContactTarget(post.link);
+    lines.push("");
     if (target && target.type === "url") lines.push("오픈채팅: " + target.href);
-    lines.push(shareUrl);
+    else if (target && target.type === "tel") lines.push("전화번호: " + formatPhoneDisplay(target.href));
+    else if (post.link) lines.push("연락처: " + String(post.link).trim());
+    lines.push(shareUrl || DEFAULT_SHARE_BASE_URL);
     return lines.join("\n");
   }
   function buildBoardShareText(boardType, post, shareUrl) {
@@ -1699,34 +1725,36 @@ window.nightApp = (function () {
     var lines = ["[꿀밤 " + label + "]", "작성자: " + formatAuthorWithGender(post.author || "회원", post.authorGender)];
     if (post.title) lines.push("제목: " + post.title);
     if (post.content) lines.push(post.content);
-    lines.push(shareUrl);
+    lines.push("");
+    lines.push(shareUrl || DEFAULT_SHARE_BASE_URL);
     return lines.join("\n");
   }
   function copyTextFallback(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).catch(function () {}); return; }
-    try { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch (e) {}
-  }
-  function shareToKakaoText(text) {
-    copyTextFallback(text);
-    var kakaoSchemeUrl = "kakaotalk://send?text=" + encodeURIComponent(text);
-    var isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent || "");
-    if (isMobile) {
-      window.location.href = kakaoSchemeUrl;
+    var str = String(text || "");
+    if (!str) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).catch(function () {
+        try { var ta = document.createElement("textarea"); ta.value = str; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch (e) {}
+      });
       return;
     }
+    try { var ta = document.createElement("textarea"); ta.value = str; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch (e) {}
+  }
+  function shareTextNativeOrCopy(text, fallbackUrl) {
+    var payloadText = String(text || fallbackUrl || DEFAULT_SHARE_BASE_URL);
     if (navigator.share) {
-      navigator.share({ text: text }).catch(function () {});
+      navigator.share({ text: payloadText }).catch(function (err) {
+        if (!err || err.name !== "AbortError") copyTextFallback(payloadText);
+      });
+      return;
     }
+    copyTextFallback(payloadText);
   }
   function shareBoardPost(boardType, key) {
     var post = boardCache[boardType] && boardCache[boardType][key]; if (!post) return;
     var url = getPostShareUrl(boardType, key);
     var text = boardType === "jogak" ? buildJogakShareText(post, url) : buildBoardShareText(boardType, post, url);
-    if (boardType === "jogak") {
-      shareToKakaoText(text);
-      return;
-    }
-    if (navigator.share) navigator.share({ text: text }).catch(function () {}); else copyTextFallback(text);
+    shareTextNativeOrCopy(text, url);
   }
   function shareJogakPost(key) { shareBoardPost("jogak", key); }
 
@@ -1975,7 +2003,7 @@ window.nightApp = (function () {
               var callBtn = document.createElement("button");
               callBtn.type = "button"; callBtn.className = "jogak-openchat-btn call-mode"; callBtn.textContent = target.label;
               callBtn.onclick = function () {
-                var formattedNum = target.href.replace(/^tel:/, "").replace(/^(\d{2,3})(\d{3,4})(\d{4})$/, "$1-$2-$3");
+                var formattedNum = formatPhoneDisplay(target.href);
                 openConnectModal("연락처: " + formattedNum + "\n전화를 연결하시겠습니까?", function () { window.location.href = target.href; }, "전화 연결");
               };
               cg.appendChild(callBtn);
@@ -2159,7 +2187,7 @@ window.nightApp = (function () {
   function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; guidePageState = 1; render(); }
   function copyAddress(addr) { copyTextFallback(addr); }
   function openTmap(address, name) { window.location.href = "tmap://search?name=" + encodeURIComponent(name || address) + "&query=" + encodeURIComponent(address); }
-  function sharePage() { var url = window.location.href; if (navigator.share) navigator.share({ text: url }).catch(function () {}); else copyTextFallback(url); }
+  function sharePage() { var url = getSafeShareBaseUrl(); shareTextNativeOrCopy(url, url); }
   function confirmJogakOpen(ev, roomName, url) { if (ev && ev.preventDefault) ev.preventDefault(); toggleMenuDrawer(false); openConnectModal(roomName + "에 입장하시겠습니까?", function () { window.location.href = url; }, "입장하시겠습니까?"); return false; }
 
   var pendingConnectAction = null;
