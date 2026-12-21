@@ -73,7 +73,6 @@ body.modal-locked{
   right:0;
   width:100%;
   overflow:hidden;
-  touch-action:none;
 }
 
 .sticky-top{
@@ -994,12 +993,21 @@ window.nightApp = (function () {
       document.body.style.top = "-" + lockedScrollY + "px";
       document.body.classList.add("modal-locked");
       isBodyScrollLocked = true;
-    } else if (!shouldLock && isBodyScrollLocked) {
+    } else if (!shouldLock) {
       var restoreY = lockedScrollY;
       document.documentElement.classList.remove("modal-locked");
+      document.body.classList.remove("modal-locked");
+      document.body.style.position = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.width = "";
       document.body.style.top = "";
-      isBodyScrollLocked = false;
-      window.scrollTo({ top: restoreY, behavior: "instant" });
+      document.body.style.overflow = "";
+      document.body.style.touchAction = "";
+      if (isBodyScrollLocked) {
+        isBodyScrollLocked = false;
+        window.scrollTo({ top: restoreY, behavior: "instant" });
+      }
       syncStickySearchTop();
     }
   }
