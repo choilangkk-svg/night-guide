@@ -838,6 +838,7 @@ main.swiping{transition:none}
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
@@ -847,6 +848,8 @@ window.nightApp = (function () {
   var DEFAULT_NOTICE = "※ 업소 상황에 따라서 변동 될 수도 있으니 방문 전 담당자에게 문의해 주세요.";
   var PRICE_NOTICE = "※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.";
   var DEFAULT_SHARE_BASE_URL = "https://choilangkk-svg.github.io/night-guide/";
+  var DEFAULT_OG_IMAGE_URL = "https://cafeptthumb-phinf.pstatic.net/MjAyNjEyMTJfMjU3/MDAxNzk3MDQyMTk0NzI3.49M-neBWqezxown2j4fj0u_7TOzYmsy9RivKC5ynD7Ig.AufU8SwjQJYMcvsmKeltRvX-3YOlcKZ9749dfvi63aUg.JPEG/ggulbam_1200x630.jpg?type=w1600";
+  var KAKAO_JS_KEY = "";
   var FIREBASE_DB_URL = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
   var LIKE_STORAGE_KEY = "nightGuideLikedPostsV1";
   var MY_POSTS_STORAGE_KEY = "nightGuideMyPostsV1";
@@ -1737,6 +1740,16 @@ window.nightApp = (function () {
     openNoticeModal("홈 화면에 추가", /iphone|ipad|ipod/i.test(navigator.userAgent || "") ? "Safari 하단 공유 버튼 → [홈 화면에 추가]를 눌러 주세요." : "브라우저 메뉴 → [홈 화면에 추가] 또는 [앱 설치]를 눌러 주세요.");
   }
 
+  function initKakaoSdk() {
+    try {
+      if (!KAKAO_JS_KEY || !window.Kakao || typeof window.Kakao.init !== "function") return false;
+      if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+      return Boolean(window.Kakao.isInitialized());
+    } catch (e) {
+      return false;
+    }
+  }
+
   function getSafeShareBaseUrl() {
     try {
       var origin = String(window.location.origin || "");
@@ -1794,10 +1807,9 @@ window.nightApp = (function () {
     lines.push("바로가기: " + (shareUrl || DEFAULT_SHARE_BASE_URL));
     return lines.join("\n");
   }
-  function copyTextFallback(text) {
+  function copyTextSilently(text) {
     var str = String(text || "");
-    if (!str) return false;
-    var ok = false;
+    if (!str) return;
     try {
       var ta = document.createElement("textarea");
       ta.value = str;
@@ -1810,42 +1822,79 @@ window.nightApp = (function () {
       ta.focus();
       ta.select();
       ta.setSelectionRange(0, str.length);
-      ok = document.execCommand("copy");
+      document.execCommand("copy");
       document.body.removeChild(ta);
     } catch (e) {}
-    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(str).catch(function () {});
     }
-    return ok;
   }
-  function shareTextNativeOrCopy(text, fallbackUrl) {
-    var payloadText = String(text || fallbackUrl || DEFAULT_SHARE_BASE_URL);
-    var shareUrl = String(fallbackUrl || DEFAULT_SHARE_BASE_URL);
+  function tryKakaoSdkShare(title, description, shareUrl) {
+    try {
+      if (!initKakaoSdk() || !window.Kakao || !window.Kakao.Share || typeof window.Kakao.Share.sendDefault !== "function") {
+        return false;
+      }
+      window.Kakao.Share.sendDefault({
+        objectType: "feed",
+        content: {
+          title: String(title || "나이트·클럽 가이드").slice(0, 120),
+          description: String(description || "").slice(0, 300),
+          imageUrl: DEFAULT_OG_IMAGE_URL,
+          link: {
+            mobileWebUrl: shareUrl,
+            webUrl: shareUrl
+          }
+        },
+        buttons: [
+          {
+            title: "바로가기",
+            link: {
+              mobileWebUrl: shareUrl,
+              webUrl: shareUrl
+            }
+          }
+        ]
+      });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function openKakaoWebOrSchemeShare(text, shareUrl) {
+    var payload = String(text || shareUrl || DEFAULT_SHARE_BASE_URL);
+    copyTextSilently(payload);
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
-        var sharePromise = navigator.share({ text: payloadText });
-        if (sharePromise && typeof sharePromise.then === "function") {
-          sharePromise.then(function () {
-            copyTextFallback(payloadText);
-            showToast("조각 내용과 링크가 함께 공유되었습니다.");
-          }).catch(function (err) {
-            if (!err || err.name !== "AbortError") {
-              copyTextFallback(payloadText);
-              showToast("공유 내용과 링크를 복사했습니다.");
-            }
-          });
-          return;
-        }
+        var p = navigator.share({ title: "나이트·클럽 가이드", text: payload, url: shareUrl });
+        if (p && typeof p.catch === "function") p.catch(function () {});
+        return;
       } catch (e) {}
     }
-    copyTextFallback(payloadText);
-    showToast("공유 내용과 링크를 복사했습니다.");
+    try {
+      var schemeUrl = "kakaotalk://send?text=" + encodeURIComponent(payload);
+      window.location.href = schemeUrl;
+    } catch (e) {}
+  }
+  function shareTextNativeOrCopy(text, fallbackUrl, meta) {
+    var payloadText = String(text || fallbackUrl || DEFAULT_SHARE_BASE_URL);
+    var shareUrl = String(fallbackUrl || DEFAULT_SHARE_BASE_URL);
+    var info = meta || {};
+    var title = info.title || "나이트·클럽 가이드";
+    var description = info.description || payloadText;
+
+    if (tryKakaoSdkShare(title, description, shareUrl)) {
+      return;
+    }
+    openKakaoWebOrSchemeShare(payloadText, shareUrl);
   }
   function shareBoardPost(boardType, key) {
     var post = boardCache[boardType] && boardCache[boardType][key]; if (!post) return;
     var url = getPostShareUrl(boardType, key);
     var text = boardType === "jogak" ? buildJogakShareText(post, url) : buildBoardShareText(boardType, post, url);
-    shareTextNativeOrCopy(text, url);
+    var title = boardType === "jogak"
+      ? ("[꿀밤 " + (post.kind === "female" ? "여자조각" : "남자조각") + "] " + (post.title || (post.region || "조각모임")))
+      : ("[꿀밤 " + getBoardLabel(boardType) + "] " + (post.title || "실시간 한줄 피드"));
+    shareTextNativeOrCopy(text, url, { title: title, description: text });
   }
   function shareJogakPost(key) { shareBoardPost("jogak", key); }
 
@@ -2283,9 +2332,12 @@ window.nightApp = (function () {
 
   function onSearchInput() { guidePageState = 1; render(); }
   function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; guidePageState = 1; render(); }
-  function copyAddress(addr) { if (copyTextFallback(addr)) showToast("주소가 복사되었습니다."); }
+  function copyAddress(addr) { copyTextSilently(addr); }
   function openTmap(address, name) { window.location.href = "tmap://search?name=" + encodeURIComponent(name || address) + "&query=" + encodeURIComponent(address); }
-  function sharePage() { var url = getSafeShareBaseUrl(); shareTextNativeOrCopy("나이트·클럽 가이드\n" + url, url); }
+  function sharePage() {
+    var url = getSafeShareBaseUrl();
+    shareTextNativeOrCopy("나이트·클럽 가이드\n" + url, url, { title: "나이트·클럽 가이드 (Project by 저기)", description: "지역·카테고리별 나이트, 클럽, 감성주점 정보와 조각모임·피드를 확인하세요." });
+  }
   function confirmJogakOpen(ev, roomName, url) { if (ev && ev.preventDefault) ev.preventDefault(); toggleMenuDrawer(false); openConnectModal(roomName + "에 입장하시겠습니까?", function () { window.location.href = url; }, "입장하시겠습니까?"); return false; }
 
   var pendingConnectAction = null;
@@ -2358,6 +2410,7 @@ window.nightApp = (function () {
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { refreshAllBoardCounts(); syncStickySearchTop(); } });
 
   initScrollLockGuards();
+  initKakaoSdk();
   initFirebaseAuth(); syncProfileUi(); syncJogakFilterUi(); syncBoardMineFilterUi("feed"); render(); initMainTabSwipe(); initPullToRefresh("jogak"); initPullToRefresh("feed"); initTopFloatButton(); initFirebaseCounter(); refreshAllBoardCounts(); startReplyPolling(); updateJogakNowMeta();
   var initialTab = getSavedTab(); if (initialTab !== "guide") switchMainTab(initialTab);
 
