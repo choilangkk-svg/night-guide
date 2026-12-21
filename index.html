@@ -577,12 +577,12 @@ main.swiping{transition:none}
       <span id="myInfoCaret" class="drawer-myinfo-caret">▼</span>
     </span>
   </button>
-  <form id="myInfoCard" class="drawer-profile-card" onsubmit="return nightApp.saveProfileSettings(event)" aria-label="내 정보 입력 및 수정">
+  <form id="myInfoCard" class="drawer-profile-card" autocomplete="off" onsubmit="return nightApp.saveProfileSettings(event)" aria-label="내 정보 입력 및 수정">
     <div class="drawer-profile-head">
       <span class="drawer-profile-title">닉네임 · 성별 입력/수정</span>
     </div>
     <div class="drawer-profile-row">
-      <input id="profileNicknameInput" class="board-input" type="text" maxlength="16" placeholder="닉네임 입력" style="padding:7px 9px;font-size:12.5px;">
+      <input id="profileNicknameInput" class="board-input" type="text" maxlength="16" autocomplete="off" placeholder="닉네임 입력" style="padding:7px 9px;font-size:12.5px;">
       <select id="profileGenderSelect" class="board-select" aria-label="성별 선택" style="padding:7px 8px;font-size:12.5px;">
         <option value="">성별 미선택</option>
         <option value="male">남성</option>
@@ -618,7 +618,7 @@ main.swiping{transition:none}
 <div id="tabPanelGuide">
   <div class="search-sticky-wrap">
     <div class="search-box">
-      <input id="searchInput" type="search" aria-label="업소명, 담당자, 번호, 초성 검색" placeholder="🔍 업소명, 담당자, 번호, 초성 검색" oninput="nightApp.onSearchInput()">
+      <input id="searchInput" type="search" autocomplete="off" aria-label="업소명, 담당자, 번호, 초성 검색" placeholder="🔍 업소명, 담당자, 번호, 초성 검색" oninput="nightApp.onSearchInput()">
       <button type="button" class="clear-btn-inline" onclick="nightApp.clearSearch()" title="초기화" aria-label="검색 초기화">↻</button>
     </div>
   </div>
@@ -672,9 +672,9 @@ main.swiping{transition:none}
       <button type="button" id="feedMineFilterBtn" class="jogak-mine-btn" onclick="nightApp.toggleBoardMineFilter('feed')">내 글 모아보기</button>
     </div>
     <p class="board-desc">비회원도 열람 가능하며, Google 계정 로그인 후 작성·수정·삭제할 수 있습니다.</p>
-    <form class="board-write-form" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
+    <form class="board-write-form" autocomplete="off" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
       <div class="feed-inline-form">
-        <input id="feedContent" class="board-input" type="text" maxlength="100" placeholder="지금 어디? 분위기 어떤가요?" required>
+        <input id="feedContent" class="board-input" type="text" maxlength="100" autocomplete="off" placeholder="지금 어디? 분위기 어떤가요?" required>
         <button type="submit" id="feedSubmitBtn" class="board-submit-btn">등록</button>
       </div>
       <div class="feed-photo-stack">
@@ -704,27 +704,27 @@ main.swiping{transition:none}
       <h2 id="jogakCreateModalTitle" class="info-doc-title">🤝 조각모임 만들기</h2>
       <button type="button" class="info-doc-close" onclick="nightApp.confirmCancelJogakCreate()" aria-label="닫기">✕</button>
     </div>
-    <form id="jogakCreateForm" class="board-write-form info-doc-body" onsubmit="return nightApp.submitJogakModalForm(event)" style="padding-right:2px;">
+    <form id="jogakCreateForm" class="board-write-form info-doc-body" autocomplete="off" onsubmit="return nightApp.submitJogakModalForm(event)" style="padding-right:2px;">
       <input type="hidden" id="jogakKind" value="male">
       <input type="hidden" id="jogakEditKey" value="">
       <div>
         <label class="field-label" for="jogakTitle">제목 (필수)</label>
-        <input id="jogakTitle" class="board-input" type="text" maxlength="40" placeholder="예: 아라비안 가실분 구합니다" required>
+        <input id="jogakTitle" class="board-input" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 아라비안 가실분 구합니다" required>
       </div>
       <div class="board-row-2">
         <div>
           <label class="field-label" for="jogakDate">날짜 (필수)</label>
-          <input id="jogakDate" class="board-input" type="date" required>
+          <input id="jogakDate" class="board-input" type="date" autocomplete="off" required>
         </div>
         <div>
           <label class="field-label" for="jogakTime">시간 (필수)</label>
-          <input id="jogakTime" class="board-input" type="time" required>
+          <input id="jogakTime" class="board-input" type="time" autocomplete="off" required>
         </div>
       </div>
       <div class="board-row-2" id="jogakLocationSeatRow">
         <div>
           <label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label>
-          <input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 나이트 앞" required>
+          <input id="jogakRegion" class="board-input" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 나이트 앞" required>
         </div>
         <div id="jogakSeatGroup">
           <label class="field-label" for="jogakSeat">자리 선택 (필수)</label>
@@ -741,11 +741,11 @@ main.swiping{transition:none}
         <div class="board-row-2">
           <div>
             <label class="field-label" for="jogakMaleCur">남자 현재 인원</label>
-            <input id="jogakMaleCur" class="board-input" type="number" min="0" max="20" placeholder="예: 1">
+            <input id="jogakMaleCur" class="board-input" type="number" min="0" max="20" autocomplete="off" placeholder="예: 1">
           </div>
           <div>
             <label class="field-label" for="jogakMaleTotal">남자 총 인원 (필수)</label>
-            <input id="jogakMaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 3">
+            <input id="jogakMaleTotal" class="board-input" type="number" min="1" max="20" autocomplete="off" placeholder="예: 3">
           </div>
         </div>
       </div>
@@ -753,21 +753,21 @@ main.swiping{transition:none}
         <div class="board-row-2">
           <div>
             <label class="field-label" for="jogakFemaleCur">여자 현재 인원</label>
-            <input id="jogakFemaleCur" class="board-input" type="number" min="0" max="20" placeholder="예: 0">
+            <input id="jogakFemaleCur" class="board-input" type="number" min="0" max="20" autocomplete="off" placeholder="예: 0">
           </div>
           <div>
             <label class="field-label" for="jogakFemaleTotal">여자 총 인원 (필수)</label>
-            <input id="jogakFemaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 2">
+            <input id="jogakFemaleTotal" class="board-input" type="number" min="1" max="20" autocomplete="off" placeholder="예: 2">
           </div>
         </div>
       </div>
       <div>
         <label class="field-label" for="jogakLink">오픈채팅 링크 또는 전화번호 (필수)</label>
-        <input id="jogakLink" class="board-input" type="text" maxlength="120" placeholder="https://open.kakao.com/... 또는 01012345678" required>
+        <input id="jogakLink" class="board-input" type="text" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://open.kakao.com/... 또는 01012345678" required>
       </div>
       <div>
         <label class="field-label" for="jogakContent">한마디 (필수) · 원하는 조각원 나이대·취향 등</label>
-        <textarea id="jogakContent" class="board-textarea" maxlength="400" placeholder="원하는 조각원 나이대, 취향, 분위기 등 입력" required></textarea>
+        <textarea id="jogakContent" class="board-textarea" maxlength="400" autocomplete="off" spellcheck="false" placeholder="원하는 조각원 나이대, 취향, 분위기 등 입력" required></textarea>
       </div>
     </form>
     <div class="jogak-modal-foot">
@@ -1469,6 +1469,24 @@ window.nightApp = (function () {
     m.classList.add("show"); syncBodyScrollLock();
   }
 
+  function refreshJogakAntiAutofillNames() {
+    var stamp = String(Date.now()) + "_" + String(Math.floor(Math.random() * 10000));
+    var fields = [
+      { id: "jogakTitle", prefix: "jg_t_" },
+      { id: "jogakRegion", prefix: "jg_r_" },
+      { id: "jogakLink", prefix: "jg_l_" }
+    ];
+    fields.forEach(function (item) {
+      var el = byId(item.id);
+      if (!el) return;
+      el.setAttribute("autocomplete", "off");
+      el.setAttribute("autocorrect", "off");
+      el.setAttribute("autocapitalize", "off");
+      el.setAttribute("spellcheck", "false");
+      el.setAttribute("name", item.prefix + stamp);
+    });
+  }
+
   function applyJogakModalKindUi(kind, isEdit) {
     var mode = kind === "female" ? "female" : "male";
     var titleEl = byId("jogakCreateModalTitle");
@@ -1512,6 +1530,7 @@ window.nightApp = (function () {
     });
     if (byId("jogakKind")) byId("jogakKind").value = "male";
     applyJogakModalKindUi("male", false);
+    refreshJogakAntiAutofillNames();
   }
 
   function openJogakCreateModal(kind) {
@@ -2225,8 +2244,8 @@ window.nightApp = (function () {
             var targetInfo = replyTargetState[sid] || null, banner = document.createElement("div"); banner.className = "reply-target-banner" + (targetInfo ? " show" : "");
             if (targetInfo) { banner.innerHTML = '<span>↳ ' + escapeHtml(targetInfo.author) + ' 님에게 답글 작성 중</span>'; var cl = document.createElement("button"); cl.type = "button"; cl.className = "reply-target-clear"; cl.textContent = "취소 ✕"; cl.onclick = function () { clearReplyTarget(boardType, post._key); }; banner.appendChild(cl); }
             rBox.appendChild(banner);
-            var safeId = boardType + "_" + post._key, rForm = document.createElement("form"); rForm.className = "reply-form"; rForm.onsubmit = function (ev) { return submitReply(ev, boardType, post._key); };
-            rForm.innerHTML = '<input id="replyContent_' + escapeHtml(safeId) + '" class="board-input" maxlength="200" placeholder="댓글 입력" required><button type="submit" class="reply-submit-btn">등록</button>';
+            var safeId = boardType + "_" + post._key, rForm = document.createElement("form"); rForm.className = "reply-form"; rForm.autocomplete = "off"; rForm.onsubmit = function (ev) { return submitReply(ev, boardType, post._key); };
+            rForm.innerHTML = '<input id="replyContent_' + escapeHtml(safeId) + '" class="board-input" maxlength="200" autocomplete="off" placeholder="댓글 입력" required><button type="submit" class="reply-submit-btn">등록</button>';
             rBox.appendChild(rForm);
           }
           card.appendChild(rBox);
