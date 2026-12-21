@@ -1700,13 +1700,34 @@ window.nightApp = (function () {
     return base + "?tab=" + encodeURIComponent(boardType);
   }
   function buildJogakShareText(post, shareUrl) {
-    var target = normalizeContactTarget(post && post.link);
+    var p = post || {};
+    var status = getJogakStatus(p);
+    var genderTag = p.kind === "female" ? "여자조각" : "남자조각";
+    var authorLine = formatAuthorWithGender(p.author || "회원", p.authorGender, p.kind);
+    var titleLine = p.title || ((p.region || "조각모임") + " 같이 하실 분");
+    var placeLine = p.region || "-";
+    var scheduleLine = ((p.date || "-") + " " + (p.time || "")).trim();
+    var quotaSummary = buildJogakQuotaSummary(p) || "-";
+    var memoLine = compactText(p.content || "");
+    var target = normalizeContactTarget(p.link);
     var contactLine = "";
     if (target && target.type === "url") contactLine = target.href;
     else if (target && target.type === "tel") contactLine = formatPhoneDisplay(target.href);
-    else if (post && post.link) contactLine = String(post.link).trim();
-    var lines = [];
-    if (contactLine) lines.push(contactLine);
+    else if (p.link) contactLine = String(p.link).trim();
+
+    var lines = [
+      "[꿀밤 " + genderTag + " · " + status.label + "]",
+      "작성자: " + authorLine,
+      "제목: " + titleLine,
+      "장소: " + placeLine,
+      "일정: " + scheduleLine,
+      "모집인원: " + quotaSummary,
+      "한마디: " + memoLine
+    ];
+    if (contactLine) {
+      lines.push("");
+      lines.push((target && target.type === "tel" ? "연락처: " : "오픈채팅: ") + contactLine);
+    }
     lines.push("");
     lines.push(shareUrl || DEFAULT_SHARE_BASE_URL);
     return lines.join("\n");
