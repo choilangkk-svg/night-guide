@@ -1729,7 +1729,7 @@ window.nightApp = (function () {
       lines.push((target && target.type === "tel" ? "연락처: " : "오픈채팅: ") + contactLine);
     }
     lines.push("");
-    lines.push(shareUrl || DEFAULT_SHARE_BASE_URL);
+    lines.push("바로가기: " + (shareUrl || DEFAULT_SHARE_BASE_URL));
     return lines.join("\n");
   }
   function buildBoardShareText(boardType, post, shareUrl) {
@@ -1738,30 +1738,56 @@ window.nightApp = (function () {
     if (post.title) lines.push("제목: " + post.title);
     if (post.content) lines.push(post.content);
     lines.push("");
-    lines.push(shareUrl || DEFAULT_SHARE_BASE_URL);
+    lines.push("바로가기: " + (shareUrl || DEFAULT_SHARE_BASE_URL));
     return lines.join("\n");
   }
   function copyTextFallback(text) {
     var str = String(text || "");
-    if (!str) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(str).catch(function () {
-        try { var ta = document.createElement("textarea"); ta.value = str; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch (e) {}
-      });
-      return;
+    if (!str) return false;
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, str.length);
+      ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).catch(function () {});
     }
-    try { var ta = document.createElement("textarea"); ta.value = str; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch (e) {}
+    return ok;
   }
   function shareTextNativeOrCopy(text, fallbackUrl) {
     var payloadText = String(text || fallbackUrl || DEFAULT_SHARE_BASE_URL);
     var shareUrl = String(fallbackUrl || DEFAULT_SHARE_BASE_URL);
-    if (navigator.share) {
-      navigator.share({ text: payloadText, url: shareUrl }).catch(function (err) {
-        if (!err || err.name !== "AbortError") copyTextFallback(payloadText);
-      });
-      return;
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        // 크롬/일부 WebView는 url 필드를 주면 text를 무시하고 링크만 공유하는 버그가 있으므로 text만 전달
+        var sharePromise = navigator.share({ text: payloadText });
+        if (sharePromise && typeof sharePromise.then === "function") {
+          sharePromise.then(function () {
+            copyTextFallback(payloadText);
+            showToast("조각 내용과 링크가 함께 공유되었습니다.");
+          }).catch(function (err) {
+            if (!err || err.name !== "AbortError") {
+              copyTextFallback(payloadText);
+              showToast("공유 내용과 링크를 복사했습니다.");
+            }
+          });
+          return;
+        }
+      } catch (e) {}
     }
     copyTextFallback(payloadText);
+    showToast("공유 내용과 링크를 복사했습니다.");
   }
   function shareBoardPost(boardType, key) {
     var post = boardCache[boardType] && boardCache[boardType][key]; if (!post) return;
@@ -2198,9 +2224,9 @@ window.nightApp = (function () {
 
   function onSearchInput() { guidePageState = 1; render(); }
   function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; guidePageState = 1; render(); }
-  function copyAddress(addr) { copyTextFallback(addr); }
+  function copyAddress(addr) { if (copyTextFallback(addr)) showToast("주소가 복사되었습니다."); }
   function openTmap(address, name) { window.location.href = "tmap://search?name=" + encodeURIComponent(name || address) + "&query=" + encodeURIComponent(address); }
-  function sharePage() { var url = getSafeShareBaseUrl(); shareTextNativeOrCopy(url, url); }
+  function sharePage() { var url = getSafeShareBaseUrl(); shareTextNativeOrCopy("😎 나이트·클럽 가이드\n" + url, url); }
   function confirmJogakOpen(ev, roomName, url) { if (ev && ev.preventDefault) ev.preventDefault(); toggleMenuDrawer(false); openConnectModal(roomName + "에 입장하시겠습니까?", function () { window.location.href = url; }, "입장하시겠습니까?"); return false; }
 
   var pendingConnectAction = null;
