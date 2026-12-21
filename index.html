@@ -693,7 +693,7 @@ main.swiping{transition:none}
       <input type="hidden" id="jogakEditKey" value="">
       <div>
         <label class="field-label" for="jogakTitle">제목 (필수)</label>
-        <input id="jogakTitle" class="board-input" type="text" maxlength="40" placeholder="예: 인천에서 삼겹살에 소주 한잔 하실분" required>
+        <input id="jogakTitle" class="board-input" type="text" maxlength="40" placeholder="예: 아라비안 가실분 구합니다" required>
       </div>
       <div class="board-row-2">
         <div>
@@ -708,7 +708,7 @@ main.swiping{transition:none}
       <div class="board-row-2" id="jogakLocationSeatRow">
         <div>
           <label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label>
-          <input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 인천 주안역 / 수원 인계동" required>
+          <input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 나이트 앞" required>
         </div>
         <div id="jogakSeatGroup">
           <label class="field-label" for="jogakSeat">자리 선택 (필수)</label>
@@ -750,8 +750,8 @@ main.swiping{transition:none}
         <input id="jogakLink" class="board-input" type="text" maxlength="120" placeholder="https://open.kakao.com/... 또는 01012345678" required>
       </div>
       <div>
-        <label class="field-label" for="jogakContent">한마디 (필수)</label>
-        <textarea id="jogakContent" class="board-textarea" maxlength="400" placeholder="하고 싶은 말 입력" required></textarea>
+        <label class="field-label" for="jogakContent">한마디 (필수) · 원하는 조각원 나이대·취향 등</label>
+        <textarea id="jogakContent" class="board-textarea" maxlength="400" placeholder="원하는 조각원 나이대, 취향, 분위기 등 입력" required></textarea>
       </div>
     </form>
     <div class="jogak-modal-foot">
@@ -997,7 +997,6 @@ window.nightApp = (function () {
     } else if (!shouldLock && isBodyScrollLocked) {
       var restoreY = lockedScrollY;
       document.documentElement.classList.remove("modal-locked");
-      document.body.classList.remove("modal-locked");
       document.body.style.top = "";
       isBodyScrollLocked = false;
       window.scrollTo({ top: restoreY, behavior: "instant" });
@@ -1437,7 +1436,7 @@ window.nightApp = (function () {
 
     if (mode === "female") {
       if (titleEl) titleEl.textContent = isEdit ? "+여자조각 수정" : "+여자조각";
-      if (titleInput) titleInput.placeholder = "예: 인계동 여자 조각 구합니다";
+      if (titleInput) titleInput.placeholder = "예: 아라비안 가실분 구합니다";
       if (locationRow) locationRow.style.gridTemplateColumns = "1fr";
       if (seatGroup) seatGroup.style.display = "none";
       if (seatInput) { seatInput.required = false; seatInput.value = ""; }
@@ -1447,7 +1446,7 @@ window.nightApp = (function () {
       if (femaleInput) femaleInput.required = true;
     } else {
       if (titleEl) titleEl.textContent = isEdit ? "+남자조각 수정" : "+남자조각";
-      if (titleInput) titleInput.placeholder = "예: 주안역 남자 조각 구합니다";
+      if (titleInput) titleInput.placeholder = "예: 아라비안 가실분 구합니다";
       if (locationRow) locationRow.style.gridTemplateColumns = "1fr 1fr";
       if (seatGroup) seatGroup.style.display = "block";
       if (seatInput) seatInput.required = true;
@@ -1847,6 +1846,12 @@ window.nightApp = (function () {
     var n = Number(count) || 0; b.textContent = n > 0 ? String(n) : ""; b.classList.toggle("show", n > 0);
   }
   function formatKstDateTime(ts) { return new Date((Number(ts) || Date.now()) + 9 * 60 * 60 * 1000).toISOString().slice(5, 16).replace("T", " "); }
+  function formatPostTimestampLabel(post) {
+    var p = post || {};
+    var updatedAt = Number(p.updatedAt) || 0;
+    if (updatedAt > 0) return "수정 " + formatKstDateTime(updatedAt);
+    return formatKstDateTime(p.createdAt);
+  }
   function normalizeReplies(obj) {
     if (!obj || typeof obj !== "object") return [];
     return Object.keys(obj).map(function (rk) { var r = obj[rk] || {}; return { _key: rk, author: r.author || "회원", authorGender: r.authorGender || "", content: r.content || "", authorUid: r.authorUid || "", replyToKey: r.replyToKey || "", replyToAuthor: r.replyToAuthor || "", createdAt: Number(r.createdAt) || 0, updatedAt: Number(r.updatedAt) || 0 }; }).sort(function (a, b) { return a.createdAt - b.createdAt; });
@@ -2013,7 +2018,7 @@ window.nightApp = (function () {
         var authorDisplay = formatAuthorWithGender(post.author || "회원", post.authorGender, boardType === "jogak" ? post.kind : "");
         subRow.innerHTML =
           '<span class="post-author-wrap"><span class="post-author-label">작성자</span><span class="post-author-nick">' + escapeHtml(authorDisplay) + '</span></span>' +
-          '<span class="post-created-at">' + escapeHtml(formatKstDateTime(post.createdAt) + (post.updatedAt ? " · 수정됨" : "")) + '</span>';
+          '<span class="post-created-at">' + escapeHtml(formatPostTimestampLabel(post)) + '</span>';
         head.appendChild(subRow);
       }
       card.appendChild(head);
