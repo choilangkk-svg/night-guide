@@ -25,7 +25,6 @@
 <meta name="twitter:title" content="나이트·클럽 가이드 (Project by 저기)">
 <meta name="twitter:description" content="지역·카테고리별 나이트, 클럽, 감성주점 정보와 담당자 연락처, 입장 혜택, 이벤트, 영업일 및 주차 안내를 확인하세요.">
 <meta name="twitter:image" content="https://cafeptthumb-phinf.pstatic.net/MjAyNjEyMTJfMjU3/MDAxNzk3MDQyMTk0NzI3.49M-neBWqezxown2j4fj0u_7TOzYmsy9RivKC5ynD7Ig.AufU8SwjQJYMcvsmKeltRvX-3YOlcKZ9749dfvi63aUg.JPEG/ggulbam_1200x630.jpg?type=w1600">
-<!-- 네이버 서치어드바이저 소유확인용 HTML 태그 -->
 <meta name="naver-site-verification" content="2fd78e87e7789975611f093620dc93a445516fa9" />
 <title>나이트·클럽 가이드 (Project by 저기)</title>
 <script type="application/ld+json">
@@ -562,10 +561,10 @@ main.swiping{transition:none}
     <span>|</span>
     <span>누적 <strong id="totalCount">-</strong></span>
   </div>
-  <div id="authBox" class="drawer-auth-box" aria-label="Google 계정 로그인">
+  <div id="authBox" class="drawer-auth-box" aria-label="Google 계정 가입 및 로그인">
     <span id="authUserInfo" class="drawer-auth-info">비로그인 상태 (열람 가능)</span>
     <span class="drawer-auth-actions">
-      <button type="button" id="googleLoginBtn" class="drawer-auth-btn" onclick="nightApp.loginWithGoogle()">Google 로그인</button>
+      <button type="button" id="googleLoginBtn" class="drawer-auth-btn" onclick="nightApp.loginWithGoogle()">가입 / 로그인</button>
       <button type="button" id="googleLogoutBtn" class="drawer-auth-btn logout" style="display:none;" onclick="nightApp.logoutGoogle()">로그아웃</button>
     </span>
   </div>
@@ -613,6 +612,37 @@ main.swiping{transition:none}
     <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openInquiryModal()">💬 문의하기</button>
   </div>
 </aside>
+
+<div id="signupModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="signupModalTitle">
+  <div class="info-doc-card">
+    <div class="info-doc-head">
+      <h2 id="signupModalTitle" class="info-doc-title">회원가입 온보딩</h2>
+      <button type="button" class="info-doc-close" onclick="nightApp.cancelSignupModal()" aria-label="닫기">✕</button>
+    </div>
+    <form id="signupForm" class="board-write-form info-doc-body" autocomplete="off" onsubmit="return nightApp.completeSignup(event)" style="padding-right:2px;">
+      <div>
+        <label class="field-label" for="signupNickname">닉네임 (필수)</label>
+        <input id="signupNickname" class="board-input" type="text" maxlength="16" required placeholder="예: 저기">
+      </div>
+      <div>
+        <label class="field-label" for="signupGender">성별 (필수)</label>
+        <select id="signupGender" class="board-select" required>
+          <option value="">성별 선택</option>
+          <option value="male">남성</option>
+          <option value="female">여성</option>
+        </select>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;line-height:1.4;cursor:pointer;">
+        <input id="signupAgreeTerms" type="checkbox" required>
+        <span>이용약관 및 커뮤니티 운영정책에 동의합니다.</span>
+      </label>
+      <div class="jogak-modal-foot">
+        <button type="button" class="jogak-modal-cancel" onclick="nightApp.cancelSignupModal()">취소</button>
+        <button type="submit" id="signupSubmitBtn" class="jogak-modal-submit">가입 완료</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <main id="swipeMain">
 <div id="tabPanelGuide">
@@ -671,7 +701,7 @@ main.swiping{transition:none}
       <h2 class="board-title">⚡ 실시간 한줄 피드</h2>
       <button type="button" id="feedMineFilterBtn" class="jogak-mine-btn" onclick="nightApp.toggleBoardMineFilter('feed')">내 글 모아보기</button>
     </div>
-    <p class="board-desc">비회원도 열람 가능하며, Google 계정 로그인 후 작성·수정·삭제할 수 있습니다.</p>
+    <p class="board-desc">비회원도 열람 가능하며, Google 가입 및 로그인 후 작성·수정·삭제할 수 있습니다.</p>
     <form class="board-write-form" autocomplete="off" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
       <div class="feed-inline-form">
         <input id="feedContent" class="board-input" type="text" maxlength="100" autocomplete="off" placeholder="지금 어디? 분위기 어떤가요?" required>
@@ -854,6 +884,7 @@ window.nightApp = (function () {
   var MY_POSTS_STORAGE_KEY = "nightGuideMyPostsV1";
   var MY_NICKNAMES_STORAGE_KEY = "nightGuideMyNicknamesV1";
   var PROFILE_STORAGE_KEY = "nightGuideProfileV1";
+  var USER_STORAGE_KEY = "nightGuideRegisteredUserV1";
   var SEEN_REPLIES_STORAGE_KEY = "nightGuideSeenReplyCountsV1";
   var ACTIVE_TAB_STORAGE_KEY = "nightGuideActiveTabV1";
   var BADGE_DAY_STORAGE_KEY = "nightGuideBadgeDayKstV1";
@@ -874,6 +905,8 @@ window.nightApp = (function () {
 
   var firebaseAuth = null;
   var currentUser = null;
+  var pendingSignupUser = null;
+  var isRegisteredMemberFlag = false;
 
   var CHOSUNG_LIST = [
     "ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ",
@@ -997,7 +1030,7 @@ window.nightApp = (function () {
   }
 
   function isAnyModalOrDrawerOpen() {
-    var ids = ["menuDrawer","jogakCreateModal","noticeModal","connectModal","priceModal","exitModal","infoDocModal"];
+    var ids = ["menuDrawer","signupModal","jogakCreateModal","noticeModal","connectModal","priceModal","exitModal","infoDocModal"];
     for (var i = 0; i < ids.length; i++) {
       var el = byId(ids[i]);
       if (el && el.classList.contains("show")) return true;
@@ -1176,8 +1209,16 @@ window.nightApp = (function () {
     if (!nick) { openNoticeModal("입력 안내", "닉네임을 입력해 주세요."); return false; }
     saveProfileToStorage(nick, gender);
     rememberMyNickname(nick);
+    if (isRegisteredMember() && currentUser) {
+      authedFetch(getUserEndpoint(currentUser.uid), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nickname: nick, gender: gender, updatedAt: Date.now() })
+      }, function () {});
+    }
     syncProfileUi();
     toggleMyInfoEditor(false);
+    openNoticeModal("저장 완료", "내 정보가 저장되었습니다.");
     return false;
   }
 
@@ -1212,7 +1253,7 @@ window.nightApp = (function () {
 
   function getPostStorageId(boardType, key) { return boardType + ":" + key; }
   function isAuthorOwner(item) {
-    if (!currentUser || !item || !item.authorUid) return false;
+    if (!isRegisteredMember() || !currentUser || !item || !item.authorUid) return false;
     return String(item.authorUid) === String(currentUser.uid);
   }
   function isMyPost(boardType, key) {
@@ -1285,8 +1326,9 @@ window.nightApp = (function () {
         .then(function (data) { if (callback) callback(null, data); })
         .catch(function (err) { if (callback) callback(err, null); });
     };
-    if (currentUser && typeof currentUser.getIdToken === "function") {
-      currentUser.getIdToken()
+    var authUser = currentUser || pendingSignupUser || (firebaseAuth && firebaseAuth.currentUser);
+    if (authUser && typeof authUser.getIdToken === "function") {
+      authUser.getIdToken()
         .then(function (token) { proceed(token || ""); })
         .catch(function () { proceed(""); });
     } else {
@@ -1294,12 +1336,98 @@ window.nightApp = (function () {
     }
   }
 
+  function getUserEndpoint(uid) {
+    return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideUsers/" + encodeURIComponent(uid) + ".json";
+  }
+  function isRegisteredMember() {
+    return Boolean(currentUser && isRegisteredMemberFlag);
+  }
+  function openSignupModal(user) {
+    pendingSignupUser = user || (firebaseAuth && firebaseAuth.currentUser) || null;
+    var modal = byId("signupModal");
+    if (!modal || !pendingSignupUser) return;
+    if (byId("signupNickname")) byId("signupNickname").value = (pendingSignupUser.displayName || "").slice(0, 16);
+    if (byId("signupGender")) byId("signupGender").value = "";
+    if (byId("signupAgreeTerms")) byId("signupAgreeTerms").checked = false;
+    modal.classList.add("show");
+    syncBodyScrollLock();
+  }
+  function cancelSignupModal() {
+    var modal = byId("signupModal");
+    if (modal) modal.classList.remove("show");
+    pendingSignupUser = null;
+    isRegisteredMemberFlag = false;
+    currentUser = null;
+    syncBodyScrollLock();
+    syncAuthUi();
+    if (firebaseAuth && firebaseAuth.currentUser) {
+      firebaseAuth.signOut().catch(function () {});
+    }
+  }
+  function completeSignup(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var user = pendingSignupUser || (firebaseAuth && firebaseAuth.currentUser);
+    if (!user) {
+      openNoticeModal("안내", "Google 로그인을 먼저 진행해 주세요.");
+      return false;
+    }
+    var nick = ((byId("signupNickname") && byId("signupNickname").value) || "").trim();
+    var gender = (byId("signupGender") && byId("signupGender").value) || "";
+    var agreed = Boolean(byId("signupAgreeTerms") && byId("signupAgreeTerms").checked);
+    if (!nick || (gender !== "male" && gender !== "female") || !agreed) {
+      openNoticeModal("입력 안내", "닉네임, 성별, 약관 동의를 모두 완료해 주세요.");
+      return false;
+    }
+    var submitBtn = byId("signupSubmitBtn");
+    if (submitBtn) submitBtn.disabled = true;
+    var profile = {
+      uid: user.uid,
+      email: user.email || "",
+      nickname: nick,
+      gender: gender,
+      registered: true,
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    };
+    authedFetch(getUserEndpoint(user.uid), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(profile)
+    }, function (err) {
+      if (submitBtn) submitBtn.disabled = false;
+      if (err) {
+        openNoticeModal("가입 실패", "회원정보 저장에 실패했습니다. Firebase DB 규칙을 확인해 주세요.");
+        return;
+      }
+      currentUser = user;
+      isRegisteredMemberFlag = true;
+      pendingSignupUser = null;
+      saveProfileToStorage(nick, gender);
+      rememberMyNickname(nick);
+      writeJsonStorage(USER_STORAGE_KEY, profile);
+      var modal = byId("signupModal");
+      if (modal) modal.classList.remove("show");
+      syncBodyScrollLock();
+      syncAuthUi();
+      openNoticeModal("가입 완료", nick + "님, 회원가입이 완료되었습니다.");
+    });
+    return false;
+  }
+
   function syncAuthUi() {
     var infoEl = byId("authUserInfo"), loginBtn = byId("googleLoginBtn"), logoutBtn = byId("googleLogoutBtn");
-    var nick = currentUser ? (currentUser.displayName || currentUser.email || "회원") : "";
-    if (infoEl) infoEl.textContent = currentUser ? (nick + "님") : "비로그인 상태 (열람 가능)";
-    if (loginBtn) loginBtn.style.display = currentUser ? "none" : "inline-flex";
-    if (logoutBtn) logoutBtn.style.display = currentUser ? "inline-flex" : "none";
+    var prof = getSavedProfile();
+    var nick = prof.nickname || (currentUser && (currentUser.displayName || currentUser.email)) || "회원";
+    if (infoEl) {
+      if (isRegisteredMember()) infoEl.textContent = nick + "님 (가입완료)";
+      else if (pendingSignupUser) infoEl.textContent = "가입 진행 중";
+      else infoEl.textContent = "비로그인 상태 (열람 가능)";
+    }
+    if (loginBtn) {
+      loginBtn.textContent = "가입 / 로그인";
+      loginBtn.style.display = currentUser ? "none" : "inline-flex";
+    }
+    if (logoutBtn) logoutBtn.style.display = (currentUser || pendingSignupUser) ? "inline-flex" : "none";
     syncProfileUi();
     ["jogak","feed"].forEach(function (t) {
       if (Object.keys(boardCache[t] || {}).length) renderBoardList(t, boardCache[t]);
@@ -1312,15 +1440,46 @@ window.nightApp = (function () {
     firebaseAuth = firebase.auth();
     firebaseAuth.getRedirectResult().catch(function () {});
     firebaseAuth.onAuthStateChanged(function (user) {
-      currentUser = user || null;
-      if (currentUser && currentUser.displayName) rememberMyNickname(currentUser.displayName);
-      syncAuthUi();
+      if (!user) {
+        currentUser = null;
+        isRegisteredMemberFlag = false;
+        syncAuthUi();
+        return;
+      }
+      user.getIdToken().then(function (token) {
+        var url = getUserEndpoint(user.uid) + "?auth=" + encodeURIComponent(token);
+        return fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; });
+      }).then(function (record) {
+        if (record && record.registered) {
+          currentUser = user;
+          isRegisteredMemberFlag = true;
+          pendingSignupUser = null;
+          saveProfileToStorage(record.nickname || user.displayName || "회원", record.gender || "");
+          rememberMyNickname(record.nickname || user.displayName || "회원");
+          writeJsonStorage(USER_STORAGE_KEY, record);
+          syncAuthUi();
+        } else {
+          currentUser = null;
+          isRegisteredMemberFlag = false;
+          syncAuthUi();
+          openSignupModal(user);
+        }
+      }).catch(function () {
+        currentUser = null;
+        isRegisteredMemberFlag = false;
+        syncAuthUi();
+        openSignupModal(user);
+      });
     });
   }
 
   function requireGoogleLogin(actionLabel) {
-    if (currentUser) return true;
-    openConnectModal((actionLabel || "이 기능") + "은 Google 로그인 후 이용할 수 있습니다.\n지금 Google 계정으로 로그인하시겠습니까?", function () { loginWithGoogle(); }, "로그인 필요");
+    if (isRegisteredMember()) return true;
+    if (pendingSignupUser) {
+      openSignupModal(pendingSignupUser);
+      return false;
+    }
+    openConnectModal((actionLabel || "이 기능") + "은 Google 가입 및 로그인 후 이용할 수 있습니다.\n지금 진행하시겠습니까?", function () { loginWithGoogle(); }, "회원가입 필요");
     return false;
   }
 
@@ -1329,7 +1488,6 @@ window.nightApp = (function () {
     var provider = new firebase.auth.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
     firebaseAuth.signInWithPopup(provider)
-      .then(function () { openNoticeModal("로그인 완료", "Google 계정으로 로그인되었습니다."); })
       .catch(function (err) {
         var code = (err && err.code) || "unknown";
         if (code === "auth/popup-blocked") {
@@ -1342,7 +1500,13 @@ window.nightApp = (function () {
 
   function logoutGoogle() {
     if (!firebaseAuth) return;
-    firebaseAuth.signOut().then(function () { openNoticeModal("로그아웃", "로그아웃되었습니다."); });
+    firebaseAuth.signOut().then(function () {
+      currentUser = null;
+      isRegisteredMemberFlag = false;
+      pendingSignupUser = null;
+      syncAuthUi();
+      openNoticeModal("로그아웃", "로그아웃되었습니다.");
+    });
   }
 
   function parseJogakDeadlineMs(post) {
@@ -1878,20 +2042,9 @@ window.nightApp = (function () {
           title: String(title || "나이트·클럽 가이드").slice(0, 120),
           description: String(description || "").slice(0, 300),
           imageUrl: DEFAULT_OG_IMAGE_URL,
-          link: {
-            mobileWebUrl: shareUrl,
-            webUrl: shareUrl
-          }
+          link: { mobileWebUrl: shareUrl, webUrl: shareUrl }
         },
-        buttons: [
-          {
-            title: "바로가기",
-            link: {
-              mobileWebUrl: shareUrl,
-              webUrl: shareUrl
-            }
-          }
-        ]
+        buttons: [{ title: "바로가기", link: { mobileWebUrl: shareUrl, webUrl: shareUrl } }]
       });
       return true;
     } catch (e) {
@@ -1911,21 +2064,13 @@ window.nightApp = (function () {
         return;
       } catch (e) {}
     }
-    try {
-      var schemeUrl = "kakaotalk://send?text=" + encodeURIComponent(payload);
-      window.location.href = schemeUrl;
-    } catch (e) {}
+    try { window.location.href = "kakaotalk://send?text=" + encodeURIComponent(payload); } catch (e) {}
   }
   function shareTextNativeOrCopy(text, fallbackUrl, meta) {
     var payloadText = String(text || fallbackUrl || DEFAULT_SHARE_BASE_URL);
     var shareUrl = String(fallbackUrl || DEFAULT_SHARE_BASE_URL);
     var info = meta || {};
-    var title = info.title || "나이트·클럽 가이드";
-    var description = info.description || payloadText;
-
-    if (tryKakaoSdkShare(title, description, shareUrl)) {
-      return;
-    }
+    if (tryKakaoSdkShare(info.title || "나이트·클럽 가이드", info.description || payloadText, shareUrl)) return;
     openKakaoWebOrSchemeShare(payloadText, shareUrl);
   }
   function shareBoardPost(boardType, key) {
@@ -2402,7 +2547,7 @@ window.nightApp = (function () {
         { heading: "1. 업소가이드 검색·필터·이동", text: "검색창에 업소명, 담당자, 연락처, 한글 초성을 입력해 바로 찾을 수 있습니다.\n업종·지역 칩을 누르거나 화면을 좌우로 스와이프해 업소가이드 → 조각모임 → 피드 순으로 이동할 수 있으며, 주소 복사·티맵 길안내·담당자 인스타/카톡/전화 연결이 가능합니다." },
         { heading: "2. 조각모임", text: "+남자조각, +여자조각 버튼으로 모집글을 올릴 수 있고, 모집중·마감·전체 세그먼트 및 성별 버튼으로 원하는 목록을 즉시 볼 수 있습니다.\n모집 일시가 지나면 자동 마감되며, 작성자 본인은 수정·마감·모집재개·삭제 및 카톡 공유가 가능합니다." },
         { heading: "3. 실시간 한줄 피드", text: "지금 어디? 분위기 어떤가요? 한줄 후기와 사진 첨부(자동 압축)를 함께 올릴 수 있습니다.\n댓글 및 대댓글(답글) 기능을 지원하며, 아래로 당겨 새로고침(Pull-to-Refresh)할 수 있습니다." },
-        { heading: "4. 계정 · 내 정보 · 외부 링크", text: "우측 상단 ☰ 메뉴에서 Google 로그인, 닉네임/성별 설정, 방문자 통계 확인이 가능합니다.\n정산이 필요할 때는 엔빵계산기, 지역 모임은 오픈채팅 조각방, 커뮤니티 공지는 꿀밤카페로 바로 이동할 수 있습니다." }
+        { heading: "4. 계정 · 내 정보 · 외부 링크", text: "우측 상단 ☰ 메뉴에서 Google 가입/로그인, 최초 회원가입 온보딩, 닉네임/성별 설정, 방문자 통계 확인이 가능합니다.\n정산이 필요할 때는 엔빵계산기, 지역 모임은 오픈채팅 조각방, 커뮤니티 공지는 꿀밤카페로 바로 이동할 수 있습니다." }
       ]
     },
     terms: {
@@ -2410,7 +2555,7 @@ window.nightApp = (function () {
       sections: [
         { heading: "제1조 (목적 및 라이선스 범위)", text: "본 서비스(나이트·클럽 가이드, Project by 저기)는 꿀밤 커뮤니티 및 방문자를 위한 정보 조회·소통 도구입니다.\n모든 저작물(코드, UI 구성, 편집된 업소 DB, 로고/문구 등)의 권리는 제작자(저기)에게 있으며, 개인 열람 목적 외 무단 복제·미러링·크롤링·상업적 재배포·2차 라이선스 부여를 금합니다." },
         { heading: "제2조 (정보 정확성 및 책임 한계)", text: "주대, 입장 혜택, 이벤트, 영업일, 주차 정보는 업소 및 현장 사정에 따라 수시로 변동될 수 있습니다.\n방문·예약·결제 전 반드시 담당자에게 직접 확인하시기 바라며, 이용자 간 모임 및 외부 거래로 발생한 분쟁·손해에 대해 운영자는 책임을 지지 않습니다." },
-        { heading: "제3조 (계정 및 게시물 관리)", text: "게시물·댓글 작성, 수정, 삭제, 마감은 Google 로그인 후 본인 계정에 한해 가능합니다.\n타인 사칭, 허위 정보 유포, 불법 촬영물·광고 도배, 개인정보 노출 등 부적절한 게시물은 사전 고지 없이 숨김 또는 삭제될 수 있습니다." },
+        { heading: "제3조 (계정 및 게시물 관리)", text: "게시물·댓글 작성, 수정, 삭제, 마감은 Google 가입 및 로그인 후 본인 계정에 한해 가능합니다.\n타인 사칭, 허위 정보 유포, 불법 촬영물·광고 도배, 개인정보 노출 등 부적절한 게시물은 사전 고지 없이 숨김 또는 삭제될 수 있습니다." },
         { heading: "제4조 (서비스 변경 및 문의)", text: "운영자는 서버 점검, 제휴 변동, 정책 변경에 따라 기능이나 안내 내용을 수정·중단할 수 있습니다.\n오류 제보, 정보 수정 요청 및 문의는 메뉴의 [문의하기] 오픈채팅을 이용해 주세요." }
       ]
     }
@@ -2455,7 +2600,7 @@ window.nightApp = (function () {
   initFirebaseAuth(); syncProfileUi(); syncJogakFilterUi(); syncBoardMineFilterUi("feed"); render(); initMainTabSwipe(); initPullToRefresh("jogak"); initPullToRefresh("feed"); initTopFloatButton(); initFirebaseCounter(); refreshAllBoardCounts(); startReplyPolling(); updateJogakNowMeta();
   var initialTab = getSavedTab(); if (initialTab !== "guide") switchMainTab(initialTab);
 
-  return { render: render, onSearchInput: onSearchInput, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal, switchMainTab: switchMainTab, cycleMainTab: cycleMainTab, loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, submitJogakModalForm: submitJogakModalForm, toggleMenuDrawer: toggleMenuDrawer, openFeedFromMenu: openFeedFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage, goGuidePage: goGuidePage, setJogakFilter: setJogakFilter, setJogakGenderFilter: setJogakGenderFilter, toggleJogakMineFilter: toggleJogakMineFilter, toggleBoardMineFilter: toggleBoardMineFilter, resetJogakFilters: resetJogakFilters, toggleJogakDetailView: toggleJogakDetailView, openJogakCreateModal: openJogakCreateModal, confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut, loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, toggleMyInfoEditor: toggleMyInfoEditor, saveProfileSettings: saveProfileSettings, triggerFeedPhotoSelect: triggerFeedPhotoSelect, handleFeedPhotoChange: handleFeedPhotoChange, clearFeedPhoto: clearFeedPhoto };
+  return { render: render, onSearchInput: onSearchInput, clearSearch: clearSearch, sharePage: sharePage, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal, switchMainTab: switchMainTab, cycleMainTab: cycleMainTab, loadBoardPosts: loadBoardPosts, submitBoardPost: submitBoardPost, submitJogakModalForm: submitJogakModalForm, toggleMenuDrawer: toggleMenuDrawer, openFeedFromMenu: openFeedFromMenu, shareJogakPost: shareJogakPost, goBoardPage: goBoardPage, goGuidePage: goGuidePage, setJogakFilter: setJogakFilter, setJogakGenderFilter: setJogakGenderFilter, toggleJogakMineFilter: toggleJogakMineFilter, toggleBoardMineFilter: toggleBoardMineFilter, resetJogakFilters: resetJogakFilters, toggleJogakDetailView: toggleJogakDetailView, openJogakCreateModal: openJogakCreateModal, confirmCancelJogakCreate: confirmCancelJogakCreate, installShortcut: installShortcut, loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, openSignupModal: openSignupModal, cancelSignupModal: cancelSignupModal, completeSignup: completeSignup, toggleMyInfoEditor: toggleMyInfoEditor, saveProfileSettings: saveProfileSettings, triggerFeedPhotoSelect: triggerFeedPhotoSelect, handleFeedPhotoChange: handleFeedPhotoChange, clearFeedPhoto: clearFeedPhoto };
 })();
 </script>
 </body>
