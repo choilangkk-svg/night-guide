@@ -357,6 +357,7 @@ main.swiping{transition:none}
 .jogak-meta-right{display:inline-flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px;margin-left:auto}
 .jogak-meta-label{flex-shrink:0;font-weight:800;color:var(--text-muted);font-size:11.5px}
 .jogak-meta-value{font-weight:700;color:var(--text);word-break:break-word}
+.jogak-seat-pill{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:999px;background:#f4f4f6;border:1px solid #d4d4d8;font-size:11px;font-weight:800;line-height:1;color:#27272a;white-space:nowrap}
 .jogak-deadline-pill{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 9px;border-radius:999px;background:#ffffff;border:1px solid var(--border);font-size:11px;font-weight:800;line-height:1;color:var(--ig-rose-dark);white-space:nowrap;font-variant-numeric:tabular-nums}
 .jogak-quota-inline{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .quota-pill{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:24px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -704,9 +705,21 @@ main.swiping{transition:none}
           <input id="jogakTime" class="board-input" type="time" required>
         </div>
       </div>
-      <div>
-        <label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label>
-        <input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 인천 주안역 / 수원 인계동" required>
+      <div class="board-row-2" id="jogakLocationSeatRow">
+        <div>
+          <label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label>
+          <input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 인천 주안역 / 수원 인계동" required>
+        </div>
+        <div id="jogakSeatGroup">
+          <label class="field-label" for="jogakSeat">자리 선택 (필수)</label>
+          <select id="jogakSeat" class="board-select" aria-label="자리 선택">
+            <option value="">자리 선택</option>
+            <option value="테이블">테이블</option>
+            <option value="부스">부스</option>
+            <option value="룸">룸</option>
+            <option value="협의">협의</option>
+          </select>
+        </div>
       </div>
       <div id="jogakMaleGroup">
         <div class="board-row-2">
@@ -827,6 +840,7 @@ window.nightApp = (function () {
   var BADGE_DAY_STORAGE_KEY = "nightGuideBadgeDayKstV1";
   var GUIDE_PAGE_SIZE = 10;
   var BOARD_PAGE_SIZE = 10;
+  var JOGAK_SEATS = ["테이블", "부스", "룸", "협의"];
 
   var firebaseConfig = {
     apiKey: "AIzaSyBputlHW98AYcZ0ENtB9x4AzQvmN8dyw84",
@@ -875,7 +889,7 @@ window.nightApp = (function () {
     { id:"gangnam-sound", category:"클럽", region:"서울", name:"강남 클럽사운드 (CLUBSOUND)", waiters:[], entry:"요일·시간대 및 게스트 등록 여부에 따라 입장·무료입장 조건 상이", events:"요일별 운영 일정 및 이벤트 공지 확인 필요", holiday:NO_INFO, parking:"도산대로 인근 유료 주차장 이용 권장", address:"서울 강남구 도산대로 114 지하" },
     { id:"incheon-arabian", category:"나이트", region:"인천", name:"인천 아라비안 나이트", prices:"평일 테이블6.9 유리부스28 룸41.3\n주말 테이블6.9 유리부스36 룸43.5", waiters:[{name:"토마토",phone:"010-4400-3557",kakao:"https://open.kakao.com/o/shsN3yTg"},{name:"박카스",phone:"010-7608-0929",kakao:"https://open.kakao.com/o/sNxatXUi"}], entry:"여성 무료 입장\n평일·주말 시간 제한 없음\n혼자 방문해도 항시 기본 무료", events:"목요일 이벤트", holiday:"월요일 제외 영업", parking:"지하 주차장이 있으나 자리가 협소하여 근처 공영 주차장 추천", address:"인천 계양구 도두리로 14" },
     { id:"incheon-baekakgwan", category:"나이트", region:"인천", name:"인천 백악관 나이트", prices:"평일,주말/남녀동일 테이블4.9 부스13.3 룸32.7", waiters:[], entry:NO_INFO, events:NO_INFO, holiday:NO_INFO, parking:"전용 주차장 이용 가능", address:"인천광역시 미추홀구 주안동" },
-    { id:"bupyeong-kiss", category:"나이트", region:"인천", name:"부평 키스 나이트", prices:"평일,주말 동일 테이블4.9 맥부13.3 룸34.8", waiters:[], entry:NO_INFO, events:NO_INFO, address:"인천광역시 부평구 시장로 47 3층 (부평동)" },
+    { id:"bupyeong-kiss", category:"나이트", region:"인천", name:"부평 키스 나이트", prices:"평일,주말 동일 테이블4.9 맥부13.3 룸34.8", waiters:[], entry:NO_INFO, address:"인천광역시 부평구 시장로 47 3층 (부평동)" },
     { id:"incheon-seoknam-shampoo", category:"나이트", region:"인천", name:"인천 석남샴푸 나이트", prices:"평일 테이블5 맥부10 양부(소)17.9 룸35.9\n주말 테이블5 양부24.9 룸35.9", waiters:[], entry:"여성푸싱 평일주말 10시30분까지 무료", events:NO_INFO, holiday:NO_INFO, parking:NO_INFO, address:"인천광역시 서구 길주로 79 (석남동)" },
     { id:"bupyeong-pineapple", category:"클럽", region:"인천", name:"인천 부평 파인애플 클럽", phone:"032-508-1469", naverUrl:"https://naver.me/5T4ABfOL", instaUrl:"https://www.instagram.com/pine_hip", waiters:[], entry:"남자/여자: 20세~45세 입장가능\n영업시간: 9:00 pm ~ 6:00 am\n수·목·금·토·일 영업 (월/화요일도 공휴일전날이면 오픈)\n토토가와 파인애플 한곳만 입장료를 내면 두 곳 모두 이용 가능", events:NO_INFO, holiday:"수·목·금·토·일 (월·화 공휴일 전날 오픈)", parking:NO_INFO, address:"인천 부평구 부평5동 152-28 (토토가건물1층 / (구.)부평별밤건물1층)" },
     { id:"bupyeong-totoga", category:"감성주점", region:"인천", name:"부평 토토가", phone:"032-508-1469", naverUrl:"https://naver.me/5T4ABfOL", instaUrl:"https://www.instagram.com/pine_hip", waiters:[], entry:"8090가요리믹스\n남자: 24세~45세 입장가능 / 여자: 22세~45세 입장가능\n영업시간: 8:00 pm ~ 6:00 am\n금+토+공휴일전날+추석연휴+설연휴 등 사람많은날 항상 오픈\n토토가와 파인애플 한곳만 입장료를 내면 두 곳 모두 이용 가능", events:NO_INFO, holiday:"수·목·금·토·일 영업", parking:NO_INFO, address:"인천 부평구 부평5동 152-28, 지하1층" },
@@ -954,6 +968,7 @@ window.nightApp = (function () {
   function hasActualInfo(val) { var t = String(val || "").trim(); return Boolean(t) && t !== NO_INFO; }
   function valOrNoInfo(val) { return hasActualInfo(val) ? String(val).trim() : NO_INFO; }
   function compactText(val) { return String(val || "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim(); }
+  function normalizeJogakSeat(val) { var t = String(val || "").trim(); return JOGAK_SEATS.indexOf(t) !== -1 ? t : ""; }
 
   function syncStickySearchTop() {
     var header = document.querySelector("header.sticky-top");
@@ -1411,6 +1426,9 @@ window.nightApp = (function () {
     var mode = kind === "female" ? "female" : "male";
     var titleEl = byId("jogakCreateModalTitle");
     var titleInput = byId("jogakTitle");
+    var locationRow = byId("jogakLocationSeatRow");
+    var seatGroup = byId("jogakSeatGroup");
+    var seatInput = byId("jogakSeat");
     var maleGroup = byId("jogakMaleGroup");
     var femaleGroup = byId("jogakFemaleGroup");
     var maleInput = byId("jogakMaleTotal");
@@ -1420,6 +1438,9 @@ window.nightApp = (function () {
     if (mode === "female") {
       if (titleEl) titleEl.textContent = isEdit ? "+여자조각 수정" : "+여자조각";
       if (titleInput) titleInput.placeholder = "예: 인계동 여자 조각 구합니다";
+      if (locationRow) locationRow.style.gridTemplateColumns = "1fr";
+      if (seatGroup) seatGroup.style.display = "none";
+      if (seatInput) { seatInput.required = false; seatInput.value = ""; }
       if (maleGroup) maleGroup.style.display = "none";
       if (femaleGroup) femaleGroup.style.display = "block";
       if (maleInput) maleInput.required = false;
@@ -1427,6 +1448,9 @@ window.nightApp = (function () {
     } else {
       if (titleEl) titleEl.textContent = isEdit ? "+남자조각 수정" : "+남자조각";
       if (titleInput) titleInput.placeholder = "예: 주안역 남자 조각 구합니다";
+      if (locationRow) locationRow.style.gridTemplateColumns = "1fr 1fr";
+      if (seatGroup) seatGroup.style.display = "block";
+      if (seatInput) seatInput.required = true;
       if (maleGroup) maleGroup.style.display = "block";
       if (femaleGroup) femaleGroup.style.display = "none";
       if (maleInput) maleInput.required = true;
@@ -1436,7 +1460,7 @@ window.nightApp = (function () {
   }
 
   function resetJogakCreateForm() {
-    ["jogakEditKey","jogakTitle","jogakDate","jogakTime","jogakRegion","jogakMaleCur","jogakMaleTotal","jogakFemaleCur","jogakFemaleTotal","jogakLink","jogakContent"].forEach(function (id) {
+    ["jogakEditKey","jogakTitle","jogakDate","jogakTime","jogakRegion","jogakSeat","jogakMaleCur","jogakMaleTotal","jogakFemaleCur","jogakFemaleTotal","jogakLink","jogakContent"].forEach(function (id) {
       var el = byId(id); if (el) el.value = "";
     });
     if (byId("jogakKind")) byId("jogakKind").value = "male";
@@ -1470,6 +1494,7 @@ window.nightApp = (function () {
     byId("jogakDate").value = post.date || "";
     byId("jogakTime").value = post.time || "";
     byId("jogakRegion").value = post.region || "";
+    byId("jogakSeat").value = mode === "male" ? normalizeJogakSeat(post.seat) : "";
     byId("jogakMaleCur").value = totals.maleTotal > 0 ? String(totals.maleCur) : "";
     byId("jogakMaleTotal").value = totals.maleTotal > 0 ? String(totals.maleTotal) : "";
     byId("jogakFemaleCur").value = totals.femaleTotal > 0 ? String(totals.femaleCur) : "";
@@ -1494,6 +1519,7 @@ window.nightApp = (function () {
     var date = byId("jogakDate").value.trim();
     var time = byId("jogakTime").value.trim();
     var region = byId("jogakRegion").value.trim();
+    var seat = kind === "female" ? "" : normalizeJogakSeat(byId("jogakSeat").value);
     var linkRaw = byId("jogakLink").value.trim();
     var content = compactText(byId("jogakContent").value);
 
@@ -1503,6 +1529,7 @@ window.nightApp = (function () {
     var femaleCur = kind === "male" ? 0 : Math.max(0, Number(byId("jogakFemaleCur").value) || 0);
 
     if (!title || !date || !time || !region || !linkRaw || !content) { openNoticeModal("입력 안내", "모든 항목을 빠짐없이 입력해 주세요."); return false; }
+    if (kind === "male" && !seat) { openNoticeModal("입력 안내", "자리(테이블, 부스, 룸, 협의)를 선택해 주세요."); return false; }
     if (kind === "male" && maleTotal < 1) { openNoticeModal("입력 안내", "남자 총 인원을 1명 이상 입력해 주세요."); return false; }
     if (kind === "female" && femaleTotal < 1) { openNoticeModal("입력 안내", "여자 총 인원을 1명 이상 입력해 주세요."); return false; }
     if (maleTotal > 0 && maleCur > maleTotal) { openNoticeModal("입력 안내", "남자 현재 인원은 총 인원을 넘을 수 없습니다."); return false; }
@@ -1515,7 +1542,7 @@ window.nightApp = (function () {
       var targetPost = boardCache.jogak && boardCache.jogak[editKey];
       if (!isAuthorOwner(targetPost)) { if (btn) btn.disabled = false; openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return false; }
       var patch = {
-        kind: kind, title: title, date: date, time: time, region: region,
+        kind: kind, title: title, date: date, time: time, region: region, seat: seat,
         maleCur: maleCur, maleMax: maleTotal, femaleCur: femaleCur, femaleMax: femaleTotal,
         count: maleTotal + femaleTotal, link: linkRaw, content: content, updatedAt: Date.now()
       };
@@ -1534,7 +1561,7 @@ window.nightApp = (function () {
     var authorGender = getCurrentAuthorGender();
     var payload = {
       createdAt: Date.now(), likes: 0, authorUid: currentUser.uid, authorEmail: currentUser.email || "",
-      kind: kind, title: title, date: date, time: time, region: region,
+      kind: kind, title: title, date: date, time: time, region: region, seat: seat,
       maleCur: maleCur, maleMax: maleTotal, femaleCur: femaleCur, femaleMax: femaleTotal,
       count: maleTotal + femaleTotal, closed: false, link: linkRaw, author: author, authorGender: authorGender, content: content
     };
@@ -1706,6 +1733,7 @@ window.nightApp = (function () {
     var authorLine = formatAuthorWithGender(p.author || "회원", p.authorGender, p.kind);
     var titleLine = p.title || ((p.region || "조각모임") + " 같이 하실 분");
     var placeLine = p.region || "-";
+    var seatValue = p.kind === "female" ? "" : normalizeJogakSeat(p.seat);
     var scheduleLine = ((p.date || "-") + " " + (p.time || "")).trim();
     var quotaSummary = buildJogakQuotaSummary(p) || "-";
     var memoLine = compactText(p.content || "");
@@ -1719,11 +1747,12 @@ window.nightApp = (function () {
       "[꿀밤 " + genderTag + " · " + status.label + "]",
       "작성자: " + authorLine,
       "제목: " + titleLine,
-      "장소: " + placeLine,
-      "일정: " + scheduleLine,
-      "모집인원: " + quotaSummary,
-      "한마디: " + memoLine
+      "장소: " + placeLine
     ];
+    if (seatValue) lines.push("자리: " + seatValue);
+    lines.push("일정: " + scheduleLine);
+    lines.push("모집인원: " + quotaSummary);
+    lines.push("한마디: " + memoLine);
     if (contactLine) {
       lines.push("");
       lines.push((target && target.type === "tel" ? "연락처: " : "오픈채팅: ") + contactLine);
@@ -1770,7 +1799,6 @@ window.nightApp = (function () {
     var shareUrl = String(fallbackUrl || DEFAULT_SHARE_BASE_URL);
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
-        // 크롬/일부 WebView는 url 필드를 주면 text를 무시하고 링크만 공유하는 버그가 있으므로 text만 전달
         var sharePromise = navigator.share({ text: payloadText });
         if (sharePromise && typeof sharePromise.then === "function") {
           sharePromise.then(function () {
@@ -2015,9 +2043,10 @@ window.nightApp = (function () {
 
           var metaGrid = document.createElement("div"); metaGrid.className = "jogak-meta-grid";
           var rem = formatRemainingLabel(post, nowMs);
+          var seatValue = post.kind === "female" ? "" : normalizeJogakSeat(post.seat);
           var quotaHtml = quotaPills.length ? '<span class="jogak-meta-right"><span class="jogak-quota-inline">' + quotaPills.join("") + '</span></span>' : '';
           var regionRow = document.createElement("div"); regionRow.className = "jogak-meta-row";
-          regionRow.innerHTML = '<span class="jogak-meta-left"><span class="jogak-meta-label">📍 장소</span><span class="jogak-meta-value">' + escapeHtml(post.region || "-") + '</span></span>' + quotaHtml;
+          regionRow.innerHTML = '<span class="jogak-meta-left"><span class="jogak-meta-label">📍 장소</span><span class="jogak-meta-value">' + escapeHtml(post.region || "-") + '</span>' + (seatValue ? '<span class="jogak-seat-pill">🪑 ' + escapeHtml(seatValue) + '</span>' : '') + '</span>' + quotaHtml;
           metaGrid.appendChild(regionRow);
 
           var timeRow = document.createElement("div"); timeRow.className = "jogak-meta-row";
