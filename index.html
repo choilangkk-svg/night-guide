@@ -1884,7 +1884,10 @@ window.nightApp = (function () {
     copyTextSilently(payload);
     if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
       try {
-        var p = navigator.share({ title: "나이트·클럽 가이드", text: payload, url: shareUrl });
+        var shareData = payload.indexOf("http://") !== -1 || payload.indexOf("https://") !== -1
+          ? { title: "나이트·클럽 가이드", text: payload }
+          : { title: "나이트·클럽 가이드", text: payload, url: shareUrl };
+        var p = navigator.share(shareData);
         if (p && typeof p.catch === "function") p.catch(function () {});
         return;
       } catch (e) {}
