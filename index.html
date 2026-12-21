@@ -849,7 +849,7 @@ window.nightApp = (function () {
   var PRICE_NOTICE = "※ 연말에는 주대가 다를 수도 있으니 방문 전 담당자에게 문의해 주세요.";
   var DEFAULT_SHARE_BASE_URL = "https://choilangkk-svg.github.io/night-guide/";
   var DEFAULT_OG_IMAGE_URL = "https://cafeptthumb-phinf.pstatic.net/MjAyNjEyMTJfMjU3/MDAxNzk3MDQyMTk0NzI3.49M-neBWqezxown2j4fj0u_7TOzYmsy9RivKC5ynD7Ig.AufU8SwjQJYMcvsmKeltRvX-3YOlcKZ9749dfvi63aUg.JPEG/ggulbam_1200x630.jpg?type=w1600";
-  var KAKAO_JS_KEY = "";
+  var KAKAO_JS_KEY = "c659bcb0f91b93fdceec314019ac42ca";
   var FIREBASE_DB_URL = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
   var LIKE_STORAGE_KEY = "nightGuideLikedPostsV1";
   var MY_POSTS_STORAGE_KEY = "nightGuideMyPostsV1";
@@ -1477,7 +1477,7 @@ window.nightApp = (function () {
       if (titleInput) titleInput.placeholder = "예: 아라비안 가실분 구합니다";
       if (locationRow) locationRow.style.gridTemplateColumns = "1fr 1fr";
       if (seatGroup) seatGroup.style.display = "block";
-      if (seatInput) seatInput.required = true;
+      if (seatInput) { seatInput.required = true; }
       if (maleGroup) maleGroup.style.display = "block";
       if (femaleGroup) femaleGroup.style.display = "none";
       if (maleInput) maleInput.required = true;
