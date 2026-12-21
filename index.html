@@ -1700,23 +1700,14 @@ window.nightApp = (function () {
     return base + "?tab=" + encodeURIComponent(boardType);
   }
   function buildJogakShareText(post, shareUrl) {
-    var st = getJogakStatus(post);
-    var quotaText = buildJogakQuotaSummary(post) || "인원 정보 없음";
-    var kindLabel = post.kind === "female" ? "여자조각" : "남자조각";
-    var lines = [
-      "[꿀밤 " + kindLabel + " · " + st.label + "]",
-      "작성자: " + formatAuthorWithGender(post.author || "회원", post.authorGender, post.kind),
-      "제목: " + (post.title || (post.region + " 모임")),
-      "장소: " + (post.region || "-"),
-      "일정: " + (post.date || "-") + " " + (post.time || ""),
-      "모집인원: " + quotaText
-    ];
-    if (post.content) lines.push("한마디: " + post.content);
-    var target = normalizeContactTarget(post.link);
+    var target = normalizeContactTarget(post && post.link);
+    var contactLine = "";
+    if (target && target.type === "url") contactLine = target.href;
+    else if (target && target.type === "tel") contactLine = formatPhoneDisplay(target.href);
+    else if (post && post.link) contactLine = String(post.link).trim();
+    var lines = [];
+    if (contactLine) lines.push(contactLine);
     lines.push("");
-    if (target && target.type === "url") lines.push("오픈채팅: " + target.href);
-    else if (target && target.type === "tel") lines.push("전화번호: " + formatPhoneDisplay(target.href));
-    else if (post.link) lines.push("연락처: " + String(post.link).trim());
     lines.push(shareUrl || DEFAULT_SHARE_BASE_URL);
     return lines.join("\n");
   }
@@ -1742,8 +1733,9 @@ window.nightApp = (function () {
   }
   function shareTextNativeOrCopy(text, fallbackUrl) {
     var payloadText = String(text || fallbackUrl || DEFAULT_SHARE_BASE_URL);
+    var shareUrl = String(fallbackUrl || DEFAULT_SHARE_BASE_URL);
     if (navigator.share) {
-      navigator.share({ text: payloadText }).catch(function (err) {
+      navigator.share({ text: payloadText, url: shareUrl }).catch(function (err) {
         if (!err || err.name !== "AbortError") copyTextFallback(payloadText);
       });
       return;
