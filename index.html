@@ -369,6 +369,7 @@ main.slide-snap-back{
 .photo-preview-box img{display:block;width:100%;max-height:260px;object-fit:cover}
 .photo-remove-btn{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 11px;border-radius:999px;border:0;background:rgba(24,24,27,0.78);color:#ffffff;font:inherit;font-size:11.5px;font-weight:700;line-height:1;cursor:pointer}
 .post-photo-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;border:1px solid var(--border-soft);margin-top:10px}
+.post-link{color:var(--ig-rose-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 
 .jogak-create-stack{display:flex;flex-direction:column;gap:10px;width:100%}
 .jogak-create-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
@@ -566,13 +567,15 @@ main.slide-snap-back{
 .info-box{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:14px;padding:11px 13px}
 .addr-box{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .addr-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.addr-actions{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
 .meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .info-label{font-size:11.5px;font-weight:700;line-height:1.25;color:var(--text-muted);margin-bottom:4px}
 .info-text{font-size:13px;color:var(--text);line-height:1.5;margin:0;white-space:pre-line;word-break:keep-all}
 .addr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .addr-text{font-size:13px;font-weight:500;color:var(--text);line-height:1.45}
 .copy-addr-link{display:inline-flex;align-items:center;border:0;background:none;color:var(--ig-rose);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;text-decoration:underline;padding:0}
-.map-btn{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;height:34px;padding:0 12px;border-radius:999px;background:#ffffff;border:1px solid var(--border);color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
+.map-btn,.tmap-btn{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;height:34px;padding:0 11px;border-radius:999px;background:#ffffff;border:1px solid var(--border);color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
+.tmap-btn{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
 
 .empty-state{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px 16px;text-align:center;color:var(--text-muted);font-size:13px;font-weight:700;line-height:1.6;white-space:pre-line;margin:12px 0;box-shadow:var(--ig-shadow)}
 
@@ -677,18 +680,17 @@ main.slide-snap-back{
 
   <div class="drawer-group-label">커뮤니티 · 소통</div>
   <div class="drawer-list">
-    <a class="drawer-item cafe" href="https://cafe.naver.com/pcxmania" target="_blank" rel="noopener noreferrer">☕ 꿀밤카페 이동</a>
-    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/88" target="_blank" rel="noopener noreferrer">🌙 나이트실시간</a>
-    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/196" target="_blank" rel="noopener noreferrer">🍽️ 맛집정보</a>
-    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/164" target="_blank" rel="noopener noreferrer">🎵 렝스타의 추천 음원</a>
+    <a class="drawer-item cafe" href="https://cafe.naver.com/pcxmania" onclick="return nightApp.openNaverDirect(event, this.href);">☕ 꿀밤카페 이동</a>
+    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/88" onclick="return nightApp.openNaverDirect(event, this.href);">🌙 나이트실시간</a>
+    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/196" onclick="return nightApp.openNaverDirect(event, this.href);">🍽️ 맛집정보</a>
+    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/164" onclick="return nightApp.openNaverDirect(event, this.href);">🎵 렝스타의 추천 음원</a>
   </div>
 
-  <div class="drawer-group-label">조각방 · 꿀밤카페 이동</div>
+  <div class="drawer-group-label">전국 나이트•클럽 조각방</div>
   <div class="drawer-list">
     <a class="drawer-item" href="https://open.kakao.com/o/gZAYfp2g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '수도권 조각방', this.href);">💬 수도권 조각방</a>
     <a class="drawer-item" href="https://open.kakao.com/o/ghYkGg6g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '충청도 조각방', this.href);">💬 충청도 조각방</a>
     <a class="drawer-item" href="https://open.kakao.com/o/g7FXli6g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '경상도 조각방', this.href);">💬 경상도 조각방</a>
-    <a class="drawer-item cafe" href="https://cafe.naver.com/pcxmania" target="_blank" rel="noopener noreferrer">☕ 꿀밤카페 이동</a>
   </div>
 
   <div class="drawer-group-label">바로가기 · 안내 · 문의</div>
@@ -979,6 +981,7 @@ window.nightApp = (function () {
   var SEEN_REPLIES_STORAGE_KEY = "nightGuideSeenReplyCountsV1";
   var ACTIVE_TAB_STORAGE_KEY = "nightGuideActiveTabV1";
   var BADGE_DAY_STORAGE_KEY = "nightGuideBadgeDayKstV1";
+  var VISITOR_SESSION_KEY = "nightGuideVisitorSessionV1";
   var GUIDE_PAGE_SIZE = 10;
   var BOARD_PAGE_SIZE = 10;
   var JOGAK_SEATS = ["테이블", "부스", "룸", "협의"];
@@ -1125,6 +1128,81 @@ window.nightApp = (function () {
   function valOrNoInfo(val) { return hasActualInfo(val) ? String(val).trim() : NO_INFO; }
   function compactText(val) { return String(val || "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim(); }
   function normalizeJogakSeat(val) { var t = String(val || "").trim(); return JOGAK_SEATS.indexOf(t) !== -1 ? t : ""; }
+
+  function openNaverDirect(ev, url) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var targetUrl = String(url || "").trim();
+    if (!targetUrl) return false;
+    var isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent || "");
+    if (isMobile) {
+      var appScheme = "naversearchapp://inappbrowser?url=" + encodeURIComponent(targetUrl) + "&version=6";
+      var fallbackTimer = setTimeout(function () {
+        window.location.href = targetUrl;
+      }, 650);
+      var clearFallback = function () { clearTimeout(fallbackTimer); };
+      window.addEventListener("pagehide", clearFallback, { once: true });
+      window.addEventListener("blur", clearFallback, { once: true });
+      try {
+        window.location.href = appScheme;
+      } catch (e) {
+        clearTimeout(fallbackTimer);
+        window.location.href = targetUrl;
+      }
+      return false;
+    }
+    window.location.href = targetUrl;
+    return false;
+  }
+
+  function openTmapRoute(venueName, address) {
+    var goalName = encodeURIComponent(String(venueName || address || "목적지").trim());
+    var goalAddr = encodeURIComponent(String(address || "").trim());
+    var tmapScheme = "tmap://route?goalname=" + goalName + (goalAddr ? "&rGoName=" + goalName : "");
+    var isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent || "");
+    if (!isMobile) {
+      copyTextSilently(address || venueName || "");
+      openNoticeModal("티맵 안내", "모바일 티맵 앱에서 바로 길안내를 실행할 수 있습니다.\n주소가 복사되었습니다: " + (address || venueName || ""));
+      return;
+    }
+    var timer = setTimeout(function () {
+      copyTextSilently(address || venueName || "");
+      showToast("티맵 앱이 열리지 않으면 주소를 붙여넣어 주세요.");
+    }, 900);
+    var cancel = function () { clearTimeout(timer); };
+    window.addEventListener("pagehide", cancel, { once: true });
+    window.addEventListener("blur", cancel, { once: true });
+    try {
+      window.location.href = tmapScheme;
+    } catch (e) {
+      clearTimeout(timer);
+      copyTextSilently(address || venueName || "");
+    }
+  }
+
+  function appendLinkifiedText(container, rawText) {
+    var text = compactText(rawText);
+    var urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
+    var lastIndex = 0;
+    var match;
+    while ((match = urlRegex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      var href = match[0];
+      var a = document.createElement("a");
+      a.className = "post-link";
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = href;
+      a.onclick = function (ev) { ev.stopPropagation(); };
+      container.appendChild(a);
+      lastIndex = match.index + href.length;
+    }
+    if (lastIndex < text.length) {
+      container.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+  }
 
   function jumpToPartnerVenue(targetId) {
     if (!targetId) return;
@@ -2194,7 +2272,12 @@ window.nightApp = (function () {
     byId("menuBackdrop").classList.toggle("show", Boolean(show));
     var drawer = byId("menuDrawer");
     drawer.classList.toggle("show", Boolean(show));
-    if (show) { drawer.scrollTop = 0; syncProfileUi(); toggleMyInfoEditor(false); }
+    if (show) {
+      drawer.scrollTop = 0;
+      syncProfileUi();
+      toggleMyInfoEditor(false);
+      updateVisitorStats();
+    }
     syncBodyScrollLock();
   }
   function openFeedFromMenu() { toggleMenuDrawer(false); switchMainTab("feed"); }
@@ -2639,7 +2722,11 @@ window.nightApp = (function () {
         card.appendChild(body);
       } else {
         if (post.title) { var te = document.createElement("h3"); te.className = "post-title"; te.textContent = post.title; card.appendChild(te); }
-        if (post.content) { var ce = document.createElement("p"); ce.className = "post-content"; ce.textContent = compactText(post.content); card.appendChild(ce); }
+        if (post.content) {
+          var ce = document.createElement("p"); ce.className = "post-content";
+          appendLinkifiedText(ce, post.content);
+          card.appendChild(ce);
+        }
         if (post.photoUrl && /^data:image\//i.test(post.photoUrl)) {
           var pImg = document.createElement("img");
           pImg.className = "post-photo-img"; pImg.src = post.photoUrl; pImg.alt = post.title || "첨부 사진";
@@ -2680,7 +2767,7 @@ window.nightApp = (function () {
                 ra.appendChild(b2); ra.appendChild(b3);
               }
               rh.appendChild(ra); rItem.appendChild(rh);
-              var rt = document.createElement("div"); rt.className = "reply-text"; rt.textContent = compactText(r.content); rItem.appendChild(rt); rList.appendChild(rItem);
+              var rt = document.createElement("div"); rt.className = "reply-text"; appendLinkifiedText(rt, r.content); rItem.appendChild(rt); rList.appendChild(rItem);
             });
             rBox.appendChild(rList);
           }
@@ -2849,7 +2936,7 @@ window.nightApp = (function () {
         row.innerHTML = '<div class="waiter-info"><div class="waiter-name">' + escapeHtml(labelText) + '</div><div class="waiter-phone">' + escapeHtml(phoneText) + '</div></div>';
         var btns = document.createElement("div"); btns.className = "waiter-btns";
         if (v.instaUrl) { var il = document.createElement("a"); il.className = "insta-btn"; il.href = v.instaUrl; il.target = "_blank"; il.rel = "noopener noreferrer"; il.textContent = "📷 인스타"; il.onclick = function (ev) { ev.preventDefault(); openConnectModal(KAKAO_MENT, function () { window.open(v.instaUrl, "_blank", "noopener,noreferrer"); }); }; btns.appendChild(il); }
-        if (v.naverUrl) { var nl = document.createElement("a"); nl.className = "naver-link-btn"; nl.href = v.naverUrl; nl.target = "_blank"; nl.rel = "noopener noreferrer"; nl.textContent = "🗺️ 네이버"; nl.onclick = function (ev) { ev.preventDefault(); openConnectModal(KAKAO_MENT, function () { window.open(v.naverUrl, "_blank", "noopener,noreferrer"); }); }; btns.appendChild(nl); }
+        if (v.naverUrl) { var nl = document.createElement("a"); nl.className = "naver-link-btn"; nl.href = v.naverUrl; nl.textContent = "🗺️ 네이버"; nl.onclick = function (ev) { return openNaverDirect(ev, v.naverUrl); }; btns.appendChild(nl); }
         var pubTel = String(v.phone || "").replace(/[^0-9+]/g, "");
         if (pubTel) { var cl = document.createElement("a"); cl.className = "call-btn"; cl.href = "tel:" + pubTel; cl.textContent = "📞 전화"; cl.onclick = function (ev) { ev.preventDefault(); openConnectModal(KAKAO_MENT, function () { window.location.href = "tel:" + pubTel; }); }; btns.appendChild(cl); }
         row.appendChild(btns); wList.appendChild(row);
@@ -2896,9 +2983,14 @@ window.nightApp = (function () {
       }
       addrMain.appendChild(addrLabel); addrMain.appendChild(addrRow); addrBox.appendChild(addrMain);
       if (hasActualInfo(v.address)) {
+        var addrActions = document.createElement("div"); addrActions.className = "addr-actions";
         var mapBtn = document.createElement("button"); mapBtn.type = "button"; mapBtn.className = "map-btn"; mapBtn.textContent = "🗺️ 지도";
         mapBtn.onclick = function () { window.open("https://map.naver.com/v5/search/" + encodeURIComponent(v.address), "_blank", "noopener,noreferrer"); };
-        addrBox.appendChild(mapBtn);
+        var tmapBtn = document.createElement("button"); tmapBtn.type = "button"; tmapBtn.className = "tmap-btn"; tmapBtn.textContent = "🚕 티맵";
+        tmapBtn.onclick = function () { openTmapRoute(v.name, v.address); };
+        addrActions.appendChild(mapBtn);
+        addrActions.appendChild(tmapBtn);
+        addrBox.appendChild(addrActions);
       }
       grid.appendChild(addrBox);
 
@@ -2941,13 +3033,58 @@ window.nightApp = (function () {
   function closeInfoDocModal() { var m = byId("infoDocModal"); if (m) m.classList.remove("show"); syncBodyScrollLock(); }
 
   function updateVisitorStats() {
-    var base = String(FIREBASE_DB_URL).replace(/\/+$/, ""), todayKey = getKstDateString(), todayEl = byId("todayCount"), totalEl = byId("totalCount");
-    fetch(base + "/stats/total.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: Date.now() }) }).catch(function () {});
-    fetch(base + "/stats/daily/" + todayKey + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: Date.now() }) }).catch(function () {});
-    setTimeout(function () {
-      fetch(base + "/stats/total.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) { if (totalEl) totalEl.textContent = String(d && typeof d === "object" ? Object.keys(d).length : 0); }).catch(function () {});
-      fetch(base + "/stats/daily/" + todayKey + ".json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) { if (todayEl) todayEl.textContent = String(d && typeof d === "object" ? Object.keys(d).length : 0); }).catch(function () {});
-    }, 350);
+    var base = String(FIREBASE_DB_URL).replace(/\/+$/, "");
+    var todayKey = getKstDateString();
+    var todayEl = byId("todayCount");
+    var totalEl = byId("totalCount");
+    var sessionMap = readJsonStorage(VISITOR_SESSION_KEY);
+    var sessionKey = todayKey;
+
+    function applyCounts(totalVal, dailyVal) {
+      if (totalEl) totalEl.textContent = String(Math.max(0, Number(totalVal) || 0));
+      if (todayEl) todayEl.textContent = String(Math.max(0, Number(dailyVal) || 0));
+    }
+
+    function readCounts() {
+      authedFetch(base + "/stats/total.json", { cache: "no-store" }, function (errTotal, totalData) {
+        authedFetch(base + "/stats/daily/" + encodeURIComponent(todayKey) + ".json", { cache: "no-store" }, function (errDaily, dailyData) {
+          var totalCount = 0;
+          var dailyCount = 0;
+          if (!errTotal && totalData && typeof totalData === "object") {
+            totalCount = typeof totalData.count === "number" ? totalData.count : Object.keys(totalData).length;
+          }
+          if (!errDaily && dailyData && typeof dailyData === "object") {
+            dailyCount = typeof dailyData.count === "number" ? dailyData.count : Object.keys(dailyData).length;
+          }
+          if (errTotal || errDaily) {
+            var localFallback = readJsonStorage("nightGuideLocalStatsV1");
+            totalCount = Number(localFallback.total) || totalCount;
+            dailyCount = Number((localFallback.daily && localFallback.daily[todayKey]) || dailyCount);
+          }
+          applyCounts(totalCount, dailyCount);
+        });
+      });
+    }
+
+    if (!sessionMap[sessionKey]) {
+      sessionMap[sessionKey] = Date.now();
+      writeJsonStorage(VISITOR_SESSION_KEY, sessionMap);
+      var payload = JSON.stringify({ at: Date.now() });
+      authedFetch(base + "/stats/total.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload }, function (err) {
+        if (err) {
+          var localStats = readJsonStorage("nightGuideLocalStatsV1");
+          localStats.total = (Number(localStats.total) || 0) + 1;
+          localStats.daily = localStats.daily || {};
+          localStats.daily[todayKey] = (Number(localStats.daily[todayKey]) || 0) + 1;
+          writeJsonStorage("nightGuideLocalStatsV1", localStats);
+        }
+        authedFetch(base + "/stats/daily/" + encodeURIComponent(todayKey) + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload }, function () {
+          readCounts();
+        });
+      });
+    } else {
+      readCounts();
+    }
   }
 
   function handleBackButton() {
@@ -3023,7 +3160,7 @@ window.nightApp = (function () {
     init: init, toggleMenuDrawer: toggleMenuDrawer, openFeedFromMenu: openFeedFromMenu, switchMainTab: switchMainTab,
     toggleMyInfoEditor: toggleMyInfoEditor, saveProfileSettings: saveProfileSettings,
     loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, cancelSignupModal: cancelSignupModal, completeSignup: completeSignup,
-    installShortcut: installShortcut, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal,
+    installShortcut: installShortcut, confirmJogakOpen: confirmJogakOpen, openNaverDirect: openNaverDirect, openDocModal: openDocModal, openInquiryModal: openInquiryModal,
     onSearchInput: onSearchInput, clearSearch: clearSearch, jumpToPartnerVenue: jumpToPartnerVenue,
     setJogakFilter: setJogakFilter, setJogakGenderFilter: setJogakGenderFilter, toggleJogakMineFilter: toggleJogakMineFilter, toggleBoardMineFilter: toggleBoardMineFilter,
     resetJogakFilters: resetJogakFilters, toggleJogakDetailView: toggleJogakDetailView,
