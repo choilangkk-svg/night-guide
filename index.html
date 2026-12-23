@@ -67,7 +67,7 @@
   --sticky-header-h:98px;
 }
 *{box-sizing:border-box}
-html{overflow-x:clip}
+html{overflow-x:clip;overflow-y:scroll;scrollbar-gutter:stable}
 html.modal-locked,
 html.modal-locked body{
   overflow:hidden !important;
@@ -168,6 +168,13 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
 .admin-toggle-btn{height:28px;padding:0 9px;border-radius:8px;border:1px solid #93c5fd;background:#ffffff;color:#1d4ed8;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .admin-toggle-btn.on{background:#1d4ed8;color:#ffffff;border-color:#1d4ed8}
 
+.menu-admin-box{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:10px 11px;margin-bottom:10px}
+.menu-admin-box-title{font-size:12px;font-weight:800;color:var(--text);margin:0 0 8px}
+.menu-group-admin-card{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:9px 10px;margin:10px 0 6px}
+.menu-group-admin-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.menu-group-admin-name{font-size:12.5px;font-weight:800;color:#1e40af}
+.menu-item-indent{margin-left:10px;border-left:3px solid #f5b8d0}
+
 main{position:relative;touch-action:pan-y;backface-visibility:hidden}
 main.swiping{transition:none !important;will-change:transform,opacity}
 main.slide-out-left{transform:translate3d(-100%,0,0);opacity:0;transition:transform .2s cubic-bezier(.22,1,.36,1),opacity .18s ease}
@@ -262,6 +269,7 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 
 .warn-badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;font-size:10px;font-weight:800;margin-left:4px}
 .admin-chip-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.admin-chip-btn:disabled{opacity:0.35;cursor:not-allowed}
 .admin-chip-btn.danger{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
 .report-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:#71717a;font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
 .admin-drawer-section{display:none}.admin-drawer-section.show{display:block}
@@ -501,24 +509,7 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
     <button type="submit" class="drawer-profile-save">저장</button>
   </form>
 
-  <div class="drawer-group-label">N비 프로그램</div>
-  <div class="drawer-list"><a class="drawer-item calc" href="https://choilangkk-svg.github.io/ggulbam-calc/" target="_blank" rel="noopener noreferrer">✨ 엔빵계산기</a></div>
-
-  <div class="drawer-group-label">커뮤니티 · 소통</div>
-  <div id="dynamicCommunityMenu" class="drawer-list">
-    <a class="drawer-item cafe" href="https://cafe.naver.com/pcxmania" onclick="return nightApp.openNaverDirect(event, this.href);">☕ 꿀밤카페 이동</a>
-    <a class="drawer-item" href="https://cafe.naver.com/f-e/cafes/29080017/menus/58?viewType=L" onclick="return nightApp.openNaverDirect(event, this.href);">⚡ 번개 모임 게시판</a>
-    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/88" onclick="return nightApp.openNaverDirect(event, this.href);">🌙 나이트실시간</a>
-    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/196" onclick="return nightApp.openNaverDirect(event, this.href);">🍽️ 맛집정보</a>
-    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/164" onclick="return nightApp.openNaverDirect(event, this.href);">🎵 렝스타의 추천 음원</a>
-  </div>
-
-  <div class="drawer-group-label">전국 나이트•클럽 조각방</div>
-  <div class="drawer-list">
-    <a class="drawer-item" href="https://open.kakao.com/o/gZAYfp2g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '수도권 조각방', this.href);">💬 수도권 조각방</a>
-    <a class="drawer-item" href="https://open.kakao.com/o/ghYkGg6g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '충청도 조각방', this.href);">💬 충청도 조각방</a>
-    <a class="drawer-item" href="https://open.kakao.com/o/g7FXli6g" target="_blank" rel="noopener noreferrer" onclick="return nightApp.confirmJogakOpen(event, '경상도 조각방', this.href);">💬 경상도 조각방</a>
-  </div>
+  <div id="dynamicDrawerMenus"></div>
 
   <div id="adminDrawerSection" class="admin-drawer-section">
     <div class="drawer-group-label">🛡️ 운영자 관리</div>
@@ -532,7 +523,7 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
     <div id="adminToolsList" class="drawer-list" style="display:none;">
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openVenueCreateModal()">➕ 업소 추가 (DB 병합)</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openRegionAdminModal()">🗺️ 지역 추가/관리</button>
-      <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openMenuAdminModal()">🔗 메뉴 추가/수정</button>
+      <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openMenuAdminModal()">🔗 메뉴·그룹 추가/수정</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openNoticeAdminModal()">📢 상단 공지 발행/수정</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openReportsModal()">🚨 신고 내역 · 운영 로그</button>
     </div>
@@ -719,14 +710,45 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 
 <div id="menuAdminModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="menuAdminTitle">
   <div class="info-doc-card">
-    <div class="info-doc-head"><h2 id="menuAdminTitle" class="info-doc-title">🔗 메뉴 추가/수정</h2><button type="button" class="info-doc-close" onclick="nightApp.closeMenuAdminModal()" aria-label="닫기">✕</button></div>
-    <form class="board-write-form info-doc-body" onsubmit="return nightApp.saveMenuItem(event)">
-      <input type="hidden" id="menuEditId">
-      <div><label class="field-label" for="menuLabelInput">메뉴 이름</label><input id="menuLabelInput" class="board-input" type="text" maxlength="30" required></div>
-      <div><label class="field-label" for="menuUrlInput">이동 링크 (URL)</label><input id="menuUrlInput" class="board-input" type="text" maxlength="200" required></div>
-      <div class="jogak-modal-foot"><button type="button" class="jogak-modal-cancel" onclick="nightApp.resetMenuAdminForm()">초기화</button><button type="submit" class="jogak-modal-submit">저장</button></div>
-      <div id="menuAdminList" style="margin-top:12px;"></div>
-    </form>
+    <div class="info-doc-head"><h2 id="menuAdminTitle" class="info-doc-title">🔗 메뉴·그룹 추가/수정</h2><button type="button" class="info-doc-close" onclick="nightApp.closeMenuAdminModal()" aria-label="닫기">✕</button></div>
+    <div class="info-doc-body" style="padding-right:2px;">
+      <form class="menu-admin-box board-write-form" onsubmit="return nightApp.saveMenuGroup(event)">
+        <div class="menu-admin-box-title">📂 메뉴 그룹 추가 / 수정</div>
+        <input type="hidden" id="menuGroupEditId">
+        <div class="feed-inline-form">
+          <input id="menuGroupTitleInput" class="board-input" type="text" maxlength="30" placeholder="예: 제휴 혜택, 외부 링크" required>
+          <button type="submit" id="menuGroupSaveBtn" class="board-submit-btn" style="width:auto;padding:0 14px;height:40px;">저장</button>
+        </div>
+        <button type="button" id="menuGroupCancelBtn" class="admin-chip-btn" style="display:none;justify-self:start;" onclick="nightApp.resetMenuGroupForm()">그룹 수정 취소</button>
+      </form>
+
+      <form class="menu-admin-box board-write-form" onsubmit="return nightApp.saveMenuItem(event)">
+        <div class="menu-admin-box-title">🔗 하위 메뉴 추가 / 수정</div>
+        <input type="hidden" id="menuEditId">
+        <div class="board-row-2">
+          <div>
+            <label class="field-label" for="menuGroupSelect">소속 그룹</label>
+            <select id="menuGroupSelect" class="board-select"></select>
+          </div>
+          <div>
+            <label class="field-label" for="menuStyleSelect">버튼 색상</label>
+            <select id="menuStyleSelect" class="board-select">
+              <option value="">기본</option>
+              <option value="cafe">초록 (카페 강조)</option>
+              <option value="calc">핑크 (계산기 강조)</option>
+            </select>
+          </div>
+        </div>
+        <div><label class="field-label" for="menuLabelInput">메뉴 이름</label><input id="menuLabelInput" class="board-input" type="text" maxlength="30" placeholder="예: ☕ 꿀밤카페 이동" required></div>
+        <div><label class="field-label" for="menuUrlInput">이동 링크 (URL)</label><input id="menuUrlInput" class="board-input" type="text" maxlength="200" placeholder="https://..." required></div>
+        <div class="jogak-modal-foot" style="margin-top:4px;padding-top:8px;">
+          <button type="button" class="jogak-modal-cancel" onclick="nightApp.resetMenuAdminForm()">초기화</button>
+          <button type="submit" id="menuItemSaveBtn" class="jogak-modal-submit">메뉴 저장</button>
+        </div>
+      </form>
+
+      <div id="menuAdminList" style="margin-top:8px;"></div>
+    </div>
   </div>
 </div>
 
@@ -796,12 +818,22 @@ window.nightApp = (function () {
   var BOARD_PAGE_SIZE = 10;
   var JOGAK_SEATS = ["테이블", "부스", "룸", "협의"];
 
-  var DEFAULT_COMMUNITY_MENUS = [
-    { id: "cafe", label: "☕ 꿀밤카페 이동", url: "https://cafe.naver.com/pcxmania", isCafe: true },
-    { id: "lightning", label: "⚡ 번개 모임 게시판", url: "https://cafe.naver.com/f-e/cafes/29080017/menus/58?viewType=L" },
-    { id: "live", label: "🌙 나이트실시간", url: "https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/88" },
-    { id: "food", label: "🍽️ 맛집정보", url: "https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/196" },
-    { id: "music", label: "🎵 렝스타의 추천 음원", url: "https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/164" }
+  var DEFAULT_MENU_GROUPS = [
+    { id: "calc", title: "N비 프로그램", order: 10 },
+    { id: "community", title: "커뮤니티 · 소통", order: 20 },
+    { id: "jogakRoom", title: "전국 나이트•클럽 조각방", order: 30 }
+  ];
+
+  var DEFAULT_DRAWER_MENUS = [
+    { id: "calc_nbbang", group: "calc", order: 10, label: "✨ 엔빵계산기", url: "https://choilangkk-svg.github.io/ggulbam-calc/", styleClass: "calc" },
+    { id: "cafe", group: "community", order: 10, label: "☕ 꿀밤카페 이동", url: "https://cafe.naver.com/pcxmania", styleClass: "cafe" },
+    { id: "lightning", group: "community", order: 20, label: "⚡ 번개 모임 게시판", url: "https://cafe.naver.com/f-e/cafes/29080017/menus/58?viewType=L" },
+    { id: "live", group: "community", order: 30, label: "🌙 나이트실시간", url: "https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/88" },
+    { id: "food", group: "community", order: 40, label: "🍽️ 맛집정보", url: "https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/196" },
+    { id: "music", group: "community", order: 50, label: "🎵 렝스타의 추천 음원", url: "https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/164" },
+    { id: "jogak_sudogwon", group: "jogakRoom", order: 10, label: "💬 수도권 조각방", url: "https://open.kakao.com/o/gZAYfp2g" },
+    { id: "jogak_chungcheong", group: "jogakRoom", order: 20, label: "💬 충청도 조각방", url: "https://open.kakao.com/o/ghYkGg6g" },
+    { id: "jogak_gyeongsang", group: "jogakRoom", order: 30, label: "💬 경상도 조각방", url: "https://open.kakao.com/o/g7FXli6g" }
   ];
 
   var firebaseConfig = {
@@ -1262,43 +1294,345 @@ window.nightApp = (function () {
     authedFetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideRegions/" + encodeURIComponent(key) + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name }) }, function () { extraRegions[key] = { name: name }; byId("regionAdminInput").value = ""; renderFilters(); renderRegionAdminList(); });
     return false;
   }
-  function renderCommunityMenus() {
-    var wrap = byId("dynamicCommunityMenu"); if (!wrap) return;
-    var items = DEFAULT_COMMUNITY_MENUS.map(function (m) { return menuOverrides[m.id] ? Object.assign({}, m, menuOverrides[m.id]) : m; });
-    Object.keys(menuOverrides || {}).forEach(function (id) { if (!items.some(function (x) { return x.id === id; })) items.push(Object.assign({ id: id }, menuOverrides[id])); });
-    wrap.innerHTML = "";
-    items.forEach(function (it) { var a = document.createElement("a"); a.className = "drawer-item" + (it.isCafe ? " cafe" : ""); a.href = it.url || "#"; a.textContent = it.label || "메뉴"; a.onclick = function (e) { return openNaverDirect(e, it.url); }; wrap.appendChild(a); });
+
+  function getMenuItemEndpoint(key) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideMenuItems/" + encodeURIComponent(key) + ".json"; }
+  function getMenuGroupStorageKey(gid) { return "_grp_" + gid; }
+  function isGroupRecord(key, val) { return String(key || "").indexOf("_grp_") === 0 || Boolean(val && val.type === "group"); }
+
+  function getMergedMenuGroups() {
+    var list = DEFAULT_MENU_GROUPS.map(function (g) {
+      var ov = menuOverrides[getMenuGroupStorageKey(g.id)];
+      return ov ? Object.assign({}, g, ov, { id: g.id }) : Object.assign({}, g);
+    });
+    Object.keys(menuOverrides || {}).forEach(function (k) {
+      var val = menuOverrides[k];
+      if (!val || typeof val !== "object" || !isGroupRecord(k, val)) return;
+      var gid = String(val.groupId || k.replace(/^_grp_/, "")).trim();
+      if (!gid || list.some(function (x) { return x.id === gid; })) return;
+      list.push(Object.assign({ id: gid, title: "새 그룹", order: 999 }, val, { id: gid }));
+    });
+    return list
+      .filter(function (g) { return g && !g.deleted; })
+      .sort(function (a, b) { return (Number(a.order) || 999) - (Number(b.order) || 999); });
   }
-  function openMenuAdminModal() { if (!isAdminUser()) return; resetMenuAdminForm(); renderMenuAdminList(); byId("menuAdminModal").classList.add("show"); syncBodyScrollLock(); }
-  function closeMenuAdminModal() { byId("menuAdminModal").classList.remove("show"); syncBodyScrollLock(); }
-  function resetMenuAdminForm() { byId("menuEditId").value = ""; byId("menuLabelInput").value = ""; byId("menuUrlInput").value = ""; }
-  function renderMenuAdminList() {
-    var wrap = byId("menuAdminList"), merged = DEFAULT_COMMUNITY_MENUS.map(function (m) { return menuOverrides[m.id] ? Object.assign({}, m, menuOverrides[m.id]) : m; });
-    Object.keys(menuOverrides || {}).forEach(function (id) { if (!merged.some(function (x) { return x.id === id; })) merged.push(Object.assign({ id: id }, menuOverrides[id])); });
-    wrap.innerHTML = "";
-    merged.forEach(function (it) {
-      var div = document.createElement("div"); div.className = "report-item";
-      div.innerHTML = '<div class="report-item-head"><span>' + escapeHtml(it.label || "") + '</span></div><div style="font-size:11px;color:var(--text-muted);word-break:break-all;">' + escapeHtml(it.url || "") + '</div>';
-      var acts = document.createElement("div"); acts.className = "report-item-actions";
-      var eb = document.createElement("button"); eb.type = "button"; eb.className = "admin-chip-btn"; eb.textContent = "수정";
-      eb.onclick = function () { byId("menuEditId").value = it.id; byId("menuLabelInput").value = it.label || ""; byId("menuUrlInput").value = it.url || ""; };
-      acts.appendChild(eb);
-      if (!DEFAULT_COMMUNITY_MENUS.some(function (d) { return d.id === it.id; })) {
-        var db = document.createElement("button"); db.type = "button"; db.className = "admin-chip-btn danger"; db.textContent = "삭제";
-        db.onclick = function () { authedFetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideMenuItems/" + encodeURIComponent(it.id) + ".json", { method: "DELETE" }, function () { delete menuOverrides[it.id]; renderCommunityMenus(); renderMenuAdminList(); }); };
-        acts.appendChild(db);
+
+  function getMergedDrawerMenus(groupId) {
+    var list = DEFAULT_DRAWER_MENUS.map(function (m) {
+      var ov = menuOverrides[m.id];
+      return (ov && !isGroupRecord(m.id, ov)) ? Object.assign({}, m, ov, { id: m.id }) : Object.assign({}, m);
+    });
+    Object.keys(menuOverrides || {}).forEach(function (id) {
+      var val = menuOverrides[id];
+      if (!val || typeof val !== "object" || isGroupRecord(id, val)) return;
+      if (!list.some(function (x) { return x.id === id; })) {
+        list.push(Object.assign({ id: id, group: "community", order: 999 }, val, { id: id }));
       }
-      div.appendChild(acts); wrap.appendChild(div);
+    });
+    return list
+      .filter(function (it) {
+        if (!it || it.deleted) return false;
+        var g = it.group || "community";
+        return !groupId || g === groupId;
+      })
+      .sort(function (a, b) { return (Number(a.order) || 999) - (Number(b.order) || 999); });
+  }
+
+  function renderCommunityMenus() {
+    var wrap = byId("dynamicDrawerMenus");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    getMergedMenuGroups().forEach(function (grp) {
+      var items = getMergedDrawerMenus(grp.id);
+      if (!items.length) return;
+      var lbl = document.createElement("div");
+      lbl.className = "drawer-group-label";
+      lbl.textContent = grp.title || "메뉴";
+      wrap.appendChild(lbl);
+
+      var listEl = document.createElement("div");
+      listEl.className = "drawer-list";
+      items.forEach(function (it) {
+        var styleCls = it.styleClass || (it.isCafe ? "cafe" : "");
+        var a = document.createElement("a");
+        a.className = "drawer-item" + (styleCls ? (" " + styleCls) : "");
+        a.href = it.url || "#";
+        a.textContent = it.label || "메뉴";
+        if (/cafe\.naver\.com/i.test(it.url || "")) {
+          a.onclick = function (e) { return openNaverDirect(e, it.url); };
+        } else if (/open\.kakao\.com/i.test(it.url || "")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.onclick = function (e) {
+            var cleanTitle = String(it.label || "오픈채팅").replace(/^[^\w가-힣]+/, "").trim() || "오픈채팅";
+            return confirmJogakOpen(e, cleanTitle, it.url);
+          };
+        } else {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        listEl.appendChild(a);
+      });
+      wrap.appendChild(listEl);
     });
   }
-  function saveMenuItem(ev) {
-    if (ev && ev.preventDefault) ev.preventDefault(); if (!isAdminUser()) return false;
-    var id = byId("menuEditId").value.trim() || ("m_" + Date.now()), label = byId("menuLabelInput").value.trim(), url = byId("menuUrlInput").value.trim();
-    if (!label || !url) return false;
-    authedFetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideMenuItems/" + encodeURIComponent(id) + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ label: label, url: url }) }, function () { menuOverrides[id] = { label: label, url: url }; resetMenuAdminForm(); renderCommunityMenus(); renderMenuAdminList(); });
+
+  function syncMenuGroupSelect(selectedId) {
+    var sel = byId("menuGroupSelect");
+    if (!sel) return;
+    var groups = getMergedMenuGroups();
+    var prev = selectedId || sel.value;
+    sel.innerHTML = "";
+    groups.forEach(function (g) {
+      var opt = document.createElement("option");
+      opt.value = g.id;
+      opt.textContent = g.title || g.id;
+      sel.appendChild(opt);
+    });
+    if (prev && groups.some(function (g) { return g.id === prev; })) sel.value = prev;
+    else if (groups.length) sel.value = groups[0].id;
+  }
+
+  function openMenuAdminModal() {
+    if (!isAdminUser()) return;
+    resetMenuGroupForm();
+    syncMenuGroupSelect();
+    resetMenuAdminForm();
+    renderMenuAdminList();
+    byId("menuAdminModal").classList.add("show");
+    syncBodyScrollLock();
+  }
+  function closeMenuAdminModal() { byId("menuAdminModal").classList.remove("show"); syncBodyScrollLock(); }
+
+  function resetMenuGroupForm() {
+    byId("menuGroupEditId").value = "";
+    byId("menuGroupTitleInput").value = "";
+    byId("menuGroupSaveBtn").textContent = "저장";
+    byId("menuGroupCancelBtn").style.display = "none";
+  }
+
+  function resetMenuAdminForm() {
+    byId("menuEditId").value = "";
+    byId("menuStyleSelect").value = "";
+    byId("menuLabelInput").value = "";
+    byId("menuUrlInput").value = "";
+    byId("menuItemSaveBtn").textContent = "메뉴 저장";
+    syncMenuGroupSelect();
+  }
+
+  function saveMenuGroup(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!isAdminUser()) return false;
+    var editId = byId("menuGroupEditId").value.trim();
+    var gid = editId || ("g_" + Date.now());
+    var title = byId("menuGroupTitleInput").value.trim();
+    if (!title) return false;
+    var groups = getMergedMenuGroups();
+    var existing = groups.filter(function (g) { return g.id === gid; })[0];
+    var maxOrder = groups.reduce(function (acc, cur) { return Math.max(acc, Number(cur.order) || 0); }, 0);
+    var order = existing ? (Number(existing.order) || (maxOrder + 10)) : (maxOrder + 10);
+    var storageKey = getMenuGroupStorageKey(gid);
+    var payload = { type: "group", groupId: gid, title: title, order: order };
+    authedFetch(getMenuItemEndpoint(storageKey), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err) {
+      if (err) { openNoticeModal("저장 실패", "권한을 확인해 주세요."); return; }
+      menuOverrides[storageKey] = payload;
+      resetMenuGroupForm();
+      syncMenuGroupSelect(gid);
+      renderCommunityMenus();
+      renderMenuAdminList();
+    });
     return false;
   }
 
+  function moveMenuGroup(gid, dir) {
+    if (!isAdminUser()) return;
+    var groups = getMergedMenuGroups();
+    var idx = groups.findIndex(function (g) { return g.id === gid; });
+    var targetIdx = idx + dir;
+    if (idx === -1 || targetIdx < 0 || targetIdx >= groups.length) return;
+    var tmp = groups[idx];
+    groups[idx] = groups[targetIdx];
+    groups[targetIdx] = tmp;
+
+    groups.forEach(function (g, i) {
+      var storageKey = getMenuGroupStorageKey(g.id);
+      var payload = { type: "group", groupId: g.id, title: g.title || "", order: (i + 1) * 10 };
+      menuOverrides[storageKey] = payload;
+      authedFetch(getMenuItemEndpoint(storageKey), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function () {});
+    });
+    syncMenuGroupSelect();
+    renderCommunityMenus();
+    renderMenuAdminList();
+  }
+
+  function deleteMenuGroup(gid, title) {
+    if (!isAdminUser() || !gid) return;
+    openConnectModal("[" + (title || gid) + "] 그룹과 하위 메뉴를 모두 삭제하시겠습니까?", function () {
+      var childItems = getMergedDrawerMenus(gid);
+      childItems.forEach(function (it) { deleteMenuItemInternal(it.id); });
+      var storageKey = getMenuGroupStorageKey(gid);
+      var isDefault = DEFAULT_MENU_GROUPS.some(function (d) { return d.id === gid; });
+      if (isDefault) {
+        var tombstone = { type: "group", groupId: gid, deleted: true };
+        menuOverrides[storageKey] = tombstone;
+        authedFetch(getMenuItemEndpoint(storageKey), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(tombstone) }, function () {
+          syncMenuGroupSelect(); renderCommunityMenus(); renderMenuAdminList();
+        });
+      } else {
+        delete menuOverrides[storageKey];
+        authedFetch(getMenuItemEndpoint(storageKey), { method: "DELETE" }, function () {
+          syncMenuGroupSelect(); renderCommunityMenus(); renderMenuAdminList();
+        });
+      }
+    }, "그룹 삭제");
+  }
+
+  function moveMenuItem(groupId, id, dir) {
+    if (!isAdminUser()) return;
+    var list = getMergedDrawerMenus(groupId);
+    var idx = list.findIndex(function (x) { return x.id === id; });
+    var targetIdx = idx + dir;
+    if (idx === -1 || targetIdx < 0 || targetIdx >= list.length) return;
+    var tmp = list[idx];
+    list[idx] = list[targetIdx];
+    list[targetIdx] = tmp;
+
+    list.forEach(function (it, i) {
+      var payload = { group: groupId, label: it.label || "", url: it.url || "", order: (i + 1) * 10 };
+      var styleCls = it.styleClass || (it.isCafe ? "cafe" : "");
+      if (styleCls) payload.styleClass = styleCls;
+      menuOverrides[it.id] = payload;
+      authedFetch(getMenuItemEndpoint(it.id), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function () {});
+    });
+    renderCommunityMenus();
+    renderMenuAdminList();
+  }
+
+  function deleteMenuItemInternal(id, onDone) {
+    var isDefault = DEFAULT_DRAWER_MENUS.some(function (d) { return d.id === id; });
+    if (isDefault) {
+      var tombstone = { deleted: true };
+      menuOverrides[id] = tombstone;
+      authedFetch(getMenuItemEndpoint(id), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(tombstone) }, function () { if (onDone) onDone(); });
+    } else {
+      delete menuOverrides[id];
+      authedFetch(getMenuItemEndpoint(id), { method: "DELETE" }, function () { if (onDone) onDone(); });
+    }
+  }
+
+  function deleteMenuItem(id, label) {
+    if (!isAdminUser() || !id) return;
+    openConnectModal("[" + (label || "메뉴") + "] 항목을 삭제하시겠습니까?", function () {
+      deleteMenuItemInternal(id, function () { renderCommunityMenus(); renderMenuAdminList(); });
+    }, "메뉴 삭제");
+  }
+
+  function renderMenuAdminList() {
+    var wrap = byId("menuAdminList");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    var groups = getMergedMenuGroups();
+    if (!groups.length) {
+      wrap.innerHTML = '<div class="empty-state">등록된 메뉴 그룹이 없습니다.</div>';
+      return;
+    }
+
+    groups.forEach(function (grp, gIdx) {
+      var gCard = document.createElement("div");
+      gCard.className = "menu-group-admin-card";
+      var gHead = document.createElement("div");
+      gHead.className = "menu-group-admin-head";
+      var gName = document.createElement("span");
+      gName.className = "menu-group-admin-name";
+      gName.textContent = "📂 " + (grp.title || grp.id);
+      gHead.appendChild(gName);
+
+      var gActs = document.createElement("div");
+      gActs.style.cssText = "display:flex;gap:4px;flex-wrap:wrap;";
+      var gUp = document.createElement("button"); gUp.type = "button"; gUp.className = "admin-chip-btn"; gUp.textContent = "▲"; gUp.disabled = gIdx === 0;
+      gUp.onclick = function () { moveMenuGroup(grp.id, -1); };
+      var gDn = document.createElement("button"); gDn.type = "button"; gDn.className = "admin-chip-btn"; gDn.textContent = "▼"; gDn.disabled = gIdx === groups.length - 1;
+      gDn.onclick = function () { moveMenuGroup(grp.id, 1); };
+      var gEd = document.createElement("button"); gEd.type = "button"; gEd.className = "admin-chip-btn"; gEd.textContent = "이름수정";
+      gEd.onclick = function () {
+        byId("menuGroupEditId").value = grp.id;
+        byId("menuGroupTitleInput").value = grp.title || "";
+        byId("menuGroupSaveBtn").textContent = "수정";
+        byId("menuGroupCancelBtn").style.display = "inline-flex";
+        byId("menuGroupTitleInput").focus();
+      };
+      var gDel = document.createElement("button"); gDel.type = "button"; gDel.className = "admin-chip-btn danger"; gDel.textContent = "그룹삭제";
+      gDel.onclick = function () { deleteMenuGroup(grp.id, grp.title); };
+      gActs.appendChild(gUp); gActs.appendChild(gDn); gActs.appendChild(gEd); gActs.appendChild(gDel);
+      gHead.appendChild(gActs);
+      gCard.appendChild(gHead);
+      wrap.appendChild(gCard);
+
+      var items = getMergedDrawerMenus(grp.id);
+      if (!items.length) {
+        var empty = document.createElement("div");
+        empty.style.cssText = "font-size:11.5px;color:var(--text-muted);margin:0 0 8px 14px;";
+        empty.textContent = "하위 메뉴 없음";
+        wrap.appendChild(empty);
+        return;
+      }
+
+      items.forEach(function (it, idx) {
+        var div = document.createElement("div");
+        div.className = "report-item menu-item-indent";
+        div.innerHTML = '<div class="report-item-head"><span>' + escapeHtml(it.label || "") + '</span></div><div style="font-size:11px;color:var(--text-muted);word-break:break-all;">' + escapeHtml(it.url || "") + '</div>';
+        var acts = document.createElement("div");
+        acts.className = "report-item-actions";
+
+        var upBtn = document.createElement("button"); upBtn.type = "button"; upBtn.className = "admin-chip-btn"; upBtn.textContent = "▲"; upBtn.disabled = idx === 0;
+        upBtn.onclick = function () { moveMenuItem(grp.id, it.id, -1); };
+        var dnBtn = document.createElement("button"); dnBtn.type = "button"; dnBtn.className = "admin-chip-btn"; dnBtn.textContent = "▼"; dnBtn.disabled = idx === items.length - 1;
+        dnBtn.onclick = function () { moveMenuItem(grp.id, it.id, 1); };
+        var eb = document.createElement("button"); eb.type = "button"; eb.className = "admin-chip-btn"; eb.textContent = "수정";
+        eb.onclick = function () {
+          byId("menuEditId").value = it.id;
+          syncMenuGroupSelect(it.group || grp.id);
+          byId("menuStyleSelect").value = it.styleClass || (it.isCafe ? "cafe" : "");
+          byId("menuLabelInput").value = it.label || "";
+          byId("menuUrlInput").value = it.url || "";
+          byId("menuItemSaveBtn").textContent = "수정 저장";
+          byId("menuLabelInput").focus();
+        };
+        var db = document.createElement("button"); db.type = "button"; db.className = "admin-chip-btn danger"; db.textContent = "삭제";
+        db.onclick = function () { deleteMenuItem(it.id, it.label); };
+
+        acts.appendChild(upBtn); acts.appendChild(dnBtn); acts.appendChild(eb); acts.appendChild(db);
+        div.appendChild(acts);
+        wrap.appendChild(div);
+      });
+    });
+  }
+
+  function saveMenuItem(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!isAdminUser()) return false;
+    var id = byId("menuEditId").value.trim() || ("m_" + Date.now());
+    var group = byId("menuGroupSelect").value || (getMergedMenuGroups()[0] && getMergedMenuGroups()[0].id) || "community";
+    var styleClass = byId("menuStyleSelect").value || "";
+    var label = byId("menuLabelInput").value.trim();
+    var url = byId("menuUrlInput").value.trim();
+    if (!label || !url) return false;
+
+    var existing = getMergedDrawerMenus().filter(function (x) { return x.id === id; })[0];
+    var groupList = getMergedDrawerMenus(group);
+    var maxOrder = groupList.reduce(function (acc, cur) { return Math.max(acc, Number(cur.order) || 0); }, 0);
+    var order = (existing && (existing.group || "community") === group) ? (Number(existing.order) || (maxOrder + 10)) : (maxOrder + 10);
+    var payload = { group: group, label: label, url: url, order: order };
+    if (styleClass) payload.styleClass = styleClass;
+
+    authedFetch(getMenuItemEndpoint(id), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err) {
+      if (err) { openNoticeModal("저장 실패", "권한을 확인해 주세요."); return; }
+      menuOverrides[id] = payload;
+      resetMenuAdminForm();
+      renderCommunityMenus();
+      renderMenuAdminList();
+    });
+    return false;
+  }
   function autoGrowTextarea(el) { if (!el) return; var minH = el.id === "feedContent" ? 42 : 76; el.style.height = "auto"; el.style.height = Math.max(minH, el.scrollHeight) + "px"; }
   function toMobileCafeUrl(url) {
     var raw = String(url || "").trim();
@@ -1634,7 +1968,7 @@ window.nightApp = (function () {
       setTimeout(function () { autoGrowTextarea(byId("jogakContent")); }, 20);
     };
     if (!isAuthorOwner(post) && !isAdminUser() && post.guestPassHash) {
-      verifyGuestPassword(post, "jogak", key, function (ok, h) { if (ok) proceed(h); });
+      verifyGuestPassword(post, "jogak", key, function (ok, h) { if (오케이) proceed(h); });
       return;
     }
     proceed("");
@@ -1686,7 +2020,7 @@ window.nightApp = (function () {
     var p = boardCache.jogak && boardCache.jogak[key]; if (!p || !canEditItem(p)) return;
     var next = !Boolean(p.closed);
     var run = function () { authedFetch(getBoardItemEndpoint("jogak", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ closed: next, updatedAt: Date.now() }) }, function () { p.closed = next; renderBoardList("jogak", boardCache.jogak); }); };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "jogak", key, function (ok) { if (ok) run(); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "jogak", key, function (오케이) { if (오케이) run(); }); return; }
     run();
   }
 
@@ -1869,13 +2203,13 @@ window.nightApp = (function () {
       var next = window.prompt("댓글 수정", r.content || ""); if (next === null || !compactText(next)) return;
       authedFetch(getReplyItemEndpoint(t, pk, rk), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: compactText(next), updatedAt: Date.now() }) }, function () { loadBoardPosts(t, true); });
     };
-    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (ok) { if (ok) run(); }); return; }
+    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (오케이) { if (오케이) run(); }); return; }
     run();
   }
   function deleteReply(t, pk, rk) {
     var r = boardCache[t] && boardCache[t][pk] && boardCache[t][pk].replies && boardCache[t][pk].replies[rk]; if (!r || !canDeleteItem(r)) return;
     var run = function () { openConnectModal("댓글을 삭제하시겠습니까?", function () { authedFetch(getReplyItemEndpoint(t, pk, rk), { method: "DELETE" }, function () { loadBoardPosts(t, true); }); }, "삭제 확인"); };
-    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (ok) { if (ok) run(); }); return; }
+    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (오케이) { if (오케이) run(); }); return; }
     run();
   }
 
@@ -2036,14 +2370,14 @@ window.nightApp = (function () {
       byId("feedEditContent").value = p.content || ""; byId("feedEditModal").classList.add("show"); syncBodyScrollLock();
       setTimeout(function () { autoGrowTextarea(byId("feedEditContent")); }, 20);
     };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "feed", key, function (ok, h) { if (ok) openModal(h); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "feed", key, function (ok, h) { if (오케이) openModal(h); }); return; }
     openModal("");
   }
   function submitFeedEditForm(ev) { if (ev && ev.preventDefault) ev.preventDefault(); var key = byId("feedEditKey").value.trim(), trimmed = compactText(byId("feedEditContent").value); if (!key || !trimmed) return false; authedFetch(getBoardItemEndpoint("feed", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: trimmed, updatedAt: Date.now() }) }, function () { closeFeedEditModal(); loadBoardPosts("feed"); }); return false; }
   function deleteBoardPost(boardType, key) {
     var p = boardCache[boardType] && boardCache[boardType][key]; if (!p || !canDeleteItem(p)) return;
     var run = function () { openConnectModal("이 글을 삭제하시겠습니까?", function () { authedFetch(getBoardItemEndpoint(boardType, key), { method: "DELETE" }, function () { removeMyPost(boardType, key); loadBoardPosts(boardType); }); }, "삭제 확인"); };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, boardType, key, function (ok) { if (ok) run(); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, boardType, key, function (오케이) { if (오케이) run(); }); return; }
     run();
   }
 
@@ -2177,7 +2511,9 @@ window.nightApp = (function () {
     submitBoardPost: submitBoardPost, startEditBoardPost: startEditBoardPost, closeFeedEditModal: closeFeedEditModal, submitFeedEditForm: submitFeedEditForm, deleteBoardPost: deleteBoardPost,
     openVenueCreateModal: openVenueCreateModal, openVenueEditModal: openVenueEditModal, closeVenueEditModal: closeVenueEditModal, saveVenueOverride: saveVenueOverride, resetVenueOverride: resetVenueOverride,
     openRegionAdminModal: openRegionAdminModal, closeRegionAdminModal: closeRegionAdminModal, saveRegionItem: saveRegionItem,
-    openMenuAdminModal: openMenuAdminModal, closeMenuAdminModal: closeMenuAdminModal, resetMenuAdminForm: resetMenuAdminForm, saveMenuItem: saveMenuItem,
+    openMenuAdminModal: openMenuAdminModal, closeMenuAdminModal: closeMenuAdminModal,
+    saveMenuGroup: saveMenuGroup, resetMenuGroupForm: resetMenuGroupForm,
+    resetMenuAdminForm: resetMenuAdminForm, saveMenuItem: saveMenuItem,
     openNoticeAdminModal: openNoticeAdminModal, closeNoticeAdminModal: closeNoticeAdminModal, hideGlobalNoticeNow: hideGlobalNoticeNow, saveGlobalNotice: saveGlobalNotice,
     openNoticeDetailModal: openNoticeDetailModal, dismissGlobalNotice: dismissGlobalNotice,
     openReportsModal: openReportsModal, closeReportsModal: closeReportsModal, warnOrBanUser: warnOrBanUser, reportContent: reportContent,
