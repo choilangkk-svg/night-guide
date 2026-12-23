@@ -1313,35 +1313,54 @@ window.nightApp = (function () {
     if (target) window.location.href = target;
     return false;
   }
-  function openTmapRoute(venueName, address) {
-    var goalName = String(venueName || address || "목적지").trim();
-    var queryAddr = String(address || venueName || "").trim();
-    if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent || "")) {
-      copyTextSilently(queryAddr);
-      openNoticeModal("티맵 안내", "주소가 복사되었습니다. 모바일 티맵 앱에서 길안내를 실행해 주세요.");
-      return;
+
+  function cleanAddressForTmap(rawAddress, region) {
+    var cleaned = String(rawAddress || "")
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/,.*$/g, " ")
+      .replace(/(지하|지층)\s*[B\d,\-\.~]+층?/gi, " ")
+      .replace(/\bB\d+(?:,\d+)?\b/gi, " ")
+      .replace(/\d+(?:[~·\-]\d+)?층/g, " ")
+      .replace(/\d+호/g, " ")
+      .replace(/(인근|일대|신관|본관|별관)$/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    var reg = String(region || "").trim();
+    if (cleaned && reg && !/^(서울|인천|경기|충남|충북|대전|대구|부산|포항|강원|제주|광주|울산|세종|전북|전남|경북|경남)/.test(cleaned)) {
+      cleaned = reg + " " + cleaned;
     }
-    var launchTmap = function (goalX, goalY) {
-      var scheme = "tmap://route?goalname=" + encodeURIComponent(goalName);
-      if (goalX && goalY) scheme += "&goalx=" + encodeURIComponent(goalX) + "&goaly=" + encodeURIComponent(goalY);
-      var timer = setTimeout(function () { copyTextSilently(queryAddr); showToast("티맵 앱이 열리지 않으면 주소를 붙여넣어 주세요."); }, 1000);
-      var cancel = function () { clearTimeout(timer); };
-      window.addEventListener("pagehide", cancel, { once: true }); window.addEventListener("blur", cancel, { once: true });
-      try { window.location.href = scheme; } catch (e) { clearTimeout(timer); }
-    };
-    if (!queryAddr) { launchTmap("", ""); return; }
-    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var tOut = setTimeout(function () { if (ctrl) ctrl.abort(); }, 700);
-    fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(queryAddr), ctrl ? { signal: ctrl.signal } : {})
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (arr) {
-        clearTimeout(tOut);
-        if (Array.isArray(arr) && arr[0] && arr[0].lon && arr[0].lat) launchTmap(arr[0].lon, arr[0].lat);
-        else launchTmap("", "");
-      })
-      .catch(function () { clearTimeout(tOut); launchTmap("", ""); });
+    return cleaned;
   }
 
+  function openTmapRoute(venueName, address, region, lat, lng) {
+    var cleanAddr = cleanAddressForTmap(address, region);
+    var searchTarget = cleanAddr || String(venueName || "").trim();
+    if (!searchTarget) {
+      showToast("등록된 주소가 없습니다.");
+      return;
+    }
+    if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent || "")) {
+      copyTextSilently(searchTarget);
+      openNoticeModal("티맵 안내", "주소가 복사되었습니다.\n모바일에서 누르면 티맵 앱으로 바로 연결됩니다.");
+      return;
+    }
+    var scheme = (lat && lng)
+      ? ("tmap://route?goalname=" + encodeURIComponent(venueName || searchTarget) + "&goalx=" + encodeURIComponent(lng) + "&goaly=" + encodeURIComponent(lat))
+      : ("tmap://search?name=" + encodeURIComponent(searchTarget));
+
+    var timer = setTimeout(function () {
+      copyTextSilently(searchTarget);
+      showToast("티맵이 열리지 않으면 복사된 주소를 붙여넣어 주세요.");
+    }, 1200);
+    var cancel = function () { clearTimeout(timer); };
+    window.addEventListener("pagehide", cancel, { once: true });
+    window.addEventListener("blur", cancel, { once: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) cancel();
+    }, { once: true });
+
+    window.location.href = scheme;
+  }
 
   function appendLinkifiedText(container, rawText) {
     var text = compactText(rawText), urlRegex = /(https?:\/\/[^\s<>"']+)/gi, lastIndex = 0, match;
@@ -1615,7 +1634,7 @@ window.nightApp = (function () {
       setTimeout(function () { autoGrowTextarea(byId("jogakContent")); }, 20);
     };
     if (!isAuthorOwner(post) && !isAdminUser() && post.guestPassHash) {
-      verifyGuestPassword(post, "jogak", key, function (ok, h) { if (오케이) proceed(h); });
+      verifyGuestPassword(post, "jogak", key, function (ok, h) { if (ok) proceed(h); });
       return;
     }
     proceed("");
@@ -1667,7 +1686,7 @@ window.nightApp = (function () {
     var p = boardCache.jogak && boardCache.jogak[key]; if (!p || !canEditItem(p)) return;
     var next = !Boolean(p.closed);
     var run = function () { authedFetch(getBoardItemEndpoint("jogak", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ closed: next, updatedAt: Date.now() }) }, function () { p.closed = next; renderBoardList("jogak", boardCache.jogak); }); };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "jogak", key, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "jogak", key, function (ok) { if (ok) run(); }); return; }
     run();
   }
 
@@ -1850,13 +1869,13 @@ window.nightApp = (function () {
       var next = window.prompt("댓글 수정", r.content || ""); if (next === null || !compactText(next)) return;
       authedFetch(getReplyItemEndpoint(t, pk, rk), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: compactText(next), updatedAt: Date.now() }) }, function () { loadBoardPosts(t, true); });
     };
-    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (ok) { if (ok) run(); }); return; }
     run();
   }
   function deleteReply(t, pk, rk) {
     var r = boardCache[t] && boardCache[t][pk] && boardCache[t][pk].replies && boardCache[t][pk].replies[rk]; if (!r || !canDeleteItem(r)) return;
     var run = function () { openConnectModal("댓글을 삭제하시겠습니까?", function () { authedFetch(getReplyItemEndpoint(t, pk, rk), { method: "DELETE" }, function () { loadBoardPosts(t, true); }); }, "삭제 확인"); };
-    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (ok) { if (ok) run(); }); return; }
     run();
   }
 
@@ -2017,14 +2036,14 @@ window.nightApp = (function () {
       byId("feedEditContent").value = p.content || ""; byId("feedEditModal").classList.add("show"); syncBodyScrollLock();
       setTimeout(function () { autoGrowTextarea(byId("feedEditContent")); }, 20);
     };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "feed", key, function (ok, h) { if (오케이) openModal(h); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "feed", key, function (ok, h) { if (ok) openModal(h); }); return; }
     openModal("");
   }
   function submitFeedEditForm(ev) { if (ev && ev.preventDefault) ev.preventDefault(); var key = byId("feedEditKey").value.trim(), trimmed = compactText(byId("feedEditContent").value); if (!key || !trimmed) return false; authedFetch(getBoardItemEndpoint("feed", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: trimmed, updatedAt: Date.now() }) }, function () { closeFeedEditModal(); loadBoardPosts("feed"); }); return false; }
   function deleteBoardPost(boardType, key) {
     var p = boardCache[boardType] && boardCache[boardType][key]; if (!p || !canDeleteItem(p)) return;
     var run = function () { openConnectModal("이 글을 삭제하시겠습니까?", function () { authedFetch(getBoardItemEndpoint(boardType, key), { method: "DELETE" }, function () { removeMyPost(boardType, key); loadBoardPosts(boardType); }); }, "삭제 확인"); };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, boardType, key, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, boardType, key, function (ok) { if (ok) run(); }); return; }
     run();
   }
 
