@@ -176,8 +176,12 @@ h1{
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border-soft)}
 .drawer-title{font-size:15.5px;font-weight:800;color:var(--text);margin:0;line-height:1.2}
 .drawer-close-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;line-height:1;font-weight:700;cursor:pointer}
-.drawer-visitor-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fdf2f8;border:1px solid #f5b8d0;font-size:12px;font-weight:700;line-height:1.2;color:var(--text-muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.drawer-visitor-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fdf2f8;border:1px solid #f5b8d0;font-size:12px;font-weight:700;line-height:1.2;color:var(--text-muted);margin-bottom:8px;font-variant-numeric:tabular-nums}
 .drawer-visitor-box strong{color:var(--ig-rose-dark)}
+.drawer-visitor-edit-btn{border:0;background:#ffffff;border-radius:999px;padding:3px 8px;border:1px solid #f5b8d0;color:var(--ig-rose-dark);font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;margin-left:auto}
+.drawer-visitor-edit-row{display:none;grid-template-columns:1fr auto;gap:6px;margin-bottom:10px}
+.drawer-visitor-edit-row.open{display:grid}
+.drawer-visitor-save-btn{height:34px;padding:0 12px;border:0;border-radius:10px;background:#18181b;color:#ffffff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 
 .drawer-auth-box{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -643,7 +647,12 @@ main.slide-snap-back{
     <span>👀 오늘 <strong id="todayCount">-</strong></span>
     <span>|</span>
     <span>누적 <strong id="totalCount">-</strong></span>
+    <button type="button" class="drawer-visitor-edit-btn" onclick="nightApp.toggleTodayVisitorEditor()">오늘 수정</button>
   </div>
+  <form id="todayVisitorEditRow" class="drawer-visitor-edit-row" onsubmit="return nightApp.saveTodayVisitorCount(event)">
+    <input id="todayVisitorInput" class="board-input" type="number" min="0" step="1" placeholder="오늘 방문자 수" style="padding:6px 9px;font-size:12px;">
+    <button type="submit" class="drawer-visitor-save-btn">저장</button>
+  </form>
   <div id="authBox" class="drawer-auth-box" aria-label="Google 계정 가입 및 로그인">
     <span id="authUserInfo" class="drawer-auth-info">비로그인 상태 (열람 가능)</span>
     <span class="drawer-auth-actions">
@@ -682,6 +691,7 @@ main.slide-snap-back{
   <div class="drawer-group-label">커뮤니티 · 소통</div>
   <div class="drawer-list">
     <a class="drawer-item cafe" href="https://cafe.naver.com/pcxmania" onclick="return nightApp.openNaverDirect(event, this.href);">☕ 꿀밤카페 이동</a>
+    <a class="drawer-item" href="https://cafe.naver.com/f-e/cafes/29080017/menus/58?viewType=L" onclick="return nightApp.openNaverDirect(event, this.href);">⚡ 번개 모임 게시판</a>
     <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/88" onclick="return nightApp.openNaverDirect(event, this.href);">🌙 나이트실시간</a>
     <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/196" onclick="return nightApp.openNaverDirect(event, this.href);">🍽️ 맛집정보</a>
     <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/164" onclick="return nightApp.openNaverDirect(event, this.href);">🎵 렝스타의 추천 음원</a>
@@ -1002,7 +1012,6 @@ window.nightApp = (function () {
   var SEEN_REPLIES_STORAGE_KEY = "nightGuideSeenReplyCountsV1";
   var ACTIVE_TAB_STORAGE_KEY = "nightGuideActiveTabV1";
   var BADGE_DAY_STORAGE_KEY = "nightGuideBadgeDayKstV1";
-  var VISITOR_SESSION_KEY = "nightGuideVisitorSessionV1";
   var GUIDE_PAGE_SIZE = 10;
   var BOARD_PAGE_SIZE = 10;
   var JOGAK_SEATS = ["테이블", "부스", "룸", "협의"];
@@ -1157,9 +1166,18 @@ window.nightApp = (function () {
     el.style.height = Math.max(minH, el.scrollHeight) + "px";
   }
 
+  function toMobileCafeUrl(url) {
+    var raw = String(url || "").trim();
+    var m = raw.match(/^https?:\/\/cafe\.naver\.com\/f-e\/cafes\/(\d+)\/menus\/(\d+)/i);
+    if (m) {
+      return "https://m.cafe.naver.com/ca-fe/web/cafes/" + m[1] + "/menus/" + m[2];
+    }
+    return raw;
+  }
+
   function openNaverDirect(ev, url) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    var targetUrl = String(url || "").trim();
+    var targetUrl = toMobileCafeUrl(url);
     if (!targetUrl) return false;
     window.location.href = targetUrl;
     return false;
@@ -2289,7 +2307,9 @@ window.nightApp = (function () {
       drawer.scrollTop = 0;
       syncProfileUi();
       toggleMyInfoEditor(false);
-      updateVisitorStats();
+      var editRow = byId("todayVisitorEditRow");
+      if (editRow) editRow.classList.remove("open");
+      updateVisitorStats(false);
     }
     syncBodyScrollLock();
   }
@@ -3020,7 +3040,7 @@ window.nightApp = (function () {
       if (hasActualInfo(v.address)) {
         var copyBtn = document.createElement("button");
         copyBtn.type = "button"; copyBtn.className = "copy-addr-link"; copyBtn.textContent = "복사";
-        copyBtn.onclick = function () { copyTextSilently(v.address); showToast("주소가 복사되었습니다."); };
+        copyBtn.onclick = function () { copyTextSilently(v.address); };
         addrRow.appendChild(copyBtn);
       }
       addrMain.appendChild(addrLabel); addrMain.appendChild(addrRow); addrBox.appendChild(addrMain);
@@ -3074,13 +3094,60 @@ window.nightApp = (function () {
   function openInquiryModal() { var m = byId("infoDocModal"), titleEl = byId("infoDocTitle"), bodyEl = byId("infoDocBody"); if (!m || !titleEl || !bodyEl) return; titleEl.textContent = "문의하기"; bodyEl.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">꿀밤카페 / 운영자 문의</div><p class="info-doc-sec-desc">정보 수정 요청 및 제휴 문의는 꿀밤카페 또는 담당자 채널을 이용해 주세요.</p></div>'; m.classList.add("show"); syncBodyScrollLock(); }
   function closeInfoDocModal() { var m = byId("infoDocModal"); if (m) m.classList.remove("show"); syncBodyScrollLock(); }
 
-  function updateVisitorStats() {
+  function toggleTodayVisitorEditor() {
+    var row = byId("todayVisitorEditRow");
+    var input = byId("todayVisitorInput");
+    var todayEl = byId("todayCount");
+    if (!row) return;
+    var nextOpen = !row.classList.contains("open");
+    row.classList.toggle("open", nextOpen);
+    if (nextOpen && input) {
+      var cur = Number(todayEl && todayEl.textContent);
+      input.value = Number.isFinite(cur) ? String(cur) : "0";
+      input.focus();
+    }
+  }
+
+  function saveTodayVisitorCount(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var input = byId("todayVisitorInput");
+    var raw = input ? Number(input.value) : NaN;
+    if (!Number.isFinite(raw) || raw < 0) {
+      openNoticeModal("입력 안내", "0 이상의 숫자를 입력해 주세요.");
+      return false;
+    }
+    var nextToday = Math.floor(raw);
+    var base = String(FIREBASE_DB_URL).replace(/\/+$/, "");
+    var todayKey = getKstDateString();
+    var dailyUrl = base + "/nightGuideStats/daily/" + encodeURIComponent(todayKey) + ".json";
+
+    fetch(dailyUrl, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(nextToday)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("daily PUT HTTP " + r.status);
+      var todayEl = byId("todayCount");
+      if (todayEl) todayEl.textContent = String(nextToday);
+      var localStats = readJsonStorage("nightGuideLocalStatsV1");
+      localStats.daily = localStats.daily || {};
+      localStats.daily[todayKey] = nextToday;
+      writeJsonStorage("nightGuideLocalStatsV1", localStats);
+      var row = byId("todayVisitorEditRow");
+      if (row) row.classList.remove("open");
+      openNoticeModal("저장 완료", "오늘 방문자 수가 " + nextToday + "명으로 수정되었습니다.");
+    }).catch(function (err) {
+      console.error("오늘 방문자 수정 오류:", err && err.message ? err.message : err);
+      openNoticeModal("수정 실패", "Firebase 규칙 또는 네트워크를 확인해 주세요.");
+    });
+    return false;
+  }
+
+  function updateVisitorStats(shouldIncrement) {
     var base = String(FIREBASE_DB_URL).replace(/\/+$/, "");
     var todayKey = getKstDateString();
     var todayEl = byId("todayCount");
     var totalEl = byId("totalCount");
-    var sessionMap = readJsonStorage(VISITOR_SESSION_KEY);
-    var sessionKey = todayKey;
 
     var totalUrl = base + "/nightGuideStats/total.json";
     var dailyUrl = base + "/nightGuideStats/daily/" + encodeURIComponent(todayKey) + ".json";
@@ -3118,10 +3185,7 @@ window.nightApp = (function () {
       });
     }
 
-    if (!sessionMap[sessionKey]) {
-      sessionMap[sessionKey] = Date.now();
-      writeJsonStorage(VISITOR_SESSION_KEY, sessionMap);
-
+    if (shouldIncrement) {
       Promise.all([
         fetch(totalUrl, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("total GET HTTP " + r.status); return r.json(); }),
         fetch(dailyUrl, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("daily GET HTTP " + r.status); return r.json(); })
@@ -3168,7 +3232,7 @@ window.nightApp = (function () {
     initPullToRefresh("jogak");
     initPullToRefresh("feed");
     applyTabPanels(getSavedTab());
-    updateVisitorStats();
+    updateVisitorStats(true);
 
     var topBtn = byId("topFloatBtn");
     window.addEventListener("scroll", function () {
@@ -3222,6 +3286,7 @@ window.nightApp = (function () {
   return {
     init: init, toggleMenuDrawer: toggleMenuDrawer, openFeedFromMenu: openFeedFromMenu, switchMainTab: switchMainTab,
     toggleMyInfoEditor: toggleMyInfoEditor, saveProfileSettings: saveProfileSettings,
+    toggleTodayVisitorEditor: toggleTodayVisitorEditor, saveTodayVisitorCount: saveTodayVisitorCount,
     loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, cancelSignupModal: cancelSignupModal, completeSignup: completeSignup,
     installShortcut: installShortcut, confirmJogakOpen: confirmJogakOpen, openNaverDirect: openNaverDirect, openDocModal: openDocModal, openInquiryModal: openInquiryModal,
     onSearchInput: onSearchInput, clearSearch: clearSearch, jumpToPartnerVenue: jumpToPartnerVenue,
