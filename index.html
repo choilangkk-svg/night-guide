@@ -339,7 +339,7 @@ main.slide-snap-back{
 .field-label{display:block;font-size:11.5px;font-weight:700;color:var(--text-muted);margin:0 0 4px 2px}
 .board-input,.board-select,.board-textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;outline:none}
 .board-input:focus,.board-select:focus,.board-textarea:focus{background:#ffffff;border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.1)}
-.board-textarea{min-height:80px;resize:vertical;line-height:1.5;font-weight:500}
+.board-textarea{min-height:80px;resize:none;overflow-y:hidden;line-height:1.5;font-weight:500}
 .board-submit-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;height:44px;border:0;border-radius:12px;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 3px 10px rgba(225,48,108,0.22)}
 .board-submit-btn:disabled{opacity:0.55;cursor:not-allowed}
 .board-list{display:grid;gap:12px;margin-top:10px;scroll-margin-top:108px;transition:transform .16s ease}
@@ -535,7 +535,7 @@ main.slide-snap-back{
 .reply-form .board-input{height:38px;padding:6px 11px;font-size:12.5px}
 .reply-submit-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border:0;border-radius:10px;background:#18181b;color:#ffffff;font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
 .feed-inline-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
-.feed-inline-form .board-textarea{min-height:42px;height:auto;max-height:120px;padding:10px 12px;line-height:1.45;resize:vertical}
+.feed-inline-form .board-textarea{min-height:42px;height:auto;max-height:none;padding:10px 12px;line-height:1.45;resize:none;overflow-y:hidden}
 .feed-inline-form .board-submit-btn{height:42px;width:auto;padding:0 18px;white-space:nowrap}
 .feed-photo-stack{display:grid;gap:8px;margin-top:10px}
 
@@ -796,7 +796,7 @@ main.slide-snap-back{
     <p class="board-desc">비회원도 열람 가능하며, Google 가입 및 로그인 후 작성·수정·삭제할 수 있습니다.</p>
     <form class="board-write-form" autocomplete="off" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
       <div class="feed-inline-form">
-        <textarea id="feedContent" class="board-textarea" rows="1" maxlength="300" autocomplete="off" placeholder="지금 어디? 분위기 어떤가요?" required></textarea>
+        <textarea id="feedContent" class="board-textarea" rows="1" maxlength="500" autocomplete="off" placeholder="지금 어디? 분위기 어떤가요?" oninput="nightApp.autoGrowTextarea(this)" required></textarea>
         <button type="submit" id="feedSubmitBtn" class="board-submit-btn">등록</button>
       </div>
       <div class="feed-photo-stack">
@@ -820,6 +820,26 @@ main.slide-snap-back{
 </main>
 
 <button type="button" id="topFloatBtn" class="top-float-btn" aria-label="맨 위로 이동" title="맨 위로">▲</button>
+
+<div id="feedEditModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="feedEditModalTitle">
+  <div class="info-doc-card">
+    <div class="info-doc-head">
+      <h2 id="feedEditModalTitle" class="info-doc-title">⚡ 피드글 수정</h2>
+      <button type="button" class="info-doc-close" onclick="nightApp.closeFeedEditModal()" aria-label="닫기">✕</button>
+    </div>
+    <form id="feedEditForm" class="board-write-form info-doc-body" autocomplete="off" onsubmit="return nightApp.submitFeedEditForm(event)" style="padding-right:2px;">
+      <input type="hidden" id="feedEditKey" value="">
+      <div>
+        <label class="field-label" for="feedEditContent">내용 (필수)</label>
+        <textarea id="feedEditContent" class="board-textarea" maxlength="500" autocomplete="off" spellcheck="false" placeholder="피드 내용을 입력해 주세요" oninput="nightApp.autoGrowTextarea(this)" required></textarea>
+      </div>
+      <div class="jogak-modal-foot">
+        <button type="button" class="jogak-modal-cancel" onclick="nightApp.closeFeedEditModal()">취소</button>
+        <button type="submit" id="feedEditSubmitBtn" class="jogak-modal-submit">수정 저장</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <div id="jogakCreateModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="jogakCreateModalTitle">
   <div class="info-doc-card">
@@ -890,7 +910,7 @@ main.slide-snap-back{
       </div>
       <div>
         <label class="field-label" for="jogakContent">한마디 (필수) · 원하는 조각원 나이대·취향 등</label>
-        <textarea id="jogakContent" class="board-textarea" maxlength="400" autocomplete="off" spellcheck="false" placeholder="원하는 조각원 나이대, 취향, 분위기 등 입력" required></textarea>
+        <textarea id="jogakContent" class="board-textarea" maxlength="400" autocomplete="off" spellcheck="false" placeholder="원하는 조각원 나이대, 취향, 분위기 등 입력" oninput="nightApp.autoGrowTextarea(this)" required></textarea>
       </div>
     </form>
     <div class="jogak-modal-foot">
@@ -1074,7 +1094,7 @@ window.nightApp = (function () {
     { id:"daegu-breed", category:"클럽", region:"대구", name:"대구 브리드", waiters:[{name:"최민기",phone:"010-6822-9244",kakao:"https://open.kakao.com/o/slDrgHVh",insta:"https://www.instagram.com/minggiway?dmpr=cWdqNjQxZHU2ZHJl&utm_source=qr"}], entry:"인스타나 번호로 연락주시면 상세히 알려드립니다.\n여성 3인 이상 샴페인 1바틀 제공\n남녀 무료 입장", events:NO_INFO, holiday:"월·화 제외 영업", parking:"주차장 무", address:"대구광역시 중구 동성로4길 37 1층" },
     { id:"daegu-au", category:"클럽", region:"대구", name:"대구 에이유 클럽 (CLUB AU)", waiters:[], entry:"목요일~일요일 22:33 ~ 06:00 운영 기준 안내 사례 있음 (현장 입장·게스트 기준 변동 가능)", events:"동성로 클럽 존별(힙합·일렉 등) 파티 및 이벤트 운영", holiday:NO_INFO, parking:"동성로 인근 유료 공영·민영 주차장 이용 권장", address:"대구광역시 중구 동성로4길 61 1~3층" },
     { id:"daegu-roots", category:"클럽", region:"대구", name:"대구 루츠 클럽 (ROOTS)", waiters:[], entry:"일~목 19:00~04:00 / 금·토 18:00~05:00 운영 기준 안내 사례 있음 (방문 전 확인 필요)", events:"힙합·팝·하우스 중심 라운지·클럽 이벤트 운영", holiday:NO_INFO, parking:"동성로 인근 유료 공영·민영 주차장 이용 권장", address:"대구 중구 동성로3길 58-18 1층" },
-    { id:"daegu-loopy", category:"클럽", region:"대구", name:"대구 루피 클럽 (LOOPY)", waiters:[], entry:"금·토 및 공휴일 전날 23:00 ~ 05:00 운영 기준 안내 사례 있음 (현장 입장 기준 확인 필요)", events:"동성로 힙합 클럽 파티 및 DJ 이벤트 운영", holiday:NO_INFO, parking:"동성로 인근 유료 주차장 이용 권장", address:"대구광역시 중구 동성로4길 73 지하1층" },
+    { id:"daegu-loopy", category:"클럽", region:"대구", name:"대구 루피 클럽 (LOOPY)", waiters:[], entry:"금·토 및 공휴일 전날 23:00 ~ 05:00 운영 기준 안내 사례 있음 (현장 입장 기준 확인 필요)", events:"동성로 힙합 클럽 파티 및 DJ 이벤트 운영", holiday:NO_INFO, parking:"동성로 인근 유료 공영·민영 주차장 이용 권장", address:"대구광역시 중구 동성로4길 73 지하1층" },
     { id:"daegu-babamba", category:"나이트", region:"대구", name:"대구 바밤바 나이트", waiters:[{name:"둘리",phone:"010-2387-7373",kakao:"https://open.kakao.com/o/s1lV3Xbg"}], entry:"여성 무료 입장\n10시 30분 이전 2명 이상", events:"화요일 가위바위보, 수요일 로또, 목요일 양주 경매", holiday:"연중 영업", parking:"6시까지 무료", address:"대구 달서구 두류동 1196-1" },
     { id:"busan-belpos", category:"클럽", region:"부산", name:"부산 벨포스 클럽 (CLUB BELPOS)", phone:"010-2902-0007", waiters:[], entry:"서면 쥬디스태화 신관 8층 위치, 요일·시간대 및 게스트·테이블 문의 기준 입장 안내", events:"서면 클럽 파티 및 프로모션 운영", holiday:NO_INFO, parking:"쥬디스태화 또는 서면 인근 유료 주차장 이용 권장", address:"부산광역시 부산진구 서전로10번길 61 쥬디스태화 신관 8층" },
     { id:"busan-agit", category:"클럽", region:"부산", name:"부산 클럽 아지트", waiters:[{name:"퀸",phone:"010-2514-9654",kakao:"",insta:"https://www.instagram.com/yeelrin"}], entry:"여성 게스트 손님 무료입장 진행 중\n테이블 선조판 예약제 (VIP TABLE)\n테이블 사전예약제 (예약시간 11:30 ~ 12:20)\n영업일: 매주 목·금·토·일 (공휴일 운영)\n영업시간: 01:00 ~ 08:30", events:NO_INFO, holiday:"매주 목·금·토·일 (공휴일 운영)", parking:NO_INFO, address:"부산 부산진구 중앙대로 680번가길 12-6, 3층(아지트 클럽)" },
@@ -1129,6 +1149,13 @@ window.nightApp = (function () {
   function valOrNoInfo(val) { return hasActualInfo(val) ? String(val).trim() : NO_INFO; }
   function compactText(val) { return String(val || "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim(); }
   function normalizeJogakSeat(val) { var t = String(val || "").trim(); return JOGAK_SEATS.indexOf(t) !== -1 ? t : ""; }
+
+  function autoGrowTextarea(el) {
+    if (!el) return;
+    var minH = el.id === "feedContent" ? 42 : 80;
+    el.style.height = "auto";
+    el.style.height = Math.max(minH, el.scrollHeight) + "px";
+  }
 
   function openNaverDirect(ev, url) {
     if (ev && ev.preventDefault) ev.preventDefault();
@@ -1303,7 +1330,7 @@ window.nightApp = (function () {
   }
 
   function isAnyModalOrDrawerOpen() {
-    var ids = ["menuDrawer","signupModal","jogakCreateModal","noticeModal","connectModal","priceModal","exitModal","infoDocModal"];
+    var ids = ["menuDrawer","signupModal","feedEditModal","jogakCreateModal","noticeModal","connectModal","priceModal","exitModal","infoDocModal"];
     for (var i = 0; i < ids.length; i++) {
       var el = byId(ids[i]);
       if (el && el.classList.contains("show")) return true;
@@ -1983,6 +2010,7 @@ window.nightApp = (function () {
       var el = byId(id); if (el) el.value = "";
     });
     if (byId("jogakKind")) byId("jogakKind").value = "male";
+    autoGrowTextarea(byId("jogakContent"));
     applyJogakModalKindUi("male", false);
     refreshJogakAntiAutofillNames();
   }
@@ -2023,6 +2051,7 @@ window.nightApp = (function () {
     byId("jogakContent").value = post.content || "";
     applyJogakModalKindUi(mode, true);
     m.classList.add("show"); syncBodyScrollLock();
+    setTimeout(function () { autoGrowTextarea(byId("jogakContent")); }, 20);
   }
 
   function closeJogakCreateModal() { var m = byId("jogakCreateModal"); if (m) m.classList.remove("show"); syncBodyScrollLock(); }
@@ -2826,7 +2855,8 @@ window.nightApp = (function () {
     var authorGender = getCurrentAuthorGender();
     var payload = { createdAt: Date.now(), likes: 0, authorUid: currentUser.uid, authorEmail: currentUser.email || "", author: author, authorGender: authorGender };
     var btn = byId("feedSubmitBtn");
-    payload.content = compactText(byId("feedContent").value);
+    var contentEl = byId("feedContent");
+    payload.content = compactText(contentEl && contentEl.value);
     if (!payload.content) { openNoticeModal("입력 안내", "내용을 입력해 주세요."); return false; }
     if (feedPhotoDraft.dataUrl) payload.photoUrl = feedPhotoDraft.dataUrl;
     if (btn) btn.disabled = true;
@@ -2834,25 +2864,52 @@ window.nightApp = (function () {
       if (btn) btn.disabled = false;
       if (err) { openNoticeModal("등록 실패", "Firebase 규칙 또는 네트워크를 확인해 주세요."); return; }
       rememberMyNickname(author); if (created && created.name) { markAsMyPost(normalized, created.name); setSeenReplyCount(normalized, created.name, 0); }
-      byId("feedContent").value = "";
+      if (contentEl) { contentEl.value = ""; autoGrowTextarea(contentEl); }
       clearFeedPhoto();
       boardPageState[normalized] = 1; loadBoardPosts(normalized);
     });
     return false;
+  }
+  function closeFeedEditModal() {
+    var m = byId("feedEditModal");
+    if (m) m.classList.remove("show");
+    if (byId("feedEditKey")) byId("feedEditKey").value = "";
+    if (byId("feedEditContent")) byId("feedEditContent").value = "";
+    syncBodyScrollLock();
   }
   function startEditBoardPost(boardType, key) {
     if (!requireGoogleLogin("글 수정")) return;
     var normalized = boardType === "talk" ? "feed" : boardType;
     var post = boardCache[normalized] && boardCache[normalized][key]; if (!post) return;
     if (!isAuthorOwner(post)) { openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return; }
-    var nextContent = window.prompt("내용을 수정해 주세요.", post.content || "");
-    if (nextContent === null) return;
-    var trimmed = compactText(nextContent);
-    if (!trimmed) { openNoticeModal("입력 안내", "내용을 입력해 주세요."); return; }
-    authedFetch(getBoardItemEndpoint(normalized, key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: trimmed, updatedAt: Date.now() }) }, function (err) {
+    var m = byId("feedEditModal");
+    var keyInput = byId("feedEditKey");
+    var contentInput = byId("feedEditContent");
+    if (!m || !keyInput || !contentInput) return;
+    keyInput.value = key;
+    contentInput.value = post.content || "";
+    m.classList.add("show");
+    syncBodyScrollLock();
+    setTimeout(function () { autoGrowTextarea(contentInput); contentInput.focus(); }, 25);
+  }
+  function submitFeedEditForm(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!requireGoogleLogin("글 수정")) return false;
+    var key = ((byId("feedEditKey") && byId("feedEditKey").value) || "").trim();
+    var post = boardCache.feed && boardCache.feed[key];
+    if (!post) { closeFeedEditModal(); return false; }
+    if (!isAuthorOwner(post)) { openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return false; }
+    var trimmed = compactText((byId("feedEditContent") && byId("feedEditContent").value) || "");
+    if (!trimmed) { openNoticeModal("입력 안내", "내용을 입력해 주세요."); return false; }
+    var btn = byId("feedEditSubmitBtn");
+    if (btn) btn.disabled = true;
+    authedFetch(getBoardItemEndpoint("feed", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: trimmed, updatedAt: Date.now() }) }, function (err) {
+      if (btn) btn.disabled = false;
       if (err) { openNoticeModal("수정 실패", "수정에 실패했습니다."); return; }
-      loadBoardPosts(normalized);
+      closeFeedEditModal();
+      loadBoardPosts("feed");
     });
+    return false;
   }
   function deleteBoardPost(boardType, key) {
     if (!requireGoogleLogin("글 삭제")) return;
@@ -3157,6 +3214,7 @@ window.nightApp = (function () {
     byId("infoDocOkBtn").onclick = closeInfoDocModal;
     byId("infoDocModal").onclick = function (e) { if (e.target === this) closeInfoDocModal(); };
     byId("jogakCreateModal").onclick = function (e) { if (e.target === this) confirmCancelJogakCreate(); };
+    byId("feedEditModal").onclick = function (e) { if (e.target === this) closeFeedEditModal(); };
     byId("signupModal").onclick = function (e) { if (e.target === this) cancelSignupModal(); };
 
     window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstallPrompt = e; });
@@ -3166,6 +3224,7 @@ window.nightApp = (function () {
     window.addEventListener("popstate", function () {
       if (byId("menuDrawer").classList.contains("show")) { toggleMenuDrawer(false); return; }
       if (byId("signupModal").classList.contains("show")) { cancelSignupModal(); return; }
+      if (byId("feedEditModal").classList.contains("show")) { closeFeedEditModal(); return; }
       if (byId("jogakCreateModal").classList.contains("show")) { confirmCancelJogakCreate(); return; }
       if (byId("priceModal").classList.contains("show")) { closePriceModal(); return; }
       if (byId("infoDocModal").classList.contains("show")) { closeInfoDocModal(); return; }
@@ -3191,11 +3250,12 @@ window.nightApp = (function () {
     openJogakCreateModal: openJogakCreateModal, openJogakEditModal: openJogakEditModal, confirmCancelJogakCreate: confirmCancelJogakCreate,
     submitJogakModalForm: submitJogakModalForm, toggleJogakClose: toggleJogakClose,
     triggerFeedPhotoSelect: triggerFeedPhotoSelect, handleFeedPhotoChange: handleFeedPhotoChange, clearFeedPhoto: clearFeedPhoto,
-    submitBoardPost: submitBoardPost, startEditBoardPost: startEditBoardPost, deleteBoardPost: deleteBoardPost,
+    submitBoardPost: submitBoardPost, startEditBoardPost: startEditBoardPost, closeFeedEditModal: closeFeedEditModal, submitFeedEditForm: submitFeedEditForm, deleteBoardPost: deleteBoardPost,
     shareBoardPost: shareBoardPost, shareJogakPost: shareJogakPost,
     toggleBoardLike: toggleBoardLike, toggleReplyBox: toggleReplyBox, setReplyMention: setReplyMention, clearReplyTarget: clearReplyTarget,
     submitReply: submitReply, startEditReply: startEditReply, deleteReply: deleteReply,
-    filterByAuthor: filterByAuthor, clearAuthorFilter: clearAuthorFilter
+    filterByAuthor: filterByAuthor, clearAuthorFilter: clearAuthorFilter,
+    autoGrowTextarea: autoGrowTextarea
   };
 })();
 
