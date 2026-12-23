@@ -1206,38 +1206,8 @@ window.nightApp = (function () {
   }
   function openNaverDirect(ev, url) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    var raw = String(url || "").trim();
-    if (!raw) return false;
-    var target = toMobileCafeUrl(raw);
-    var ua = navigator.userAgent || "";
-    var isAndroid = /android/i.test(ua);
-    var isIos = /iphone|ipad|ipod/i.test(ua);
-
-    if (isAndroid) {
-      var schemeUrl = target.replace(/^https?:\/\//i, "");
-      var intentUrl = "intent://" + schemeUrl + "#Intent;scheme=https;package=com.nhn.android.search;S.browser_fallback_url=" + encodeURIComponent(target) + ";end";
-      try {
-        window.location.href = intentUrl;
-        return false;
-      } catch (e) {}
-    }
-
-    if (isIos) {
-      var fallbackTimer = setTimeout(function () {
-        window.location.href = target;
-      }, 650);
-      var cancelFallback = function () { clearTimeout(fallbackTimer); };
-      window.addEventListener("pagehide", cancelFallback, { once: true });
-      window.addEventListener("blur", cancelFallback, { once: true });
-      try {
-        window.location.href = "naversearchapp://inappbrowser?url=" + encodeURIComponent(target) + "&target=replace&version=6";
-        return false;
-      } catch (e) {
-        clearTimeout(fallbackTimer);
-      }
-    }
-
-    window.location.href = target;
+    var target = toMobileCafeUrl(url);
+    if (target) window.location.href = target;
     return false;
   }
   function openTmapRoute(venueName, address) {
