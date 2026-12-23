@@ -670,9 +670,17 @@ main.slide-snap-back{
     <button type="submit" class="drawer-profile-save">저장</button>
   </form>
 
-  <div class="drawer-group-label">커뮤니티 · 소통</div>
+  <div class="drawer-group-label">N비 프로그램</div>
   <div class="drawer-list">
     <a class="drawer-item calc" href="https://choilangkk-svg.github.io/ggulbam-calc/" target="_blank" rel="noopener noreferrer">✨ 엔빵계산기</a>
+  </div>
+
+  <div class="drawer-group-label">커뮤니티 · 소통</div>
+  <div class="drawer-list">
+    <a class="drawer-item cafe" href="https://cafe.naver.com/pcxmania" target="_blank" rel="noopener noreferrer">☕ 꿀밤카페 이동</a>
+    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/88" target="_blank" rel="noopener noreferrer">🌙 나이트실시간</a>
+    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/196" target="_blank" rel="noopener noreferrer">🍽️ 맛집정보</a>
+    <a class="drawer-item" href="https://m.cafe.naver.com/ca-fe/web/cafes/29080017/menus/164" target="_blank" rel="noopener noreferrer">🎵 렝스타의 추천 음원</a>
   </div>
 
   <div class="drawer-group-label">조각방 · 꿀밤카페 이동</div>
@@ -1882,7 +1890,7 @@ window.nightApp = (function () {
       if (titleInput) titleInput.placeholder = "예: 아라비안 가실분 구합니다";
       if (locationRow) locationRow.style.gridTemplateColumns = "1fr 1fr";
       if (seatGroup) seatGroup.style.display = "block";
-      if (seatInput) seatInput.required = true;
+      if (seatInput) { seatInput.required = true; }
       if (maleGroup) maleGroup.style.display = "block";
       if (femaleGroup) femaleGroup.style.display = "none";
       if (maleInput) maleInput.required = true;
@@ -2839,228 +2847,198 @@ window.nightApp = (function () {
         var labelText = isPartnerPub ? "업소 연락처 및 링크" : (v.category === "감성주점" ? "업소 연락처 및 링크" : "담당: 정보 없음");
         var phoneText = hasActualInfo(v.phone) ? formatPhoneDisplay(v.phone) : NO_INFO;
         row.innerHTML = '<div class="waiter-info"><div class="waiter-name">' + escapeHtml(labelText) + '</div><div class="waiter-phone">' + escapeHtml(phoneText) + '</div></div>';
-        var btnsParts = [];
-        if (v.instaUrl) btnsParts.push('<a class="insta-btn" href="' + escapeHtml(v.instaUrl) + '" target="_blank" rel="noopener noreferrer">📷 인스타</a>');
-        if (v.naverUrl) btnsParts.push('<a class="naver-link-btn" href="' + escapeHtml(v.naverUrl) + '" target="_blank" rel="noopener noreferrer">🗺 네이버</a>');
-        if (hasActualInfo(v.phone)) {
-          var pTel = String(v.phone || "").replace(/[^0-9+]/g, "");
-          btnsParts.push('<a class="call-btn" href="tel:' + escapeHtml(pTel) + '">📞 전화</a>');
-        }
-        if (btnsParts.length) {
-          var btnsWrap = document.createElement("div"); btnsWrap.className = "waiter-btns";
-          btnsWrap.innerHTML = btnsParts.join("");
-          row.appendChild(btnsWrap);
-        }
-        wList.appendChild(row);
+        var btns = document.createElement("div"); btns.className = "waiter-btns";
+        if (v.instaUrl) { var il = document.createElement("a"); il.className = "insta-btn"; il.href = v.instaUrl; il.target = "_blank"; il.rel = "noopener noreferrer"; il.textContent = "📷 인스타"; il.onclick = function (ev) { ev.preventDefault(); openConnectModal(KAKAO_MENT, function () { window.open(v.instaUrl, "_blank", "noopener,noreferrer"); }); }; btns.appendChild(il); }
+        if (v.naverUrl) { var nl = document.createElement("a"); nl.className = "naver-link-btn"; nl.href = v.naverUrl; nl.target = "_blank"; nl.rel = "noopener noreferrer"; nl.textContent = "🗺️ 네이버"; nl.onclick = function (ev) { ev.preventDefault(); openConnectModal(KAKAO_MENT, function () { window.open(v.naverUrl, "_blank", "noopener,noreferrer"); }); }; btns.appendChild(nl); }
+        var pubTel = String(v.phone || "").replace(/[^0-9+]/g, "");
+        if (pubTel) { var cl = document.createElement("a"); cl.className = "call-btn"; cl.href = "tel:" + pubTel; cl.textContent = "📞 전화"; cl.onclick = function (ev) { ev.preventDefault(); openConnectModal(KAKAO_MENT, function () { window.location.href = "tel:" + pubTel; }); }; btns.appendChild(cl); }
+        row.appendChild(btns); wList.appendChild(row);
       }
       card.appendChild(wList);
 
-      var infoGrid = document.createElement("div"); infoGrid.className = "info-grid";
-
-      // 1. 주소 위치 (주대, 입장정보, 이벤트 버튼 위)
-      var addrBox = document.createElement("div"); addrBox.className = "info-box addr-box";
-      var addrText = valOrNoInfo(v.address), addrMain = document.createElement("div"); addrMain.className = "addr-main"; addrMain.innerHTML = '<div class="info-label">📍 주소 위치</div>';
-      var addrRow = document.createElement("div"); addrRow.className = "addr-row";
-      var addrSpan = document.createElement("span"); addrSpan.className = "addr-text"; addrSpan.textContent = addrText; addrRow.appendChild(addrSpan);
-      if (hasActualInfo(v.address)) { var cp = document.createElement("button"); cp.type = "button"; cp.className = "copy-addr-link"; cp.textContent = "주소복사"; cp.onclick = function () { copyText(addrText, "주소가 복사되었습니다."); }; addrRow.appendChild(cp); }
-      addrMain.appendChild(addrRow); addrBox.appendChild(addrMain);
-      if (hasActualInfo(v.address)) { var mb = document.createElement("button"); mb.type = "button"; mb.className = "map-btn"; mb.textContent = "티맵"; mb.onclick = function () { openTmapModal(v.name, addrText); }; addrBox.appendChild(mb); }
-      infoGrid.appendChild(addrBox);
+      var grid = document.createElement("div"); grid.className = "info-grid";
 
       if (isPartnerPub) {
-        var serviceBox = document.createElement("div"); serviceBox.className = "partner-benefit-box";
-        serviceBox.innerHTML = '<div class="info-label" style="color:#0f766e;">🎁 제휴 서비스 혜택</div><p class="partner-benefit-text">' + escapeHtml(valOrNoInfo(v.serviceInfo || DEFAULT_PARTNER_SERVICE)) + '</p>';
-        infoGrid.appendChild(serviceBox);
+        var benefitBox = document.createElement("div"); benefitBox.className = "partner-benefit-box";
+        benefitBox.innerHTML = '<div class="info-label">🎁 꿀밤 제휴 혜택</div><p class="partner-benefit-text">' + escapeHtml(valOrNoInfo(v.serviceInfo || DEFAULT_PARTNER_SERVICE)) + '</p>';
+        grid.appendChild(benefitBox);
       } else {
-        // 2. 주대 · 입장정보 · 이벤트 버튼
         var tripleBox = document.createElement("div"); tripleBox.className = "triple-info-box";
         var tripleBtns = document.createElement("div"); tripleBtns.className = "triple-info-btns";
-        [{ label: "💰 주대", title: v.name + " · 주대 정보", value: v.prices, notice: PRICE_NOTICE }, { label: "🎟️ 입장정보", title: v.name + " · 입장정보", value: v.entry, notice: DEFAULT_NOTICE }, { label: "🎉 이벤트", title: v.name + " · 이벤트", value: v.events, notice: DEFAULT_NOTICE }].forEach(function (item) {
-          var hasVal = hasActualInfo(item.value), b = document.createElement("button");
-          b.type = "button"; b.className = "triple-info-btn" + (hasVal ? "" : " is-empty"); b.textContent = item.label;
-          b.onclick = function () { openPriceModal(item.title, item.value, item.notice); }; tripleBtns.appendChild(b);
+        [
+          { label: "🍾 주대 정보", title: v.name + " · 주대 정보", text: valOrNoInfo(v.prices) },
+          { label: "🎟️ 입장 정보", title: v.name + " · 입장 정보", text: valOrNoInfo(v.entry) },
+          { label: "🎉 이벤트 정보", title: v.name + " · 이벤트 정보", text: valOrNoInfo(v.events) }
+        ].forEach(function (item) {
+          var isEmpty = !hasActualInfo(item.text);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "triple-info-btn" + (isEmpty ? " is-empty" : "");
+          btn.textContent = item.label;
+          btn.onclick = function () { openPriceModal(item.title, item.text); };
+          tripleBtns.appendChild(btn);
         });
-        tripleBox.appendChild(tripleBtns); infoGrid.appendChild(tripleBox);
+        tripleBox.appendChild(tripleBtns);
+        grid.appendChild(tripleBox);
       }
 
-      // 3. 영업일 · 주차 안내 (주대/입장정보/이벤트 버튼 아래)
+      var addrBox = document.createElement("div"); addrBox.className = "info-box addr-box";
+      var addrMain = document.createElement("div"); addrMain.className = "addr-main";
+      var addrLabel = document.createElement("div"); addrLabel.className = "info-label"; addrLabel.textContent = "📍주소";
+      var addrRow = document.createElement("div"); addrRow.className = "addr-row";
+      var addrSpan = document.createElement("span"); addrSpan.className = "addr-text"; addrSpan.textContent = valOrNoInfo(v.address);
+      addrRow.appendChild(addrSpan);
+      if (hasActualInfo(v.address)) {
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button"; copyBtn.className = "copy-addr-link"; copyBtn.textContent = "복사";
+        copyBtn.onclick = function () { copyTextSilently(v.address); };
+        addrRow.appendChild(copyBtn);
+      }
+      addrMain.appendChild(addrLabel); addrMain.appendChild(addrRow); addrBox.appendChild(addrMain);
+      if (hasActualInfo(v.address)) {
+        var mapBtn = document.createElement("button"); mapBtn.type = "button"; mapBtn.className = "map-btn"; mapBtn.textContent = "🗺️ 지도";
+        mapBtn.onclick = function () { window.open("https://map.naver.com/v5/search/" + encodeURIComponent(v.address), "_blank", "noopener,noreferrer"); };
+        addrBox.appendChild(mapBtn);
+      }
+      grid.appendChild(addrBox);
+
       var metaGrid = document.createElement("div"); metaGrid.className = "meta-grid";
-      [{ label: "📅 영업일", value: v.holiday }, { label: "🅿️ 주차 안내", value: v.parking }].forEach(function (m) { var box = document.createElement("div"); box.className = "info-box"; box.innerHTML = '<div class="info-label">' + escapeHtml(m.label) + '</div><p class="info-text">' + escapeHtml(valOrNoInfo(m.value)) + '</p>'; metaGrid.appendChild(box); });
-      infoGrid.appendChild(metaGrid);
+      metaGrid.innerHTML = '<div class="info-box"><div class="info-label">📅 영업일·휴무</div><p class="info-text">' + escapeHtml(valOrNoInfo(v.holiday)) + '</p></div><div class="info-box"><div class="info-label">🅿️주차 안내</div><p class="info-text">' + escapeHtml(valOrNoInfo(v.parking)) + '</p></div>';
+      grid.appendChild(metaGrid);
 
-      card.appendChild(infoGrid);
-      listWrap.appendChild(card);
+      card.appendChild(grid); listWrap.appendChild(card);
     });
-  }
-
-  function copyText(text, toastMsg) {
-    var t = String(text || ""); if (!t) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { showToast(toastMsg || "복사되었습니다."); }).catch(function () { showToast(toastMsg || "복사되었습니다."); });
-    else showToast(toastMsg || "복사되었습니다.");
-  }
-
-  function openTmapModal(venueName, address) {
-    var addr = String(address || "").trim();
-    if (!addr) return;
-    openConnectModal(
-      (venueName ? venueName + "\n" : "") + addr + "\n티맵 길안내를 실행하시겠습니까?",
-      function () {
-        var encoded = encodeURIComponent(addr);
-        var schemeUrl = "tmap://search?name=" + encoded;
-        var webUrl = "https://www.tmap.co.kr/";
-        var isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent || "");
-        if (isMobile) {
-          var fallbackTimer = setTimeout(function () {
-            window.open(webUrl, "_blank", "noopener,noreferrer");
-          }, 1200);
-          window.addEventListener("pagehide", function onHide() {
-            clearTimeout(fallbackTimer);
-            window.removeEventListener("pagehide", onHide);
-          }, { once: true });
-          window.location.href = schemeUrl;
-        } else {
-          window.open(webUrl, "_blank", "noopener,noreferrer");
-        }
-      },
-      "티맵 길안내"
-    );
-  }
-
-  function openConnectModal(descText, onYes, titleText) {
-    var m = byId("connectModal"); if (!m) { if (onYes) onYes(); return; }
-    byId("connectModalTitle").textContent = titleText || "연결하시겠습니까?"; byId("connectModalDesc").textContent = descText || KAKAO_MENT;
-    byId("connectNoBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); };
-    byId("connectYesBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); if (onYes) onYes(); };
-    m.classList.add("show"); syncBodyScrollLock();
-  }
-  function openPriceModal(title, content, notice) {
-    var m = byId("priceModal"); if (!m) return;
-    byId("priceModalTitle").textContent = title || "주대 정보";
-    byId("priceModalContent").textContent = valOrNoInfo(content);
-    byId("priceModalNotice").textContent = notice || PRICE_NOTICE;
-    byId("priceModalOkBtn").textContent = "닫기";
-    var closePrice = function () { m.classList.remove("show"); syncBodyScrollLock(); };
-    byId("priceModalCloseBtn").onclick = closePrice; byId("priceModalOkBtn").onclick = closePrice;
-    m.classList.add("show"); syncBodyScrollLock();
-  }
-  function openDocModal(type) {
-    var m = byId("infoDocModal"); if (!m) return;
-    var isGuide = type === "guide";
-    byId("infoDocTitle").textContent = isGuide ? "📖 사용가이드" : "📜 이용약관";
-    byId("infoDocOkBtn").textContent = "닫기";
-    var sections = isGuide
-      ? [{ title: "1. 업소 검색 및 필터", desc: "업소명, 담당자, 번호, 초성 검색과 업종·지역 필터로 원하는 업소를 빠르게 찾을 수 있습니다." }, { title: "2. 조각모임", desc: "남자조각·여자조각 모집글을 등록하고, 모집중·마감·성별 필터로 모임을 찾을 수 있습니다." }, { title: "3. 실시간 한줄 피드", desc: "현장 분위기나 후기를 한줄로 남기고 사진 첨부·좋아요·댓글로 소통할 수 있습니다." }]
-      : [{ title: "1. 서비스 목적", desc: "본 서비스는 나이트·클럽·감성주점·제휴술집 정보 및 커뮤니티 소통 편의를 제공합니다." }, { title: "2. 정보 변동 안내", desc: "주대, 입장정보, 이벤트, 영업일, 주차 안내는 현장 상황에 따라 변동될 수 있습니다." }, { title: "3. 이용자 책임", desc: "타인 비방, 허위 모집, 불법 광고 등 운영정책 위반 게시물은 제한될 수 있습니다." }];
-    byId("infoDocBody").innerHTML = sections.map(function (s) { return '<div class="info-doc-sec"><div class="info-doc-sec-title">' + escapeHtml(s.title) + '</div><p class="info-doc-sec-desc">' + escapeHtml(s.desc) + '</p></div>'; }).join("");
-    var closeDoc = function () { m.classList.remove("show"); syncBodyScrollLock(); };
-    byId("infoDocCloseBtn").onclick = closeDoc; byId("infoDocOkBtn").onclick = closeDoc;
-    m.classList.add("show"); syncBodyScrollLock();
-  }
-  function openInquiryModal() {
-    var m = byId("infoDocModal"); if (!m) return;
-    byId("infoDocTitle").textContent = "💬 문의하기"; byId("infoDocOkBtn").textContent = "닫기";
-    byId("infoDocBody").innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">제휴 · 정정 · 건의 문의</div><p class="info-doc-sec-desc">꿀밤카페 또는 오픈채팅방을 통해 문의해 주세요.</p></div>';
-    var closeDoc = function () { m.classList.remove("show"); syncBodyScrollLock(); };
-    byId("infoDocCloseBtn").onclick = closeDoc; byId("infoDocOkBtn").onclick = closeDoc;
-    m.classList.add("show"); syncBodyScrollLock();
-  }
-  function confirmJogakOpen(ev, roomName, href) { if (ev) ev.preventDefault(); openConnectModal(roomName + "으로 이동하시겠습니까?", function () { window.open(href, "_blank", "noopener,noreferrer"); }, "오픈채팅 이동"); return false; }
-
-  function updateVisitorStats() {
-    var todayKey = getKstDateString(), base = String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideStats";
-    fetch(base + "/total.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : 0; }).then(function (totalVal) {
-      var nextTotal = (Number(totalVal) || 0) + 1;
-      return fetch(base + "/total.json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(nextTotal) }).then(function () { return nextTotal; });
-    }).then(function (nextTotal) {
-      if (byId("totalCount")) byId("totalCount").textContent = Number(nextTotal).toLocaleString("ko-KR");
-      return fetch(base + "/daily/" + todayKey + ".json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : 0; }).then(function (dayVal) {
-        var nextDay = (Number(dayVal) || 0) + 1;
-        return fetch(base + "/daily/" + todayKey + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(nextDay) }).then(function () { return nextDay; });
-      });
-    }).then(function (nextDay) { if (byId("todayCount")) byId("todayCount").textContent = Number(nextDay).toLocaleString("ko-KR"); }).catch(function () {});
   }
 
   function onSearchInput() {
     guidePageState = 1;
-    var q = (byId("searchInput") && byId("searchInput").value) || "";
-    renderSearchSuggest(q);
+    var val = (byId("searchInput") && byId("searchInput").value) || "";
+    renderSearchSuggest(val);
     render();
   }
   function clearSearch() {
-    var el = byId("searchInput"); if (el) el.value = "";
-    guidePageState = 1;
+    var i = byId("searchInput"); if (i) i.value = "";
+    activeCategory = "전체"; activeRegion = "전체"; guidePageState = 1;
     renderSearchSuggest("");
     render();
   }
-  function initExitGuard() {
+
+  function openPriceModal(title, content) { var m = byId("priceModal"); if (!m) return; byId("priceModalTitle").textContent = title || "주대 정보"; byId("priceModalContent").textContent = content || NO_INFO; byId("priceModalNotice").textContent = PRICE_NOTICE; m.classList.add("show"); syncBodyScrollLock(); }
+  function closePriceModal() { var m = byId("priceModal"); if (m) m.classList.remove("show"); syncBodyScrollLock(); }
+  function openConnectModal(desc, onYes, title) { var m = byId("connectModal"); if (!m) { if (onYes) onYes(); return; } byId("connectModalTitle").textContent = title || "연결하시겠습니까?"; byId("connectModalDesc").textContent = desc || KAKAO_MENT; byId("connectNoBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); }; byId("connectYesBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); if (onYes) onYes(); }; m.classList.add("show"); syncBodyScrollLock(); }
+  function confirmJogakOpen(ev, roomName, href) { if (ev && ev.preventDefault) ev.preventDefault(); openConnectModal(roomName + " 오픈채팅방으로\n이동하시겠습니까?", function () { window.open(href, "_blank", "noopener,noreferrer"); }, "오픈채팅 연결"); return false; }
+
+  function openDocModal(docType) {
+    var m = byId("infoDocModal"), titleEl = byId("infoDocTitle"), bodyEl = byId("infoDocBody"); if (!m || !titleEl || !bodyEl) return;
+    var secs = docType === "terms"
+      ? [{t:"1. 서비스 목적",d:"본 서비스는 업소 정보 및 커뮤니티 소통을 위한 안내 페이지입니다."},{t:"2. 정보 변동 안내",d:"주대, 입장료, 이벤트, 영업일 및 주차 정보는 현장 사정에 따라 변동될 수 있습니다."},{t:"3. 이용자 책임",d:"게시판 작성 글과 외부 링크 이용에 대한 책임은 이용자 본인에게 있습니다."}]
+      : [{t:"1. 업소가이드",d:"업종·지역 필터와 초성 검색으로 업소와 담당자 연락처를 확인할 수 있습니다."},{t:"2. 조각모임",d:"남자조각·여자조각 모집글을 등록·수정·마감할 수 있으며, 모집 시간이 지나면 자동 마감됩니다."},{t:"3. 실시간 한줄 피드",d:"비회원도 열람 가능하며, Google 가입 및 로그인 후 글·사진·댓글을 작성할 수 있습니다."}];
+    titleEl.textContent = docType === "terms" ? "이용약관" : "사용가이드";
+    bodyEl.innerHTML = secs.map(function (s) { return '<div class="info-doc-sec"><div class="info-doc-sec-title">' + escapeHtml(s.t) + '</div><p class="info-doc-sec-desc">' + escapeHtml(s.d) + '</p></div>'; }).join("");
+    m.classList.add("show"); syncBodyScrollLock();
+  }
+  function openInquiryModal() { var m = byId("infoDocModal"), titleEl = byId("infoDocTitle"), bodyEl = byId("infoDocBody"); if (!m || !titleEl || !bodyEl) return; titleEl.textContent = "문의하기"; bodyEl.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">꿀밤카페 / 운영자 문의</div><p class="info-doc-sec-desc">정보 수정 요청 및 제휴 문의는 꿀밤카페 또는 담당자 채널을 이용해 주세요.</p></div>'; m.classList.add("show"); syncBodyScrollLock(); }
+  function closeInfoDocModal() { var m = byId("infoDocModal"); if (m) m.classList.remove("show"); syncBodyScrollLock(); }
+
+  function updateVisitorStats() {
+    var base = String(FIREBASE_DB_URL).replace(/\/+$/, ""), todayKey = getKstDateString(), todayEl = byId("todayCount"), totalEl = byId("totalCount");
+    fetch(base + "/stats/total.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: Date.now() }) }).catch(function () {});
+    fetch(base + "/stats/daily/" + todayKey + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ at: Date.now() }) }).catch(function () {});
+    setTimeout(function () {
+      fetch(base + "/stats/total.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) { if (totalEl) totalEl.textContent = String(d && typeof d === "object" ? Object.keys(d).length : 0); }).catch(function () {});
+      fetch(base + "/stats/daily/" + todayKey + ".json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) { if (todayEl) todayEl.textContent = String(d && typeof d === "object" ? Object.keys(d).length : 0); }).catch(function () {});
+    }, 350);
+  }
+
+  function handleBackButton() {
     var m = byId("exitModal"); if (!m) return;
-    var noBtn = byId("exitNoBtn"), yesBtn = byId("exitYesBtn");
-    if (noBtn) noBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); };
-    if (yesBtn) yesBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); try { window.close(); } catch (e) {} };
-  }
-  function initScrollTopButton() {
-    var btn = byId("topFloatBtn"); if (!btn) return;
-    window.addEventListener("scroll", function () {
-      btn.classList.toggle("show", (window.scrollY || window.pageYOffset || 0) > 280);
-      syncStickySearchTop();
-    }, { passive: true });
-    btn.onclick = function () { restoreScrollImmediate(0); };
-  }
-  function initBeforeInstallPrompt() { window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstallPrompt = e; }); }
-  function initOutsideClickDismiss() {
-    document.addEventListener("click", function (e) {
-      var box = byId("searchSuggestBox");
-      var searchBox = document.querySelector(".search-box");
-      if (box && box.classList.contains("show") && searchBox && !searchBox.contains(e.target)) {
-        box.classList.remove("show");
-      }
-    });
+    byId("exitNoBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); try { history.pushState({ nightGuideGuard: true }, "", window.location.href); } catch (e) {} };
+    byId("exitYesBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); window.close(); setTimeout(function () { window.location.replace("about:blank"); }, 120); };
+    m.classList.add("show"); syncBodyScrollLock();
   }
 
   function init() {
+    initScrollLockGuards();
     initKakaoSdk();
     initFirebaseAuth();
-    initScrollLockGuards();
     syncAuthUi();
-    refreshJogakAntiAutofillNames();
-    applyJogakModalKindUi("male", false);
+    syncStickySearchTop();
     render();
-    updateVisitorStats();
-    initExitGuard();
-    initScrollTopButton();
-    initBeforeInstallPrompt();
+    resetBadgesIfNewKstDay();
+    refreshAllBoardCounts();
     initMainTabSwipe();
     initPullToRefresh("jogak");
     initPullToRefresh("feed");
-    initOutsideClickDismiss();
-    window.addEventListener("resize", syncStickySearchTop, { passive: true });
-    refreshAllBoardCounts();
+    applyTabPanels(getSavedTab());
+    updateVisitorStats();
+
+    var topBtn = byId("topFloatBtn");
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (topBtn) topBtn.classList.toggle("show", y > 260);
+      var box = byId("searchSuggestBox");
+      if (box) box.classList.remove("show");
+    }, { passive: true });
+    document.addEventListener("click", function (e) {
+      var box = byId("searchSuggestBox");
+      var input = byId("searchInput");
+      if (!box) return;
+      if (e.target === input || (input && input.contains(e.target)) || box.contains(e.target)) return;
+      box.classList.remove("show");
+    });
+    if (topBtn) topBtn.onclick = function () { restoreScrollImmediate(0); };
+    window.addEventListener("resize", syncStickySearchTop);
+
+    byId("priceModalCloseBtn").onclick = closePriceModal;
+    byId("priceModalOkBtn").onclick = closePriceModal;
+    byId("priceModal").onclick = function (e) { if (e.target === this) closePriceModal(); };
+    byId("infoDocCloseBtn").onclick = closeInfoDocModal;
+    byId("infoDocOkBtn").onclick = closeInfoDocModal;
+    byId("infoDocModal").onclick = function (e) { if (e.target === this) closeInfoDocModal(); };
+    byId("jogakCreateModal").onclick = function (e) { if (e.target === this) confirmCancelJogakCreate(); };
+    byId("signupModal").onclick = function (e) { if (e.target === this) cancelSignupModal(); };
+
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstallPrompt = e; });
+    window.addEventListener("hashchange", function () { if (getTargetJogakKey()) { switchMainTab("jogak"); focusJogakFromHash(); } });
+
+    try { history.replaceState({ nightGuideGuard: true }, "", window.location.href); history.pushState({ nightGuideGuard: true }, "", window.location.href); } catch (e) {}
+    window.addEventListener("popstate", function () {
+      if (byId("menuDrawer").classList.contains("show")) { toggleMenuDrawer(false); return; }
+      if (byId("signupModal").classList.contains("show")) { cancelSignupModal(); return; }
+      if (byId("jogakCreateModal").classList.contains("show")) { confirmCancelJogakCreate(); return; }
+      if (byId("priceModal").classList.contains("show")) { closePriceModal(); return; }
+      if (byId("infoDocModal").classList.contains("show")) { closeInfoDocModal(); return; }
+      if (byId("connectModal").classList.contains("show")) { byId("connectModal").classList.remove("show"); syncBodyScrollLock(); return; }
+      if (byId("noticeModal").classList.contains("show")) { byId("noticeModal").classList.remove("show"); syncBodyScrollLock(); return; }
+      handleBackButton();
+    });
+
     if (replyPollTimer) clearInterval(replyPollTimer);
-    replyPollTimer = setInterval(refreshAllBoardCounts, 25000);
+    replyPollTimer = setInterval(function () { if (activeMainTab === "jogak" || activeMainTab === "feed") loadBoardPosts(activeMainTab, true); }, 25000);
     if (jogakTickTimer) clearInterval(jogakTickTimer);
-    jogakTickTimer = setInterval(function () { if (activeMainTab === "jogak") { updateJogakNowMeta(); syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); } }, 60000);
-    var initialTab = getSavedTab();
-    if (initialTab !== "guide") switchMainTab(initialTab);
-    window.addEventListener("hashchange", focusJogakFromHash);
+    jogakTickTimer = setInterval(function () { updateJogakNowMeta(); resetBadgesIfNewKstDay(); if (activeMainTab === "jogak") renderBoardList("jogak", boardCache.jogak); }, 30000);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-
   return {
-    toggleMenuDrawer: toggleMenuDrawer, openFeedFromMenu: openFeedFromMenu, switchMainTab: switchMainTab,
-    onSearchInput: onSearchInput, clearSearch: clearSearch, installShortcut: installShortcut,
-    openDocModal: openDocModal, openInquiryModal: openInquiryModal, confirmJogakOpen: confirmJogakOpen,
-    loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, completeSignup: completeSignup, cancelSignupModal: cancelSignupModal,
+    init: init, toggleMenuDrawer: toggleMenuDrawer, openFeedFromMenu: openFeedFromMenu, switchMainTab: switchMainTab,
     toggleMyInfoEditor: toggleMyInfoEditor, saveProfileSettings: saveProfileSettings,
-    triggerFeedPhotoSelect: triggerFeedPhotoSelect, handleFeedPhotoChange: handleFeedPhotoChange, clearFeedPhoto: clearFeedPhoto,
+    loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, cancelSignupModal: cancelSignupModal, completeSignup: completeSignup,
+    installShortcut: installShortcut, confirmJogakOpen: confirmJogakOpen, openDocModal: openDocModal, openInquiryModal: openInquiryModal,
+    onSearchInput: onSearchInput, clearSearch: clearSearch, jumpToPartnerVenue: jumpToPartnerVenue,
+    setJogakFilter: setJogakFilter, setJogakGenderFilter: setJogakGenderFilter, toggleJogakMineFilter: toggleJogakMineFilter, toggleBoardMineFilter: toggleBoardMineFilter,
+    resetJogakFilters: resetJogakFilters, toggleJogakDetailView: toggleJogakDetailView,
     openJogakCreateModal: openJogakCreateModal, openJogakEditModal: openJogakEditModal, confirmCancelJogakCreate: confirmCancelJogakCreate,
-    submitJogakModalForm: submitJogakModalForm, setJogakFilter: setJogakFilter, setJogakGenderFilter: setJogakGenderFilter,
-    toggleJogakMineFilter: toggleJogakMineFilter, toggleBoardMineFilter: toggleBoardMineFilter, resetJogakFilters: resetJogakFilters, toggleJogakDetailView: toggleJogakDetailView,
+    submitJogakModalForm: submitJogakModalForm, toggleJogakClose: toggleJogakClose,
+    triggerFeedPhotoSelect: triggerFeedPhotoSelect, handleFeedPhotoChange: handleFeedPhotoChange, clearFeedPhoto: clearFeedPhoto,
     submitBoardPost: submitBoardPost, startEditBoardPost: startEditBoardPost, deleteBoardPost: deleteBoardPost,
-    shareJogakPost: shareJogakPost, shareBoardPost: shareBoardPost, filterByAuthor: filterByAuthor, clearAuthorFilter: clearAuthorFilter,
-    jumpToPartnerVenue: jumpToPartnerVenue
+    shareBoardPost: shareBoardPost, shareJogakPost: shareJogakPost,
+    toggleBoardLike: toggleBoardLike, toggleReplyBox: toggleReplyBox, setReplyMention: setReplyMention, clearReplyTarget: clearReplyTarget,
+    submitReply: submitReply, startEditReply: startEditReply, deleteReply: deleteReply,
+    filterByAuthor: filterByAuthor, clearAuthorFilter: clearAuthorFilter
   };
 })();
+
+window.addEventListener("DOMContentLoaded", function () { window.nightApp.init(); });
 </script>
 </body>
 </html>
