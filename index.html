@@ -1197,8 +1197,49 @@ window.nightApp = (function () {
   }
 
   function autoGrowTextarea(el) { if (!el) return; var minH = el.id === "feedContent" ? 42 : 80; el.style.height = "auto"; el.style.height = Math.max(minH, el.scrollHeight) + "px"; }
-  function toMobileCafeUrl(url) { var raw = String(url || "").trim(), m = raw.match(/^https?:\/\/cafe\.naver\.com\/f-e\/cafes\/(\d+)\/menus\/(\d+)/i); return m ? ("https://m.cafe.naver.com/ca-fe/web/cafes/" + m[1] + "/menus/" + m[2]) : raw; }
-  function openNaverDirect(ev, url) { if (ev && ev.preventDefault) ev.preventDefault(); var t = toMobileCafeUrl(url); if (t) window.location.href = t; return false; }
+  function toMobileCafeUrl(url) {
+    var raw = String(url || "").trim();
+    var m = raw.match(/^https?:\/\/(?:m\.)?cafe\.naver\.com\/(?:f-e\/cafes\/|ca-fe\/web\/cafes\/)(\d+)\/menus\/(\d+)/i);
+    if (m) return "https://m.cafe.naver.com/ca-fe/web/cafes/" + m[1] + "/menus/" + m[2];
+    if (/^https?:\/\/cafe\.naver\.com\//i.test(raw)) return raw.replace(/^https?:\/\/cafe\.naver\.com\//i, "https://m.cafe.naver.com/");
+    return raw;
+  }
+  function openNaverDirect(ev, url) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    var raw = String(url || "").trim();
+    if (!raw) return false;
+    var target = toMobileCafeUrl(raw);
+    var ua = navigator.userAgent || "";
+    var isAndroid = /android/i.test(ua);
+    var isIos = /iphone|ipad|ipod/i.test(ua);
+
+    if (isAndroid) {
+      var schemeUrl = target.replace(/^https?:\/\//i, "");
+      var intentUrl = "intent://" + schemeUrl + "#Intent;scheme=https;package=com.nhn.android.search;S.browser_fallback_url=" + encodeURIComponent(target) + ";end";
+      try {
+        window.location.href = intentUrl;
+        return false;
+      } catch (e) {}
+    }
+
+    if (isIos) {
+      var fallbackTimer = setTimeout(function () {
+        window.location.href = target;
+      }, 650);
+      var cancelFallback = function () { clearTimeout(fallbackTimer); };
+      window.addEventListener("pagehide", cancelFallback, { once: true });
+      window.addEventListener("blur", cancelFallback, { once: true });
+      try {
+        window.location.href = "naversearchapp://inappbrowser?url=" + encodeURIComponent(target) + "&target=replace&version=6";
+        return false;
+      } catch (e) {
+        clearTimeout(fallbackTimer);
+      }
+    }
+
+    window.location.href = target;
+    return false;
+  }
   function openTmapRoute(venueName, address) {
     var goalName = encodeURIComponent(String(venueName || address || "목적지").trim());
     if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent || "")) { copyTextSilently(address || venueName || ""); openNoticeModal("티맵 안내", "모바일 티맵 앱에서 길안내를 실행할 수 있습니다."); return; }
