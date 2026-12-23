@@ -176,12 +176,8 @@ h1{
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border-soft)}
 .drawer-title{font-size:15.5px;font-weight:800;color:var(--text);margin:0;line-height:1.2}
 .drawer-close-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;line-height:1;font-weight:700;cursor:pointer}
-.drawer-visitor-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fdf2f8;border:1px solid #f5b8d0;font-size:12px;font-weight:700;line-height:1.2;color:var(--text-muted);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.drawer-visitor-box{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 10px;border-radius:12px;background:#fdf2f8;border:1px solid #f5b8d0;font-size:12px;font-weight:700;line-height:1.2;color:var(--text-muted);margin-bottom:10px;font-variant-numeric:tabular-nums}
 .drawer-visitor-box strong{color:var(--ig-rose-dark)}
-.drawer-visitor-edit-btn{border:0;background:#ffffff;border-radius:999px;padding:3px 8px;border:1px solid #f5b8d0;color:var(--ig-rose-dark);font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;margin-left:auto}
-.drawer-visitor-edit-row{display:none;grid-template-columns:1fr auto;gap:6px;margin-bottom:10px}
-.drawer-visitor-edit-row.open{display:grid}
-.drawer-visitor-save-btn{height:34px;padding:0 12px;border:0;border-radius:10px;background:#18181b;color:#ffffff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 
 .drawer-auth-box{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -647,12 +643,7 @@ main.slide-snap-back{
     <span>👀 오늘 <strong id="todayCount">-</strong></span>
     <span>|</span>
     <span>누적 <strong id="totalCount">-</strong></span>
-    <button type="button" class="drawer-visitor-edit-btn" onclick="nightApp.toggleTodayVisitorEditor()">오늘 수정</button>
   </div>
-  <form id="todayVisitorEditRow" class="drawer-visitor-edit-row" onsubmit="return nightApp.saveTodayVisitorCount(event)">
-    <input id="todayVisitorInput" class="board-input" type="number" min="0" step="1" placeholder="오늘 방문자 수" style="padding:6px 9px;font-size:12px;">
-    <button type="submit" class="drawer-visitor-save-btn">저장</button>
-  </form>
   <div id="authBox" class="drawer-auth-box" aria-label="Google 계정 가입 및 로그인">
     <span id="authUserInfo" class="drawer-auth-info">비로그인 상태 (열람 가능)</span>
     <span class="drawer-auth-actions">
@@ -1004,6 +995,7 @@ window.nightApp = (function () {
   var DEFAULT_OG_IMAGE_URL = "https://cafeptthumb-phinf.pstatic.net/MjAyNjEyMTJfMjU3/MDAxNzk3MDQyMTk0NzI3.49M-neBWqezxown2j4fj0u_7TOzYmsy9RivKC5ynD7Ig.AufU8SwjQJYMcvsmKeltRvX-3YOlcKZ9749dfvi63aUg.JPEG/ggulbam_1200x630.jpg?type=w1600";
   var KAKAO_JS_KEY = "";
   var FIREBASE_DB_URL = "https://night-guide-stats-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var ADMIN_EMAILS = ["choilangkk@gmail.com"];
   var LIKE_STORAGE_KEY = "nightGuideLikedPostsV1";
   var MY_POSTS_STORAGE_KEY = "nightGuideMyPostsV1";
   var MY_NICKNAMES_STORAGE_KEY = "nightGuideMyNicknamesV1";
@@ -1158,6 +1150,17 @@ window.nightApp = (function () {
   function valOrNoInfo(val) { return hasActualInfo(val) ? String(val).trim() : NO_INFO; }
   function compactText(val) { return String(val || "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim(); }
   function normalizeJogakSeat(val) { var t = String(val || "").trim(); return JOGAK_SEATS.indexOf(t) !== -1 ? t : ""; }
+
+  function isAdminUser() {
+    var email = String((currentUser && currentUser.email) || "").trim().toLowerCase();
+    return Boolean(email) && ADMIN_EMAILS.indexOf(email) !== -1;
+  }
+  function canEditItem(item) {
+    return isAuthorOwner(item);
+  }
+  function canDeleteItem(item) {
+    return isAuthorOwner(item) || isAdminUser();
+  }
 
   function autoGrowTextarea(el) {
     if (!el) return;
@@ -1734,7 +1737,7 @@ window.nightApp = (function () {
     var prof = getSavedProfile();
     var nick = prof.nickname || (currentUser && (currentUser.displayName || currentUser.email)) || "회원";
     if (infoEl) {
-      if (isRegisteredMember()) infoEl.textContent = nick + "님 (가입완료)";
+      if (isRegisteredMember()) infoEl.textContent = nick + "님 (가입완료)" + (isAdminUser() ? " · 운영자" : "");
       else if (pendingSignupUser) infoEl.textContent = "가입 진행 중";
       else infoEl.textContent = "비로그인 상태 (열람 가능)";
     }
@@ -2032,7 +2035,7 @@ window.nightApp = (function () {
   function openJogakEditModal(key) {
     if (!requireGoogleLogin("모임 수정")) return;
     var post = boardCache.jogak && boardCache.jogak[key]; if (!post) return;
-    if (!isAuthorOwner(post)) { openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return; }
+    if (!canEditItem(post)) { openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return; }
     var m = byId("jogakCreateModal"); if (!m) return;
     resetJogakCreateForm();
     var mode = post.kind === "female" ? "female" : "male";
@@ -2090,7 +2093,7 @@ window.nightApp = (function () {
 
     if (editKey) {
       var targetPost = boardCache.jogak && boardCache.jogak[editKey];
-      if (!isAuthorOwner(targetPost)) { if (btn) btn.disabled = false; openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return false; }
+      if (!canEditItem(targetPost)) { if (btn) btn.disabled = false; openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return false; }
       var patch = {
         kind: kind, title: title, date: date, time: time, region: region, seat: seat,
         maleCur: maleCur, maleMax: maleTotal, femaleCur: femaleCur, femaleMax: femaleTotal,
@@ -2132,7 +2135,7 @@ window.nightApp = (function () {
   function toggleJogakClose(key) {
     if (!requireGoogleLogin("마감/모집재개")) return;
     var post = (boardCache.jogak && boardCache.jogak[key]) || null; if (!post) return;
-    if (!isAuthorOwner(post)) { openNoticeModal("권한 없음", "작성자 본인만 마감 또는 모집재개할 수 있습니다."); return; }
+    if (!canEditItem(post)) { openNoticeModal("권한 없음", "작성자 본인만 마감 또는 모집재개할 수 있습니다."); return; }
     var nextClosed = !Boolean(post.closed), actionLabel = nextClosed ? "마감" : "모집재개";
     openConnectModal(nextClosed ? "이 모임을 마감하시겠습니까?" : "이 모임을 다시 모집중으로 전환하시겠습니까?", function () {
       authedFetch(getBoardItemEndpoint("jogak", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ closed: nextClosed, updatedAt: Date.now() }) }, function (err) {
@@ -2307,8 +2310,6 @@ window.nightApp = (function () {
       drawer.scrollTop = 0;
       syncProfileUi();
       toggleMyInfoEditor(false);
-      var editRow = byId("todayVisitorEditRow");
-      if (editRow) editRow.classList.remove("open");
       updateVisitorStats(false);
     }
     syncBodyScrollLock();
@@ -2581,7 +2582,7 @@ window.nightApp = (function () {
   function startEditReply(t, pk, rk) {
     if (!requireGoogleLogin("댓글 수정")) return;
     var reply = boardCache[t] && boardCache[t][pk] && boardCache[t][pk].replies && boardCache[t][pk].replies[rk]; if (!reply) return;
-    if (!isAuthorOwner(reply)) { openNoticeModal("권한 없음", "작성자 본인만 댓글을 수정할 수 있습니다."); return; }
+    if (!canEditItem(reply)) { openNoticeModal("권한 없음", "작성자 본인만 댓글을 수정할 수 있습니다."); return; }
     var nextText = window.prompt("댓글을 수정해 주세요.", reply.content || "");
     if (nextText === null) return;
     var trimmed = compactText(nextText);
@@ -2594,7 +2595,7 @@ window.nightApp = (function () {
   function deleteReply(t, pk, rk) {
     if (!requireGoogleLogin("댓글 삭제")) return;
     var reply = boardCache[t] && boardCache[t][pk] && boardCache[t][pk].replies && boardCache[t][pk].replies[rk]; if (!reply) return;
-    if (!isAuthorOwner(reply)) { openNoticeModal("권한 없음", "작성자 본인만 댓글을 삭제할 수 있습니다."); return; }
+    if (!canDeleteItem(reply)) { openNoticeModal("권한 없음", "작성자 본인 또는 운영자만 댓글을 삭제할 수 있습니다."); return; }
     openConnectModal("이 댓글을 삭제하시겠습니까?", function () {
       authedFetch(getReplyItemEndpoint(t, pk, rk), { method: "DELETE" }, function (err) {
         if (err) { openNoticeModal("삭제 실패", "댓글 삭제에 실패했습니다."); return; }
@@ -2653,17 +2654,20 @@ window.nightApp = (function () {
       if (mine) { var mb = document.createElement("span"); mb.className = "mine-badge"; mb.textContent = "내 글"; meta.appendChild(mb); }
 
       var actions = document.createElement("div"); actions.className = "post-actions";
-      var isPostOwner = isAuthorOwner(post);
-      if (boardType === "jogak" && isPostOwner) {
+      var allowEdit = canEditItem(post);
+      var allowDelete = canDeleteItem(post);
+      if (boardType === "jogak" && allowEdit) {
         var cb = document.createElement("button"); cb.type = "button"; cb.className = "post-close-btn" + (post.closed ? " reopen" : ""); cb.textContent = post.closed ? "모집재개" : "마감"; cb.onclick = function () { toggleJogakClose(post._key); }; actions.appendChild(cb);
       }
       if (boardType === "jogak") {
         var shb = document.createElement("button"); shb.type = "button"; shb.className = "post-share-btn"; shb.textContent = "카톡 공유"; shb.onclick = function () { shareBoardPost(boardType, post._key); }; actions.appendChild(shb);
       }
-      if (isPostOwner) {
+      if (allowEdit) {
         var eb = document.createElement("button"); eb.type = "button"; eb.className = "post-edit-btn"; eb.textContent = "수정";
         eb.onclick = boardType === "jogak" ? function () { openJogakEditModal(post._key); } : function () { startEditBoardPost(boardType, post._key); };
         actions.appendChild(eb);
+      }
+      if (allowDelete) {
         var db = document.createElement("button"); db.type = "button"; db.className = "post-del-btn"; db.textContent = "삭제"; db.onclick = function () { deleteBoardPost(boardType, post._key); }; actions.appendChild(db);
       }
 
@@ -2794,10 +2798,13 @@ window.nightApp = (function () {
               var ra = document.createElement("div"); ra.className = "reply-item-actions";
               var b1 = document.createElement("button"); b1.type = "button"; b1.className = "reply-action-btn reply-child"; b1.textContent = "답글"; b1.onclick = function () { setReplyMention(boardType, post._key, r.author, r._key); };
               ra.appendChild(b1);
-              if (isAuthorOwner(r)) {
+              if (canEditItem(r)) {
                 var b2 = document.createElement("button"); b2.type = "button"; b2.className = "reply-action-btn"; b2.textContent = "수정"; b2.onclick = function () { startEditReply(boardType, post._key, r._key); };
+                ra.appendChild(b2);
+              }
+              if (canDeleteItem(r)) {
                 var b3 = document.createElement("button"); b3.type = "button"; b3.className = "reply-action-btn del"; b3.textContent = "삭제"; b3.onclick = function () { deleteReply(boardType, post._key, r._key); };
-                ra.appendChild(b2); ra.appendChild(b3);
+                ra.appendChild(b3);
               }
               rh.appendChild(ra); rItem.appendChild(rh);
               var rt = document.createElement("div"); rt.className = "reply-text"; appendLinkifiedText(rt, r.content); rItem.appendChild(rt); rList.appendChild(rItem);
@@ -2873,7 +2880,7 @@ window.nightApp = (function () {
     if (!requireGoogleLogin("글 수정")) return;
     var normalized = boardType === "talk" ? "feed" : boardType;
     var post = boardCache[normalized] && boardCache[normalized][key]; if (!post) return;
-    if (!isAuthorOwner(post)) { openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return; }
+    if (!canEditItem(post)) { openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return; }
     var m = byId("feedEditModal");
     var keyInput = byId("feedEditKey");
     var contentInput = byId("feedEditContent");
@@ -2890,7 +2897,7 @@ window.nightApp = (function () {
     var key = ((byId("feedEditKey") && byId("feedEditKey").value) || "").trim();
     var post = boardCache.feed && boardCache.feed[key];
     if (!post) { closeFeedEditModal(); return false; }
-    if (!isAuthorOwner(post)) { openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return false; }
+    if (!canEditItem(post)) { openNoticeModal("권한 없음", "작성자 본인만 수정할 수 있습니다."); return false; }
     var trimmed = compactText((byId("feedEditContent") && byId("feedEditContent").value) || "");
     if (!trimmed) { openNoticeModal("입력 안내", "내용을 입력해 주세요."); return false; }
     var btn = byId("feedEditSubmitBtn");
@@ -2907,7 +2914,7 @@ window.nightApp = (function () {
     if (!requireGoogleLogin("글 삭제")) return;
     var normalized = boardType === "talk" ? "feed" : boardType;
     var post = boardCache[normalized] && boardCache[normalized][key]; if (!post) return;
-    if (!isAuthorOwner(post)) { openNoticeModal("권한 없음", "작성자 본인만 삭제할 수 있습니다."); return; }
+    if (!canDeleteItem(post)) { openNoticeModal("권한 없음", "작성자 본인 또는 운영자만 삭제할 수 있습니다."); return; }
     openConnectModal("이 글을 삭제하시겠습니까?", function () {
       authedFetch(getBoardItemEndpoint(normalized, key), { method: "DELETE" }, function (err) {
         if (err) { openNoticeModal("삭제 실패", "삭제에 실패했습니다."); return; }
@@ -3094,55 +3101,6 @@ window.nightApp = (function () {
   function openInquiryModal() { var m = byId("infoDocModal"), titleEl = byId("infoDocTitle"), bodyEl = byId("infoDocBody"); if (!m || !titleEl || !bodyEl) return; titleEl.textContent = "문의하기"; bodyEl.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">꿀밤카페 / 운영자 문의</div><p class="info-doc-sec-desc">정보 수정 요청 및 제휴 문의는 꿀밤카페 또는 담당자 채널을 이용해 주세요.</p></div>'; m.classList.add("show"); syncBodyScrollLock(); }
   function closeInfoDocModal() { var m = byId("infoDocModal"); if (m) m.classList.remove("show"); syncBodyScrollLock(); }
 
-  function toggleTodayVisitorEditor() {
-    var row = byId("todayVisitorEditRow");
-    var input = byId("todayVisitorInput");
-    var todayEl = byId("todayCount");
-    if (!row) return;
-    var nextOpen = !row.classList.contains("open");
-    row.classList.toggle("open", nextOpen);
-    if (nextOpen && input) {
-      var cur = Number(todayEl && todayEl.textContent);
-      input.value = Number.isFinite(cur) ? String(cur) : "0";
-      input.focus();
-    }
-  }
-
-  function saveTodayVisitorCount(ev) {
-    if (ev && ev.preventDefault) ev.preventDefault();
-    var input = byId("todayVisitorInput");
-    var raw = input ? Number(input.value) : NaN;
-    if (!Number.isFinite(raw) || raw < 0) {
-      openNoticeModal("입력 안내", "0 이상의 숫자를 입력해 주세요.");
-      return false;
-    }
-    var nextToday = Math.floor(raw);
-    var base = String(FIREBASE_DB_URL).replace(/\/+$/, "");
-    var todayKey = getKstDateString();
-    var dailyUrl = base + "/nightGuideStats/daily/" + encodeURIComponent(todayKey) + ".json";
-
-    fetch(dailyUrl, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(nextToday)
-    }).then(function (r) {
-      if (!r.ok) throw new Error("daily PUT HTTP " + r.status);
-      var todayEl = byId("todayCount");
-      if (todayEl) todayEl.textContent = String(nextToday);
-      var localStats = readJsonStorage("nightGuideLocalStatsV1");
-      localStats.daily = localStats.daily || {};
-      localStats.daily[todayKey] = nextToday;
-      writeJsonStorage("nightGuideLocalStatsV1", localStats);
-      var row = byId("todayVisitorEditRow");
-      if (row) row.classList.remove("open");
-      openNoticeModal("저장 완료", "오늘 방문자 수가 " + nextToday + "명으로 수정되었습니다.");
-    }).catch(function (err) {
-      console.error("오늘 방문자 수정 오류:", err && err.message ? err.message : err);
-      openNoticeModal("수정 실패", "Firebase 규칙 또는 네트워크를 확인해 주세요.");
-    });
-    return false;
-  }
-
   function updateVisitorStats(shouldIncrement) {
     var base = String(FIREBASE_DB_URL).replace(/\/+$/, "");
     var todayKey = getKstDateString();
@@ -3286,7 +3244,6 @@ window.nightApp = (function () {
   return {
     init: init, toggleMenuDrawer: toggleMenuDrawer, openFeedFromMenu: openFeedFromMenu, switchMainTab: switchMainTab,
     toggleMyInfoEditor: toggleMyInfoEditor, saveProfileSettings: saveProfileSettings,
-    toggleTodayVisitorEditor: toggleTodayVisitorEditor, saveTodayVisitorCount: saveTodayVisitorCount,
     loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, cancelSignupModal: cancelSignupModal, completeSignup: completeSignup,
     installShortcut: installShortcut, confirmJogakOpen: confirmJogakOpen, openNaverDirect: openNaverDirect, openDocModal: openDocModal, openInquiryModal: openInquiryModal,
     onSearchInput: onSearchInput, clearSearch: clearSearch, jumpToPartnerVenue: jumpToPartnerVenue,
