@@ -615,7 +615,7 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
         <input id="feedGuestPassword" class="board-input" type="password" maxlength="24" placeholder="비번 (4자+)">
       </div>
       <div class="feed-inline-form">
-        <textarea id="feedContent" class="board-textarea" rows="1" maxlength="500" autocomplete="off" placeholder="지금 어디? 분위기 어떤가요?" oninput="nightApp.autoGrowTextarea(this)" required></textarea>
+        <textarea id="feedContent" class="board-textarea" rows="1" maxlength="500" autocomplete="off" placeholder="지금 뭐해?" oninput="nightApp.autoGrowTextarea(this)" required></textarea>
         <button type="submit" id="feedSubmitBtn" class="board-submit-btn">등록</button>
       </div>
       <div class="feed-photo-stack">
@@ -669,13 +669,13 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
         <div><label class="field-label" for="jogakGuestNick">닉네임 (비회원 필수)</label><input id="jogakGuestNick" class="board-input" type="text" maxlength="16" placeholder="닉네임 (필수)"></div>
         <div><label class="field-label" for="jogakGuestPass">비밀번호 (비회원 4자+)</label><input id="jogakGuestPass" class="board-input" type="password" maxlength="24" placeholder="비번 (4자+)"></div>
       </div>
-      <div><label class="field-label" for="jogakTitle">제목 (필수)</label><input id="jogakTitle" class="board-input" type="text" maxlength="40" autocomplete="off" placeholder="예: 오늘 인계동 부스 2자리 같이 하실 분" required></div>
+      <div><label class="field-label" for="jogakTitle">제목 (필수)</label><input id="jogakTitle" class="board-input" type="text" maxlength="40" autocomplete="off" placeholder="예: 오늘 수원 찬스 나이트 같이 가실 분" required></div>
       <div class="board-row-2"><div><label class="field-label" for="jogakDate">날짜 (필수)</label><input id="jogakDate" class="board-input" type="date" required></div><div><label class="field-label" for="jogakTime">시간 (필수)</label><input id="jogakTime" class="board-input" type="time" required></div></div>
-      <div class="board-row-2" id="jogakLocationSeatRow"><div><label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label><input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 수원 인계동" required></div><div id="jogakSeatGroup"><label class="field-label" for="jogakSeat">자리 선택 (필수)</label><select id="jogakSeat" class="board-select"><option value="">자리 선택</option><option value="테이블">테이블</option><option value="부스">부스</option><option value="룸">룸</option><option value="협의">협의</option></select></div></div>
-      <div id="jogakMaleGroup"><div class="board-row-2"><div><label class="field-label" for="jogakMaleCur">남자 현재 인원</label><input id="jogakMaleCur" class="board-input" type="number" min="0" max="20" placeholder="예: 2"></div><div><label class="field-label" for="jogakMaleTotal">남자 총 인원 (필수)</label><input id="jogakMaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 4"></div></div></div>
+      <div class="board-row-2" id="jogakLocationSeatRow"><div><label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label><input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 나이트 앞" required></div><div id="jogakSeatGroup"><label class="field-label" for="jogakSeat">자리 선택 (필수)</label><select id="jogakSeat" class="board-select"><option value="">자리 선택</option><option value="테이블">테이블</option><option value="부스">부스</option><option value="룸">룸</option><option value="협의">협의</option></select></div></div>
+      <div id="jogakMaleGroup"><div class="board-row-2"><div><label class="field-label" for="jogakMaleCur">남자 현재 인원</label><input id="jogakMaleCur" class="board-input" type="number" min="0" max="20" placeholder="예: 1"></div><div><label class="field-label" for="jogakMaleTotal">남자 총 인원 (필수)</label><input id="jogakMaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 3"></div></div></div>
       <div id="jogakFemaleGroup"><div class="board-row-2"><div><label class="field-label" for="jogakFemaleCur">여자 현재 인원</label><input id="jogakFemaleCur" class="board-input" type="number" min="0" max="20" placeholder="예: 1"></div><div><label class="field-label" for="jogakFemaleTotal">여자 총 인원 (필수)</label><input id="jogakFemaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 4"></div></div></div>
       <div><label class="field-label" for="jogakLink">오픈채팅 링크 또는 전화번호 (필수)</label><input id="jogakLink" class="board-input" type="text" maxlength="120" placeholder="예: https://open.kakao.com/o/... 또는 010-0000-0000" required></div>
-      <div><label class="field-label" for="jogakContent">한마디 (필수)</label><textarea id="jogakContent" class="board-textarea" maxlength="400" placeholder="예: 11시 반 입장 예정, 매너 좋으신 분 환영!" oninput="nightApp.autoGrowTextarea(this)" required></textarea></div>
+      <div><label class="field-label" for="jogakContent">한마디 (필수)</label><textarea id="jogakContent" class="board-textarea" maxlength="400" placeholder="예: 10시 입장 예정, 매너 좋으신 분 환영!" oninput="nightApp.autoGrowTextarea(this)" required></textarea></div>
     </form>
     <div class="jogak-modal-foot"><button type="button" class="jogak-modal-cancel" onclick="nightApp.confirmCancelJogakCreate()">취소</button><button type="submit" form="jogakCreateForm" id="jogakSubmitBtn" class="jogak-modal-submit">만들기</button></div>
   </div>
@@ -1487,7 +1487,7 @@ window.nightApp = (function () {
   function getBoardLabel(boardType) { return boardType === "jogak" ? "조각모임" : "실시간 한줄 피드"; }
 
   function triggerFeedPhotoSelect() { byId("feedPhotoInput").click(); }
-  function clearFeedPhoto() { feedPhotoDraft = { dataUrl: "", name: "" }; byId("feedPhotoInput").value = ""; byId("feedPhotoName").textContent = "선택 (자동 압축)"; byId("feedPhotoPreviewBox").classList.remove("show"); byId("feedPhotoPreviewImg").removeAttribute("src"); }
+  function clearFeedPhoto() { feedPhotoDraft = { dataUrl: "", name: "" }; byId("feedPhotoInput").value = ""; byId("feedPhotoName").textContent = "선택"; byId("feedPhotoPreviewBox").classList.remove("show"); byId("feedPhotoPreviewImg").removeAttribute("src"); }
   function compressImageFile(file, maxSide, quality, cb) {
     var r = new FileReader(); r.onload = function (e) { var img = new Image(); img.onload = function () { var w = img.width, h = img.height; if (w > maxSide || h > maxSide) { if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; } else { w = Math.round(w * (maxSide / h)); h = maxSide; } } var c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); cb(null, c.toDataURL("image/jpeg", quality)); }; img.src = e.target.result; }; r.readAsDataURL(file);
   }
@@ -1539,7 +1539,7 @@ window.nightApp = (function () {
   function syncAuthUi() {
     var infoEl = byId("authUserInfo"), loginBtn = byId("googleLoginBtn"), logoutBtn = byId("googleLogoutBtn");
     var prof = getSavedProfile(), nick = prof.nickname || (currentUser && (currentUser.displayName || currentUser.email)) || "회원";
-    if (infoEl) infoEl.textContent = isRegisteredMember() ? (nick + "님 (가입완료)") : pendingSignupUser ? "가입 진행 중" : "비회원 모드 (비번 수정·삭제 가능)";
+    if (infoEl) infoEl.textContent = isRegisteredMember() ? (nick + "님 (접속중)") : pendingSignupUser ? "가입 진행 중" : "비회원 모드 (비번 수정·삭제 가능)";
     if (loginBtn) loginBtn.style.display = currentUser ? "none" : "inline-flex";
     if (logoutBtn) logoutBtn.style.display = (currentUser || pendingSignupUser) ? "inline-flex" : "none";
     var feedGuestRow = byId("feedGuestMetaRow");
@@ -2080,7 +2080,7 @@ window.nightApp = (function () {
       var addrBox = document.createElement("div"); addrBox.className = "info-box addr-box"; var addrMain = document.createElement("div"); addrMain.className = "addr-main"; addrMain.innerHTML = '<div class="info-label">📍주소</div>'; var addrRow = document.createElement("div"); addrRow.className = "addr-row"; addrRow.innerHTML = '<span class="addr-text">' + escapeHtml(valOrNoInfo(v.address)) + '</span>'; if (hasActualInfo(v.address)) { var cp = document.createElement("button"); cp.type = "button"; cp.className = "copy-addr-link"; cp.textContent = "복사"; cp.onclick = function () { copyTextSilently(v.address); }; addrRow.appendChild(cp); } addrMain.appendChild(addrRow); addrBox.appendChild(addrMain);
       if (hasActualInfo(v.address)) { var aa = document.createElement("div"); aa.className = "addr-actions"; var mb = document.createElement("button"); mb.type = "button"; mb.className = "map-btn"; mb.textContent = "🗺️ 지도"; mb.onclick = function () { window.open("https://map.naver.com/v5/search/" + encodeURIComponent(v.address), "_blank", "noopener,noreferrer"); }; var tb = document.createElement("button"); tb.type = "button"; tb.className = "tmap-btn"; tb.textContent = "🚕 티맵"; tb.onclick = function () { openTmapRoute(v.name, v.address, v.region, v.lat, v.lng); }; aa.appendChild(mb); aa.appendChild(tb); addrBox.appendChild(aa); }
       grid.appendChild(addrBox);
-      var metaGrid = document.createElement("div"); metaGrid.className = "meta-grid"; metaGrid.innerHTML = '<div class="info-box"><div class="info-label">📅 영업일·휴무</div><p class="info-text">' + escapeHtml(valOrNoInfo(v.holiday)) + '</p></div><div class="info-box"><div class="info-label">🅿️주차 안내</div><p class="info-text">' + escapeHtml(valOrNoInfo(v.parking)) + '</p></div>'; grid.appendChild(metaGrid);
+      var metaGrid = document.createElement("div"); metaGrid.className = "meta-grid"; metaGrid.innerHTML = '<div class="info-box"><div class="info-label">📅 영업일</div><p class="info-text">' + escapeHtml(valOrNoInfo(v.holiday)) + '</p></div><div class="info-box"><div class="info-label">🅿️주차 안내</div><p class="info-text">' + escapeHtml(valOrNoInfo(v.parking)) + '</p></div>'; grid.appendChild(metaGrid);
       card.appendChild(grid); listWrap.appendChild(card);
     });
   }
