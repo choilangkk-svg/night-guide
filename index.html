@@ -534,7 +534,8 @@ main.slide-snap-back{
 .reply-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
 .reply-form .board-input{height:38px;padding:6px 11px;font-size:12.5px}
 .reply-submit-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border:0;border-radius:10px;background:#18181b;color:#ffffff;font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
-.feed-inline-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.feed-inline-form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.feed-inline-form .board-textarea{min-height:42px;height:auto;max-height:120px;padding:10px 12px;line-height:1.45;resize:vertical}
 .feed-inline-form .board-submit-btn{height:42px;width:auto;padding:0 18px;white-space:nowrap}
 .feed-photo-stack{display:grid;gap:8px;margin-top:10px}
 
@@ -571,9 +572,9 @@ main.slide-snap-back{
 .meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .info-label{font-size:11.5px;font-weight:700;line-height:1.25;color:var(--text-muted);margin-bottom:4px}
 .info-text{font-size:13px;color:var(--text);line-height:1.5;margin:0;white-space:pre-line;word-break:keep-all}
-.addr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.addr-row{display:block;line-height:1.45;word-break:keep-all}
 .addr-text{font-size:13px;font-weight:500;color:var(--text);line-height:1.45}
-.copy-addr-link{display:inline-flex;align-items:center;border:0;background:none;color:var(--ig-rose);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;text-decoration:underline;padding:0}
+.copy-addr-link{display:inline;border:0;background:none;color:var(--ig-rose);font:inherit;font-size:12px;font-weight:700;line-height:1.45;cursor:pointer;text-decoration:underline;padding:0;margin-left:6px;white-space:nowrap}
 .map-btn,.tmap-btn{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;height:34px;padding:0 11px;border-radius:999px;background:#ffffff;border:1px solid var(--border);color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap}
 .tmap-btn{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
 
@@ -769,8 +770,8 @@ main.slide-snap-back{
     </div>
     <div class="jogak-filter-bar">
       <div class="jogak-seg-row status-row" role="tablist" aria-label="모집 상태 필터">
-        <button type="button" class="jogak-seg-btn" data-jogak-filter="all" onclick="nightApp.setJogakFilter('all')">전체 <span id="jogakAllCount" class="jogak-seg-count">0</span></button>
-        <button type="button" class="jogak-seg-btn on" data-jogak-filter="open" onclick="nightApp.setJogakFilter('open')">모집중 <span id="jogakOpenCount" class="jogak-seg-count">0</span></button>
+        <button type="button" class="jogak-seg-btn on" data-jogak-filter="all" onclick="nightApp.setJogakFilter('all')">전체 <span id="jogakAllCount" class="jogak-seg-count">0</span></button>
+        <button type="button" class="jogak-seg-btn" data-jogak-filter="open" onclick="nightApp.setJogakFilter('open')">모집중 <span id="jogakOpenCount" class="jogak-seg-count">0</span></button>
         <button type="button" class="jogak-seg-btn" data-jogak-filter="closed" onclick="nightApp.setJogakFilter('closed')">마감 <span id="jogakClosedCount" class="jogak-seg-count">0</span></button>
       </div>
       <div class="jogak-seg-row gender-row" role="tablist" aria-label="성별 필터">
@@ -795,7 +796,7 @@ main.slide-snap-back{
     <p class="board-desc">비회원도 열람 가능하며, Google 가입 및 로그인 후 작성·수정·삭제할 수 있습니다.</p>
     <form class="board-write-form" autocomplete="off" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
       <div class="feed-inline-form">
-        <input id="feedContent" class="board-input" type="text" maxlength="100" autocomplete="off" placeholder="지금 어디? 분위기 어떤가요?" required>
+        <textarea id="feedContent" class="board-textarea" rows="1" maxlength="300" autocomplete="off" placeholder="지금 어디? 분위기 어떤가요?" required></textarea>
         <button type="submit" id="feedSubmitBtn" class="board-submit-btn">등록</button>
       </div>
       <div class="feed-photo-stack">
@@ -1104,7 +1105,7 @@ window.nightApp = (function () {
   var activeRegion = "전체";
   var guidePageState = 1;
   var activeMainTab = "guide";
-  var jogakFilter = "open";
+  var jogakFilter = "all";
   var jogakGenderFilter = "all";
   var boardMineOnly = { jogak: false, feed: false };
   var authorFilterState = { jogak: null, feed: null };
@@ -1878,7 +1879,7 @@ window.nightApp = (function () {
     syncBoardMineFilterUi("jogak");
   }
   function setJogakFilter(filter) {
-    jogakFilter = (filter === "closed" || filter === "all") ? filter : "open";
+    jogakFilter = (filter === "closed" || filter === "open") ? filter : "all";
     boardPageState.jogak = 1;
     syncJogakFilterUi();
     renderBoardList("jogak", boardCache.jogak);
@@ -1902,7 +1903,7 @@ window.nightApp = (function () {
     renderBoardList(boardType, boardCache[boardType]);
   }
   function resetJogakFilters() {
-    jogakFilter = "open";
+    jogakFilter = "all";
     jogakGenderFilter = "all";
     boardMineOnly.jogak = false;
     authorFilterState.jogak = null;
@@ -2188,8 +2189,19 @@ window.nightApp = (function () {
       mainEl.classList.remove("swiping");
 
       var curIdx = MAIN_TABS.indexOf(activeMainTab);
+      var openMenuBySwipe = (deltaX <= -70 && curIdx >= MAIN_TABS.length - 1) || (deltaX >= 70 && curIdx <= 0);
       var wantNext = deltaX <= -70 && curIdx < MAIN_TABS.length - 1;
       var wantPrev = deltaX >= 70 && curIdx > 0;
+
+      if (openMenuBySwipe) {
+        mainEl.classList.add("slide-snap-back");
+        mainEl.style.transform = "translate3d(0,0,0)";
+        mainEl.style.opacity = "1";
+        tabAnimTimer = setTimeout(clearSlideClasses, 210);
+        deltaX = 0;
+        toggleMenuDrawer(true);
+        return;
+      }
 
       if (isEdgeBlocked || (!wantNext && !wantPrev)) {
         mainEl.classList.add("slide-snap-back");
@@ -2695,7 +2707,7 @@ window.nightApp = (function () {
 
           if (post.content) {
             var qb = document.createElement("div"); qb.className = "jogak-quote-box";
-            qb.textContent = compactText(post.content);
+            appendLinkifiedText(qb, post.content);
             body.appendChild(qb);
           }
 
@@ -2815,6 +2827,7 @@ window.nightApp = (function () {
     var payload = { createdAt: Date.now(), likes: 0, authorUid: currentUser.uid, authorEmail: currentUser.email || "", author: author, authorGender: authorGender };
     var btn = byId("feedSubmitBtn");
     payload.content = compactText(byId("feedContent").value);
+    if (!payload.content) { openNoticeModal("입력 안내", "내용을 입력해 주세요."); return false; }
     if (feedPhotoDraft.dataUrl) payload.photoUrl = feedPhotoDraft.dataUrl;
     if (btn) btn.disabled = true;
     authedFetch(getBoardEndpoint(normalized), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err, created) {
@@ -2978,7 +2991,7 @@ window.nightApp = (function () {
       if (hasActualInfo(v.address)) {
         var copyBtn = document.createElement("button");
         copyBtn.type = "button"; copyBtn.className = "copy-addr-link"; copyBtn.textContent = "복사";
-        copyBtn.onclick = function () { copyTextSilently(v.address); };
+        copyBtn.onclick = function () { copyTextSilently(v.address); showToast("주소가 복사되었습니다."); };
         addrRow.appendChild(copyBtn);
       }
       addrMain.appendChild(addrLabel); addrMain.appendChild(addrRow); addrBox.appendChild(addrMain);
@@ -3045,24 +3058,32 @@ window.nightApp = (function () {
       if (todayEl) todayEl.textContent = String(Math.max(0, Number(dailyVal) || 0));
     }
 
+    function readLocalFallback() {
+      var localStats = readJsonStorage("nightGuideLocalStatsV1");
+      var localTotal = Number(localStats.total) || 0;
+      var localDaily = Number((localStats.daily && localStats.daily[todayKey]) || 0);
+      applyCounts(localTotal, localDaily);
+    }
+
     function readCounts() {
-      authedFetch(base + "/stats/total.json", { cache: "no-store" }, function (errTotal, totalData) {
-        authedFetch(base + "/stats/daily/" + encodeURIComponent(todayKey) + ".json", { cache: "no-store" }, function (errDaily, dailyData) {
-          var totalCount = 0;
-          var dailyCount = 0;
-          if (!errTotal && totalData && typeof totalData === "object") {
-            totalCount = typeof totalData.count === "number" ? totalData.count : Object.keys(totalData).length;
-          }
-          if (!errDaily && dailyData && typeof dailyData === "object") {
-            dailyCount = typeof dailyData.count === "number" ? dailyData.count : Object.keys(dailyData).length;
-          }
-          if (errTotal || errDaily) {
-            var localFallback = readJsonStorage("nightGuideLocalStatsV1");
-            totalCount = Number(localFallback.total) || totalCount;
-            dailyCount = Number((localFallback.daily && localFallback.daily[todayKey]) || dailyCount);
-          }
-          applyCounts(totalCount, dailyCount);
-        });
+      var totalUrl = base + "/stats/total.json";
+      var dailyUrl = base + "/stats/daily/" + encodeURIComponent(todayKey) + ".json";
+      Promise.all([
+        fetch(totalUrl, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("total HTTP " + r.status); return r.json(); }),
+        fetch(dailyUrl, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("daily HTTP " + r.status); return r.json(); })
+      ]).then(function (res) {
+        var totalData = res[0];
+        var dailyData = res[1];
+        var totalCount = totalData && typeof totalData === "object"
+          ? (typeof totalData.count === "number" ? totalData.count : Object.keys(totalData).length)
+          : 0;
+        var dailyCount = dailyData && typeof dailyData === "object"
+          ? (typeof dailyData.count === "number" ? dailyData.count : Object.keys(dailyData).length)
+          : 0;
+        applyCounts(totalCount, dailyCount);
+      }).catch(function (err) {
+        console.warn("방문자 통계 조회 오류:", err && err.message ? err.message : err);
+        readLocalFallback();
       });
     }
 
@@ -3070,17 +3091,20 @@ window.nightApp = (function () {
       sessionMap[sessionKey] = Date.now();
       writeJsonStorage(VISITOR_SESSION_KEY, sessionMap);
       var payload = JSON.stringify({ at: Date.now() });
-      authedFetch(base + "/stats/total.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload }, function (err) {
-        if (err) {
-          var localStats = readJsonStorage("nightGuideLocalStatsV1");
-          localStats.total = (Number(localStats.total) || 0) + 1;
-          localStats.daily = localStats.daily || {};
-          localStats.daily[todayKey] = (Number(localStats.daily[todayKey]) || 0) + 1;
-          writeJsonStorage("nightGuideLocalStatsV1", localStats);
-        }
-        authedFetch(base + "/stats/daily/" + encodeURIComponent(todayKey) + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload }, function () {
-          readCounts();
-        });
+      var localStats = readJsonStorage("nightGuideLocalStatsV1");
+      localStats.total = (Number(localStats.total) || 0) + 1;
+      localStats.daily = localStats.daily || {};
+      localStats.daily[todayKey] = (Number(localStats.daily[todayKey]) || 0) + 1;
+      writeJsonStorage("nightGuideLocalStatsV1", localStats);
+
+      Promise.all([
+        fetch(base + "/stats/total.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload }).then(function (r) { if (!r.ok) throw new Error("total POST HTTP " + r.status); }),
+        fetch(base + "/stats/daily/" + encodeURIComponent(todayKey) + ".json", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload }).then(function (r) { if (!r.ok) throw new Error("daily POST HTTP " + r.status); })
+      ]).then(function () {
+        readCounts();
+      }).catch(function (err) {
+        console.warn("방문자 통계 기록 오류:", err && err.message ? err.message : err);
+        readLocalFallback();
       });
     } else {
       readCounts();
