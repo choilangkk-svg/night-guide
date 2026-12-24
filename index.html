@@ -2981,7 +2981,16 @@ window.nightApp = (function () {
 
   function onSearchInput() { guidePageState = 1; var v = byId("searchInput").value || ""; renderSearchSuggest(v); render(); }
   function clearSearch() { byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; guidePageState = 1; renderSearchSuggest(""); render(); }
-  function openPriceModal(t, c) { byId("priceModalTitle").textContent = t; byId("priceModalContent").textContent = c; byId("priceModalNotice").textContent = PRICE_NOTICE; byId("priceModal").classList.add("show"); syncBodyScrollLock(); }
+  function openPriceModal(t, c) {
+  byId("priceModalTitle").textContent = t;
+  var contentEl = byId("priceModalContent");
+  contentEl.innerHTML = "";
+  appendLinkifiedText(contentEl, c);
+  byId("priceModalNotice").textContent = PRICE_NOTICE;
+  byId("priceModal").classList.add("show");
+  syncBodyScrollLock();
+}
+
   function closePriceModal() { byId("priceModal").classList.remove("show"); syncBodyScrollLock(); }
   function openConnectModal(desc, onYes, title) { var m = byId("connectModal"); byId("connectModalTitle").textContent = title || "연결하시겠습니까?"; byId("connectModalDesc").textContent = desc; byId("connectNoBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); }; byId("connectYesBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); if (onYes) onYes(); }; m.classList.add("show"); syncBodyScrollLock(); }
   function confirmJogakOpen(ev, roomName, href) { if (ev && ev.preventDefault) ev.preventDefault(); openConnectModal(roomName + " 오픈채팅방으로 이동하시겠습니까?", function () { window.open(href, "_blank", "noopener,noreferrer"); }, "오픈채팅 연결"); return false; }
