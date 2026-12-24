@@ -2048,15 +2048,31 @@ window.nightApp = (function () {
     window.location.href = scheme;
   }
 
-  function appendLinkifiedText(container, rawText) {
-    var text = compactText(rawText), urlRegex = /(https?:\/\/[^\s<>"']+)/gi, lastIndex = 0, match;
-    while ((match = urlRegex.exec(text)) !== null) {
+    function appendLinkifiedText(container, rawText) {
+    var text = compactText(rawText);
+    var tokenRegex = /(https?:\/\/[^\s<>"']+|tel:[0-9+\-\s()]+)/gi;
+    var lastIndex = 0, match;
+    while ((match = tokenRegex.exec(text)) !== null) {
       if (match.index > lastIndex) container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
-      var href = match[0], a = document.createElement("a"); a.className = "post-link"; a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = href; a.onclick = function (ev) { ev.stopPropagation(); };
-      container.appendChild(a); lastIndex = match.index + href.length;
+      var rawToken = match[0], a = document.createElement("a");
+      a.className = "post-link";
+      a.onclick = function (ev) { ev.stopPropagation(); };
+      if (/^tel:/i.test(rawToken)) {
+        var digits = rawToken.replace(/^tel:/i, "").replace(/[^0-9+]/g, "");
+        a.href = "tel:" + digits;
+        a.textContent = formatPhoneDisplay(digits) || rawToken;
+      } else {
+        a.href = rawToken;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = rawToken;
+      }
+      container.appendChild(a);
+      lastIndex = match.index + rawToken.length;
     }
     if (lastIndex < text.length) container.appendChild(document.createTextNode(text.slice(lastIndex)));
   }
+
 
   function jumpToPartnerVenue(targetId) {
     var idx = VENUES.findIndex(function (v) { return v.id === targetId; }); if (idx === -1) return;
