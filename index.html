@@ -128,6 +128,7 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
 .drawer-backdrop.show{display:block}
 .drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(300px,86vw);background:var(--surface);box-shadow:-10px 0 30px rgba(24,24,27,0.18);z-index:995;transform:translateX(100%);transition:transform .22s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding:14px 14px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .drawer-panel.show{transform:translateX(0)}
+.drawer-panel.dragging{transition:none !important;will-change:transform}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--border-soft)}
 .drawer-title{font-size:15.5px;font-weight:800;color:var(--text);margin:0;line-height:1.2}
 .drawer-close-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;line-height:1;font-weight:700;cursor:pointer}
@@ -155,12 +156,25 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
 .drawer-profile-row{display:grid;grid-template-columns:1.25fr 0.9fr;gap:6px}
 .drawer-profile-save{display:inline-flex;align-items:center;justify-content:center;height:32px;border:0;border-radius:9px;background:#18181b;color:#ffffff;font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer}
 
-.drawer-group-label{font-size:11px;font-weight:800;color:var(--text-muted);margin:10px 2px 6px}
+.drawer-group-label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--text-muted);margin:10px 2px 6px}
+.drawer-group-label.is-hidden-menu{opacity:0.65}
 .drawer-list{display:grid;gap:6px}
 .drawer-item{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-height:40px;padding:9px 12px;border-radius:11px;border:1px solid var(--border-soft);background:var(--surface-2);color:var(--text);font:inherit;font-size:13px;font-weight:700;line-height:1.25;text-decoration:none;cursor:pointer;text-align:left}
 .drawer-item:hover{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .drawer-item.cafe{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
 .drawer-item.calc{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
+.drawer-item.blue{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.drawer-item.purple{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
+.drawer-item.amber{background:#fffbeb;border-color:#fde68a;color:#b45309}
+.drawer-item.red{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.drawer-item.teal{background:#f0fdfa;border-color:#99f6e4;color:#0f766e}
+.drawer-item.indigo{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+.drawer-item.dark{background:#18181b;border-color:#18181b;color:#ffffff}
+.drawer-item.dark:hover{background:#27272a;border-color:#27272a;color:#ffffff}
+.drawer-item.grad{background:var(--ig-grad);border-color:transparent;color:#ffffff;box-shadow:0 3px 10px rgba(225,48,108,0.22)}
+.drawer-item.grad:hover{filter:brightness(1.05);color:#ffffff}
+.drawer-item.is-hidden-menu{opacity:0.55;border-style:dashed}
+.hidden-pill{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;background:#f4f4f5;border:1px solid #d4d4d8;color:#52525b;font-size:10px;font-weight:800;margin-left:auto}
 
 .admin-mode-box{display:none;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;margin-bottom:8px}
 .admin-mode-box.show{display:flex}
@@ -171,9 +185,11 @@ h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;fl
 .menu-admin-box{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:10px 11px;margin-bottom:10px}
 .menu-admin-box-title{font-size:12px;font-weight:800;color:var(--text);margin:0 0 8px}
 .menu-group-admin-card{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:9px 10px;margin:10px 0 6px}
+.menu-group-admin-card.is-hidden-card{background:#f4f4f5;border-color:#d4d4d8;opacity:0.78}
 .menu-group-admin-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.menu-group-admin-name{font-size:12.5px;font-weight:800;color:#1e40af}
+.menu-group-admin-name{font-size:12.5px;font-weight:800;color:#1e40af;display:inline-flex;align-items:center;gap:5px}
 .menu-item-indent{margin-left:10px;border-left:3px solid #f5b8d0}
+.report-item.is-hidden-card{opacity:0.68;border-style:dashed}
 
 main{position:relative;touch-action:pan-y;backface-visibility:hidden}
 main.swiping{transition:none !important;will-change:transform,opacity}
@@ -223,6 +239,11 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .filter-chip.cat-blue.on{background:#2563eb;border-color:#2563eb;color:#ffffff}
 .filter-chip.cat-green.on{background:#16a34a;border-color:#16a34a;color:#ffffff}
 .filter-chip.cat-red.on{background:#dc2626;border-color:#dc2626;color:#ffffff}
+.filter-chip.cat-indigo.on{background:#4f46e5;border-color:#4f46e5;color:#ffffff}
+.filter-chip.cat-amber.on{background:#d97706;border-color:#d97706;color:#ffffff}
+.filter-chip.cat-cyan.on{background:#0891b2;border-color:#0891b2;color:#ffffff}
+.filter-chip.cat-brown.on{background:#92400e;border-color:#92400e;color:#ffffff}
+.filter-chip.cat-black.on{background:#18181b;border-color:#18181b;color:#ffffff}
 .filter-chip.cat-slate.on{background:#475569;border-color:#475569;color:#ffffff}
 #regionFilters .filter-chip.on{background:#18181b;border-color:#18181b;color:#ffffff;box-shadow:0 2px 6px rgba(24,24,27,0.18)}
 .filter-expand-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:30px;height:32px;padding:0;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .15s}
@@ -246,6 +267,11 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .venue-card.cat-blue .cat-badge{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
 .venue-card.cat-green .cat-badge{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
 .venue-card.cat-red .cat-badge{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.venue-card.cat-indigo .cat-badge{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}
+.venue-card.cat-amber .cat-badge{background:#fffbeb;border-color:#fde68a;color:#b45309}
+.venue-card.cat-cyan .cat-badge{background:#ecfeff;border-color:#a5f3fc;color:#0e7490}
+.venue-card.cat-brown .cat-badge{background:#fef3c7;border-color:#fcd34d;color:#78350f}
+.venue-card.cat-black .cat-badge{background:#18181b;border-color:#18181b;color:#ffffff}
 .venue-card.cat-slate .cat-badge{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
 .venue-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .venue-name{display:flex;align-items:center;font-size:18px;font-weight:800;color:var(--text);margin:0;line-height:1.3;word-break:keep-all}
@@ -289,6 +315,7 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .admin-chip-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .admin-chip-btn:disabled{opacity:0.35;cursor:not-allowed}
 .admin-chip-btn.danger{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
+.admin-chip-btn.muted{border-color:#d4d4d8;background:#f4f4f5;color:#52525b}
 .report-btn{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:#71717a;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 .report-btn:hover{background:#fff1f2;border-color:#fecdd3;color:#be123c}
 .admin-drawer-section{display:none}.admin-drawer-section.show{display:block}
@@ -366,7 +393,7 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .post-engage-bar .report-btn{margin-left:auto}
 .like-btn,.reply-toggle-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .like-btn.liked{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
-.like-btn.pop{animation:likePop .32s cubic-bezier(.22,1.4,.36,1)}
+.like-btn.pop,.reply-action-btn.reply-like.pop{animation:likePop .32s cubic-bezier(.22,1.4,.36,1)}
 @keyframes likePop{
   0%{transform:scale(1)}
   40%{transform:scale(1.16)}
@@ -393,12 +420,13 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .reply-item{padding:8px 10px;border-radius:10px;background:#ffffff;border:1px solid var(--border-soft);font-size:12.5px;line-height:1.45}
 .reply-item.is-nested{margin-left:12px;border-left:3px solid #f472b6;background:#fffafc}
 .reply-quote{font-size:11px;font-weight:700;color:#9d174d;margin-bottom:3px}
-.reply-item-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
+.reply-item-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;flex-wrap:wrap}
 .reply-item-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 .reply-author{border:0;background:transparent;padding:0;margin:0;font:inherit;font-weight:800;color:var(--text);font-size:12px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(225,48,108,0.3);text-underline-offset:2px}
 .reply-time{font-size:10.5px;color:var(--text-muted)}
-.reply-item-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.reply-item-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .reply-action-btn{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.reply-action-btn.reply-like.liked{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 .reply-action-btn.reply-child{background:#fdf2f8;border-color:#f9a8d4;color:#be185d}
 .reply-action-btn.del:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
 .reply-action-btn.report{color:#71717a}
@@ -782,6 +810,11 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
               <option value="cat-blue">파랑</option>
               <option value="cat-green">초록</option>
               <option value="cat-red">빨강</option>
+              <option value="cat-indigo">남색</option>
+              <option value="cat-amber">노랑·골드</option>
+              <option value="cat-cyan">하늘</option>
+              <option value="cat-brown">브라운</option>
+              <option value="cat-black">블랙</option>
               <option value="cat-slate">회색</option>
             </select>
           </div>
@@ -824,6 +857,14 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
               <option value="">기본</option>
               <option value="cafe">초록 (카페 강조)</option>
               <option value="calc">핑크 (계산기 강조)</option>
+              <option value="blue">파랑</option>
+              <option value="purple">보라</option>
+              <option value="amber">주황·골드</option>
+              <option value="red">레드</option>
+              <option value="teal">청록</option>
+              <option value="indigo">남색</option>
+              <option value="dark">다크 (블랙)</option>
+              <option value="grad">그라데이션 (인스타)</option>
             </select>
           </div>
         </div>
@@ -1071,7 +1112,7 @@ window.nightApp = (function () {
   function isAdminUser() { return isRealAdminAccount() && adminModeEnabled; }
   function setAdminMode(enabled) {
     if (!isRealAdminAccount()) return;
-    adminModeEnabled = Boolean(enabled); syncAdminModeUi(); render();
+    adminModeEnabled = Boolean(enabled); syncAdminModeUi(); renderCommunityMenus(); render();
     ["jogak","feed"].forEach(function (t) { if (Object.keys(boardCache[t] || {}).length) renderBoardList(t, boardCache[t]); });
   }
   function syncAdminModeUi() {
@@ -1587,22 +1628,38 @@ window.nightApp = (function () {
     var wrap = byId("dynamicDrawerMenus");
     if (!wrap) return;
     wrap.innerHTML = "";
+    var showHidden = isAdminUser();
     getMergedMenuGroups().forEach(function (grp) {
-      var items = getMergedDrawerMenus(grp.id);
-      if (!items.length) return;
+      if (grp.hidden && !showHidden) return;
+      var items = getMergedDrawerMenus(grp.id).filter(function (it) { return showHidden || !it.hidden; });
+      if (!items.length && !showHidden) return;
+      if (!items.length && !grp.hidden) return;
       var lbl = document.createElement("div");
-      lbl.className = "drawer-group-label";
+      lbl.className = "drawer-group-label" + (grp.hidden ? " is-hidden-menu" : "");
       lbl.textContent = grp.title || "메뉴";
+      if (grp.hidden) {
+        var hp = document.createElement("span");
+        hp.className = "hidden-pill";
+        hp.textContent = "숨김";
+        lbl.appendChild(hp);
+      }
       wrap.appendChild(lbl);
 
       var listEl = document.createElement("div");
       listEl.className = "drawer-list";
       items.forEach(function (it) {
         var styleCls = it.styleClass || (it.isCafe ? "cafe" : "");
+        var isHidden = Boolean(it.hidden || grp.hidden);
         var a = document.createElement("a");
-        a.className = "drawer-item" + (styleCls ? (" " + styleCls) : "");
+        a.className = "drawer-item" + (styleCls ? (" " + styleCls) : "") + (isHidden ? " is-hidden-menu" : "");
         a.href = it.url || "#";
-        a.textContent = it.label || "메뉴";
+        a.appendChild(document.createTextNode(it.label || "메뉴"));
+        if (it.hidden) {
+          var hp2 = document.createElement("span");
+          hp2.className = "hidden-pill";
+          hp2.textContent = "숨김";
+          a.appendChild(hp2);
+        }
         if (/cafe\.naver\.com/i.test(it.url || "")) {
           a.onclick = function (e) { return openNaverDirect(e, it.url); };
         } else if (/open\.kakao\.com/i.test(it.url || "")) {
@@ -1631,7 +1688,7 @@ window.nightApp = (function () {
     groups.forEach(function (g) {
       var opt = document.createElement("option");
       opt.value = g.id;
-      opt.textContent = g.title || g.id;
+      opt.textContent = (g.title || g.id) + (g.hidden ? " (숨김)" : "");
       sel.appendChild(opt);
     });
     if (prev && groups.some(function (g) { return g.id === prev; })) sel.value = prev;
@@ -1677,7 +1734,7 @@ window.nightApp = (function () {
     var maxOrder = groups.reduce(function (acc, cur) { return Math.max(acc, Number(cur.order) || 0); }, 0);
     var order = existing ? (Number(existing.order) || (maxOrder + 10)) : (maxOrder + 10);
     var storageKey = getMenuGroupStorageKey(gid);
-    var payload = { type: "group", groupId: gid, title: title, order: order };
+    var payload = { type: "group", groupId: gid, title: title, order: order, hidden: Boolean(existing && existing.hidden) };
     authedFetch(getMenuItemEndpoint(storageKey), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err) {
       if (err) { openNoticeModal("저장 실패", "권한을 확인해 주세요."); return; }
       menuOverrides[storageKey] = payload;
@@ -1687,6 +1744,21 @@ window.nightApp = (function () {
       renderMenuAdminList();
     });
     return false;
+  }
+
+  function toggleMenuGroupHidden(gid) {
+    if (!isAdminUser()) return;
+    var grp = getMergedMenuGroups().filter(function (g) { return g.id === gid; })[0];
+    if (!grp) return;
+    var storageKey = getMenuGroupStorageKey(gid);
+    var payload = { type: "group", groupId: grp.id, title: grp.title || "", order: Number(grp.order) || 10, hidden: !Boolean(grp.hidden) };
+    authedFetch(getMenuItemEndpoint(storageKey), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err) {
+      if (err) { openNoticeModal("저장 실패", "권한을 확인해 주세요."); return; }
+      menuOverrides[storageKey] = payload;
+      syncMenuGroupSelect();
+      renderCommunityMenus();
+      renderMenuAdminList();
+    });
   }
 
   function moveMenuGroup(gid, dir) {
@@ -1701,7 +1773,7 @@ window.nightApp = (function () {
 
     groups.forEach(function (g, i) {
       var storageKey = getMenuGroupStorageKey(g.id);
-      var payload = { type: "group", groupId: g.id, title: g.title || "", order: (i + 1) * 10 };
+      var payload = { type: "group", groupId: g.id, title: g.title || "", order: (i + 1) * 10, hidden: Boolean(g.hidden) };
       menuOverrides[storageKey] = payload;
       authedFetch(getMenuItemEndpoint(storageKey), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function () {});
     });
@@ -1732,6 +1804,21 @@ window.nightApp = (function () {
     }, "그룹 삭제");
   }
 
+  function toggleMenuItemHidden(id) {
+    if (!isAdminUser()) return;
+    var it = getMergedDrawerMenus().filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    var payload = { group: it.group || "community", label: it.label || "", url: it.url || "", order: Number(it.order) || 10, hidden: !Boolean(it.hidden) };
+    var styleCls = it.styleClass || (it.isCafe ? "cafe" : "");
+    if (styleCls) payload.styleClass = styleCls;
+    authedFetch(getMenuItemEndpoint(id), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err) {
+      if (err) { openNoticeModal("저장 실패", "권한을 확인해 주세요."); return; }
+      menuOverrides[id] = payload;
+      renderCommunityMenus();
+      renderMenuAdminList();
+    });
+  }
+
   function moveMenuItem(groupId, id, dir) {
     if (!isAdminUser()) return;
     var list = getMergedDrawerMenus(groupId);
@@ -1743,7 +1830,7 @@ window.nightApp = (function () {
     list[targetIdx] = tmp;
 
     list.forEach(function (it, i) {
-      var payload = { group: groupId, label: it.label || "", url: it.url || "", order: (i + 1) * 10 };
+      var payload = { group: groupId, label: it.label || "", url: it.url || "", order: (i + 1) * 10, hidden: Boolean(it.hidden) };
       var styleCls = it.styleClass || (it.isCafe ? "cafe" : "");
       if (styleCls) payload.styleClass = styleCls;
       menuOverrides[it.id] = payload;
@@ -1784,12 +1871,12 @@ window.nightApp = (function () {
 
     groups.forEach(function (grp, gIdx) {
       var gCard = document.createElement("div");
-      gCard.className = "menu-group-admin-card";
+      gCard.className = "menu-group-admin-card" + (grp.hidden ? " is-hidden-card" : "");
       var gHead = document.createElement("div");
       gHead.className = "menu-group-admin-head";
       var gName = document.createElement("span");
       gName.className = "menu-group-admin-name";
-      gName.textContent = "📂 " + (grp.title || grp.id);
+      gName.innerHTML = "📂 " + escapeHtml(grp.title || grp.id) + (grp.hidden ? ' <span class="hidden-pill">숨김</span>' : "");
       gHead.appendChild(gName);
 
       var gActs = document.createElement("div");
@@ -1798,6 +1885,8 @@ window.nightApp = (function () {
       gUp.onclick = function () { moveMenuGroup(grp.id, -1); };
       var gDn = document.createElement("button"); gDn.type = "button"; gDn.className = "admin-chip-btn"; gDn.textContent = "▼"; gDn.disabled = gIdx === groups.length - 1;
       gDn.onclick = function () { moveMenuGroup(grp.id, 1); };
+      var gHid = document.createElement("button"); gHid.type = "button"; gHid.className = "admin-chip-btn" + (grp.hidden ? " muted" : ""); gHid.textContent = grp.hidden ? "보이기" : "숨기기";
+      gHid.onclick = function () { toggleMenuGroupHidden(grp.id); };
       var gEd = document.createElement("button"); gEd.type = "button"; gEd.className = "admin-chip-btn"; gEd.textContent = "이름수정";
       gEd.onclick = function () {
         byId("menuGroupEditId").value = grp.id;
@@ -1808,7 +1897,7 @@ window.nightApp = (function () {
       };
       var gDel = document.createElement("button"); gDel.type = "button"; gDel.className = "admin-chip-btn danger"; gDel.textContent = "그룹삭제";
       gDel.onclick = function () { deleteMenuGroup(grp.id, grp.title); };
-      gActs.appendChild(gUp); gActs.appendChild(gDn); gActs.appendChild(gEd); gActs.appendChild(gDel);
+      gActs.appendChild(gUp); gActs.appendChild(gDn); gActs.appendChild(gHid); gActs.appendChild(gEd); gActs.appendChild(gDel);
       gHead.appendChild(gActs);
       gCard.appendChild(gHead);
       wrap.appendChild(gCard);
@@ -1824,8 +1913,8 @@ window.nightApp = (function () {
 
       items.forEach(function (it, idx) {
         var div = document.createElement("div");
-        div.className = "report-item menu-item-indent";
-        div.innerHTML = '<div class="report-item-head"><span>' + escapeHtml(it.label || "") + '</span></div><div style="font-size:11px;color:var(--text-muted);word-break:break-all;">' + escapeHtml(it.url || "") + '</div>';
+        div.className = "report-item menu-item-indent" + ((it.hidden || grp.hidden) ? " is-hidden-card" : "");
+        div.innerHTML = '<div class="report-item-head"><span>' + escapeHtml(it.label || "") + '</span>' + (it.hidden ? '<span class="hidden-pill">숨김</span>' : '') + '</div><div style="font-size:11px;color:var(--text-muted);word-break:break-all;">' + escapeHtml(it.url || "") + '</div>';
         var acts = document.createElement("div");
         acts.className = "report-item-actions";
 
@@ -1833,6 +1922,8 @@ window.nightApp = (function () {
         upBtn.onclick = function () { moveMenuItem(grp.id, it.id, -1); };
         var dnBtn = document.createElement("button"); dnBtn.type = "button"; dnBtn.className = "admin-chip-btn"; dnBtn.textContent = "▼"; dnBtn.disabled = idx === items.length - 1;
         dnBtn.onclick = function () { moveMenuItem(grp.id, it.id, 1); };
+        var hidBtn = document.createElement("button"); hidBtn.type = "button"; hidBtn.className = "admin-chip-btn" + (it.hidden ? " muted" : ""); hidBtn.textContent = it.hidden ? "보이기" : "숨기기";
+        hidBtn.onclick = function () { toggleMenuItemHidden(it.id); };
         var eb = document.createElement("button"); eb.type = "button"; eb.className = "admin-chip-btn"; eb.textContent = "수정";
         eb.onclick = function () {
           byId("menuEditId").value = it.id;
@@ -1846,7 +1937,7 @@ window.nightApp = (function () {
         var db = document.createElement("button"); db.type = "button"; db.className = "admin-chip-btn danger"; db.textContent = "삭제";
         db.onclick = function () { deleteMenuItem(it.id, it.label); };
 
-        acts.appendChild(upBtn); acts.appendChild(dnBtn); acts.appendChild(eb); acts.appendChild(db);
+        acts.appendChild(upBtn); acts.appendChild(dnBtn); acts.appendChild(hidBtn); acts.appendChild(eb); acts.appendChild(db);
         div.appendChild(acts);
         wrap.appendChild(div);
       });
@@ -1867,7 +1958,7 @@ window.nightApp = (function () {
     var groupList = getMergedDrawerMenus(group);
     var maxOrder = groupList.reduce(function (acc, cur) { return Math.max(acc, Number(cur.order) || 0); }, 0);
     var order = (existing && (existing.group || "community") === group) ? (Number(existing.order) || (maxOrder + 10)) : (maxOrder + 10);
-    var payload = { group: group, label: label, url: url, order: order };
+    var payload = { group: group, label: label, url: url, order: order, hidden: Boolean(existing && existing.hidden) };
     if (styleClass) payload.styleClass = styleClass;
 
     authedFetch(getMenuItemEndpoint(id), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err) {
@@ -2077,6 +2168,7 @@ window.nightApp = (function () {
   function getSavedTab() { if (getTargetJogakKey()) return "jogak"; try { var q = new URLSearchParams(window.location.search || "").get("tab"); if (q) return q === "talk" ? "feed" : q; } catch (e) {} try { var s = localStorage.getItem(ACTIVE_TAB_STORAGE_KEY); if (s) return s === "talk" ? "feed" : s; } catch (e) {} return "guide"; }
 
   function getPostStorageId(boardType, key) { return boardType + ":" + key; }
+  function getReplyLikeStorageId(boardType, postKey, replyKey) { return boardType + ":" + postKey + ":r:" + replyKey; }
   function isAuthorOwner(item) { return Boolean(isRegisteredMember() && currentUser && item && item.authorUid && String(item.authorUid) === String(currentUser.uid)); }
   function isMyPost(boardType, key) { var item = boardCache[boardType] && boardCache[boardType][key]; return isAuthorOwner(item) || Boolean(item && item.guestPassHash && getSavedGuestPassHash(boardType, key) === item.guestPassHash); }
   function markAsMyPost(boardType, key) { var m = readJsonStorage(MY_POSTS_STORAGE_KEY); m[getPostStorageId(boardType, key)] = Date.now(); writeJsonStorage(MY_POSTS_STORAGE_KEY, m); }
@@ -2145,7 +2237,7 @@ window.nightApp = (function () {
     if (feedGuestRow) feedGuestRow.style.display = isRegisteredMember() ? "none" : "grid";
     var jogakGuestFields = byId("jogakGuestFields");
     if (jogakGuestFields) jogakGuestFields.style.display = isRegisteredMember() ? "none" : "grid";
-    syncAdminModeUi(); syncProfileUi();
+    syncAdminModeUi(); renderCommunityMenus(); syncProfileUi();
     if (activeMainTab === "guide") render();
     else if (Object.keys(boardCache[activeMainTab] || {}).length) renderBoardList(activeMainTab, boardCache[activeMainTab]);
   }
@@ -2356,13 +2448,14 @@ window.nightApp = (function () {
       if (lockedAxis !== "x") return;
       deltaX = dx;
       var curIdx = MAIN_TABS.indexOf(activeMainTab);
-      isEdgeBlocked = (curIdx <= 0 && dx > 0) || (curIdx >= MAIN_TABS.length - 1 && dx < 0);
+      isEdgeBlocked = (curIdx <= 0 && dx > 0);
+      var pullingMenu = (curIdx >= MAIN_TABS.length - 1 && dx < 0);
       if (!rafId) {
         rafId = requestAnimationFrame(function () {
           rafId = 0;
-          var x = isEdgeBlocked ? dx * 0.15 : Math.max(-260, Math.min(260, dx));
+          var x = isEdgeBlocked ? dx * 0.15 : pullingMenu ? Math.max(-120, dx * 0.45) : Math.max(-260, Math.min(260, dx));
           mainEl.style.transform = "translate3d(" + x + "px,0,0)";
-          mainEl.style.opacity = isEdgeBlocked ? "1" : String(Math.max(0.7, 1 - Math.abs(x) / 600));
+          mainEl.style.opacity = (isEdgeBlocked || pullingMenu) ? "1" : String(Math.max(0.7, 1 - Math.abs(x) / 600));
         });
       }
     }, { passive: true });
@@ -2374,7 +2467,17 @@ window.nightApp = (function () {
       mainEl.classList.remove("swiping");
       if (lockedAxis !== "x") { suppressClickOnce = false; clearSlideClasses(); return; }
       lockedAxis = "";
-      var curIdx = MAIN_TABS.indexOf(activeMainTab), wantNext = deltaX <= -52 && curIdx < MAIN_TABS.length - 1, wantPrev = deltaX >= 52 && curIdx > 0;
+      var curIdx = MAIN_TABS.indexOf(activeMainTab);
+      var wantOpenMenu = (curIdx === MAIN_TABS.length - 1) && (deltaX <= -52);
+      var wantNext = deltaX <= -52 && curIdx < MAIN_TABS.length - 1;
+      var wantPrev = deltaX >= 52 && curIdx > 0;
+      if (wantOpenMenu) {
+        clearSlideClasses();
+        suppressClickOnce = false;
+        deltaX = 0;
+        toggleMenuDrawer(true);
+        return;
+      }
       if (isEdgeBlocked || (!wantNext && !wantPrev)) {
         mainEl.classList.add("slide-snap-back"); mainEl.style.transform = ""; mainEl.style.opacity = "";
         tabAnimTimer = setTimeout(function () { clearSlideClasses(); suppressClickOnce = false; }, 160);
@@ -2397,6 +2500,69 @@ window.nightApp = (function () {
     mainEl.addEventListener("touchcancel", function () { suppressClickOnce = false; finishSwipe(); }, { passive: true });
   }
 
+  function initMenuDrawerSwipe() {
+    var drawer = byId("menuDrawer"), backdrop = byId("menuBackdrop");
+    if (!drawer || !backdrop) return;
+    var startX = 0, startY = 0, deltaX = 0, tracking = false, lockedAxis = "", suppressClickOnce = false;
+
+    drawer.addEventListener("click", function (e) {
+      if (!suppressClickOnce) return;
+      suppressClickOnce = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+
+    function onStart(e) {
+      if (!drawer.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
+      if (e.target && e.target.closest && e.target.closest("input, textarea, select")) return;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; deltaX = 0;
+      tracking = true; lockedAxis = ""; suppressClickOnce = false;
+    }
+
+    function onMove(e) {
+      if (!tracking || !e.touches || e.touches.length !== 1) return;
+      var dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+      if (!lockedAxis) {
+        if (dx > 10 && dx > Math.abs(dy) * 1.15) {
+          lockedAxis = "x";
+          suppressClickOnce = true;
+          drawer.classList.add("dragging");
+        } else if (Math.abs(dy) > 12 || dx < -12) {
+          lockedAxis = "y";
+          tracking = false;
+          return;
+        }
+      }
+      if (lockedAxis !== "x") return;
+      deltaX = Math.max(0, dx);
+      drawer.style.transform = "translate3d(" + deltaX + "px,0,0)";
+      var w = drawer.offsetWidth || 300;
+      backdrop.style.opacity = String(Math.max(0.15, 1 - deltaX / w));
+    }
+
+    function onEnd() {
+      if (!tracking && lockedAxis !== "x") return;
+      tracking = false;
+      var wasX = lockedAxis === "x";
+      lockedAxis = "";
+      drawer.classList.remove("dragging");
+      drawer.style.transform = "";
+      backdrop.style.opacity = "";
+      if (wasX && deltaX >= 55) {
+        toggleMenuDrawer(false);
+      }
+      setTimeout(function () { suppressClickOnce = false; }, 120);
+      deltaX = 0;
+    }
+
+    [drawer, backdrop].forEach(function (el) {
+      el.addEventListener("touchstart", onStart, { passive: true });
+      el.addEventListener("touchmove", onMove, { passive: true });
+      el.addEventListener("touchend", onEnd, { passive: true });
+      el.addEventListener("touchcancel", onEnd, { passive: true });
+    });
+  }
+
   function initPullToRefresh(boardType) {
     var listEl = byId(boardType === "jogak" ? "jogakPostList" : "feedPostList"), indEl = byId(boardType === "jogak" ? "jogakPtrIndicator" : "feedPtrIndicator"); if (!listEl || !indEl) return;
     var startY = 0, pullDist = 0, tracking = false;
@@ -2406,7 +2572,13 @@ window.nightApp = (function () {
     listEl.addEventListener("touchend", finish, { passive: true }); listEl.addEventListener("touchcancel", finish, { passive: true });
   }
 
-  function toggleMenuDrawer(show) { byId("menuBackdrop").classList.toggle("show", Boolean(show)); var d = byId("menuDrawer"); d.classList.toggle("show", Boolean(show)); if (show) { d.scrollTop = 0; syncProfileUi(); toggleMyInfoEditor(false); syncAdminModeUi(); updateVisitorStats(false); } syncBodyScrollLock(); }
+  function toggleMenuDrawer(show) {
+    var bd = byId("menuBackdrop"), d = byId("menuDrawer");
+    if (bd) { bd.style.opacity = ""; bd.classList.toggle("show", Boolean(show)); }
+    if (d) { d.classList.remove("dragging"); d.style.transform = ""; d.classList.toggle("show", Boolean(show)); }
+    if (show && d) { d.scrollTop = 0; syncProfileUi(); toggleMyInfoEditor(false); syncAdminModeUi(); renderCommunityMenus(); updateVisitorStats(false); }
+    syncBodyScrollLock();
+  }
   function openFeedFromMenu() { toggleMenuDrawer(false); switchMainTab("feed"); }
   function switchMainTab(tab) { applyTabPanels((tab === "talk" ? "feed" : tab) || "guide", true); }
   function installShortcut() { toggleMenuDrawer(false); if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; } else openNoticeModal("홈 화면에 추가", "브라우저 메뉴에서 홈 화면에 추가해 주세요."); }
@@ -2435,7 +2607,7 @@ window.nightApp = (function () {
   function spawnFloatingHearts(btnEl) {
     if (!btnEl || !btnEl.getBoundingClientRect) return;
     var rect = btnEl.getBoundingClientRect();
-    var baseX = rect.left + Math.min(rect.width * 0.35, 34);
+    var baseX = rect.left + Math.min(rect.width * 0.4, 32);
     var baseY = rect.top + rect.height * 0.35;
     var configs = [
       { dx: 0, rot: -6, size: 19, dur: 760, delay: 0 },
@@ -2480,6 +2652,28 @@ window.nightApp = (function () {
     authedFetch(getBoardItemEndpoint(t, key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: next }) }, function () {});
   }
 
+  function toggleReplyLike(t, postKey, replyKey, btnEl) {
+    var r = boardCache[t] && boardCache[t][postKey] && boardCache[t][postKey].replies && boardCache[t][postKey].replies[replyKey];
+    if (!r) return;
+    var liked = readLikedMap(), sid = getReplyLikeStorageId(t, postKey, replyKey), already = Boolean(liked[sid]);
+    var nextLiked = !already;
+    var next = already ? Math.max(0, (Number(r.likes) || 0) - 1) : (Number(r.likes) || 0) + 1;
+    liked[sid] = nextLiked; writeLikedMap(liked); r.likes = next;
+    if (btnEl) {
+      btnEl.classList.toggle("liked", nextLiked);
+      btnEl.textContent = (nextLiked ? "♥" : "♡") + (next > 0 ? (" " + next) : "");
+      if (nextLiked) {
+        btnEl.classList.remove("pop");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("pop");
+        spawnFloatingHearts(btnEl);
+      }
+    } else {
+      renderBoardList(t, boardCache[t]);
+    }
+    authedFetch(getReplyItemEndpoint(t, postKey, replyKey), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: next }) }, function () {});
+  }
+
   function toggleReplyBox(t, key) { var sid = getPostStorageId(t, key); openReplyBoxes[sid] = !openReplyBoxes[sid]; renderBoardList(t, boardCache[t]); }
   function setReplyMention(t, postKey, targetAuthor, targetReplyKey) { replyTargetState[getPostStorageId(t, postKey)] = { key: targetReplyKey || "", author: targetAuthor || "회원" }; openReplyBoxes[getPostStorageId(t, postKey)] = true; renderBoardList(t, boardCache[t]); }
   function clearReplyTarget(t, postKey) { delete replyTargetState[getPostStorageId(t, postKey)]; renderBoardList(t, boardCache[t]); }
@@ -2494,7 +2688,7 @@ window.nightApp = (function () {
     var target = replyTargetState[sid] || null;
     hashPassword(pass).then(function (passHash) {
       var payload = {
-        author: nick, authorGender: getCurrentAuthorGender(), content: content,
+        author: nick, authorGender: getCurrentAuthorGender(), content: content, likes: 0,
         authorUid: isRegisteredMember() ? currentUser.uid : "",
         isGuest: !isRegisteredMember(),
         guestPassHash: isRegisteredMember() ? "" : passHash,
@@ -2617,9 +2811,15 @@ window.nightApp = (function () {
               var rItem = document.createElement("div"); rItem.className = "reply-item" + (r.replyToKey || r.replyToAuthor ? " is-nested" : "");
               if (r.replyToKey || r.replyToAuthor) { var qd = document.createElement("div"); qd.className = "reply-quote"; qd.textContent = "↳ " + (r.replyToAuthor || "댓글") + " 님에게 답글"; rItem.appendChild(qd); }
               var rh = document.createElement("div"); rh.className = "reply-item-head";
+              var rMeta = document.createElement("div"); rMeta.className = "reply-item-meta";
               var rBtn = document.createElement("button"); rBtn.type = "button"; rBtn.className = "reply-author"; rBtn.textContent = formatAuthorWithGender(r.author, r.authorGender); rBtn.onclick = function () { openMemberInfoModal(r.authorUid, r.author, r.authorGender, boardType); };
-              var rTime = document.createElement("span"); rTime.className = "reply-time"; rTime.textContent = formatKstDateTime(r.createdAt); rh.appendChild(rBtn); rh.appendChild(rTime);
+              var rTime = document.createElement("span"); rTime.className = "reply-time"; rTime.textContent = formatKstDateTime(r.createdAt);
+              rMeta.appendChild(rBtn); rMeta.appendChild(rTime); rh.appendChild(rMeta);
               var ra = document.createElement("div"); ra.className = "reply-item-actions";
+              var rSid = getReplyLikeStorageId(boardType, post._key, r._key), rLiked = Boolean(likedMap[rSid]), rLikes = Math.max(0, Number(r.likes) || 0);
+              var b0 = document.createElement("button"); b0.type = "button"; b0.className = "reply-action-btn reply-like" + (rLiked ? " liked" : ""); b0.textContent = (rLiked ? "♥" : "♡") + (rLikes > 0 ? (" " + rLikes) : "");
+              b0.onclick = function () { toggleReplyLike(boardType, post._key, r._key, b0); };
+              ra.appendChild(b0);
               var b1 = document.createElement("button"); b1.type = "button"; b1.className = "reply-action-btn reply-child"; b1.textContent = "답글"; b1.onclick = function () { setReplyMention(boardType, post._key, r.author, r._key); }; ra.appendChild(b1);
               if (canEditItem(r)) { var b2 = document.createElement("button"); b2.type = "button"; b2.className = "reply-action-btn"; b2.textContent = "수정"; b2.onclick = function () { startEditReply(boardType, post._key, r._key); }; ra.appendChild(b2); }
               if (canDeleteItem(r)) { var b3 = document.createElement("button"); b3.type = "button"; b3.className = "reply-action-btn del"; b3.textContent = "삭제"; b3.onclick = function () { deleteReply(boardType, post._key, r._key); }; ra.appendChild(b3); }
@@ -2784,8 +2984,8 @@ window.nightApp = (function () {
           { t: "1. 업소가이드 이용", d: "상단 업종과 지역 필터를 좌우로 밀거나 [▾] 버튼으로 펼쳐 원하는 업소를 빠르게 찾을 수 있습니다. 검색창은 업소명·담당자명·전화번호·초성 검색(예: ㄱㄷㅂㅂ)을 지원합니다." },
           { t: "2. 주대·입장·이벤트·제휴 연결", d: "각 업소 카드에서 [주대 정보], [입장 정보], [이벤트 정보] 버튼을 눌러 상세 내용을 확인하고, 제휴 바로가기 버튼이 있는 업소는 누르면 제휴술집 카드로 바로 이동합니다." },
           { t: "3. 지도 · 티맵 · 주소 복사", d: "주소 옆 [복사] 버튼으로 주소를 복사할 수 있으며, [지도](네이버 지도)와 [티맵] 버튼으로 바로 길안내를 열 수 있습니다." },
-          { t: "4. 조각모임 이용", d: "[+ 남자조각], [+ 여자조각] 버튼으로 모임을 등록할 수 있으며, 모집 시간이 지나면 자동 마감됩니다. 작성자(또는 비회원 비밀번호 일치 시)는 [마감/모집재개], [수정], [삭제], [카톡 공유]를 사용할 수 있습니다." },
-          { t: "5. 실시간 한줄 피드 및 회원정보", d: "비회원도 닉네임·비밀번호 설정 후 한줄 글·사진(자동 압축)·댓글·답글 작성 및 수정·삭제가 가능합니다. 작성자 닉네임을 누르면 해당 회원의 정보와 작성글 목록에서 클릭해 바로 이동할 수 있습니다." },
+          { t: "4. 조각모임 · 피드 · 메뉴 스와이프", d: "화면을 좌우로 밀어 [업소가이드 ↔ 조각모임 ↔ 피드 ↔ ☰ 전체 메뉴]를 빠르게 전환할 수 있으며, 열린 메뉴도 오른쪽으로 밀어 닫을 수 있습니다." },
+          { t: "5. 실시간 피드 · 댓글 좋아요 및 회원정보", d: "비회원도 닉네임·비밀번호 설정 후 글·사진(자동 압축)·댓글·답글 작성 및 수정·삭제가 가능하며 글과 댓글 모두 좋아요를 누를 수 있습니다." },
           { t: "6. 신고 및 상단 공지", d: "부적절한 글이나 댓글은 [신고] 버튼으로 운영자에게 접수할 수 있습니다. 상단 1줄 공지 티커는 누르면 전체 내용을 볼 수 있고 [✕]로 닫아 둘 수 있습니다(새 공지가 올라오면 다시 표시됩니다)." }
         ];
     byId("infoDocTitle").textContent = docType === "terms" ? "📜 이용약관" : "📖 사용가이드";
@@ -2819,7 +3019,7 @@ window.nightApp = (function () {
   function init() {
     initScrollLockGuards(); initKakaoSdk(); initFirebaseAuth(); syncAuthUi(); syncStickySearchTop();
     syncVenueCategorySelect(); render(); renderCommunityMenus(); loadBansAndNotice(); loadVenueOverrides(); loadRegionsAndMenus();
-    resetBadgesIfNewKstDay(); refreshAllBoardCounts(); initMainTabSwipe(); initPullToRefresh("jogak"); initPullToRefresh("feed");
+    resetBadgesIfNewKstDay(); refreshAllBoardCounts(); initMainTabSwipe(); initMenuDrawerSwipe(); initPullToRefresh("jogak"); initPullToRefresh("feed");
     applyTabPanels(getSavedTab(), false); updateVisitorStats(true);
     window.addEventListener("scroll", function () { var b = byId("topFloatBtn"); if (b) b.classList.toggle("show", (window.scrollY || 0) > 260); }, { passive: true });
     byId("topFloatBtn").onclick = function () { restoreScrollImmediate(0); }; window.addEventListener("resize", syncStickySearchTop);
@@ -2867,7 +3067,8 @@ window.nightApp = (function () {
     openReportsModal: openReportsModal, closeReportsModal: closeReportsModal, warnOrBanUser: warnOrBanUser, reportContent: reportContent,
     openMemberInfoModal: openMemberInfoModal, closeMemberInfoModal: closeMemberInfoModal, jumpToBoardPost: jumpToBoardPost,
     shareBoardPost: shareBoardPost, shareJogakPost: shareJogakPost,
-    toggleBoardLike: toggleBoardLike, toggleReplyBox: toggleReplyBox, setReplyMention: setReplyMention, clearReplyTarget: clearReplyTarget,
+    toggleBoardLike: toggleBoardLike, toggleReplyLike: toggleReplyLike,
+    toggleReplyBox: toggleReplyBox, setReplyMention: setReplyMention, clearReplyTarget: clearReplyTarget,
     submitReply: submitReply, startEditReply: startEditReply, deleteReply: deleteReply,
     filterByAuthor: filterByAuthor, clearAuthorFilter: clearAuthorFilter, autoGrowTextarea: autoGrowTextarea
   };
