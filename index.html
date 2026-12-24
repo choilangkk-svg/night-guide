@@ -289,7 +289,8 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .admin-chip-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:999px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
 .admin-chip-btn:disabled{opacity:0.35;cursor:not-allowed}
 .admin-chip-btn.danger{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
-.report-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 9px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:#71717a;font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.report-btn{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:#71717a;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.report-btn:hover{background:#fff1f2;border-color:#fecdd3;color:#be123c}
 .admin-drawer-section{display:none}.admin-drawer-section.show{display:block}
 .venue-edit-btn{display:inline-flex;align-items:center;justify-content:center;height:23px;padding:0 9px;border-radius:999px;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .report-item{background:var(--surface-2);border:1px solid var(--border-soft);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:12.5px}
@@ -362,8 +363,31 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .post-del-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
 .post-content{font-size:13.5px;color:#27272a;line-height:1.55;margin:0;white-space:pre-wrap;word-break:break-word}
 .post-engage-bar{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-soft)}
+.post-engage-bar .report-btn{margin-left:auto}
 .like-btn,.reply-toggle-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .like-btn.liked{background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
+.like-btn.pop{animation:likePop .32s cubic-bezier(.22,1.4,.36,1)}
+@keyframes likePop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.16)}
+  100%{transform:scale(1)}
+}
+.floating-heart{
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  color:#e1306c;
+  font-size:18px;
+  line-height:1;
+  user-select:none;
+  will-change:transform,opacity;
+  animation:heartFloatUp var(--dur,760ms) ease-out forwards;
+}
+@keyframes heartFloatUp{
+  0%{opacity:0;transform:translate(-50%,0) scale(0.6) rotate(0deg)}
+  18%{opacity:1;transform:translate(calc(-50% + var(--dx,0px) * 0.3),-12px) scale(1.15) rotate(var(--rot,0deg))}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-58px) scale(0.85) rotate(var(--rot,0deg))}
+}
 .reply-box{margin-top:10px;padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border-soft);display:grid;gap:8px}
 .reply-list{display:grid;gap:6px}
 .reply-item{padding:8px 10px;border-radius:10px;background:#ffffff;border:1px solid var(--border-soft);font-size:12.5px;line-height:1.45}
@@ -377,6 +401,8 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .reply-action-btn{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .reply-action-btn.reply-child{background:#fdf2f8;border-color:#f9a8d4;color:#be185d}
 .reply-action-btn.del:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+.reply-action-btn.report{color:#71717a}
+.reply-action-btn.report:hover{background:#fff1f2;border-color:#fecdd3;color:#be123c}
 .reply-text{color:#27272a;white-space:pre-wrap;word-break:break-word}
 .reply-target-banner{display:none;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;border-radius:9px;background:#fdf2f8;border:1px solid #f5b8d0;color:#be185d;font-size:11.5px;font-weight:700}
 .reply-target-banner.show{display:flex}
@@ -1281,7 +1307,7 @@ window.nightApp = (function () {
       body.innerHTML = "";
       keys.forEach(function (rk) {
         var r = data[rk] || {}, div = document.createElement("div"); div.className = "report-item";
-        div.innerHTML = '<div class="report-item-head"><span>[' + escapeHtml(r.boardType || "") + '] ' + escapeHtml(r.targetAuthor || "회원") + '</span><span>' + escapeHtml(formatKstDateTime(r.createdAt)) + '</span></div><div>사유: ' + escapeHtml(r.reason || "") + '</div>';
+        div.innerHTML = '<div class="report-item-head"><span>[' + escapeHtml(r.boardType || "") + (r.replyKey ? '·댓글' : '·글') + '] ' + escapeHtml(r.targetAuthor || "회원") + '</span><span>' + escapeHtml(formatKstDateTime(r.createdAt)) + '</span></div><div>사유: ' + escapeHtml(r.reason || "") + '</div>';
         var acts = document.createElement("div"); acts.className = "report-item-actions";
         var del = document.createElement("button"); del.type = "button"; del.className = "admin-chip-btn danger"; del.textContent = "신고 삭제";
         del.onclick = function () { authedFetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideReports/" + encodeURIComponent(rk) + ".json", { method: "DELETE" }, function () { openReportsModal(); }); };
@@ -2405,7 +2431,55 @@ window.nightApp = (function () {
   function goBoardPage(t, page) { boardPageState[t] = Math.max(1, Number(page) || 1); renderBoardList(t, boardCache[t]); }
   function renderBoardPagination(t, total, cur) { buildPaginationButtons(byId(t === "jogak" ? "jogakPagination" : "feedPagination"), total, cur, function (pn) { goBoardPage(t, pn); }); }
   function goGuidePage(page) { guidePageState = Math.max(1, Number(page) || 1); render(); }
-  function toggleBoardLike(t, key) { var p = boardCache[t] && boardCache[t][key]; if (!p) return; var liked = readLikedMap(), sid = getPostStorageId(t, key), already = Boolean(liked[sid]); var next = already ? Math.max(0, (p.likes || 0) - 1) : (p.likes || 0) + 1; liked[sid] = !already; writeLikedMap(liked); p.likes = next; renderBoardList(t, boardCache[t]); authedFetch(getBoardItemEndpoint(t, key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: next }) }, function () {}); }
+
+  function spawnFloatingHearts(btnEl) {
+    if (!btnEl || !btnEl.getBoundingClientRect) return;
+    var rect = btnEl.getBoundingClientRect();
+    var baseX = rect.left + Math.min(rect.width * 0.35, 34);
+    var baseY = rect.top + rect.height * 0.35;
+    var configs = [
+      { dx: 0, rot: -6, size: 19, dur: 760, delay: 0 },
+      { dx: -16, rot: -18, size: 13, dur: 700, delay: 60 },
+      { dx: 16, rot: 16, size: 14, dur: 740, delay: 110 }
+    ];
+    configs.forEach(function (cfg) {
+      setTimeout(function () {
+        var el = document.createElement("span");
+        el.className = "floating-heart";
+        el.textContent = "♥";
+        el.style.left = baseX + "px";
+        el.style.top = baseY + "px";
+        el.style.fontSize = cfg.size + "px";
+        el.style.setProperty("--dx", cfg.dx + "px");
+        el.style.setProperty("--rot", cfg.rot + "deg");
+        el.style.setProperty("--dur", cfg.dur + "ms");
+        document.body.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, cfg.dur + 40);
+      }, cfg.delay);
+    });
+  }
+
+  function toggleBoardLike(t, key, btnEl) {
+    var p = boardCache[t] && boardCache[t][key]; if (!p) return;
+    var liked = readLikedMap(), sid = getPostStorageId(t, key), already = Boolean(liked[sid]);
+    var nextLiked = !already;
+    var next = already ? Math.max(0, (p.likes || 0) - 1) : (p.likes || 0) + 1;
+    liked[sid] = nextLiked; writeLikedMap(liked); p.likes = next;
+    if (btnEl) {
+      btnEl.classList.toggle("liked", nextLiked);
+      btnEl.textContent = (nextLiked ? "♥ 좋아요 " : "♡ 좋아요 ") + next;
+      if (nextLiked) {
+        btnEl.classList.remove("pop");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("pop");
+        spawnFloatingHearts(btnEl);
+      }
+    } else {
+      renderBoardList(t, boardCache[t]);
+    }
+    authedFetch(getBoardItemEndpoint(t, key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: next }) }, function () {});
+  }
+
   function toggleReplyBox(t, key) { var sid = getPostStorageId(t, key); openReplyBoxes[sid] = !openReplyBoxes[sid]; renderBoardList(t, boardCache[t]); }
   function setReplyMention(t, postKey, targetAuthor, targetReplyKey) { replyTargetState[getPostStorageId(t, postKey)] = { key: targetReplyKey || "", author: targetAuthor || "회원" }; openReplyBoxes[getPostStorageId(t, postKey)] = true; renderBoardList(t, boardCache[t]); }
   function clearReplyTarget(t, postKey) { delete replyTargetState[getPostStorageId(t, postKey)]; renderBoardList(t, boardCache[t]); }
@@ -2485,7 +2559,6 @@ window.nightApp = (function () {
       if (boardType === "jogak") { var shb = document.createElement("button"); shb.type = "button"; shb.className = "post-share-btn"; shb.textContent = "카톡 공유"; shb.onclick = function () { shareBoardPost(boardType, post._key); }; actions.appendChild(shb); }
       if (canEditItem(post)) { var eb = document.createElement("button"); eb.type = "button"; eb.className = "post-edit-btn"; eb.textContent = "수정"; eb.onclick = boardType === "jogak" ? function () { openJogakEditModal(post._key); } : function () { startEditBoardPost(boardType, post._key); }; actions.appendChild(eb); }
       if (canDeleteItem(post)) { var db = document.createElement("button"); db.type = "button"; db.className = "post-del-btn"; db.textContent = "삭제"; db.onclick = function () { deleteBoardPost(boardType, post._key); }; actions.appendChild(db); }
-      if (!isAuthorOwner(post)) { var repBtn = document.createElement("button"); repBtn.type = "button"; repBtn.className = "report-btn"; repBtn.textContent = "신고"; repBtn.onclick = function () { reportContent(boardType, post._key, "", post.author || "회원"); }; actions.appendChild(repBtn); }
       if (isAdminUser() && post.authorUid) {
         var warnBtn = document.createElement("button"); warnBtn.type = "button"; warnBtn.className = "admin-chip-btn"; warnBtn.textContent = "경고"; warnBtn.onclick = function () { warnOrBanUser(post.authorUid, post.author || "회원", "warn"); };
         var unwarnBtn = document.createElement("button"); unwarnBtn.type = "button"; unwarnBtn.className = "admin-chip-btn"; unwarnBtn.textContent = "경고취소"; unwarnBtn.onclick = function () { warnOrBanUser(post.authorUid, post.author || "회원", "unwarn"); };
@@ -2527,9 +2600,15 @@ window.nightApp = (function () {
       }
       if (showBody) {
         var ebBar = document.createElement("div"); ebBar.className = "post-engage-bar";
-        var lb = document.createElement("button"); lb.type = "button"; lb.className = "like-btn" + (isLiked ? " liked" : ""); lb.textContent = (isLiked ? "♥ 좋아요 " : "♡ 좋아요 ") + (Number(post.likes) || 0); lb.onclick = function () { toggleBoardLike(boardType, post._key); };
+        var lb = document.createElement("button"); lb.type = "button"; lb.className = "like-btn" + (isLiked ? " liked" : ""); lb.textContent = (isLiked ? "♥ 좋아요 " : "♡ 좋아요 ") + (Number(post.likes) || 0); lb.onclick = function () { toggleBoardLike(boardType, post._key, lb); };
         var rb = document.createElement("button"); rb.type = "button"; rb.className = "reply-toggle-btn"; rb.textContent = "💬 댓글 " + replies.length; rb.onclick = function () { toggleReplyBox(boardType, post._key); };
-        ebBar.appendChild(lb); ebBar.appendChild(rb); card.appendChild(ebBar);
+        ebBar.appendChild(lb); ebBar.appendChild(rb);
+        if (!isAuthorOwner(post)) {
+          var repBtn = document.createElement("button"); repBtn.type = "button"; repBtn.className = "report-btn"; repBtn.textContent = "🚨 신고";
+          repBtn.onclick = function () { reportContent(boardType, post._key, "", post.author || "회원"); };
+          ebBar.appendChild(repBtn);
+        }
+        card.appendChild(ebBar);
         if (openReplyBoxes[sid] || replies.length) {
           var rBox = document.createElement("div"); rBox.className = "reply-box";
           if (replies.length) {
@@ -2544,6 +2623,11 @@ window.nightApp = (function () {
               var b1 = document.createElement("button"); b1.type = "button"; b1.className = "reply-action-btn reply-child"; b1.textContent = "답글"; b1.onclick = function () { setReplyMention(boardType, post._key, r.author, r._key); }; ra.appendChild(b1);
               if (canEditItem(r)) { var b2 = document.createElement("button"); b2.type = "button"; b2.className = "reply-action-btn"; b2.textContent = "수정"; b2.onclick = function () { startEditReply(boardType, post._key, r._key); }; ra.appendChild(b2); }
               if (canDeleteItem(r)) { var b3 = document.createElement("button"); b3.type = "button"; b3.className = "reply-action-btn del"; b3.textContent = "삭제"; b3.onclick = function () { deleteReply(boardType, post._key, r._key); }; ra.appendChild(b3); }
+              if (!isAuthorOwner(r)) {
+                var b4 = document.createElement("button"); b4.type = "button"; b4.className = "reply-action-btn report"; b4.textContent = "신고";
+                b4.onclick = function () { reportContent(boardType, post._key, r._key, r.author || "회원"); };
+                ra.appendChild(b4);
+              }
               rh.appendChild(ra); rItem.appendChild(rh); var rt = document.createElement("div"); rt.className = "reply-text"; appendLinkifiedText(rt, r.content); rItem.appendChild(rt); rList.appendChild(rItem);
             });
             rBox.appendChild(rList);
@@ -2702,7 +2786,7 @@ window.nightApp = (function () {
           { t: "3. 지도 · 티맵 · 주소 복사", d: "주소 옆 [복사] 버튼으로 주소를 복사할 수 있으며, [지도](네이버 지도)와 [티맵] 버튼으로 바로 길안내를 열 수 있습니다." },
           { t: "4. 조각모임 이용", d: "[+ 남자조각], [+ 여자조각] 버튼으로 모임을 등록할 수 있으며, 모집 시간이 지나면 자동 마감됩니다. 작성자(또는 비회원 비밀번호 일치 시)는 [마감/모집재개], [수정], [삭제], [카톡 공유]를 사용할 수 있습니다." },
           { t: "5. 실시간 한줄 피드 및 회원정보", d: "비회원도 닉네임·비밀번호 설정 후 한줄 글·사진(자동 압축)·댓글·답글 작성 및 수정·삭제가 가능합니다. 작성자 닉네임을 누르면 해당 회원의 정보와 작성글 목록에서 클릭해 바로 이동할 수 있습니다." },
-          { t: "6. 신고 및 상단 공지", d: "부적절한 글은 [신고] 버튼으로 운영자에게 접수할 수 있습니다. 상단 1줄 공지 티커는 누르면 전체 내용을 볼 수 있고 [✕]로 닫아 둘 수 있습니다(새 공지가 올라오면 다시 표시됩니다)." }
+          { t: "6. 신고 및 상단 공지", d: "부적절한 글이나 댓글은 [신고] 버튼으로 운영자에게 접수할 수 있습니다. 상단 1줄 공지 티커는 누르면 전체 내용을 볼 수 있고 [✕]로 닫아 둘 수 있습니다(새 공지가 올라오면 다시 표시됩니다)." }
         ];
     byId("infoDocTitle").textContent = docType === "terms" ? "📜 이용약관" : "📖 사용가이드";
     byId("infoDocBody").innerHTML = secs.map(function (s) { return '<div class="info-doc-sec"><div class="info-doc-sec-title">' + escapeHtml(s.t) + '</div><p class="info-doc-sec-desc">' + escapeHtml(s.d) + '</p></div>'; }).join("");
