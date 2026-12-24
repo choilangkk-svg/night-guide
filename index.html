@@ -531,6 +531,9 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
   .jogak-seg-btn{font-size:11.2px;padding:0 4px}
   .post-close-btn,.post-share-btn,.post-edit-btn,.post-del-btn{padding:0 9px;font-size:11px}
 }
+/* 뱃지·버튼 없는 빈 상단 줄 숨김 + 카드 위쪽 흰 여백 축소 */
+#feedPostList .post-head-top:not(:has(.post-meta > *, .post-actions > *)) { display: none; }
+#feedPostList .post-card { padding-top: 18px; }
 </style>
 </head>
 <body>
