@@ -202,9 +202,16 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .search-suggest-item:hover,.search-suggest-item:active{background:#fdf2f8}
 .search-suggest-meta{font-size:11px;font-weight:700;color:var(--text-muted);white-space:nowrap}
 
+.filter-panel{padding:10px 12px}
+.filter-line{display:flex;align-items:flex-start;gap:7px}
+.filter-line + .filter-line{margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft)}
+.filter-line-label{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 8px;border-radius:8px;background:var(--surface-3);color:var(--text-muted);font-size:11px;font-weight:800}
 .filter-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:8px;padding-bottom:2px;user-select:none}
 .filter-row:first-of-type{margin-top:0}
-.filter-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer}
+.filter-row.is-scroll{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin-top:0;padding-bottom:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filter-row.is-scroll::-webkit-scrollbar{display:none}
+.filter-line.expanded .filter-row.is-scroll{flex-wrap:wrap;overflow-x:visible}
+.filter-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer}
 .filter-chip.on{background:var(--ig-rose);border-color:var(--ig-rose);color:#ffffff;box-shadow:0 2px 8px rgba(225,48,108,0.22)}
 .chip-count{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;line-height:1;opacity:0.78}
 .filter-chip.all-chip{background:#f4f4f6;border-color:#d4d4d8;color:#27272a}
@@ -213,6 +220,13 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .filter-chip.cat-club.on{background:#833ab4;border-color:#833ab4;color:#ffffff}
 .filter-chip.cat-pub.on{background:#e1306c;border-color:#e1306c;color:#ffffff}
 .filter-chip.cat-partner.on{background:#0f766e;border-color:#0f766e;color:#ffffff}
+.filter-chip.cat-blue.on{background:#2563eb;border-color:#2563eb;color:#ffffff}
+.filter-chip.cat-green.on{background:#16a34a;border-color:#16a34a;color:#ffffff}
+.filter-chip.cat-red.on{background:#dc2626;border-color:#dc2626;color:#ffffff}
+.filter-chip.cat-slate.on{background:#475569;border-color:#475569;color:#ffffff}
+#regionFilters .filter-chip.on{background:#18181b;border-color:#18181b;color:#ffffff;box-shadow:0 2px 6px rgba(24,24,27,0.18)}
+.filter-expand-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:30px;height:32px;padding:0;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .15s}
+.filter-line.expanded .filter-expand-btn{transform:rotate(180deg);background:#fdf2f8;border-color:#f5b8d0;color:var(--ig-rose-dark)}
 
 .venue-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--ig-shadow);scroll-margin-top:calc(var(--sticky-header-h,98px) + 64px)}
 .venue-top{margin-bottom:12px}
@@ -229,6 +243,10 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .venue-card.cat-club .cat-badge{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}
 .venue-card.cat-pub .cat-badge{background:#fdf2f8;border-color:#fbcfe8;color:#be185d}
 .venue-card.cat-partner .cat-badge{background:#f0fdfa;border-color:#99f6e4;color:#0f766e}
+.venue-card.cat-blue .cat-badge{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.venue-card.cat-green .cat-badge{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}
+.venue-card.cat-red .cat-badge{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.venue-card.cat-slate .cat-badge{background:#f1f5f9;border-color:#cbd5e1;color:#334155}
 .venue-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .venue-name{display:flex;align-items:center;font-size:18px;font-weight:800;color:var(--text);margin:0;line-height:1.3;word-break:keep-all}
 .partner-jump-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 11px;border-radius:999px;background:#f0fdfa;border:1px solid #5eead4;color:#0f766e;font:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;flex-shrink:0}
@@ -522,6 +540,7 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
     </div>
     <div id="adminToolsList" class="drawer-list" style="display:none;">
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openVenueCreateModal()">➕ 업소 추가 (DB 병합)</button>
+      <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openCategoryAdminModal()">🏷️ 업종 추가/관리</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openRegionAdminModal()">🗺️ 지역 추가/관리</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openMenuAdminModal()">🔗 메뉴·그룹 추가/수정</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openNoticeAdminModal()">📢 상단 공지 발행/수정</button>
@@ -558,9 +577,17 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
       <div id="searchSuggestBox" class="search-suggest-box" role="listbox" aria-label="검색 추천 업소"></div>
     </div>
   </div>
-  <section class="panel" aria-label="업소 필터">
-    <div class="filter-row" id="categoryFilters" aria-label="업종 필터"></div>
-    <div class="filter-row" id="regionFilters" aria-label="지역 필터"></div>
+  <section class="panel filter-panel" aria-label="업소 필터">
+    <div class="filter-line" id="categoryFilterLine">
+      <span class="filter-line-label">업종</span>
+      <div class="filter-row is-scroll" id="categoryFilters" aria-label="업종 필터"></div>
+      <button type="button" class="filter-expand-btn" id="catExpandBtn" onclick="nightApp.toggleFilterExpand('cat')" aria-expanded="false" title="업종 전체 펼치기">▾</button>
+    </div>
+    <div class="filter-line" id="regionFilterLine">
+      <span class="filter-line-label">지역</span>
+      <div class="filter-row is-scroll" id="regionFilters" aria-label="지역 필터"></div>
+      <button type="button" class="filter-expand-btn" id="regExpandBtn" onclick="nightApp.toggleFilterExpand('reg')" aria-expanded="false" title="지역 전체 펼치기">▾</button>
+    </div>
   </section>
   <section id="venueList" aria-label="업소 목록"></section>
   <nav id="guidePagination" class="board-pagination" aria-label="업소가이드 페이지"></nav>
@@ -705,6 +732,41 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
       <div class="feed-inline-form"><input id="regionAdminInput" class="board-input" type="text" maxlength="20" placeholder="예: 강원, 제주, 울산" required><button type="submit" class="board-submit-btn" style="width:auto;padding:0 16px;">추가</button></div>
       <div id="regionAdminList" style="margin-top:10px;"></div>
     </form>
+  </div>
+</div>
+
+<div id="categoryAdminModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="categoryAdminTitle">
+  <div class="info-doc-card">
+    <div class="info-doc-head"><h2 id="categoryAdminTitle" class="info-doc-title">🏷️ 업종 추가/관리</h2><button type="button" class="info-doc-close" onclick="nightApp.closeCategoryAdminModal()" aria-label="닫기">✕</button></div>
+    <div class="info-doc-body" style="padding-right:2px;">
+      <form class="menu-admin-box board-write-form" onsubmit="return nightApp.saveCategoryItem(event)">
+        <input type="hidden" id="catEditId">
+        <div class="board-row-2">
+          <div>
+            <label class="field-label" for="catNameInput">업종 이름</label>
+            <input id="catNameInput" class="board-input" type="text" maxlength="16" placeholder="예: 라운지, 펍" required>
+          </div>
+          <div>
+            <label class="field-label" for="catColorSelect">버튼 색상</label>
+            <select id="catColorSelect" class="board-select">
+              <option value="cat-night">주황 (나이트)</option>
+              <option value="cat-club">보라 (클럽)</option>
+              <option value="cat-pub">핑크 (감성주점)</option>
+              <option value="cat-partner">청록 (제휴술집)</option>
+              <option value="cat-blue">파랑</option>
+              <option value="cat-green">초록</option>
+              <option value="cat-red">빨강</option>
+              <option value="cat-slate">회색</option>
+            </select>
+          </div>
+        </div>
+        <div class="jogak-modal-foot" style="margin-top:4px;padding-top:8px;">
+          <button type="button" class="jogak-modal-cancel" onclick="nightApp.resetCategoryAdminForm()">초기화</button>
+          <button type="submit" id="catSaveBtn" class="jogak-modal-submit">업종 저장</button>
+        </div>
+      </form>
+      <div id="catAdminList" style="margin-top:8px;"></div>
+    </div>
   </div>
 </div>
 
@@ -942,8 +1004,26 @@ window.nightApp = (function () {
     return out;
   }
 
-  var VENUES = dedupeVenues(RAW_VENUES);
-  var CATEGORIES = ["전체", "나이트", "클럽", "감성주점", "제휴술집"];
+  var DEFAULT_CATEGORIES = [
+    { id: "night", name: "나이트", color: "cat-night", order: 10 },
+    { id: "club", name: "클럽", color: "cat-club", order: 20 },
+    { id: "pub", name: "감성주점", color: "cat-pub", order: 30 },
+    { id: "partner", name: "제휴술집", color: "cat-partner", order: 40 }
+  ];
+  var DEFAULT_REGION_ORDER = ["서울", "경기", "인천", "대전", "충남", "충북", "대구", "부산", "포항"];
+  var venueRandomSeed = {};
+  function getVenueRandomScore(id) {
+    var k = String(id || "");
+    if (venueRandomSeed[k] === undefined) venueRandomSeed[k] = Math.random();
+    return venueRandomSeed[k];
+  }
+  function sortVenuesRandomly(list) {
+    return (list || []).slice().sort(function (a, b) {
+      return getVenueRandomScore(a.id) - getVenueRandomScore(b.id);
+    });
+  }
+
+  var VENUES = sortVenuesRandomly(dedupeVenues(RAW_VENUES));
   var MAIN_TABS = ["guide", "jogak", "feed"];
   var activeCategory = "전체", activeRegion = "전체", guidePageState = 1, activeMainTab = "guide";
   var jogakFilter = "all", jogakGenderFilter = "all";
@@ -1216,12 +1296,13 @@ window.nightApp = (function () {
     var base = dedupeVenues(RAW_VENUES), map = {};
     base.forEach(function (v) { var ov = venueOverrides[v.id]; map[v.id] = (ov && typeof ov === "object") ? Object.assign({}, v, ov, { waiters: Array.isArray(ov.waiters) ? ov.waiters : (v.waiters || []) }) : v; });
     Object.keys(venueOverrides || {}).forEach(function (id) { if (!map[id] && venueOverrides[id] && typeof venueOverrides[id] === "object") map[id] = Object.assign({ id: id, waiters: [] }, venueOverrides[id]); });
-    VENUES = Object.keys(map).map(function (k) { return map[k]; });
+    VENUES = sortVenuesRandomly(Object.keys(map).map(function (k) { return map[k]; }));
   }
   function loadVenueOverrides() { fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideVenues.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { venueOverrides = (d && typeof d === "object") ? d : {}; rebuildMergedVenues(); render(); }).catch(function () {}); }
   function openVenueCreateModal() {
     if (!isAdminUser()) return;
-    byId("veIsNew").value = "1"; byId("veId").readOnly = false; byId("veId").value = ""; byId("veName").value = ""; byId("veRegion").value = "서울"; byId("veCategory").value = "나이트";
+    byId("veIsNew").value = "1"; byId("veId").readOnly = false; byId("veId").value = ""; byId("veName").value = ""; byId("veRegion").value = "서울";
+    syncVenueCategorySelect("나이트");
     byId("vePhone").value = ""; byId("veAddress").value = ""; byId("veNaverUrl").value = ""; byId("veInstaUrl").value = "";
     byId("vePartnerLabel").value = ""; byId("vePartnerTargetId").value = "";
     byId("veServiceInfo").value = ""; byId("vePrices").value = ""; byId("veEntry").value = ""; byId("veEvents").value = ""; byId("veHoliday").value = ""; byId("veParking").value = ""; byId("veWaitersJson").value = "[]";
@@ -1232,7 +1313,8 @@ window.nightApp = (function () {
     var v = VENUES.filter(function (x) { return x.id === venueId; })[0]; if (!v) return;
     var bj = PARTNER_JUMP_MAP[v.id] || {};
     byId("veIsNew").value = "0"; byId("veId").readOnly = true; byId("veId").value = v.id; byId("veName").value = v.name || ""; byId("veRegion").value = v.region || "";
-    byId("veCategory").value = v.category || "나이트"; byId("vePhone").value = v.phone || ""; byId("veAddress").value = v.address || ""; byId("veNaverUrl").value = v.naverUrl || "";
+    syncVenueCategorySelect(v.category || "나이트");
+    byId("vePhone").value = v.phone || ""; byId("veAddress").value = v.address || ""; byId("veNaverUrl").value = v.naverUrl || "";
     byId("veInstaUrl").value = v.instaUrl || "";
     byId("vePartnerLabel").value = v.partnerLabel !== undefined ? v.partnerLabel : (bj.label || "");
     byId("vePartnerTargetId").value = v.partnerTargetId !== undefined ? v.partnerTargetId : (bj.targetId || "");
@@ -1270,14 +1352,64 @@ window.nightApp = (function () {
     }, "기본값 원복");
   }
 
+  function isCatRecord(key, val) {
+    return String(key || "").indexOf("_cat_") === 0 || Boolean(val && val.type === "category");
+  }
+  function getCatStorageKey(cid) { return "_cat_" + cid; }
+
+  function getMergedCategories() {
+    var list = DEFAULT_CATEGORIES.map(function (c) {
+      var ov = extraRegions[getCatStorageKey(c.id)];
+      return (ov && typeof ov === "object") ? Object.assign({}, c, ov, { id: c.id }) : Object.assign({}, c);
+    });
+    Object.keys(extraRegions || {}).forEach(function (k) {
+      var val = extraRegions[k];
+      if (!val || typeof val !== "object" || !isCatRecord(k, val)) return;
+      var cid = String(val.catId || k.replace(/^_cat_/, "")).trim();
+      if (!cid || list.some(function (x) { return x.id === cid; })) return;
+      list.push(Object.assign({ id: cid, name: "기타", color: "cat-slate", order: 999 }, val, { id: cid }));
+    });
+    return list
+      .filter(function (c) { return c && !c.deleted && String(c.name || "").trim(); })
+      .sort(function (a, b) { return (Number(a.order) || 999) - (Number(b.order) || 999); });
+  }
+
+  function syncVenueCategorySelect(selectedName) {
+    var sel = byId("veCategory");
+    if (!sel) return;
+    var cats = getMergedCategories();
+    var target = selectedName || sel.value || (cats[0] && cats[0].name) || "나이트";
+    sel.innerHTML = "";
+    cats.forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c.name;
+      opt.textContent = c.name;
+      sel.appendChild(opt);
+    });
+    if (target && !cats.some(function (c) { return c.name === target; })) {
+      var extraOpt = document.createElement("option");
+      extraOpt.value = target;
+      extraOpt.textContent = target;
+      sel.appendChild(extraOpt);
+    }
+    sel.value = target;
+  }
+
   function loadRegionsAndMenus() {
-    fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideRegions.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { extraRegions = (d && typeof d === "object") ? d : {}; renderFilters(); }).catch(function () {});
-    fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideMenuItems.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { menuOverrides = (d && typeof d === "object") ? d : {}; renderCommunityMenus(); }).catch(function () {});
+    fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideRegions.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { extraRegions = (d && typeof d === "object") ? d : {}; syncVenueCategorySelect(); render(); })
+      .catch(function () {});
+    fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideMenuItems.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { menuOverrides = (d && typeof d === "object") ? d : {}; renderCommunityMenus(); })
+      .catch(function () {});
   }
   function openRegionAdminModal() { if (!isAdminUser()) return; renderRegionAdminList(); byId("regionAdminModal").classList.add("show"); syncBodyScrollLock(); }
   function closeRegionAdminModal() { byId("regionAdminModal").classList.remove("show"); syncBodyScrollLock(); }
   function renderRegionAdminList() {
-    var wrap = byId("regionAdminList"), keys = Object.keys(extraRegions || {});
+    var wrap = byId("regionAdminList");
+    var keys = Object.keys(extraRegions || {}).filter(function (k) { return !isCatRecord(k, extraRegions[k]); });
     wrap.innerHTML = keys.length ? "" : '<div class="empty-state">추가된 지역이 없습니다.</div>';
     keys.forEach(function (k) {
       var name = String((extraRegions[k] && extraRegions[k].name) || extraRegions[k] || k).trim(), div = document.createElement("div"); div.className = "report-item";
@@ -1292,6 +1424,94 @@ window.nightApp = (function () {
     var name = byId("regionAdminInput").value.trim(); if (!name) return false;
     var key = name.replace(/[^a-zA-Z0-9가-힣_-]/g, "_");
     authedFetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideRegions/" + encodeURIComponent(key) + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name }) }, function () { extraRegions[key] = { name: name }; byId("regionAdminInput").value = ""; renderFilters(); renderRegionAdminList(); });
+    return false;
+  }
+
+  function openCategoryAdminModal() { if (!isAdminUser()) return; resetCategoryAdminForm(); renderCategoryAdminList(); byId("categoryAdminModal").classList.add("show"); syncBodyScrollLock(); }
+  function closeCategoryAdminModal() { byId("categoryAdminModal").classList.remove("show"); syncBodyScrollLock(); }
+  function resetCategoryAdminForm() {
+    byId("catEditId").value = "";
+    byId("catNameInput").value = "";
+    byId("catColorSelect").value = "cat-blue";
+    byId("catSaveBtn").textContent = "업종 저장";
+  }
+  function moveCategoryItem(cid, dir) {
+    if (!isAdminUser()) return;
+    var list = getMergedCategories();
+    var idx = list.findIndex(function (x) { return x.id === cid; });
+    var targetIdx = idx + dir;
+    if (idx === -1 || targetIdx < 0 || targetIdx >= list.length) return;
+    var tmp = list[idx]; list[idx] = list[targetIdx]; list[targetIdx] = tmp;
+    list.forEach(function (c, i) {
+      var sk = getCatStorageKey(c.id);
+      var payload = { type: "category", catId: c.id, name: c.name, color: c.color || "cat-slate", order: (i + 1) * 10 };
+      extraRegions[sk] = payload;
+      authedFetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideRegions/" + encodeURIComponent(sk) + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function () {});
+    });
+    syncVenueCategorySelect(); render(); renderCategoryAdminList();
+  }
+  function deleteCategoryItem(cid, name) {
+    if (!isAdminUser() || !cid) return;
+    openConnectModal("[" + (name || cid) + "] 업종을 필터에서 삭제하시겠습니까?", function () {
+      var sk = getCatStorageKey(cid);
+      var isDefault = DEFAULT_CATEGORIES.some(function (d) { return d.id === cid; });
+      var url = String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideRegions/" + encodeURIComponent(sk) + ".json";
+      if (isDefault) {
+        var tombstone = { type: "category", catId: cid, deleted: true };
+        authedFetch(url, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(tombstone) }, function () {
+          extraRegions[sk] = tombstone; syncVenueCategorySelect(); render(); renderCategoryAdminList();
+        });
+      } else {
+        authedFetch(url, { method: "DELETE" }, function () {
+          delete extraRegions[sk]; syncVenueCategorySelect(); render(); renderCategoryAdminList();
+        });
+      }
+    }, "업종 삭제");
+  }
+  function renderCategoryAdminList() {
+    var wrap = byId("catAdminList");
+    if (!wrap) return;
+    var list = getMergedCategories();
+    wrap.innerHTML = list.length ? "" : '<div class="empty-state">등록된 업종이 없습니다.</div>';
+    list.forEach(function (c, idx) {
+      var div = document.createElement("div"); div.className = "report-item";
+      div.innerHTML = '<div class="report-item-head"><span>' + escapeHtml(c.name) + '</span></div>';
+      var acts = document.createElement("div"); acts.className = "report-item-actions";
+      var up = document.createElement("button"); up.type = "button"; up.className = "admin-chip-btn"; up.textContent = "▲"; up.disabled = idx === 0;
+      up.onclick = function () { moveCategoryItem(c.id, -1); };
+      var dn = document.createElement("button"); dn.type = "button"; dn.className = "admin-chip-btn"; dn.textContent = "▼"; dn.disabled = idx === list.length - 1;
+      dn.onclick = function () { moveCategoryItem(c.id, 1); };
+      var ed = document.createElement("button"); ed.type = "button"; ed.className = "admin-chip-btn"; ed.textContent = "수정";
+      ed.onclick = function () {
+        byId("catEditId").value = c.id;
+        byId("catNameInput").value = c.name;
+        byId("catColorSelect").value = c.color || "cat-slate";
+        byId("catSaveBtn").textContent = "수정 저장";
+        byId("catNameInput").focus();
+      };
+      var dl = document.createElement("button"); dl.type = "button"; dl.className = "admin-chip-btn danger"; dl.textContent = "삭제";
+      dl.onclick = function () { deleteCategoryItem(c.id, c.name); };
+      acts.appendChild(up); acts.appendChild(dn); acts.appendChild(ed); acts.appendChild(dl);
+      div.appendChild(acts); wrap.appendChild(div);
+    });
+  }
+  function saveCategoryItem(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault(); if (!isAdminUser()) return false;
+    var cid = byId("catEditId").value.trim() || ("c_" + Date.now());
+    var name = byId("catNameInput").value.trim();
+    var color = byId("catColorSelect").value || "cat-blue";
+    if (!name) return false;
+    var list = getMergedCategories();
+    var existing = list.filter(function (x) { return x.id === cid; })[0];
+    var maxOrder = list.reduce(function (acc, cur) { return Math.max(acc, Number(cur.order) || 0); }, 0);
+    var order = existing ? (Number(existing.order) || (maxOrder + 10)) : (maxOrder + 10);
+    var sk = getCatStorageKey(cid);
+    var payload = { type: "category", catId: cid, name: name, color: color, order: order };
+    authedFetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideRegions/" + encodeURIComponent(sk) + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err) {
+      if (err) { openNoticeModal("저장 실패", "권한을 확인해 주세요."); return; }
+      extraRegions[sk] = payload;
+      resetCategoryAdminForm(); syncVenueCategorySelect(); render(); renderCategoryAdminList();
+    });
     return false;
   }
 
@@ -1742,7 +1962,7 @@ window.nightApp = (function () {
     var header = document.querySelector("header.sticky-top"); if (!header) return;
     document.documentElement.style.setProperty("--sticky-header-h", Math.round(header.getBoundingClientRect().height || 98) + "px");
   }
-  function isAnyModalOrDrawerOpen() { return ["menuDrawer","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","menuAdminModal","noticeAdminModal","reportsModal","noticeModal","connectModal","priceModal","exitModal","infoDocModal"].some(function (id) { var el = byId(id); return el && el.classList.contains("show"); }); }
+  function isAnyModalOrDrawerOpen() { return ["menuDrawer","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","reportsModal","noticeModal","connectModal","priceModal","exitModal","infoDocModal"].some(function (id) { var el = byId(id); return el && el.classList.contains("show"); }); }
   function restoreScrollImmediate(y) {
     var targetY = Math.max(0, Number(y) || 0), htmlEl = document.documentElement, prev = htmlEl.style.scrollBehavior;
     htmlEl.style.scrollBehavior = "auto"; window.scrollTo(0, targetY);
@@ -1772,9 +1992,28 @@ window.nightApp = (function () {
   function toChosung(str) { var s = norm(str), out = ""; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); out += (c >= 0xAC00 && c <= 0xD7A3) ? (CHOSUNG_LIST[Math.floor((c - 0xAC00) / 588)] || s.charAt(i)) : s.charAt(i); } return out; }
   function isChosungOnly(str) { var s = norm(str); return Boolean(s) && s.split("").every(function (ch) { return CHOSUNG_LIST.indexOf(ch) !== -1; }); }
   function matchesQuery(text, rawQuery) { var nq = norm(rawQuery); if (!nq) return true; var nt = norm(text); return nt.indexOf(nq) !== -1 || (isChosungOnly(nq) && toChosung(nt).indexOf(nq) !== -1); }
-  function getCategoryAccentClass(cat) { return cat === "클럽" ? "cat-club" : cat === "감성주점" ? "cat-pub" : cat === "제휴술집" ? "cat-partner" : "cat-night"; }
+  function getCategoryAccentClass(cat) {
+    var found = getMergedCategories().filter(function (c) { return c.name === cat; })[0];
+    return (found && found.color) || "cat-slate";
+  }
   function getVenueSearchText(v) { return [v.name, v.region || "", v.category || "", v.address || "", v.phone || "", (v.waiters || []).map(function (w) { return w.name + " " + w.phone; }).join(" ")].join(" "); }
-  function getRegions() { var set = ["전체"]; VENUES.forEach(function (v) { if (v.region && set.indexOf(v.region) === -1) set.push(v.region); }); Object.keys(extraRegions || {}).forEach(function (k) { var n = String((extraRegions[k] && extraRegions[k].name) || extraRegions[k] || k).trim(); if (n && set.indexOf(n) === -1) set.push(n); }); return set; }
+  function getRegions() {
+    var unique = [];
+    var pushUnique = function (n) { var t = String(n || "").trim(); if (t && t !== "전체" && unique.indexOf(t) === -1) unique.push(t); };
+    VENUES.forEach(function (v) { pushUnique(v.region); });
+    Object.keys(extraRegions || {}).forEach(function (k) {
+      if (isCatRecord(k, extraRegions[k])) return;
+      pushUnique((extraRegions[k] && extraRegions[k].name) || extraRegions[k] || k);
+    });
+    unique.sort(function (a, b) {
+      var ia = DEFAULT_REGION_ORDER.indexOf(a), ib = DEFAULT_REGION_ORDER.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b, "ko");
+    });
+    return ["전체"].concat(unique);
+  }
   function getCategoryCounts() { var counts = { "전체": VENUES.length }; VENUES.forEach(function (v) { if (v.category) counts[v.category] = (counts[v.category] || 0) + 1; }); return counts; }
 
   function readJsonStorage(key) { try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; } }
@@ -1968,7 +2207,7 @@ window.nightApp = (function () {
       setTimeout(function () { autoGrowTextarea(byId("jogakContent")); }, 20);
     };
     if (!isAuthorOwner(post) && !isAdminUser() && post.guestPassHash) {
-      verifyGuestPassword(post, "jogak", key, function (ok, h) { if (오케이) proceed(h); });
+      verifyGuestPassword(post, "jogak", key, function (ok, h) { if (ok) proceed(h); });
       return;
     }
     proceed("");
@@ -2020,7 +2259,7 @@ window.nightApp = (function () {
     var p = boardCache.jogak && boardCache.jogak[key]; if (!p || !canEditItem(p)) return;
     var next = !Boolean(p.closed);
     var run = function () { authedFetch(getBoardItemEndpoint("jogak", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ closed: next, updatedAt: Date.now() }) }, function () { p.closed = next; renderBoardList("jogak", boardCache.jogak); }); };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "jogak", key, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "jogak", key, function (ok) { if (ok) run(); }); return; }
     run();
   }
 
@@ -2066,7 +2305,7 @@ window.nightApp = (function () {
 
     mainEl.addEventListener("touchstart", function (e) {
       if (isBodyScrollLocked || !e.touches || e.touches.length !== 1) return;
-      if (e.target && e.target.closest && e.target.closest("input, textarea, select, .reply-box, .search-suggest-box")) return;
+      if (e.target && e.target.closest && e.target.closest("input, textarea, select, .reply-box, .search-suggest-box, .filter-panel")) return;
       if (tabAnimTimer) { clearTimeout(tabAnimTimer); tabAnimTimer = null; }
       clearSlideClasses();
       suppressClickOnce = false;
@@ -2203,13 +2442,13 @@ window.nightApp = (function () {
       var next = window.prompt("댓글 수정", r.content || ""); if (next === null || !compactText(next)) return;
       authedFetch(getReplyItemEndpoint(t, pk, rk), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: compactText(next), updatedAt: Date.now() }) }, function () { loadBoardPosts(t, true); });
     };
-    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (ok) { if (ok) run(); }); return; }
     run();
   }
   function deleteReply(t, pk, rk) {
     var r = boardCache[t] && boardCache[t][pk] && boardCache[t][pk].replies && boardCache[t][pk].replies[rk]; if (!r || !canDeleteItem(r)) return;
     var run = function () { openConnectModal("댓글을 삭제하시겠습니까?", function () { authedFetch(getReplyItemEndpoint(t, pk, rk), { method: "DELETE" }, function () { loadBoardPosts(t, true); }); }, "삭제 확인"); };
-    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, t, pk + "_r_" + rk, function (ok) { if (ok) run(); }); return; }
     run();
   }
 
@@ -2370,18 +2609,40 @@ window.nightApp = (function () {
       byId("feedEditContent").value = p.content || ""; byId("feedEditModal").classList.add("show"); syncBodyScrollLock();
       setTimeout(function () { autoGrowTextarea(byId("feedEditContent")); }, 20);
     };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "feed", key, function (ok, h) { if (오케이) openModal(h); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "feed", key, function (ok, h) { if (ok) openModal(h); }); return; }
     openModal("");
   }
   function submitFeedEditForm(ev) { if (ev && ev.preventDefault) ev.preventDefault(); var key = byId("feedEditKey").value.trim(), trimmed = compactText(byId("feedEditContent").value); if (!key || !trimmed) return false; authedFetch(getBoardItemEndpoint("feed", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content: trimmed, updatedAt: Date.now() }) }, function () { closeFeedEditModal(); loadBoardPosts("feed"); }); return false; }
   function deleteBoardPost(boardType, key) {
     var p = boardCache[boardType] && boardCache[boardType][key]; if (!p || !canDeleteItem(p)) return;
     var run = function () { openConnectModal("이 글을 삭제하시겠습니까?", function () { authedFetch(getBoardItemEndpoint(boardType, key), { method: "DELETE" }, function () { removeMyPost(boardType, key); loadBoardPosts(boardType); }); }, "삭제 확인"); };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, boardType, key, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, boardType, key, function (ok) { if (ok) run(); }); return; }
     run();
   }
 
-  function renderCategoryFilters() { var wrap = byId("categoryFilters"); if (!wrap) return; wrap.innerHTML = ""; var counts = getCategoryCounts(); CATEGORIES.forEach(function (cat) { var on = activeCategory === cat, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (cat === "전체" ? " all-chip" : (" " + getCategoryAccentClass(cat))) + (on ? " on" : ""); b.innerHTML = (on ? '<span>✓</span>' : '') + '<span>' + escapeHtml(cat) + '</span><span class="chip-count">' + (counts[cat] || 0) + '</span>'; b.onclick = function () { activeCategory = cat; guidePageState = 1; render(); }; wrap.appendChild(b); }); }
+  function toggleFilterExpand(kind) {
+    var line = byId(kind === "reg" ? "regionFilterLine" : "categoryFilterLine");
+    var btn = byId(kind === "reg" ? "regExpandBtn" : "catExpandBtn");
+    if (!line || !btn) return;
+    var next = !line.classList.contains("expanded");
+    line.classList.toggle("expanded", next);
+    btn.setAttribute("aria-expanded", next ? "true" : "false");
+  }
+
+  function renderCategoryFilters() {
+    var wrap = byId("categoryFilters"); if (!wrap) return; wrap.innerHTML = "";
+    var cats = ["전체"].concat(getMergedCategories().map(function (c) { return c.name; }));
+    if (cats.indexOf(activeCategory) === -1) activeCategory = "전체";
+    var counts = getCategoryCounts();
+    cats.forEach(function (cat) {
+      var on = activeCategory === cat, b = document.createElement("button");
+      b.type = "button";
+      b.className = "filter-chip" + (cat === "전체" ? " all-chip" : (" " + getCategoryAccentClass(cat))) + (on ? " on" : "");
+      b.innerHTML = (on ? '<span>✓</span>' : '') + '<span>' + escapeHtml(cat) + '</span><span class="chip-count">' + (counts[cat] || 0) + '</span>';
+      b.onclick = function () { activeCategory = cat; guidePageState = 1; render(); };
+      wrap.appendChild(b);
+    });
+  }
   function renderFilters() { renderCategoryFilters(); var wrap = byId("regionFilters"); if (!wrap) return; wrap.innerHTML = ""; getRegions().forEach(function (reg) { var on = activeRegion === reg, b = document.createElement("button"); b.type = "button"; b.className = "filter-chip" + (reg === "전체" ? " all-chip" : "") + (on ? " on" : ""); b.innerHTML = (on ? '<span>✓</span>' : '') + '<span>' + escapeHtml(reg) + '</span>'; b.onclick = function () { activeRegion = reg; guidePageState = 1; render(); }; wrap.appendChild(b); }); }
   function renderSearchSuggest(rawQuery) { var box = byId("searchSuggestBox"); if (!box) return; var q = String(rawQuery || "").trim(); if (!norm(q)) { box.classList.remove("show"); box.innerHTML = ""; return; } var matches = VENUES.filter(function (v) { return matchesQuery(getVenueSearchText(v), q); }).slice(0, 6); box.innerHTML = matches.length ? "" : '<div class="search-suggest-item" style="color:var(--text-muted);">일치하는 업소가 없습니다</div>'; matches.forEach(function (v) { var b = document.createElement("button"); b.type = "button"; b.className = "search-suggest-item"; b.innerHTML = '<span>' + escapeHtml(v.name) + '</span><span class="search-suggest-meta">' + escapeHtml(v.region + " · " + v.category) + '</span>'; b.onclick = function () { box.classList.remove("show"); jumpToPartnerVenue(v.id); }; box.appendChild(b); }); box.classList.add("show"); }
 
@@ -2436,7 +2697,7 @@ window.nightApp = (function () {
           { t: "5. 이용자 책임", d: "게시판 내 오픈채팅·외부 링크 이용 및 조각모임 참여에 따른 책임은 이용자 본인에게 있습니다." }
         ]
       : [
-          { t: "1. 업소가이드 이용", d: "상단 업종(나이트·클럽·감성주점·제휴술집)과 지역 필터로 원하는 업소를 빠르게 찾을 수 있습니다. 검색창은 업소명·담당자명·전화번호·초성 검색(예: ㄱㄷㅂㅂ)을 지원합니다." },
+          { t: "1. 업소가이드 이용", d: "상단 업종과 지역 필터를 좌우로 밀거나 [▾] 버튼으로 펼쳐 원하는 업소를 빠르게 찾을 수 있습니다. 검색창은 업소명·담당자명·전화번호·초성 검색(예: ㄱㄷㅂㅂ)을 지원합니다." },
           { t: "2. 주대·입장·이벤트·제휴 연결", d: "각 업소 카드에서 [주대 정보], [입장 정보], [이벤트 정보] 버튼을 눌러 상세 내용을 확인하고, 제휴 바로가기 버튼이 있는 업소는 누르면 제휴술집 카드로 바로 이동합니다." },
           { t: "3. 지도 · 티맵 · 주소 복사", d: "주소 옆 [복사] 버튼으로 주소를 복사할 수 있으며, [지도](네이버 지도)와 [티맵] 버튼으로 바로 길안내를 열 수 있습니다." },
           { t: "4. 조각모임 이용", d: "[+ 남자조각], [+ 여자조각] 버튼으로 모임을 등록할 수 있으며, 모집 시간이 지나면 자동 마감됩니다. 작성자(또는 비회원 비밀번호 일치 시)는 [마감/모집재개], [수정], [삭제], [카톡 공유]를 사용할 수 있습니다." },
@@ -2473,7 +2734,7 @@ window.nightApp = (function () {
 
   function init() {
     initScrollLockGuards(); initKakaoSdk(); initFirebaseAuth(); syncAuthUi(); syncStickySearchTop();
-    render(); renderCommunityMenus(); loadBansAndNotice(); loadVenueOverrides(); loadRegionsAndMenus();
+    syncVenueCategorySelect(); render(); renderCommunityMenus(); loadBansAndNotice(); loadVenueOverrides(); loadRegionsAndMenus();
     resetBadgesIfNewKstDay(); refreshAllBoardCounts(); initMainTabSwipe(); initPullToRefresh("jogak"); initPullToRefresh("feed");
     applyTabPanels(getSavedTab(), false); updateVisitorStats(true);
     window.addEventListener("scroll", function () { var b = byId("topFloatBtn"); if (b) b.classList.toggle("show", (window.scrollY || 0) > 260); }, { passive: true });
@@ -2486,6 +2747,7 @@ window.nightApp = (function () {
       if (byId("memberInfoModal").classList.contains("show")) { closeMemberInfoModal(); return; }
       if (byId("venueEditModal").classList.contains("show")) { closeVenueEditModal(); return; }
       if (byId("regionAdminModal").classList.contains("show")) { closeRegionAdminModal(); return; }
+      if (byId("categoryAdminModal").classList.contains("show")) { closeCategoryAdminModal(); return; }
       if (byId("menuAdminModal").classList.contains("show")) { closeMenuAdminModal(); return; }
       if (byId("noticeAdminModal").classList.contains("show")) { closeNoticeAdminModal(); return; }
       if (byId("reportsModal").classList.contains("show")) { closeReportsModal(); return; }
@@ -2503,6 +2765,7 @@ window.nightApp = (function () {
     loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, cancelSignupModal: cancelSignupModal, completeSignup: completeSignup,
     installShortcut: installShortcut, confirmJogakOpen: confirmJogakOpen, openNaverDirect: openNaverDirect, openDocModal: openDocModal,
     onSearchInput: onSearchInput, clearSearch: clearSearch, jumpToPartnerVenue: jumpToPartnerVenue,
+    toggleFilterExpand: toggleFilterExpand,
     setJogakFilter: setJogakFilter, setJogakGenderFilter: setJogakGenderFilter, toggleJogakMineFilter: toggleJogakMineFilter, toggleBoardMineFilter: toggleBoardMineFilter,
     resetJogakFilters: resetJogakFilters, toggleJogakDetailView: toggleJogakDetailView,
     openJogakCreateModal: openJogakCreateModal, openJogakEditModal: openJogakEditModal, confirmCancelJogakCreate: confirmCancelJogakCreate,
@@ -2511,6 +2774,7 @@ window.nightApp = (function () {
     submitBoardPost: submitBoardPost, startEditBoardPost: startEditBoardPost, closeFeedEditModal: closeFeedEditModal, submitFeedEditForm: submitFeedEditForm, deleteBoardPost: deleteBoardPost,
     openVenueCreateModal: openVenueCreateModal, openVenueEditModal: openVenueEditModal, closeVenueEditModal: closeVenueEditModal, saveVenueOverride: saveVenueOverride, resetVenueOverride: resetVenueOverride,
     openRegionAdminModal: openRegionAdminModal, closeRegionAdminModal: closeRegionAdminModal, saveRegionItem: saveRegionItem,
+    openCategoryAdminModal: openCategoryAdminModal, closeCategoryAdminModal: closeCategoryAdminModal, resetCategoryAdminForm: resetCategoryAdminForm, saveCategoryItem: saveCategoryItem,
     openMenuAdminModal: openMenuAdminModal, closeMenuAdminModal: closeMenuAdminModal,
     saveMenuGroup: saveMenuGroup, resetMenuGroupForm: resetMenuGroupForm,
     resetMenuAdminForm: resetMenuAdminForm, saveMenuItem: saveMenuItem,
