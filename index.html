@@ -2046,7 +2046,7 @@ window.nightApp = (function () {
     var txt = "[" + v.region + " · " + v.category + "] " + v.name + (hasActualInfo(v.address) ? ("\n주소: " + v.address) : "") + "\n" + url;
     if (tryKakaoSdkShare(v.name, txt, url)) return;
     copyTextSilently(txt);
-    showToast("업소 링크가 복사되었습니다.");
+    
     if (navigator.share) navigator.share({ title: v.name, text: txt }).catch(function () {});
   }
 
