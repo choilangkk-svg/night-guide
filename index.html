@@ -184,7 +184,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 h1{font-size:17.5px;margin:0;line-height:1.25;display:flex;align-items:center;flex-wrap:wrap;gap:5px;flex:1;min-width:0;color:var(--text);font-weight:800;letter-spacing:-0.025em}
 .title-main{display:inline-flex;align-items:center;line-height:1.25}
 .maker-sub{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--ig-rose);line-height:1.25;opacity:0.92}
-/* 다크 버튼 ↔ 메뉴 버튼 간격 확대 (14px) */
 .header-actions{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .theme-toggle-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:12px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text);font:inherit;font-size:16px;line-height:1;cursor:pointer;touch-action:manipulation;transition:transform .14s,border-color .16s,background-color .16s}
 .theme-toggle-btn:hover{border-color:var(--ig-rose)}
@@ -369,7 +368,6 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .venue-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.26),var(--card-shadow)}
 .venue-top{margin-bottom:12px}
 .badges-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:9px}
-/* 링크 버튼 ↔ 찜 버튼 간격 확대 (12px) */
 .venue-top-right{margin-left:auto;display:inline-flex;align-items:center;gap:12px}
 .venue-share-btn,.venue-fav-btn{display:inline-flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:999px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text-muted);font-size:13.5px;line-height:1;cursor:pointer;transition:transform .12s,border-color .15s,background-color .15s}
 .venue-fav-btn{font-size:16px}
@@ -444,10 +442,34 @@ input[type="date"].board-input:focus,input[type="time"].board-input:focus{backgr
 .post-photo-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:13px;border:1px solid var(--border-soft);margin-top:10px;cursor:zoom-in}
 .post-link{color:var(--ig-rose-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 
-.lightbox-modal{position:fixed;inset:0;background-color:rgba(0,0,0,0.92);display:none;align-items:center;justify-content:center;padding:16px;z-index:1010}
+/* ===== 주대·입장·이벤트 사진 가로 슬라이드 & 편집 썸네일 ===== */
+.info-gallery-wrap{position:relative;margin-bottom:10px}
+.info-gallery-loading{padding:16px;text-align:center;font-size:12px;font-weight:700;color:var(--text-muted);background-color:var(--surface-2);border:1px solid var(--border-soft);border-radius:13px}
+.info-gallery-counter{position:absolute;top:10px;right:10px;z-index:2;padding:3px 9px;border-radius:999px;background-color:rgba(17,19,24,0.72);color:#ffffff;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;pointer-events:none}
+.info-gallery-track{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:13px}
+.info-gallery-track::-webkit-scrollbar{display:none}
+.info-gallery-slide{flex:0 0 88%;scroll-snap-align:start;position:relative;border-radius:13px;overflow:hidden;border:1px solid var(--border-soft);background-color:var(--surface-2);cursor:zoom-in}
+.info-gallery-track.is-single .info-gallery-slide{flex:0 0 100%}
+.info-gallery-slide img{display:block;width:100%;height:230px;object-fit:cover}
+.info-gallery-hint{margin-top:5px;font-size:11px;font-weight:700;color:var(--text-muted);text-align:center}
+
+.ve-photo-box{margin-top:6px;padding:8px;border-radius:11px;background-color:var(--surface-2);border:1px dashed var(--border)}
+.ve-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.ve-photo-thumb{position:relative;border-radius:9px;overflow:hidden;border:1px solid var(--border);background-color:var(--surface);aspect-ratio:1/1}
+.ve-photo-thumb img{display:block;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.ve-photo-del{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:999px;border:0;background-color:rgba(24,24,27,0.82);color:#ffffff;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+
+/* ===== 라이트박스 (확대 + 좌우 스와이프) ===== */
+.lightbox-modal{position:fixed;inset:0;background-color:rgba(0,0,0,0.94);display:none;align-items:center;justify-content:center;padding:16px;z-index:1010;touch-action:none}
 .lightbox-modal.show{display:flex}
-.lightbox-modal img{max-width:100%;max-height:88vh;border-radius:12px;object-fit:contain}
-.lightbox-close{position:fixed;top:16px;right:16px;width:38px;height:38px;border-radius:999px;border:0;background-color:rgba(255,255,255,0.2);color:#ffffff;font-size:18px;font-weight:800;cursor:pointer}
+.lightbox-modal img{max-width:100%;max-height:84vh;border-radius:12px;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lightbox-close{position:fixed;top:16px;right:16px;width:38px;height:38px;border-radius:999px;border:0;background-color:rgba(255,255,255,0.2);color:#ffffff;font-size:18px;font-weight:800;cursor:pointer;z-index:3}
+.lightbox-counter{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background-color:rgba(255,255,255,0.18);color:#ffffff;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;display:none;z-index:3}
+.lightbox-counter.show{display:inline-flex}
+.lightbox-nav{position:fixed;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:999px;border:0;background-color:rgba(255,255,255,0.18);color:#ffffff;font-size:20px;font-weight:800;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:3}
+.lightbox-nav.show{display:inline-flex}
+.lightbox-nav.prev{left:12px}
+.lightbox-nav.next{right:12px}
 
 .warn-badge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background-color:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;font-size:10px;font-weight:800;margin-left:4px}
 .admin-chip-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:999px;border:1px solid #bfdbfe;background-color:#eff6ff;color:#1d4ed8;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
@@ -794,12 +816,14 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
       </div>
     </div>
     <div id="adminToolsList" class="drawer-list" style="display:none;">
-      <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openVenueCreateModal()">➕ 업소 추가 (DB 병합)</button>
+      <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openVenueCreateModal()">➕ 업소 추가 (DB 통합)</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openCategoryAdminModal()">🏷️ 업종 추가/관리</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openRegionAdminModal()">🗺️ 지역 추가/관리</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openMenuAdminModal()">🔗 메뉴·그룹 추가/수정</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openNoticeAdminModal()">📢 상단 공지 발행/수정</button>
       <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openReportsModal()"><span>🚨 신고 내역 · 운영 로그</span><span id="adminReportCountPill" class="report-count-pill">0</span></button>
+      <button type="button" id="migrateVenuesBtn" class="drawer-item amber" onclick="nightApp.toggleMenuDrawer(false);nightApp.migrateVenuesToDb()">📦 기존 업소 DB 일괄 이관</button>
+      <button type="button" class="drawer-item blue" onclick="nightApp.toggleMenuDrawer(false);nightApp.backupVenuesJson()">💾 업소 DB 백업 (JSON)</button>
     </div>
   </div>
 
@@ -825,7 +849,6 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 
 <main id="swipeMain">
 <div id="tabPanelGuide">
-  <!-- 풀와이드 검색창 -->
   <div class="search-sticky-wrap">
     <div class="search-box">
       <input id="searchInput" type="search" autocomplete="off" aria-label="업소명, 담당자, 번호, 초성 검색" placeholder="🔍 업소명, 담당자, 번호, 초성 검색" oninput="nightApp.onSearchInput()" onfocus="nightApp.onSearchInput()">
@@ -834,7 +857,6 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
     </div>
   </div>
   <section class="panel filter-panel" aria-label="업소 필터">
-    <!-- 찜 버튼: 필터 패널 상단 독립 바 배치 -->
     <div class="filter-fav-bar">
       <span class="filter-fav-hint">⭐ 자주 찾는 업소를 저장해 보세요</span>
       <button type="button" id="searchFavBtn" class="filter-fav-btn" onclick="nightApp.toggleFavFilter()" aria-pressed="false" aria-label="찜한 업소 모아보기" title="찜한 업소 모아보기">
@@ -921,8 +943,11 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 <button type="button" id="topFloatBtn" class="top-float-btn" aria-label="맨 위로 이동" title="맨 위로">▲</button>
 
 <div id="lightboxModal" class="lightbox-modal" role="dialog" aria-modal="true" onclick="nightApp.closeLightbox()">
+  <span id="lightboxCounter" class="lightbox-counter">1 / 1</span>
   <button type="button" class="lightbox-close" onclick="nightApp.closeLightbox()" aria-label="닫기">✕</button>
+  <button type="button" id="lightboxPrevBtn" class="lightbox-nav prev" onclick="event.stopPropagation();nightApp.stepLightbox(-1)" aria-label="이전 사진">‹</button>
   <img id="lightboxImg" alt="확대 이미지" onclick="event.stopPropagation()">
+  <button type="button" id="lightboxNextBtn" class="lightbox-nav next" onclick="event.stopPropagation();nightApp.stepLightbox(1)" aria-label="다음 사진">›</button>
 </div>
 
 <div id="memberInfoModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="memberInfoTitle">
@@ -980,7 +1005,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 
 <div id="venueEditModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="venueEditModalTitle">
   <div class="info-doc-card">
-    <div class="info-doc-head"><h2 id="venueEditModalTitle" class="info-doc-title">🏢 업소 추가/수정 (DB 병합)</h2><button type="button" class="info-doc-close" onclick="nightApp.closeVenueEditModal()" aria-label="닫기">✕</button></div>
+    <div class="info-doc-head"><h2 id="venueEditModalTitle" class="info-doc-title">🏢 업소 추가/수정 (DB 통합)</h2><button type="button" class="info-doc-close" onclick="nightApp.closeVenueEditModal()" aria-label="닫기">✕</button></div>
     <form id="venueEditForm" class="board-write-form info-doc-body" autocomplete="off" onsubmit="return nightApp.saveVenueOverride(event)">
       <input type="hidden" id="veIsNew" value="0">
       <div><label class="field-label" for="veId">업소 ID (비워두면 자동 생성)</label><input id="veId" class="board-input" type="text" placeholder="예: seoul-new-club (선택)"></div>
@@ -994,16 +1019,49 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
         <div><label class="field-label" for="vePartnerTargetId">이동할 제휴 ID (선택)</label><input id="vePartnerTargetId" class="board-input" type="text" placeholder="예: korea-ilsik-pocha"></div>
       </div>
       <div><label class="field-label" for="veServiceInfo">제휴 혜택</label><textarea id="veServiceInfo" class="board-textarea" oninput="nightApp.autoGrowTextarea(this)"></textarea></div>
-      <div><label class="field-label" for="vePrices">주대 정보</label><textarea id="vePrices" class="board-textarea" oninput="nightApp.autoGrowTextarea(this)"></textarea></div>
-      <div><label class="field-label" for="veEntry">입장 정보</label><textarea id="veEntry" class="board-textarea" oninput="nightApp.autoGrowTextarea(this)"></textarea></div>
-      <div><label class="field-label" for="veEvents">이벤트 정보</label><textarea id="veEvents" class="board-textarea" oninput="nightApp.autoGrowTextarea(this)"></textarea></div>
+      <div>
+        <label class="field-label" for="vePrices">주대 정보</label>
+        <textarea id="vePrices" class="board-textarea" oninput="nightApp.autoGrowTextarea(this)"></textarea>
+        <div class="ve-photo-box">
+          <div class="photo-attach-bar">
+            <input id="vePricesPhotoInput" type="file" accept="image/*" multiple style="display:none;" onchange="nightApp.handleVenuePhotoChange(event,'prices')">
+            <button type="button" class="photo-attach-btn" onclick="nightApp.triggerVenuePhotoSelect('prices')">📷 주대 사진 추가</button>
+            <span id="vePricesPhotoCount" class="photo-attach-note">0 / 5장</span>
+          </div>
+          <div id="vePricesPhotoList" class="ve-photo-grid"></div>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="veEntry">입장 정보</label>
+        <textarea id="veEntry" class="board-textarea" oninput="nightApp.autoGrowTextarea(this)"></textarea>
+        <div class="ve-photo-box">
+          <div class="photo-attach-bar">
+            <input id="veEntryPhotoInput" type="file" accept="image/*" multiple style="display:none;" onchange="nightApp.handleVenuePhotoChange(event,'entry')">
+            <button type="button" class="photo-attach-btn" onclick="nightApp.triggerVenuePhotoSelect('entry')">📷 입장 사진 추가</button>
+            <span id="veEntryPhotoCount" class="photo-attach-note">0 / 5장</span>
+          </div>
+          <div id="veEntryPhotoList" class="ve-photo-grid"></div>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="veEvents">이벤트 정보</label>
+        <textarea id="veEvents" class="board-textarea" oninput="nightApp.autoGrowTextarea(this)"></textarea>
+        <div class="ve-photo-box">
+          <div class="photo-attach-bar">
+            <input id="veEventsPhotoInput" type="file" accept="image/*" multiple style="display:none;" onchange="nightApp.handleVenuePhotoChange(event,'events')">
+            <button type="button" class="photo-attach-btn" onclick="nightApp.triggerVenuePhotoSelect('events')">📷 이벤트 사진 추가</button>
+            <span id="veEventsPhotoCount" class="photo-attach-note">0 / 5장</span>
+          </div>
+          <div id="veEventsPhotoList" class="ve-photo-grid"></div>
+        </div>
+      </div>
       <div class="board-row-2"><div><label class="field-label" for="veHoliday">영업일·휴무</label><input id="veHoliday" class="board-input" type="text"></div><div><label class="field-label" for="veParking">주차 안내</label><input id="veParking" class="board-input" type="text"></div></div>
       <div>
         <label class="field-label">담당자 목록 (간편 편집)</label>
         <div id="veWaitersEditor" class="waiter-editor-wrap"></div>
         <button type="button" class="waiter-add-btn" style="width:100%;margin-top:6px;" onclick="nightApp.addWaiterEditorRow()">+ 담당자 추가</button>
       </div>
-      <div class="jogak-modal-foot"><button type="button" class="jogak-modal-cancel" onclick="nightApp.resetVenueOverride()">기본값 원복/삭제</button><button type="submit" id="veSubmitBtn" class="jogak-modal-submit">DB 저장</button></div>
+      <div class="jogak-modal-foot"><button type="button" class="jogak-modal-cancel" onclick="nightApp.resetVenueOverride()">업소 삭제</button><button type="submit" id="veSubmitBtn" class="jogak-modal-submit">DB 저장</button></div>
     </form>
   </div>
 </div>
@@ -1138,7 +1196,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
   <div class="exit-modal-card"><h2 id="connectModalTitle" class="exit-modal-title">연결하시겠습니까?</h2><p id="connectModalDesc" class="exit-modal-desc">담당자에게 연결합니다.</p><div class="exit-modal-btns"><button type="button" id="connectNoBtn" class="exit-btn-no">아니요</button><button type="button" id="connectYesBtn" class="exit-btn-yes">예</button></div></div>
 </div>
 <div id="priceModal" class="info-doc-modal" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle">
-  <div class="info-doc-card"><div class="info-doc-head"><h2 id="priceModalTitle" class="info-doc-title">주대 정보</h2><button type="button" id="priceModalCloseBtn" class="info-doc-close" aria-label="닫기">✕</button></div><div id="priceModalBody" class="info-doc-body"><div id="priceModalContent" class="price-modal-box"></div><div id="priceModalNotice" class="price-modal-notice">※ 업소 상황에 따라서 변동 될 수도 있으니 방문 전 담당자에게 문의해 주세요.</div></div><div class="info-doc-foot"><button type="button" id="priceModalOkBtn" class="info-doc-ok">닫기</button></div></div>
+  <div class="info-doc-card"><div class="info-doc-head"><h2 id="priceModalTitle" class="info-doc-title">주대 정보</h2><button type="button" id="priceModalCloseBtn" class="info-doc-close" aria-label="닫기">✕</button></div><div id="priceModalBody" class="info-doc-body"><div id="priceModalGalleryWrap" class="info-gallery-wrap" style="display:none;"></div><div id="priceModalContent" class="price-modal-box"></div><div id="priceModalNotice" class="price-modal-notice">※ 업소 상황에 따라서 변동 될 수도 있으니 방문 전 담당자에게 문의해 주세요.</div></div><div class="info-doc-foot"><button type="button" id="priceModalOkBtn" class="info-doc-ok">닫기</button></div></div>
 </div>
 <div id="exitModal" class="exit-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
   <div class="exit-modal-card"><h2 id="exitModalTitle" class="exit-modal-title">종료하시겠습니까?</h2><div class="exit-modal-btns"><button type="button" id="exitNoBtn" class="exit-btn-no">아니요</button><button type="button" id="exitYesBtn" class="exit-btn-yes">예</button></div></div>
@@ -1165,6 +1223,9 @@ window.nightApp = (function () {
   var THEME_STORAGE_KEY = "nightGuideThemeOverrideV2";
   var THEME_COLOR_DARK = "#090a0e";
   var THEME_COLOR_LIGHT = "#f3f4f8";
+  var ADMIN_MODE_STORAGE_KEY = "nightGuideAdminModeV1";
+  var VENUES_CACHE_KEY = "nightGuideVenuesCacheV1";
+  var MAX_VENUE_INFO_PHOTOS = 5;
   var LIKE_STORAGE_KEY = "nightGuideLikedPostsV1";
   var FAV_STORAGE_KEY = "nightGuideFavoriteVenuesV1";
   var MY_POSTS_STORAGE_KEY = "nightGuideMyPostsV1";
@@ -1211,6 +1272,10 @@ window.nightApp = (function () {
 
   var firebaseAuth = null, currentUser = null, pendingSignupUser = null, isRegisteredMemberFlag = false;
   var adminModeEnabled = false, venueOverrides = {}, extraRegions = {}, menuOverrides = {}, banMap = {};
+  var isVenuesDbMigrated = false;
+  var venuePhotosCache = {};
+  var venueEditPhotoDraft = { prices: [], entry: [], events: [] };
+  var lightboxImages = [], lightboxIndex = 0;
   var currentNoticeObj = { text: "", updatedAt: 0 };
 
   var CHOSUNG_LIST = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
@@ -1323,7 +1388,19 @@ window.nightApp = (function () {
     });
   }
 
-  var VENUES = sortVenuesRandomly(dedupeVenues(RAW_VENUES));
+  function loadCachedVenuesList() {
+    try {
+      var raw = localStorage.getItem(VENUES_CACHE_KEY);
+      if (!raw) return null;
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) && arr.length ? arr : null;
+    } catch (e) { return null; }
+  }
+  function saveCachedVenuesList(list) {
+    try { localStorage.setItem(VENUES_CACHE_KEY, JSON.stringify(list || [])); } catch (e) {}
+  }
+
+  var VENUES = sortVenuesRandomly(dedupeVenues(loadCachedVenuesList() || RAW_VENUES));
   var MAIN_TABS = ["guide", "jogak", "feed"];
   var activeCategory = "전체", activeRegion = "전체", guidePageState = 1, activeMainTab = "guide";
   var favFilterOnly = false;
@@ -1346,32 +1423,23 @@ window.nightApp = (function () {
   var themeMediaQuery = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)")) || null;
 
   function getSystemTheme() {
-    try {
-      return (themeMediaQuery && themeMediaQuery.matches) ? "dark" : "light";
-    } catch (e) {
-      return "light";
-    }
+    try { return (themeMediaQuery && themeMediaQuery.matches) ? "dark" : "light"; } catch (e) { return "light"; }
   }
-
   function readThemeOverride() {
     try {
       var raw = localStorage.getItem(THEME_STORAGE_KEY);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
-      if (parsed && (parsed.theme === "dark" || parsed.theme === "light") && (parsed.sys === "dark" || parsed.sys === "light")) {
-        return parsed;
-      }
+      if (parsed && (parsed.theme === "dark" || parsed.theme === "light") && (parsed.sys === "dark" || parsed.sys === "light")) return parsed;
       localStorage.removeItem(THEME_STORAGE_KEY);
     } catch (e) {}
     return null;
   }
-
   function getEffectiveTheme() {
     var attr = document.documentElement.getAttribute("data-theme");
     if (attr === "dark" || attr === "light") return attr;
     return getSystemTheme();
   }
-
   function syncThemeBtn() {
     var isDark = getEffectiveTheme() === "dark";
     var btn = byId("themeToggleBtn");
@@ -1383,7 +1451,6 @@ window.nightApp = (function () {
     }
     if (meta) meta.setAttribute("content", isDark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT);
   }
-
   function applyThemeFromState() {
     var sys = getSystemTheme();
     var ov = readThemeOverride();
@@ -1399,24 +1466,17 @@ window.nightApp = (function () {
     }
     syncThemeBtn();
   }
-
   function initThemeSync() {
     applyThemeFromState();
     var onSystemOrResume = function () { applyThemeFromState(); };
     if (themeMediaQuery) {
-      if (typeof themeMediaQuery.addEventListener === "function") {
-        themeMediaQuery.addEventListener("change", onSystemOrResume);
-      } else if (typeof themeMediaQuery.addListener === "function") {
-        themeMediaQuery.addListener(onSystemOrResume);
-      }
+      if (typeof themeMediaQuery.addEventListener === "function") themeMediaQuery.addEventListener("change", onSystemOrResume);
+      else if (typeof themeMediaQuery.addListener === "function") themeMediaQuery.addListener(onSystemOrResume);
     }
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) applyThemeFromState();
-    });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) applyThemeFromState(); });
     window.addEventListener("pageshow", onSystemOrResume);
     window.addEventListener("focus", onSystemOrResume);
   }
-
   function toggleTheme() {
     var sys = getSystemTheme();
     var cur = getEffectiveTheme();
@@ -1434,22 +1494,32 @@ window.nightApp = (function () {
     }
   }
 
+  /* ===== 운영자 모드 (새로고침 유지) ===== */
   function isRealAdminAccount() { var email = String((currentUser && currentUser.email) || "").trim().toLowerCase(); return Boolean(email) && ADMIN_EMAILS.indexOf(email) !== -1; }
   function isAdminUser() { return isRealAdminAccount() && adminModeEnabled; }
+  function readSavedAdminMode() { try { return localStorage.getItem(ADMIN_MODE_STORAGE_KEY) === "1"; } catch (e) { return false; } }
+  function saveAdminModePref(on) { try { localStorage.setItem(ADMIN_MODE_STORAGE_KEY, on ? "1" : "0"); } catch (e) {} }
+  function restoreAdminModeIfEligible() {
+    adminModeEnabled = isRealAdminAccount() ? readSavedAdminMode() : false;
+    if (adminModeEnabled) refreshAdminReportCount();
+  }
   function setAdminMode(enabled) {
     if (!isRealAdminAccount()) return;
-    adminModeEnabled = Boolean(enabled); syncAdminModeUi(); renderCommunityMenus(); render();
+    adminModeEnabled = Boolean(enabled);
+    saveAdminModePref(adminModeEnabled);
+    syncAdminModeUi(); renderCommunityMenus(); render();
     if (adminModeEnabled) refreshAdminReportCount();
     ["jogak","feed"].forEach(function (t) { if (Object.keys(boardCache[t] || {}).length) renderBoardList(t, boardCache[t]); });
   }
   function syncAdminModeUi() {
-    var sec = byId("adminDrawerSection"), box = byId("adminModeBox"), tools = byId("adminToolsList"), onBtn = byId("adminModeOnBtn"), offBtn = byId("adminModeOffBtn");
+    var sec = byId("adminDrawerSection"), box = byId("adminModeBox"), tools = byId("adminToolsList"), onBtn = byId("adminModeOnBtn"), offBtn = byId("adminModeOffBtn"), migBtn = byId("migrateVenuesBtn");
     var realAdmin = isRealAdminAccount();
     if (sec) sec.classList.toggle("show", realAdmin);
     if (box) box.classList.toggle("show", realAdmin);
     if (tools) tools.style.display = (realAdmin && adminModeEnabled) ? "grid" : "none";
     if (onBtn) onBtn.classList.toggle("on", realAdmin && adminModeEnabled);
     if (offBtn) offBtn.classList.toggle("on", realAdmin && !adminModeEnabled);
+    if (migBtn) migBtn.style.display = isVenuesDbMigrated ? "none" : "flex";
   }
   function refreshAdminReportCount() {
     var pill = byId("adminReportCountPill");
@@ -1731,22 +1801,173 @@ window.nightApp = (function () {
     return out;
   }
 
+  /* ===== 업소 사진 (별도 경로 분리 저장 · 지연 로딩) ===== */
+  function getVenuePhotoEndpoint(venueId, field) {
+    var base = String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideVenuePhotos/" + encodeURIComponent(venueId);
+    return field ? (base + "/" + encodeURIComponent(field) + ".json") : (base + ".json");
+  }
+  function normalizePhotoArray(val) {
+    if (!val) return [];
+    var arr = Array.isArray(val) ? val : Object.keys(val).map(function (k) { return val[k]; });
+    return arr.filter(function (s) { return typeof s === "string" && /^data:image\//i.test(s); }).slice(0, MAX_VENUE_INFO_PHOTOS);
+  }
+  function fetchVenueFieldPhotos(venueId, field, callback) {
+    var cacheKey = venueId + ":" + field;
+    if (venuePhotosCache[cacheKey]) { callback(venuePhotosCache[cacheKey]); return; }
+    fetch(getVenuePhotoEndpoint(venueId, field), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (d) {
+        var list = normalizePhotoArray(d);
+        venuePhotosCache[cacheKey] = list;
+        callback(list);
+      })
+      .catch(function () { callback([]); });
+  }
+  function renderVenueEditPhotos(field) {
+    var cap = field.charAt(0).toUpperCase() + field.slice(1);
+    var listEl = byId("ve" + cap + "PhotoList");
+    var cntEl = byId("ve" + cap + "PhotoCount");
+    var arr = venueEditPhotoDraft[field] || [];
+    if (cntEl) cntEl.textContent = arr.length + " / " + MAX_VENUE_INFO_PHOTOS + "장";
+    if (!listEl) return;
+    listEl.innerHTML = "";
+    arr.forEach(function (src, idx) {
+      var box = document.createElement("div"); box.className = "ve-photo-thumb";
+      var img = document.createElement("img"); img.src = src; img.alt = "첨부 사진 " + (idx + 1);
+      img.onclick = function () { openLightboxGallery(arr, idx); };
+      var del = document.createElement("button"); del.type = "button"; del.className = "ve-photo-del"; del.textContent = "✕";
+      del.onclick = function () { removeVenueEditPhoto(field, idx); };
+      box.appendChild(img); box.appendChild(del); listEl.appendChild(box);
+    });
+  }
+  function triggerVenuePhotoSelect(field) {
+    var cap = field.charAt(0).toUpperCase() + field.slice(1);
+    var input = byId("ve" + cap + "PhotoInput");
+    if (input) input.click();
+  }
+  function removeVenueEditPhoto(field, idx) {
+    var arr = venueEditPhotoDraft[field] || [];
+    arr.splice(idx, 1);
+    venueEditPhotoDraft[field] = arr;
+    renderVenueEditPhotos(field);
+  }
+  function handleVenuePhotoChange(ev, field) {
+    var files = ev && ev.target && ev.target.files ? Array.from(ev.target.files) : [];
+    if (ev && ev.target) ev.target.value = "";
+    if (!files.length) return;
+    var cur = venueEditPhotoDraft[field] || [];
+    var remain = MAX_VENUE_INFO_PHOTOS - cur.length;
+    if (remain <= 0) { openNoticeModal("사진 제한", "항목당 최대 " + MAX_VENUE_INFO_PHOTOS + "장까지 첨부할 수 있습니다."); return; }
+    var targetFiles = files.slice(0, remain);
+    if (files.length > remain) showToast("최대 " + MAX_VENUE_INFO_PHOTOS + "장까지만 추가됩니다.");
+    var nextIdx = 0;
+    function processNext() {
+      if (nextIdx >= targetFiles.length) { renderVenueEditPhotos(field); return; }
+      var file = targetFiles[nextIdx++];
+      if (!/^image\//i.test(file.type || "")) { processNext(); return; }
+      compressImageFile(file, 1024, 0.78, function (err, dataUrl) {
+        if (!err && dataUrl && dataUrl.length <= 2600000) {
+          venueEditPhotoDraft[field].push(dataUrl);
+          renderVenueEditPhotos(field);
+        }
+        processNext();
+      });
+    }
+    processNext();
+  }
+
+  /* ===== 업소 DB 완전 통합 · 캐시 · 일괄 이관 · 백업 ===== */
   function getVenueOverrideEndpoint(id) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideVenues/" + encodeURIComponent(id) + ".json"; }
+  function getVenuesMetaEndpoint() { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideMeta/venuesMigrated.json"; }
   function rebuildMergedVenues() {
-    var base = dedupeVenues(RAW_VENUES), map = {};
-    base.forEach(function (v) { var ov = venueOverrides[v.id]; map[v.id] = (ov && typeof ov === "object") ? Object.assign({}, v, ov, { waiters: Array.isArray(ov.waiters) ? ov.waiters : (v.waiters || []) }) : v; });
-    Object.keys(venueOverrides || {}).forEach(function (id) { if (!map[id] && venueOverrides[id] && typeof venueOverrides[id] === "object") map[id] = Object.assign({ id: id, waiters: [] }, venueOverrides[id]); });
-    VENUES = sortVenuesRandomly(Object.keys(map).map(function (k) { return map[k]; }));
+    var list = [];
+    if (isVenuesDbMigrated) {
+      Object.keys(venueOverrides || {}).forEach(function (id) {
+        var ov = venueOverrides[id];
+        if (ov && typeof ov === "object" && !ov.deleted) {
+          list.push(Object.assign({ id: id, waiters: [] }, ov, { id: ov.id || id, waiters: Array.isArray(ov.waiters) ? ov.waiters : [] }));
+        }
+      });
+    } else {
+      var base = dedupeVenues(RAW_VENUES), map = {};
+      base.forEach(function (v) {
+        var ov = venueOverrides[v.id];
+        if (ov && ov.deleted) return;
+        map[v.id] = (ov && typeof ov === "object") ? Object.assign({}, v, ov, { waiters: Array.isArray(ov.waiters) ? ov.waiters : (v.waiters || []) }) : v;
+      });
+      Object.keys(venueOverrides || {}).forEach(function (id) {
+        var ov = venueOverrides[id];
+        if (!map[id] && ov && typeof ov === "object" && !ov.deleted) {
+          map[id] = Object.assign({ id: id, waiters: [] }, ov, { id: ov.id || id, waiters: Array.isArray(ov.waiters) ? ov.waiters : [] });
+        }
+      });
+      list = Object.keys(map).map(function (k) { return map[k]; });
+    }
+    VENUES = sortVenuesRandomly(dedupeVenues(list));
+    saveCachedVenuesList(VENUES);
   }
   function loadVenueOverrides() {
-    fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideVenues.json", { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (d) {
-        venueOverrides = (d && typeof d === "object") ? d : {};
-        rebuildMergedVenues();
-        render();
-        focusVenueFromQuery();
-      }).catch(function () {});
+    Promise.all([
+      fetch(getVenuesMetaEndpoint(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : false; }).catch(function () { return false; }),
+      fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideVenues.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    ]).then(function (res) {
+      isVenuesDbMigrated = Boolean(res[0]);
+      venueOverrides = (res[1] && typeof res[1] === "object") ? res[1] : {};
+      rebuildMergedVenues();
+      syncAdminModeUi();
+      render();
+      focusVenueFromQuery();
+    }).catch(function () {});
+  }
+  function migrateVenuesToDb() {
+    if (!isAdminUser()) return;
+    openConnectModal("현재 목록(" + VENUES.length + "개 업소)을 Firebase DB에 일괄 저장하고 DB 완전 통합 모드로 전환하시겠습니까?", function () {
+      var payload = {};
+      VENUES.forEach(function (v) {
+        if (!v || !v.id) return;
+        var clean = Object.assign({}, v);
+        delete clean.deleted;
+        payload[v.id] = clean;
+      });
+      authedFetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideVenues.json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }, function (err) {
+        if (err) { openNoticeModal("이관 실패", "Firebase 규칙에 nightGuideVenues / nightGuideMeta 쓰기 권한이 있는지 확인해 주세요."); return; }
+        authedFetch(getVenuesMetaEndpoint(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(true)
+        }, function (err2) {
+          if (err2) { openNoticeModal("메타 저장 실패", "nightGuideMeta 권한을 확인해 주세요."); return; }
+          isVenuesDbMigrated = true;
+          venueOverrides = payload;
+          rebuildMergedVenues();
+          syncAdminModeUi();
+          render();
+          openNoticeModal("DB 이관 완료", VENUES.length + "개 업소가 Firebase DB로 완전 통합되었습니다.");
+        });
+      });
+    }, "업소 DB 일괄 이관");
+  }
+  function backupVenuesJson() {
+    if (!isAdminUser()) return;
+    try {
+      var dataStr = JSON.stringify(VENUES, null, 2);
+      var blob = new Blob([dataStr], { type: "application/json;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "night-guide-venues-" + getKstDateString() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showToast("업소 DB 백업 파일이 저장되었습니다.");
+    } catch (e) {
+      openNoticeModal("백업 실패", "브라우저에서 파일 다운로드를 지원하지 않습니다.");
+    }
   }
   function openVenueCreateModal() {
     if (!isAdminUser()) return;
@@ -1755,6 +1976,8 @@ window.nightApp = (function () {
     byId("vePhone").value = ""; byId("veAddress").value = ""; byId("veNaverUrl").value = ""; byId("veInstaUrl").value = "";
     byId("vePartnerLabel").value = ""; byId("vePartnerTargetId").value = "";
     byId("veServiceInfo").value = ""; byId("vePrices").value = ""; byId("veEntry").value = ""; byId("veEvents").value = ""; byId("veHoliday").value = ""; byId("veParking").value = "";
+    venueEditPhotoDraft = { prices: [], entry: [], events: [] };
+    ["prices","entry","events"].forEach(renderVenueEditPhotos);
     renderWaiterEditor([]);
     byId("venueEditModal").classList.add("show"); syncBodyScrollLock();
   }
@@ -1771,6 +1994,19 @@ window.nightApp = (function () {
     byId("veServiceInfo").value = v.serviceInfo || ""; byId("vePrices").value = hasActualInfo(v.prices) ? v.prices : "";
     byId("veEntry").value = hasActualInfo(v.entry) ? v.entry : ""; byId("veEvents").value = hasActualInfo(v.events) ? v.events : "";
     byId("veHoliday").value = hasActualInfo(v.holiday) ? v.holiday : ""; byId("veParking").value = hasActualInfo(v.parking) ? v.parking : "";
+    venueEditPhotoDraft = { prices: [], entry: [], events: [] };
+    ["prices","entry","events"].forEach(renderVenueEditPhotos);
+    fetch(getVenuePhotoEndpoint(v.id), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (byId("veId").value !== v.id) return;
+        ["prices","entry","events"].forEach(function (f) {
+          var arr = normalizePhotoArray(d && d[f]);
+          venueEditPhotoDraft[f] = arr.slice();
+          venuePhotosCache[v.id + ":" + f] = arr.slice();
+          renderVenueEditPhotos(f);
+        });
+      }).catch(function () {});
     renderWaiterEditor(v.waiters || []);
     byId("venueEditModal").classList.add("show"); syncBodyScrollLock();
     setTimeout(function () { ["veServiceInfo","vePrices","veEntry","veEvents"].forEach(function (id) { autoGrowTextarea(byId(id)); }); }, 20);
@@ -1780,25 +2016,51 @@ window.nightApp = (function () {
     if (ev && ev.preventDefault) ev.preventDefault(); if (!isAdminUser()) return false;
     var rawId = byId("veId").value.trim().replace(/[^a-zA-Z0-9_-]/g, "-");
     var id = rawId || ("v-" + Date.now());
+    var pricesPhotos = (venueEditPhotoDraft.prices || []).slice(0, MAX_VENUE_INFO_PHOTOS);
+    var entryPhotos = (venueEditPhotoDraft.entry || []).slice(0, MAX_VENUE_INFO_PHOTOS);
+    var eventsPhotos = (venueEditPhotoDraft.events || []).slice(0, MAX_VENUE_INFO_PHOTOS);
     var payload = {
       id: id, name: byId("veName").value.trim(), region: byId("veRegion").value.trim(), category: byId("veCategory").value,
       phone: byId("vePhone").value.trim(), address: byId("veAddress").value.trim(), naverUrl: byId("veNaverUrl").value.trim(), instaUrl: byId("veInstaUrl").value.trim(),
       partnerLabel: byId("vePartnerLabel").value.trim(), partnerTargetId: byId("vePartnerTargetId").value.trim(),
       serviceInfo: byId("veServiceInfo").value.trim(), prices: byId("vePrices").value.trim() || NO_INFO, entry: byId("veEntry").value.trim() || NO_INFO,
       events: byId("veEvents").value.trim() || NO_INFO, holiday: byId("veHoliday").value.trim() || NO_INFO, parking: byId("veParking").value.trim() || NO_INFO,
+      pricesPhotoCount: pricesPhotos.length, entryPhotoCount: entryPhotos.length, eventsPhotoCount: eventsPhotos.length,
       waiters: collectWaiterEditorData(), updatedAt: Date.now()
     };
+    var btn = byId("veSubmitBtn"); if (btn) btn.disabled = true;
     authedFetch(getVenueOverrideEndpoint(id), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err) {
-      if (err) { openNoticeModal("저장 실패", "권한을 확인해 주세요."); return; }
-      venueOverrides[id] = payload; rebuildMergedVenues(); closeVenueEditModal(); render(); showToast("업소 정보가 저장되었습니다.");
+      if (err) { if (btn) btn.disabled = false; openNoticeModal("저장 실패", "권한을 확인해 주세요."); return; }
+      var photoPayload = {};
+      if (pricesPhotos.length) photoPayload.prices = pricesPhotos;
+      if (entryPhotos.length) photoPayload.entry = entryPhotos;
+      if (eventsPhotos.length) photoPayload.events = eventsPhotos;
+      var hasAnyPhoto = Object.keys(photoPayload).length > 0;
+      authedFetch(getVenuePhotoEndpoint(id), hasAnyPhoto ? { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(photoPayload) } : { method: "DELETE" }, function () {
+        if (btn) btn.disabled = false;
+        venuePhotosCache[id + ":prices"] = pricesPhotos;
+        venuePhotosCache[id + ":entry"] = entryPhotos;
+        venuePhotosCache[id + ":events"] = eventsPhotos;
+        venueOverrides[id] = payload; rebuildMergedVenues(); closeVenueEditModal(); render(); showToast("업소 정보와 사진이 저장되었습니다.");
+      });
     });
     return false;
   }
   function resetVenueOverride() {
     if (!isAdminUser()) return; var id = byId("veId").value.trim(); if (!id) return;
-    openConnectModal("DB 항목을 삭제하고 기본값으로 복원하시겠습니까?", function () {
-      authedFetch(getVenueOverrideEndpoint(id), { method: "DELETE" }, function () { delete venueOverrides[id]; rebuildMergedVenues(); closeVenueEditModal(); render(); showToast("기본값으로 복원되었습니다."); });
-    }, "기본값 원복");
+    var msg = isVenuesDbMigrated ? "이 업소를 DB에서 완전히 삭제하시겠습니까?" : "이 업소를 목록에서 삭제하시겠습니까?";
+    openConnectModal(msg, function () {
+      var finish = function () {
+        authedFetch(getVenuePhotoEndpoint(id), { method: "DELETE" }, function () {});
+        delete venuePhotosCache[id + ":prices"]; delete venuePhotosCache[id + ":entry"]; delete venuePhotosCache[id + ":events"];
+        rebuildMergedVenues(); closeVenueEditModal(); render(); showToast("업소가 삭제되었습니다.");
+      };
+      if (isVenuesDbMigrated || !RAW_VENUES.some(function (x) { return x.id === id; })) {
+        authedFetch(getVenueOverrideEndpoint(id), { method: "DELETE" }, function () { delete venueOverrides[id]; finish(); });
+      } else {
+        authedFetch(getVenueOverrideEndpoint(id), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: id, deleted: true }) }, function () { venueOverrides[id] = { id: id, deleted: true }; finish(); });
+      }
+    }, "업소 삭제");
   }
 
   function isCatRecord(key, val) { return String(key || "").indexOf("_cat_") === 0 || Boolean(val && val.type === "category"); }
@@ -2213,19 +2475,53 @@ window.nightApp = (function () {
     if (navigator.share) navigator.share({ title: v.name, text: txt }).catch(function () {});
   }
 
-  /* ===== 피드 사진 라이트박스 ===== */
-  function openLightbox(src) {
-    var m = byId("lightboxModal"), img = byId("lightboxImg");
-    if (!m || !img || !src) return;
-    img.src = src;
+  /* ===== 라이트박스 (단일 + 다중 스와이프 지원) ===== */
+  function renderLightboxView() {
+    var img = byId("lightboxImg"), cnt = byId("lightboxCounter"), prev = byId("lightboxPrevBtn"), next = byId("lightboxNextBtn");
+    if (!img || !lightboxImages.length) return;
+    lightboxIndex = (lightboxIndex + lightboxImages.length) % lightboxImages.length;
+    img.src = lightboxImages[lightboxIndex];
+    var multi = lightboxImages.length > 1;
+    if (cnt) { cnt.textContent = (lightboxIndex + 1) + " / " + lightboxImages.length; cnt.classList.toggle("show", multi); }
+    if (prev) prev.classList.toggle("show", multi);
+    if (next) next.classList.toggle("show", multi);
+  }
+  function openLightboxGallery(images, startIdx) {
+    var list = (images || []).filter(Boolean);
+    if (!list.length) return;
+    var m = byId("lightboxModal"); if (!m) return;
+    lightboxImages = list;
+    lightboxIndex = Math.max(0, Math.min(list.length - 1, Number(startIdx) || 0));
+    renderLightboxView();
     m.classList.add("show");
     syncBodyScrollLock();
+  }
+  function openLightbox(src) { openLightboxGallery([src], 0); }
+  function stepLightbox(dir) {
+    if (lightboxImages.length <= 1) return;
+    lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
+    renderLightboxView();
   }
   function closeLightbox() {
     var m = byId("lightboxModal"), img = byId("lightboxImg");
     if (m) m.classList.remove("show");
     if (img) img.removeAttribute("src");
+    lightboxImages = []; lightboxIndex = 0;
     syncBodyScrollLock();
+  }
+  function initLightboxSwipe() {
+    var m = byId("lightboxModal"); if (!m) return;
+    var sx = 0, sy = 0, tracking = false;
+    m.addEventListener("touchstart", function (e) {
+      if (!m.classList.contains("show") || lightboxImages.length <= 1 || !e.touches || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+    }, { passive: true });
+    m.addEventListener("touchend", function (e) {
+      if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
+      tracking = false;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
   }
 
   /* ===== 조각모임 빠른 날짜/시간 ===== */
@@ -2508,6 +2804,7 @@ window.nightApp = (function () {
       authedFetch(getUserEndpoint(user.uid), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile) }, function (err) {
         btn.disabled = false; if (err) { currentUser = null; openNoticeModal("가입 실패", "회원정보 저장에 실패했습니다."); return; }
         isRegisteredMemberFlag = true; pendingSignupUser = null; saveProfileToStorage(nick, gender); rememberMyNickname(nick); writeJsonStorage(USER_STORAGE_KEY, profile);
+        restoreAdminModeIfEligible();
         byId("signupModal").classList.remove("show"); syncBodyScrollLock(); syncAuthUi(); openNoticeModal("가입 완료", nick + "님, 회원가입이 완료되었습니다.");
       });
     });
@@ -2537,14 +2834,22 @@ window.nightApp = (function () {
       if (!user) { currentUser = null; isRegisteredMemberFlag = false; adminModeEnabled = false; syncAuthUi(); return; }
       user.getIdToken().then(function (token) { return fetch(getUserEndpoint(user.uid) + "?auth=" + encodeURIComponent(token), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }); })
         .then(function (record) {
-          if (record && record.registered) { currentUser = user; isRegisteredMemberFlag = true; pendingSignupUser = null; saveProfileToStorage(record.nickname || user.displayName || "회원", record.gender || ""); rememberMyNickname(record.nickname || user.displayName || "회원"); writeJsonStorage(USER_STORAGE_KEY, record); syncAuthUi(); }
-          else { currentUser = null; isRegisteredMemberFlag = false; syncAuthUi(); openSignupModal(user); }
-        }).catch(function () { currentUser = null; isRegisteredMemberFlag = false; syncAuthUi(); openSignupModal(user); });
+          if (record && record.registered) {
+            currentUser = user; isRegisteredMemberFlag = true; pendingSignupUser = null;
+            saveProfileToStorage(record.nickname || user.displayName || "회원", record.gender || "");
+            rememberMyNickname(record.nickname || user.displayName || "회원");
+            writeJsonStorage(USER_STORAGE_KEY, record);
+            restoreAdminModeIfEligible();
+            syncAuthUi();
+          } else {
+            currentUser = null; isRegisteredMemberFlag = false; adminModeEnabled = false; syncAuthUi(); openSignupModal(user);
+          }
+        }).catch(function () { currentUser = null; isRegisteredMemberFlag = false; adminModeEnabled = false; syncAuthUi(); openSignupModal(user); });
     });
   }
 
   function loginWithGoogle() { if (!firebaseAuth) return; var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); firebaseAuth.signInWithPopup(p).catch(function (err) { if (err && err.code === "auth/popup-blocked") firebaseAuth.signInWithRedirect(p); else openNoticeModal("로그인 실패", (err && err.code) || "unknown"); }); }
-  function logoutGoogle() { if (!firebaseAuth) return; firebaseAuth.signOut().then(function () { currentUser = null; isRegisteredMemberFlag = false; pendingSignupUser = null; adminModeEnabled = false; syncAuthUi(); showToast("로그아웃되었습니다."); }); }
+  function logoutGoogle() { if (!firebaseAuth) return; firebaseAuth.signOut().then(function () { currentUser = null; isRegisteredMemberFlag = false; pendingSignupUser = null; adminModeEnabled = false; saveAdminModePref(false); syncAuthUi(); showToast("로그아웃되었습니다."); }); }
 
   function parseJogakDeadlineMs(post) { var d = String((post && post.date) || "").trim(), t = String((post && post.time) || "").trim(); if (!d) return null; var ms = Date.parse(d + "T" + (/^\d{2}:\d{2}$/.test(t) ? (t + ":00") : "23:59:59") + "+09:00"); return Number.isFinite(ms) ? ms : null; }
   function isJogakExpired(post, nowMs) { var dl = parseJogakDeadlineMs(post); return dl ? ((nowMs || Date.now()) >= dl) : false; }
@@ -3195,7 +3500,23 @@ window.nightApp = (function () {
       card.appendChild(wList);
       var grid = document.createElement("div"); grid.className = "info-grid";
       if (isPartnerPub) grid.innerHTML += '<div class="partner-benefit-box"><div class="info-label">🎁 꿀밤 제휴 혜택</div><p class="partner-benefit-text">' + escapeHtml(valOrNoInfo(v.serviceInfo || DEFAULT_PARTNER_SERVICE)) + '</p></div>';
-      else { var tripleBox = document.createElement("div"); tripleBox.className = "triple-info-box"; var tripleBtns = document.createElement("div"); tripleBtns.className = "triple-info-btns"; [{label:"🍾 주대 정보",title:v.name+" · 주대 정보",text:valOrNoInfo(v.prices)},{label:"🎟️ 입장 정보",title:v.name+" · 입장 정보",text:valOrNoInfo(v.entry)},{label:"🎉 이벤트 정보",title:v.name+" · 이벤트 정보",text:valOrNoInfo(v.events)}].forEach(function (item) { var b = document.createElement("button"); b.type = "button"; b.className = "triple-info-btn" + (!hasActualInfo(item.text) ? " is-empty" : ""); b.textContent = item.label; b.onclick = function () { openPriceModal(item.title, item.text); }; tripleBtns.appendChild(b); }); tripleBox.appendChild(tripleBtns); grid.appendChild(tripleBox); }
+      else {
+        var tripleBox = document.createElement("div"); tripleBox.className = "triple-info-box";
+        var tripleBtns = document.createElement("div"); tripleBtns.className = "triple-info-btns";
+        [
+          { field: "prices", label: "🍾 주대 정보", title: v.name + " · 주대 정보", text: valOrNoInfo(v.prices), photoCount: Number(v.pricesPhotoCount) || 0 },
+          { field: "entry", label: "🎟️ 입장 정보", title: v.name + " · 입장 정보", text: valOrNoInfo(v.entry), photoCount: Number(v.entryPhotoCount) || 0 },
+          { field: "events", label: "🎉 이벤트 정보", title: v.name + " · 이벤트 정보", text: valOrNoInfo(v.events), photoCount: Number(v.eventsPhotoCount) || 0 }
+        ].forEach(function (item) {
+          var b = document.createElement("button"); b.type = "button";
+          var hasContent = hasActualInfo(item.text) || item.photoCount > 0;
+          b.className = "triple-info-btn" + (!hasContent ? " is-empty" : "");
+          b.textContent = item.label;
+          b.onclick = function () { openPriceModal(item.title, item.text, v.id, item.field, item.photoCount); };
+          tripleBtns.appendChild(b);
+        });
+        tripleBox.appendChild(tripleBtns); grid.appendChild(tripleBox);
+      }
       var addrBox = document.createElement("div"); addrBox.className = "info-box addr-box"; var addrMain = document.createElement("div"); addrMain.className = "addr-main"; addrMain.innerHTML = '<div class="info-label">📍주소</div>'; var addrRow = document.createElement("div"); addrRow.className = "addr-row"; addrRow.innerHTML = '<span class="addr-text">' + escapeHtml(valOrNoInfo(v.address)) + '</span>'; if (hasActualInfo(v.address)) { var cp = document.createElement("button"); cp.type = "button"; cp.className = "copy-addr-link"; cp.textContent = "복사"; cp.onclick = function () { copyTextSilently(v.address); }; addrRow.appendChild(cp); } addrMain.appendChild(addrRow); addrBox.appendChild(addrMain);
       if (hasActualInfo(v.address)) { var aa = document.createElement("div"); aa.className = "addr-actions"; var mb = document.createElement("button"); mb.type = "button"; mb.className = "map-btn"; mb.textContent = "🗺️ 지도"; mb.onclick = function () { window.open("https://map.naver.com/v5/search/" + encodeURIComponent(v.address), "_blank", "noopener,noreferrer"); }; var tb = document.createElement("button"); tb.type = "button"; tb.className = "tmap-btn"; tb.textContent = "🚕 티맵"; tb.onclick = function () { openTmapRoute(v.name, v.address, v.region, v.lat, v.lng); }; aa.appendChild(mb); aa.appendChild(tb); addrBox.appendChild(aa); }
       grid.appendChild(addrBox);
@@ -3214,11 +3535,63 @@ window.nightApp = (function () {
     }, 120);
   }
   function clearSearch() { clearTimeout(searchDebounceTimer); byId("searchInput").value = ""; activeCategory = "전체"; activeRegion = "전체"; favFilterOnly = false; guidePageState = 1; renderSearchSuggest(""); render(); }
-  function openPriceModal(t, c) {
+
+  /* ===== 주대·입장·이벤트 모달 (가로 슬라이드 사진 지연 로딩) ===== */
+  function renderPriceModalGallery(photos) {
+    var wrap = byId("priceModalGalleryWrap"); if (!wrap) return;
+    wrap.innerHTML = "";
+    if (!photos || !photos.length) { wrap.style.display = "none"; return; }
+    wrap.style.display = "block";
+    var isSingle = photos.length === 1;
+    var counter = document.createElement("span");
+    counter.className = "info-gallery-counter";
+    counter.textContent = "1 / " + photos.length;
+    if (!isSingle) wrap.appendChild(counter);
+
+    var track = document.createElement("div");
+    track.className = "info-gallery-track" + (isSingle ? " is-single" : "");
+    photos.forEach(function (src, idx) {
+      var slide = document.createElement("div"); slide.className = "info-gallery-slide";
+      var img = document.createElement("img"); img.src = src; img.alt = "안내 사진 " + (idx + 1); img.loading = "lazy"; img.decoding = "async";
+      img.onclick = function () { openLightboxGallery(photos, idx); };
+      slide.appendChild(img); track.appendChild(slide);
+    });
+    if (!isSingle) {
+      track.addEventListener("scroll", function () {
+        var slideEl = track.querySelector(".info-gallery-slide");
+        var w = slideEl ? (slideEl.offsetWidth + 8) : 260;
+        var cur = Math.max(1, Math.min(photos.length, Math.round(track.scrollLeft / w) + 1));
+        counter.textContent = cur + " / " + photos.length;
+      }, { passive: true });
+    }
+    wrap.appendChild(track);
+    var hint = document.createElement("div"); hint.className = "info-gallery-hint";
+    hint.textContent = isSingle ? "사진을 누르면 크게 볼 수 있습니다" : "좌우로 밀어 넘기기 · 사진을 누르면 크게 보기";
+    wrap.appendChild(hint);
+  }
+
+  function openPriceModal(t, c, venueId, field, photoCount) {
     byId("priceModalTitle").textContent = t;
     var contentEl = byId("priceModalContent"); contentEl.innerHTML = "";
+    var hasText = hasActualInfo(c);
+    contentEl.style.display = (hasText || !(photoCount > 0)) ? "block" : "none";
     appendLinkifiedText(contentEl, c);
     byId("priceModalNotice").textContent = PRICE_NOTICE;
+    var gWrap = byId("priceModalGalleryWrap");
+    if (gWrap) {
+      gWrap.innerHTML = "";
+      if (venueId && field && photoCount > 0) {
+        gWrap.style.display = "block";
+        gWrap.innerHTML = '<div class="info-gallery-loading">사진 불러오는 중...</div>';
+        fetchVenueFieldPhotos(venueId, field, function (photos) {
+          if (byId("priceModal").classList.contains("show") && byId("priceModalTitle").textContent === t) {
+            renderPriceModalGallery(photos);
+          }
+        });
+      } else {
+        gWrap.style.display = "none";
+      }
+    }
     byId("priceModal").classList.add("show"); syncBodyScrollLock();
   }
   function closePriceModal() { byId("priceModal").classList.remove("show"); syncBodyScrollLock(); }
@@ -3236,8 +3609,8 @@ window.nightApp = (function () {
         ]
       : [
           { t: "1. 업소가이드 · 단골 찜(⭐) · 업소 공유(🔗)", d: "상단 업종과 지역 필터를 좌우로 밀거나 [▾] 버튼으로 펼쳐 업소를 빠르게 찾을 수 있습니다. 필터 상단 [찜 모아보기] 버튼으로 찜한 업소만 모아보고, 카드 상단 🔗 버튼으로 특정 업소 링크를 바로 공유해 보세요." },
-          { t: "2. 야간 다크모드 (🌙)", d: "어두운 업소나 야간 이동 중에는 상단 🌙 버튼을 눌러 눈부심이 적은 다크모드로 전환할 수 있습니다." },
-          { t: "3. 주대·입장·이벤트·제휴 연결", d: "각 업소 카드에서 [주대 정보], [입장 정보], [이벤트 정보] 버튼을 눌러 상세 내용을 확인하고, 제휴 바로가기 버튼이 있는 업소는 누르면 제휴술집 카드로 바로 이동합니다." },
+          { t: "2. 야간 다크모드 (🌙)", d: "기기 다크모드에 자동 연동되며, 상단 🌙/☀️ 버튼으로 언제든 수동 전환할 수 있습니다." },
+          { t: "3. 주대·입장·이벤트·제휴 연결", d: "각 업소 카드에서 [주대 정보], [입장 정보], [이벤트 정보] 버튼을 눌러 텍스트와 사진을 확인하고, 사진을 누르면 전체 화면으로 확대해 좌우로 넘겨볼 수 있습니다." },
           { t: "4. 지도 · 티맵 · 주소 복사", d: "주소 옆 [복사] 버튼으로 주소를 복사할 수 있으며, [지도](네이버 지도)와 [티맵] 버튼으로 바로 길안내를 열 수 있습니다." },
           { t: "5. 조각모임 · 피드 · 메뉴 스와이프", d: "화면을 좌우로 밀어 [업소가이드 ↔ 조각모임 ↔ 피드 ↔ ☰ 전체 메뉴]를 빠르게 전환할 수 있으며, 열린 메뉴도 오른쪽으로 밀어 닫을 수 있습니다." },
           { t: "6. 실시간 피드 · 사진 확대 · 좋아요", d: "비회원도 닉네임·비밀번호 설정 후 글·사진(자동 압축)·댓글·답글 작성 및 수정·삭제가 가능하며, 피드 사진을 누르면 전체 화면으로 확대해 볼 수 있습니다." }
@@ -3292,6 +3665,7 @@ window.nightApp = (function () {
 
   function init() {
     initThemeSync();
+    initLightboxSwipe();
     initScrollLockGuards(); initKakaoSdk(); initFirebaseAuth(); syncAuthUi(); syncStickySearchTop();
     syncVenueCategorySelect(); render(); renderCommunityMenus(); loadBansAndNotice(); loadVenueOverrides(); loadRegionsAndMenus();
     resetBadgesIfNewKstDay(); refreshAllBoardCounts(); initMainTabSwipe(); initMenuDrawerSwipe(); initPullToRefresh("jogak"); initPullToRefresh("feed");
@@ -3315,7 +3689,13 @@ window.nightApp = (function () {
       var el = byId(id);
       if (el) el.addEventListener("click", function (e) { if (e.target === el) { el.classList.remove("show"); syncBodyScrollLock(); } });
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTopmostModal(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeTopmostModal();
+      else if (byId("lightboxModal").classList.contains("show")) {
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "ArrowRight") stepLightbox(1);
+      }
+    });
 
     window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstallPrompt = e; });
     try { history.replaceState({ nightGuideGuard: true }, "", window.location.href); pushBackGuard(); } catch (e) {}
@@ -3342,7 +3722,9 @@ window.nightApp = (function () {
     installShortcut: installShortcut, confirmJogakOpen: confirmJogakOpen, openNaverDirect: openNaverDirect, openDocModal: openDocModal,
     onSearchInput: onSearchInput, clearSearch: clearSearch, jumpToPartnerVenue: jumpToPartnerVenue, shareVenue: shareVenue,
     toggleFilterExpand: toggleFilterExpand, toggleFavoriteVenue: toggleFavoriteVenue, toggleFavFilter: toggleFavFilter,
-    openLightbox: openLightbox, closeLightbox: closeLightbox,
+    openLightbox: openLightbox, openLightboxGallery: openLightboxGallery, stepLightbox: stepLightbox, closeLightbox: closeLightbox,
+    triggerVenuePhotoSelect: triggerVenuePhotoSelect, handleVenuePhotoChange: handleVenuePhotoChange,
+    migrateVenuesToDb: migrateVenuesToDb, backupVenuesJson: backupVenuesJson,
     setJogakQuickDate: setJogakQuickDate, setJogakQuickTime: setJogakQuickTime,
     setJogakFilter: setJogakFilter, setJogakGenderFilter: setJogakGenderFilter, toggleJogakMineFilter: toggleJogakMineFilter, toggleBoardMineFilter: toggleBoardMineFilter,
     resetJogakFilters: resetJogakFilters, toggleJogakDetailView: toggleJogakDetailView,
