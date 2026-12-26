@@ -3260,7 +3260,7 @@ window.nightApp = (function () {
     });
   }
 
-  /* ===== 메인 탭 좌우 스와이프 (빈 화면·끝 탭 복귀 & 멈춤 방지) ===== */
+  /* ===== 메인 탭 좌우 스와이프 (끝 탭에서 왼쪽 밀면 전체 메뉴 열기 포함) ===== */
   function initMainTabSwipe() {
     var mainEl = byId("swipeMain"); if (!mainEl) return;
     var sx = 0, sy = 0, dx = 0, tracking = false, lockedAxis = "";
@@ -3295,7 +3295,13 @@ window.nightApp = (function () {
       if (lockedAxis !== "x") { tracking = false; return; }
       if (e.cancelable) e.preventDefault();
       var curIdx = MAIN_TABS.indexOf(activeMainTab);
-      dx = ((curIdx === 0 && cx > 0) || (curIdx === MAIN_TABS.length - 1 && cx < 0)) ? (cx * 0.22) : cx;
+      if (curIdx === 0 && cx > 0) {
+        dx = cx * 0.22;
+      } else if (curIdx === MAIN_TABS.length - 1 && cx < 0) {
+        dx = cx * 0.45;
+      } else {
+        dx = cx;
+      }
       mainEl.classList.add("swiping");
       mainEl.style.transform = "translate3d(" + dx + "px,0,0)";
     }, { passive: false });
@@ -3307,6 +3313,12 @@ window.nightApp = (function () {
       mainEl.classList.remove("swiping");
       var curIdx = MAIN_TABS.indexOf(activeMainTab);
       var threshold = Math.min(68, window.innerWidth * 0.18);
+
+      if (axis === "x" && curIdx === MAIN_TABS.length - 1 && movedX <= -40) {
+        mainEl.style.transform = "";
+        toggleMenuDrawer(true);
+        return;
+      }
 
       if (axis === "x" && Math.abs(movedX) >= threshold) {
         var nextIdx = movedX < 0 ? curIdx + 1 : curIdx - 1;
