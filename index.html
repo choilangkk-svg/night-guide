@@ -3430,8 +3430,6 @@ window.nightApp = (function () {
         sb.textContent = jogakStatus.label;
         meta.appendChild(sb);
       }
-      if (mine) { var mb = document.createElement("span"); mb.className = "mine-badge"; mb.textContent = "내 글"; meta.appendChild(mb); }
-      if (post.isGuest || (!post.authorUid && post.guestPassHash)) { var gb = document.createElement("span"); gb.className = "guest-badge"; gb.textContent = "비회원"; meta.appendChild(gb); }
       var actions = document.createElement("div"); actions.className = "post-actions";
       if (boardType === "jogak" && canEditItem(post)) { var cb = document.createElement("button"); cb.type = "button"; cb.className = "post-close-btn" + (post.closed ? " reopen" : ""); cb.textContent = post.closed ? "모집재개" : "마감"; cb.onclick = function () { toggleJogakClose(post._key); }; actions.appendChild(cb); }
       if (boardType === "jogak") { var shb = document.createElement("button"); shb.type = "button"; shb.className = "post-share-btn"; shb.textContent = "카톡 공유"; shb.onclick = function () { shareBoardPost(boardType, post._key); }; actions.appendChild(shb); }
@@ -3449,6 +3447,8 @@ window.nightApp = (function () {
         var authorBtn = document.createElement("button"); authorBtn.type = "button"; authorBtn.className = "post-author-nick"; authorBtn.textContent = formatAuthorWithGender(post.author || "비회원", post.authorGender, boardType === "jogak" ? post.kind : "");
         authorBtn.onclick = function () { openMemberInfoModal(post.authorUid, post.author || "비회원", post.authorGender, boardType); };
         authorWrap.appendChild(authorBtn);
+        if (mine) { var mb = document.createElement("span"); mb.className = "mine-badge"; mb.textContent = "내 글"; authorWrap.appendChild(mb); }
+        if (post.isGuest || (!post.authorUid && post.guestPassHash)) { var gb = document.createElement("span"); gb.className = "guest-badge"; gb.textContent = "비회원"; authorWrap.appendChild(gb); }
         var wc = getUserWarnCount(post.authorUid); if (wc > 0) { var wb = document.createElement("span"); wb.className = "warn-badge"; wb.textContent = "경고 " + wc; authorWrap.appendChild(wb); }
         var createdEl = document.createElement("span"); createdEl.className = "post-created-at"; createdEl.textContent = formatPostTimestampLabel(post); createdEl.title = formatKstDateTime(post.updatedAt || post.createdAt);
         subRow.appendChild(authorWrap); subRow.appendChild(createdEl); head.appendChild(subRow);
