@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -2960,7 +2961,7 @@ window.nightApp = (function () {
   function isJogakExpired(post, nowMs) { var dl = parseJogakDeadlineMs(post); return dl ? ((nowMs || Date.now()) >= dl) : false; }
   function getJogakStatus(post, nowMs) { if (post && post.closed) return { code: "closed", label: "마감", isClosed: true }; if (isJogakExpired(post, nowMs)) return { code: "expired", label: "자동 마감", isClosed: true }; return { code: "open", label: "모집중", isClosed: false }; }
   function getJogakTotals(post) { var mt = Math.max(0, Number(post.maleMax !== undefined ? post.maleMax : post.maleTotal) || 0), ft = Math.max(0, Number(post.femaleMax !== undefined ? post.femaleMax : post.femaleTotal) || 0), mc = Math.min(mt || 99, Math.max(0, Number(post.maleCur) || 0)), fc = Math.min(ft || 99, Math.max(0, Number(post.femaleCur) || 0)); return { maleCur: mc, maleTotal: mt, femaleCur: fc, femaleTotal: ft }; }
-  function formatGenderQuotaText(label, cur, total) { return label + " " + cur + "/" + total + "명 · " + Math.max(0, total - cur) + "명 남음"; }
+  function formatGenderQuotaText(label, cur, total) { return label + " " + cur + "/" + total + "명 · " + Math.max(0, total - cur) + "명 구함"; }
   function updateJogakNowMeta() { var el = byId("jogakNowMeta"); if (!el) return; var now = new Date(Date.now() + 9 * 3600000), days = ["일","월","화","수","목","금","토"]; el.textContent = String(now.getUTCMonth()+1).padStart(2,"0") + "/" + String(now.getUTCDate()).padStart(2,"0") + "(" + days[now.getUTCDay()] + ") " + String(now.getUTCHours()).padStart(2,"0") + ":" + String(now.getUTCMinutes()).padStart(2,"0") + " KST"; }
   function syncBoardMineFilterUi(boardType) {
     var btn = byId(boardType === "jogak" ? "jogakMineFilterBtn" : "feedMineFilterBtn");
