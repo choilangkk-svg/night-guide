@@ -1002,8 +1002,42 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
       <div><label class="field-label" for="jogakTitle">제목 (필수)</label><input id="jogakTitle" class="board-input" type="text" maxlength="40" autocomplete="off" placeholder="예: 오늘 수원 찬스 나이트 같이 가실 분" required></div>
       <div class="board-row-2"><div><label class="field-label" for="jogakDate">날짜 (필수)</label><input id="jogakDate" class="board-input" type="date" required></div><div><label class="field-label" for="jogakTime">시간 (필수)</label><input id="jogakTime" class="board-input" type="time" required></div></div>
       <div class="board-row-2" id="jogakLocationSeatRow"><div><label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label><input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 나이트 앞" required></div><div id="jogakSeatGroup"><label class="field-label" for="jogakSeat">자리 선택 (필수)</label><select id="jogakSeat" class="board-select"><option value="">자리 선택</option><option value="테이블">테이블</option><option value="부스">부스</option><option value="룸">룸</option><option value="협의">협의</option></select></div></div>
-      <div id="jogakMaleGroup"><div class="board-row-2"><div><label class="field-label" for="jogakMaleCur">남자 현재 인원</label><input id="jogakMaleCur" class="board-input" type="number" min="0" max="20" placeholder="예: 1"></div><div><label class="field-label" for="jogakMaleTotal">남자 총 인원 (필수)</label><input id="jogakMaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 3"></div></div></div>
-      <div id="jogakFemaleGroup"><div class="board-row-2"><div><label class="field-label" for="jogakFemaleCur">여자 현재 인원</label><input id="jogakFemaleCur" class="board-input" type="number" min="0" max="20" placeholder="예: 1"></div><div><label class="field-label" for="jogakFemaleTotal">여자 총 인원 (필수)</label><input id="jogakFemaleTotal" class="board-input" type="number" min="1" max="20" placeholder="예: 3"></div></div></div>
+      <div id="jogakMaleGroup">
+        <div class="board-row-2">
+          <div>
+            <label class="field-label" for="jogakMaleCur">남자 현재 인원</label>
+            <select id="jogakMaleCur" class="board-select" onchange="nightApp.syncJogakQuotaSelects('male')">
+              <option value="1" selected>1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option>
+              <option value="6">6명</option><option value="7">7명</option><option value="8">8명</option><option value="9">9명</option><option value="10">10명</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="jogakMaleTotal">남자 총 인원 (필수)</label>
+            <select id="jogakMaleTotal" class="board-select" onchange="nightApp.syncJogakQuotaSelects('male')">
+              <option value="2" selected>2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option>
+              <option value="6">6명</option><option value="7">7명</option><option value="8">8명</option><option value="9">9명</option><option value="10">10명</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="jogakFemaleGroup">
+        <div class="board-row-2">
+          <div>
+            <label class="field-label" for="jogakFemaleCur">여자 현재 인원</label>
+            <select id="jogakFemaleCur" class="board-select" onchange="nightApp.syncJogakQuotaSelects('female')">
+              <option value="1" selected>1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option>
+              <option value="6">6명</option><option value="7">7명</option><option value="8">8명</option><option value="9">9명</option><option value="10">10명</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="jogakFemaleTotal">여자 총 인원 (필수)</label>
+            <select id="jogakFemaleTotal" class="board-select" onchange="nightApp.syncJogakQuotaSelects('female')">
+              <option value="2" selected>2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option>
+              <option value="6">6명</option><option value="7">7명</option><option value="8">8명</option><option value="9">9명</option><option value="10">10명</option>
+            </select>
+          </div>
+        </div>
+      </div>
       <div><label class="field-label" for="jogakLink">오픈채팅 링크 또는 전화번호 (필수)</label><input id="jogakLink" class="board-input" type="text" maxlength="120" placeholder="예: https://open.kakao.com/o/... 또는 010-0000-0000" required></div>
       <div><label class="field-label" for="jogakContent">한마디 (필수)</label><textarea id="jogakContent" class="board-textarea" maxlength="400" placeholder="예: 10시 입장 예정, 매너 좋으신 분 환영!" oninput="nightApp.autoGrowTextarea(this)" required></textarea></div>
     </form>
@@ -2849,7 +2883,7 @@ window.nightApp = (function () {
   function loginWithGoogle() { if (!firebaseAuth) return; var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); firebaseAuth.signInWithPopup(p).catch(function (err) { if (err && err.code === "auth/popup-blocked") firebaseAuth.signInWithRedirect(p); else openNoticeModal("로그인 실패", (err && err.code) || "unknown"); }); }
   function logoutGoogle() { if (!firebaseAuth) return; firebaseAuth.signOut().then(function () { currentUser = null; isRegisteredMemberFlag = false; pendingSignupUser = null; adminModeEnabled = false; saveAdminModePref(false); syncAuthUi(); showToast("로그아웃되었습니다."); }); }
 
-  /* ===== 조각모임 1줄 필터 + 모집중만 토글 ===== */
+  /* ===== 조각모임 1줄 필터 + 모집중만 토글 + 인원 선택 ===== */
   function parseJogakDeadlineMs(post) { var d = String((post && post.date) || "").trim(), t = String((post && post.time) || "").trim(); if (!d) return null; var ms = Date.parse(d + "T" + (/^\d{2}:\d{2}$/.test(t) ? (t + ":00") : "23:59:59") + "+09:00"); return Number.isFinite(ms) ? ms : null; }
   function isJogakExpired(post, nowMs) { var dl = parseJogakDeadlineMs(post); return dl ? ((nowMs || Date.now()) >= dl) : false; }
   function getJogakStatus(post, nowMs) { if (post && post.closed) return { code: "closed", label: "마감", isClosed: true }; if (isJogakExpired(post, nowMs)) return { code: "expired", label: "자동 마감", isClosed: true }; return { code: "open", label: "모집중", isClosed: false }; }
@@ -2897,6 +2931,16 @@ window.nightApp = (function () {
   function toggleJogakDetailView(key) { expandedClosedJogak[key] = !expandedClosedJogak[key]; renderBoardList("jogak", boardCache.jogak); }
   function openNoticeModal(t, d) { var m = byId("noticeModal"); byId("noticeModalTitle").textContent = t || "안내"; byId("noticeModalDesc").textContent = d || ""; byId("noticeModalOkBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); }; m.classList.add("show"); syncBodyScrollLock(); }
 
+  function syncJogakQuotaSelects(kind) {
+    var curEl = byId(kind === "female" ? "jogakFemaleCur" : "jogakMaleCur");
+    var totalEl = byId(kind === "female" ? "jogakFemaleTotal" : "jogakMaleTotal");
+    if (!curEl || !totalEl) return;
+    var cur = Math.max(1, Math.min(10, Number(curEl.value) || 1));
+    var total = Math.max(2, Math.min(10, Number(totalEl.value) || 2));
+    if (cur > total) total = cur;
+    curEl.value = String(cur);
+    totalEl.value = String(total);
+  }
   function refreshJogakAntiAutofillNames() { var s = String(Date.now()); ["jogakTitle","jogakRegion","jogakLink"].forEach(function (id) { var el = byId(id); if (el) el.setAttribute("name", id + "_" + s); }); }
   function applyJogakModalKindUi(kind, isEdit) {
     var mode = kind === "female" ? "female" : "male";
@@ -2909,7 +2953,11 @@ window.nightApp = (function () {
     byId("jogakSubmitBtn").textContent = isEdit ? "수정 저장" : "만들기";
   }
   function resetJogakCreateForm() {
-    ["jogakEditKey","jogakEditGuestPassHash","jogakGuestNick","jogakGuestPass","jogakTitle","jogakDate","jogakTime","jogakRegion","jogakSeat","jogakMaleCur","jogakMaleTotal","jogakFemaleCur","jogakFemaleTotal","jogakLink","jogakContent"].forEach(function (id) { if (byId(id)) byId(id).value = ""; });
+    ["jogakEditKey","jogakEditGuestPassHash","jogakGuestNick","jogakGuestPass","jogakTitle","jogakDate","jogakTime","jogakRegion","jogakSeat","jogakLink","jogakContent"].forEach(function (id) { if (byId(id)) byId(id).value = ""; });
+    if (byId("jogakMaleCur")) byId("jogakMaleCur").value = "1";
+    if (byId("jogakMaleTotal")) byId("jogakMaleTotal").value = "2";
+    if (byId("jogakFemaleCur")) byId("jogakFemaleCur").value = "1";
+    if (byId("jogakFemaleTotal")) byId("jogakFemaleTotal").value = "2";
     var prof = getSavedProfile(); if (prof.nickname && byId("jogakGuestNick")) byId("jogakGuestNick").value = prof.nickname;
     byId("jogakKind").value = "male"; autoGrowTextarea(byId("jogakContent")); applyJogakModalKindUi("male", false); refreshJogakAntiAutofillNames();
   }
@@ -2930,8 +2978,11 @@ window.nightApp = (function () {
       byId("jogakEditKey").value = key; byId("jogakEditGuestPassHash").value = passHash || "";
       byId("jogakKind").value = mode; byId("jogakTitle").value = post.title || ""; byId("jogakDate").value = post.date || ""; byId("jogakTime").value = post.time || "";
       byId("jogakRegion").value = post.region || ""; byId("jogakSeat").value = normalizeJogakSeat(post.seat);
-      byId("jogakMaleCur").value = totals.maleCur || ""; byId("jogakMaleTotal").value = totals.maleTotal || "";
-      byId("jogakFemaleCur").value = totals.femaleCur || ""; byId("jogakFemaleTotal").value = totals.femaleTotal || "";
+      byId("jogakMaleCur").value = String(Math.max(1, Math.min(10, totals.maleCur || 1)));
+      byId("jogakMaleTotal").value = String(Math.max(2, Math.min(10, totals.maleTotal || 2)));
+      byId("jogakFemaleCur").value = String(Math.max(1, Math.min(10, totals.femaleCur || 1)));
+      byId("jogakFemaleTotal").value = String(Math.max(2, Math.min(10, totals.femaleTotal || 2)));
+      syncJogakQuotaSelects(mode);
       byId("jogakLink").value = post.link || ""; byId("jogakContent").value = post.content || "";
       applyJogakModalKindUi(mode, true); byId("jogakCreateModal").classList.add("show"); syncBodyScrollLock();
       setTimeout(function () { autoGrowTextarea(byId("jogakContent")); }, 20);
@@ -2949,7 +3000,8 @@ window.nightApp = (function () {
     if (isSubmittingJogak) return false;
     if (currentUser && isUserBanned(currentUser.uid)) { openNoticeModal("이용 제한", "차단된 계정입니다."); return false; }
     var editKey = byId("jogakEditKey").value.trim(), kind = byId("jogakKind").value === "female" ? "female" : "male", title = byId("jogakTitle").value.trim(), date = byId("jogakDate").value.trim(), time = byId("jogakTime").value.trim(), region = byId("jogakRegion").value.trim(), seat = kind === "female" ? "" : normalizeJogakSeat(byId("jogakSeat").value), linkRaw = byId("jogakLink").value.trim(), content = compactText(byId("jogakContent").value);
-    var maleTotal = kind === "female" ? 0 : (Number(byId("jogakMaleTotal").value) || 0), femaleTotal = kind === "male" ? 0 : (Number(byId("jogakFemaleTotal").value) || 0), maleCur = kind === "female" ? 0 : (Number(byId("jogakMaleCur").value) || 0), femaleCur = kind === "male" ? 0 : (Number(byId("jogakFemaleCur").value) || 0);
+    syncJogakQuotaSelects(kind);
+    var maleTotal = kind === "female" ? 0 : Math.max(2, Math.min(10, Number(byId("jogakMaleTotal").value) || 2)), femaleTotal = kind === "male" ? 0 : Math.max(2, Math.min(10, Number(byId("jogakFemaleTotal").value) || 2)), maleCur = kind === "female" ? 0 : Math.max(1, Math.min(maleTotal, Number(byId("jogakMaleCur").value) || 1)), femaleCur = kind === "male" ? 0 : Math.max(1, Math.min(femaleTotal, Number(byId("jogakFemaleCur").value) || 1));
     if (!title || !date || !time || !region || !linkRaw || !content) return false;
     var submitBtn = byId("jogakSubmitBtn");
     var unlock = function () { isSubmittingJogak = false; if (submitBtn) submitBtn.disabled = false; };
@@ -3751,7 +3803,7 @@ window.nightApp = (function () {
     openLightbox: openLightbox, openLightboxGallery: openLightboxGallery, stepLightbox: stepLightbox, closeLightbox: closeLightbox,
     triggerVenuePhotoSelect: triggerVenuePhotoSelect, handleVenuePhotoChange: handleVenuePhotoChange,
     migrateVenuesToDb: migrateVenuesToDb, backupVenuesJson: backupVenuesJson,
-    toggleJogakOpenOnly: toggleJogakOpenOnly,
+    toggleJogakOpenOnly: toggleJogakOpenOnly, syncJogakQuotaSelects: syncJogakQuotaSelects,
     setJogakFilter: setJogakFilter, setJogakGenderFilter: setJogakGenderFilter, toggleJogakMineFilter: toggleJogakMineFilter, toggleBoardMineFilter: toggleBoardMineFilter,
     resetJogakFilters: resetJogakFilters, toggleJogakDetailView: toggleJogakDetailView,
     openJogakCreateModal: openJogakCreateModal, openJogakEditModal: openJogakEditModal, confirmCancelJogakCreate: confirmCancelJogakCreate,
