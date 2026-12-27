@@ -2940,7 +2940,13 @@ window.nightApp = (function () {
   function loadDmInbox() {
     if (!isRegisteredMember() || !currentUser) { dmInboxCache = {}; updateDmBadge(); return; }
     authedFetch(getUserDmEndpoint(currentUser.uid), { cache: "no-store" }, function (err, data) {
-      if (err) return;
+      if (err) {
+        var b = byId("igDmInboxSheetBody");
+        if (b && byId("igDmInboxSheet") && byId("igDmInboxSheet").classList.contains("show")) {
+          b.innerHTML = '<div class="empty-state" style="margin:20px 0;">쪽지함 불러오기 실패\n(' + escapeHtml(err.message || err) + ')</div>';
+        }
+        return;
+      }
       var nextCache = (data && typeof data === "object" && !Array.isArray(data)) ? data : {};
       Object.keys(nextCache).forEach(function (오케이) {
         var d = nextCache[ok];
@@ -2959,6 +2965,7 @@ window.nightApp = (function () {
       if (byId("igDmInboxSheet") && byId("igDmInboxSheet").classList.contains("show")) renderDmInboxSheet();
     });
   }
+
   function renderDmInboxSheet() {
     var body = byId("igDmInboxSheetBody"), title = byId("igDmInboxSheetTitle");
     if (!body) return;
@@ -4135,3 +4142,5 @@ window.nightApp = (function () {
 </body>
 </html>
 <!-- === [PART 7/7 END] === -->
+
+
