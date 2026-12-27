@@ -1052,6 +1052,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
     <div class="ig-sheet-head">
       <h2 id="igDmSheetTitle" class="ig-sheet-title">✉️ 1:1 쪽지</h2>
       <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="admin-chip-btn danger" onclick="nightApp.leaveDmRoom()" title="대화 기록 삭제">나가기</button>
         <button type="button" class="info-doc-close" onclick="nightApp.refreshDmRoom(true)" title="새로고침">↻</button>
         <button type="button" class="info-doc-close" onclick="nightApp.closeDmSheet()">✕</button>
       </div>
@@ -2888,35 +2889,59 @@ window.nightApp = (function () {
       body.innerHTML = '<div class="empty-state" style="margin:20px 0;">주고받은 쪽지가 없습니다.\n게시글에서 상대방 닉네임을 눌러 쪽지를 보내보세요.</div>';
       return;
     }
-    body.innerHTML = "";
+    var html = "";
     dmKeys.forEach(function (오케이) {
-      try {
-        var d = (dmInboxCache && dmInboxCache[ok]) || {};
-        var nick = String(d.otherNick || d.senderNick || "회원").trim() || "회원";
-        var lastMsg = String(d.lastMsg || "대화 내용 보기").trim();
-        var photo = String(d.otherPhoto || "").trim();
-        var timeText = d.lastAt ? formatRelativeTime(d.lastAt) : "";
-        var item = document.createElement("div");
-        item.className = "dm-inbox-item";
-        item.setAttribute("role", "button");
-        item.setAttribute("tabindex", "0");
-        item.style.cssText = "display:flex;align-items:center;gap:10px;width:100%;padding:12px;margin-top:6px;border-radius:14px;cursor:pointer;";
-        var avHtml = photo ? ('<img src="' + escapeHtml(photo) + '" alt="프로필">') : escapeHtml(nick.charAt(0));
-        item.innerHTML =
+      var d = (dmInboxCache && dmInboxCache[ok]) || {};
+      var nick = String(d.otherNick || d.senderNick || "회원").trim() || "회원";
+      var lastMsg = String(d.lastMsg || "대화 내용 보기").trim();
+      var photo = String(d.otherPhoto || "").trim();
+      var timeText = d.lastAt ? formatRelativeTime(d.lastAt) : "";
+      var avHtml = photo ? ('<img src="' + escapeHtml(photo) + '" alt="프로필">') : escapeHtml(nick.charAt(0));
+      html +=
+        '<div class="dm-inbox-item" data-dm-uid="' + escapeHtml(오케이) + '" style="display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 12px;margin-top:8px;border-radius:14px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text);cursor:pointer;">' +
           '<div class="ig-avatar-sm" style="flex-shrink:0;"><div class="ig-avatar-sm-in">' + avHtml + '</div></div>' +
-          '<div class="dm-inbox-main" style="flex:1;min-width:0;display:block;">' +
+          '<div class="dm-inbox-main" style="flex:1;min-width:0;">' +
             '<div class="dm-inbox-top" style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;">' +
-              '<span class="dm-inbox-nick" style="font-size:13.5px;font-weight:800;">' + escapeHtml(nick) + '</span>' +
-              '<span class="dm-inbox-time" style="font-size:11px;">' + escapeHtml(timeText) + '</span>' +
+              '<span class="dm-inbox-nick" style="font-size:13.5px;font-weight:800;color:var(--text);">' + escapeHtml(nick) + '</span>' +
+              '<span class="dm-inbox-time" style="font-size:11px;color:var(--text-muted);">' + escapeHtml(timeText) + '</span>' +
             '</div>' +
-            '<div class="dm-inbox-last" style="display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(lastMsg) + '</div>' +
+            '<div class="dm-inbox-last" style="font-size:12px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(lastMsg) + '</div>' +
           '</div>' +
-          (d.unread ? '<span class="dm-unread-dot" aria-label="안 읽음"></span>' : '');
-        item.onclick = function () { openDmRoom(ok, nick, photo); };
-        body.appendChild(item);
-      } catch (e) {}
+          (d.unread ? '<span class="dm-unread-dot" aria-label="안 읽음"></span>' : '') +
+          '<button type="button" class="admin-chip-btn danger dm-leave-btn" data-leave-uid="' + escapeHtml(오케이) + '" style="flex-shrink:0;height:26px;padding:0 8px;font-size:10.5px;">나가기</button>' +
+        '</div>';
+    });
+    body.innerHTML = html;
+    body.querySelectorAll(".dm-inbox-item").forEach(function (el) {
+      var uid = el.getAttribute("data-dm-uid");
+      var d = (dmInboxCache && dmInboxCache[uid]) || {};
+      el.onclick = function () { openDmRoom(uid, d.otherNick || "회원", d.otherPhoto || ""); };
+    });
+    body.querySelectorAll(".dm-leave-btn").forEach(function (btn) {
+      btn.onclick = function (ev) {
+        ev.stopPropagation();
+        leaveDmRoom(btn.getAttribute("data-leave-uid"));
+      };
     });
   }
+  function leaveDmRoom(targetUid) {
+    if (!isRegisteredMember() || !currentUser) return;
+    var uid = String(targetUid || (activeDmTarget && activeDmTarget.uid) || "").trim();
+    if (!uid) return;
+    var roomId = getDmRoomId(currentUser.uid, uid);
+    openConnectModal("이 대화방의 쪽지 기록을 삭제하고 나가시겠습니까?", function () {
+      authedFetch(getDmRoomEndpoint(roomId), { method: "DELETE" }, function () {});
+      authedFetch(getUserDmEndpoint(currentUser.uid, uid), { method: "DELETE" }, function () {
+        delete dmInboxCache[uid];
+        updateDmBadge();
+        if (activeDmTarget && activeDmTarget.uid === uid) closeDmSheet();
+        if (byId("igDmInboxSheet") && byId("igDmInboxSheet").classList.contains("show")) renderDmInboxSheet();
+        if (activeMainTab === "profile") renderProfileTab();
+        showToast("쪽지 기록이 삭제되었습니다.");
+      });
+    }, "쪽지함 나가기");
+  }
+
 
 
   function openDmInboxSheet() {
@@ -3929,7 +3954,7 @@ window.nightApp = (function () {
     openFavListSheet: openFavListSheet, closeFavListSheet: closeFavListSheet,
     closeReplySheet: closeReplySheet, submitSheetReply: submitSheetReply,
     openDmInboxSheet: openDmInboxSheet, closeDmInboxSheet: closeDmInboxSheet,
-    openDmRoom: openDmRoom, closeDmSheet: closeDmSheet, sendDmMessage: sendDmMessage, refreshDmRoom: refreshDmRoom, loadDmInbox: loadDmInbox,
+    openDmRoom: openDmRoom, closeDmSheet: closeDmSheet, leaveDmRoom: leaveDmRoom, sendDmMessage: sendDmMessage, refreshDmRoom: refreshDmRoom, loadDmInbox: loadDmInbox,
     cancelSignupModal: cancelSignupModal, completeSignup: completeSignup,
     closeLightbox: closeLightbox, stepLightbox: stepLightbox,
     closeMemberInfoModal: closeMemberInfoModal, openMemberAvatarLightbox: openMemberAvatarLightbox, setMemberModalPage: setMemberModalPage, jumpToBoardPost: jumpToBoardPost,
