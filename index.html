@@ -745,6 +745,50 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 #feedPostList .post-head-top:not(:has(.post-meta > *, .post-actions > *)) { display: none; }
 #igProfileList{display:none !important}
 .ig-profile-name-row,.ig-profile-bio{padding-left:4px}
+/* 클릭 불가 정보(종류·업종·상태·비회원·내글) 알약 제거 → 깔끔한 텍스트화 */
+.post-card .jogak-kind-badge,
+.post-card .post-meta .region-badge,
+.post-card .status-badge,
+.post-card .mine-badge,
+.post-card .guest-badge,
+.post-card .warn-badge{
+  height:auto;padding:0;border:0;border-radius:0;background:transparent !important;
+  font-size:12px;font-weight:800;line-height:1.2;
+}
+.post-card .jogak-kind-badge.male{color:#2563eb}
+.post-card .jogak-kind-badge.female{color:#db2777}
+.post-card .post-meta .region-badge{color:var(--text-muted);font-weight:700}
+.post-card .status-badge.open{color:#059669}
+.post-card .status-badge.closed{color:var(--text-muted)}
+.post-card .status-badge.expired{color:#e11d48}
+.post-card .mine-badge{color:var(--ig-rose);font-size:11px}
+.post-card .guest-badge{color:var(--text-muted);font-size:11px;font-weight:600}
+.post-card .warn-badge{color:#dc2626;font-size:11px}
+
+/* 정보 사이 구분점(·) 자동 표시 */
+.post-card .post-meta{gap:0}
+.post-card .post-meta > * + *::before{
+  content:"·";margin:0 5px;color:var(--text-muted);font-weight:700;opacity:.6;
+}
+
+/* 2번째 줄 이중 테두리 박스 제거 */
+.post-head-sub{
+  padding:2px 0 0;border:0;border-radius:0;background:transparent;
+}
+
+/* 다크모드 시인성 및 마감 버튼 톤 통일 */
+html[data-theme="dark"] .post-card .jogak-kind-badge.male{color:#60a5fa}
+html[data-theme="dark"] .post-card .jogak-kind-badge.female{color:#f472b6}
+html[data-theme="dark"] .post-card .status-badge.open{color:#34d399}
+html[data-theme="dark"] .post-close-btn{background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
+html[data-theme="dark"] .post-close-btn.reopen{background-color:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.4);color:#6ee7b7}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]) .post-card .jogak-kind-badge.male{color:#60a5fa}
+  html:not([data-theme="light"]) .post-card .jogak-kind-badge.female{color:#f472b6}
+  html:not([data-theme="light"]) .post-card .status-badge.open{color:#34d399}
+  html:not([data-theme="light"]) .post-close-btn{background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
+  html:not([data-theme="light"]) .post-close-btn.reopen{background-color:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.4);color:#6ee7b7}
+}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
