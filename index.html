@@ -2707,6 +2707,7 @@ window.nightApp = (function () {
     run();
   }
   /* === [PART 6/7 END] === */
+  function renderStoryBar() {
   /* === [PART 7/7 START] === */
   /* ===== 인스타 스토리 바 (실시간 모집중 조각 · +숫자 표시) ===== */
   function renderStoryBar() {
@@ -2888,18 +2889,28 @@ window.nightApp = (function () {
     var base = String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideUserDms/" + encodeURIComponent(uid);
     return otherUid ? (base + "/" + encodeURIComponent(otherUid) + ".json") : (base + ".json");
   }
+  function getValidDmKeys() {
+    var cache = (dmInboxCache && typeof dmInboxCache === "object") ? dmInboxCache : {};
+    return Object.keys(cache).filter(function (k) {
+      return Boolean(cache[k] && typeof cache[k] === "object");
+    }).sort(function (a, b) {
+      return (Number(cache[b].lastAt) || 0) - (Number(cache[a].lastAt) || 0);
+    });
+  }
   function updateDmBadge() {
-    var el = byId("dmCountBadge"); if (!el) return;
-    var unreadCnt = Object.keys(dmInboxCache || {}).filter(function (k) { return Boolean(dmInboxCache[k] && dmInboxCache[k].unread); }).length;
-    el.textContent = unreadCnt > 99 ? "99+" : String(unreadCnt);
-    el.classList.toggle("show", unreadCnt > 0);
-    if (byId("igStatDm")) byId("igStatDm").textContent = String(Object.keys(dmInboxCache || {}).length);
+    var el = byId("dmCountBadge"), keys = getValidDmKeys();
+    var unreadCnt = keys.filter(function (k) { return Boolean(dmInboxCache[k] && dmInboxCache[k].unread); }).length;
+    if (el) {
+      el.textContent = unreadCnt > 99 ? "99+" : String(unreadCnt);
+      el.classList.toggle("show", unreadCnt > 0);
+    }
+    if (byId("igStatDm")) byId("igStatDm").textContent = String(keys.length);
   }
   function loadDmInbox() {
     if (!isRegisteredMember() || !currentUser) { dmInboxCache = {}; updateDmBadge(); return; }
     authedFetch(getUserDmEndpoint(currentUser.uid), { cache: "no-store" }, function (err, data) {
       if (err) return;
-      dmInboxCache = (data && typeof data === "object") ? data : {};
+      dmInboxCache = (data && typeof data === "object" && !Array.isArray(data)) ? data : {};
       updateDmBadge();
       if (activeMainTab === "profile") renderProfileTab();
       if (byId("igDmInboxSheet") && byId("igDmInboxSheet").classList.contains("show")) renderDmInboxSheet();
@@ -2911,7 +2922,7 @@ window.nightApp = (function () {
       body.innerHTML = '<div class="empty-state" style="margin:20px 0;">1:1 쪽지는 우측 상단 ☰ 메뉴에서\nGoogle 로그인 후 이용할 수 있습니다.</div>';
       return;
     }
-    var dmKeys = Object.keys(dmInboxCache || {}).sort(function (a, b) { return (Number(dmInboxCache[b].lastAt) || 0) - (Number(dmInboxCache[a].lastAt) || 0); });
+    var dmKeys = getValidDmKeys();
     if (!dmKeys.length) {
       body.innerHTML = '<div class="empty-state" style="margin:20px 0;">주고받은 쪽지가 없습니다.\n게시글에서 상대방 닉네임을 눌러 쪽지를 보내보세요.</div>';
       return;
@@ -2930,8 +2941,9 @@ window.nightApp = (function () {
     });
   }
   function openDmInboxSheet() {
-    renderDmInboxSheet();
-    var s = byId("igDmInboxSheet"); if (s) { s.classList.add("show"); syncBodyScrollLock(); }
+    var s = byId("igDmInboxSheet");
+    if (s) { s.classList.add("show"); syncBodyScrollLock(); }
+    try { renderDmInboxSheet(); } catch (e) {}
     loadDmInbox();
   }
   function closeDmInboxSheet() {
@@ -3023,7 +3035,7 @@ window.nightApp = (function () {
     var myJogak = Object.keys(boardCache.jogak || {}).filter(function (k) { return isMyPost("jogak", k); });
     var myFeed = Object.keys(boardCache.feed || {}).filter(function (k) { return isMyPost("feed", k); });
     var favCount = getFavoriteCount();
-    var dmKeys = isRegisteredMember() ? Object.keys(dmInboxCache || {}).sort(function (a, b) { return (Number(dmInboxCache[b].lastAt) || 0) - (Number(dmInboxCache[a].lastAt) || 0); }) : [];
+    var dmKeys = isRegisteredMember() ? getValidDmKeys() : [];
     if (byId("igStatJogak")) byId("igStatJogak").textContent = String(myJogak.length);
     if (byId("igStatFeed")) byId("igStatFeed").textContent = String(myFeed.length);
     if (byId("igStatFav")) byId("igStatFav").textContent = String(favCount);
