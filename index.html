@@ -1660,7 +1660,7 @@ window.nightApp = (function () {
     var avatarClick = photo ? ' onclick="nightApp.openMemberAvatarLightbox()" title="눌러서 크게 보기" style="width:54px;height:54px;cursor:zoom-in;"' : ' style="width:54px;height:54px;cursor:default;"';
     var canDm = Boolean(st.uid && (!currentUser || String(currentUser.uid) !== st.uid));
     var dmBtnHtml = canDm ? ('<button type="button" class="dm-send-profile-btn" onclick="nightApp.closeMemberInfoModal();nightApp.openDmRoom(\'' + escapeHtml(st.uid) + '\',\'' + escapeHtml(st.nick) + '\',\'' + escapeHtml(photo) + '\')">✉️ 1:1 쪽지 보내기</button>') : '';
-    var html = '<div class="info-doc-sec"><div class="member-modal-head"><div class="ig-avatar-lg"' + avatarClick + '><div class="ig-avatar-lg-in" style="font-size:20px;">' + avatarInner + '</div></div><div><div class="info-doc-sec-title" style="margin:0 0 3px;">' + escapeHtml(st.display) + '</div><p class="info-doc-sec-desc" style="margin:0;">경고 ' + getUserWarnCount(st.uid) + '회 · ' + (isUserBanned(st.uid) ? "차단됨" : "정상") + (photo ? ' · 사진 탭 시 확대' : '') + '</p></div></div>' + (bio ? ('<p class="member-modal-bio">' + escapeHtml(bio) + '</p>') : '') + dmBtnHtml + '</div>';
+    var html = '<div class="info-doc-sec"><div class="member-modal-head"><div class="ig-avatar-lg"' + avatarClick + '><div class="ig-avatar-lg-in" style="font-size:20px;">' + avatarInner + '</div></div><div><div class="info-doc-sec-title" style="margin:0 0 3px;">' + escapeHtml(st.display) + '</div><p class="info-doc-sec-desc" style="margin:0;">경고 ' + getUserWarnCount(st.uid) + '회 · ' + (isUserBanned(st.uid) ? "차단됨" : "정상") + (photo ? ' · 사진 탭 시 확대' : '') + '</p></div></div>' + (bio ? ('<p class="member-modal-bio"></p>') : '') + dmBtnHtml + '</div>';
     if (isRealAdminAccount() && st.uid) html += '<div class="info-doc-sec"><div class="info-doc-sec-title">UID</div><p class="info-doc-sec-desc">' + escapeHtml(st.uid) + '</p></div>';
 
     var totalPages = Math.max(1, Math.ceil(posts.length / MEMBER_POSTS_PAGE_SIZE));
@@ -1681,7 +1681,10 @@ window.nightApp = (function () {
     } else html += '<p class="info-doc-sec-desc">작성글이 없습니다.</p>';
     html += '</div>';
     body.innerHTML = html;
+    var bioP = body.querySelector(".member-modal-bio");
+    if (bioP && bio) appendLinkifiedText(bioP, bio);
   }
+
   function jumpFromMemberModal(boardType, postKey) {
     var prevTab = activeMainTab;
     var snap = memberModalTarget ? Object.assign({}, memberModalTarget) : null;
