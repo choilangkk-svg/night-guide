@@ -2896,17 +2896,34 @@ window.nightApp = (function () {
     }
     body.innerHTML = "";
     dmKeys.forEach(function (오케이) {
-      var d = dmInboxCache[ok] || {};
-      var item = document.createElement("button"); item.type = "button"; item.className = "dm-inbox-item";
-      var avHtml = d.otherPhoto ? ('<img src="' + escapeHtml(d.otherPhoto) + '" alt="프로필">') : escapeHtml(String(d.otherNick || "회").charAt(0));
-      item.innerHTML =
-        '<span class="ig-avatar-sm"><span class="ig-avatar-sm-in">' + avHtml + '</span></span>' +
-        '<span class="dm-inbox-main"><span class="dm-inbox-top"><span class="dm-inbox-nick">' + escapeHtml(d.otherNick || "회원") + '</span><span class="dm-inbox-time">' + escapeHtml(formatRelativeTime(d.lastAt)) + '</span></span><span class="dm-inbox-last">' + escapeHtml(d.lastMsg || "") + '</span></span>' +
-        (d.unread ? '<span class="dm-unread-dot" aria-label="안 읽음"></span>' : '');
-      item.onclick = function () { openDmRoom(ok, d.otherNick, d.otherPhoto); };
-      body.appendChild(item);
+      try {
+        var d = (dmInboxCache && dmInboxCache[ok]) || {};
+        var nick = String(d.otherNick || d.senderNick || "회원").trim() || "회원";
+        var lastMsg = String(d.lastMsg || "대화 내용 보기").trim();
+        var photo = String(d.otherPhoto || "").trim();
+        var timeText = d.lastAt ? formatRelativeTime(d.lastAt) : "";
+        var item = document.createElement("div");
+        item.className = "dm-inbox-item";
+        item.setAttribute("role", "button");
+        item.setAttribute("tabindex", "0");
+        item.style.cssText = "display:flex;align-items:center;gap:10px;width:100%;padding:12px;margin-top:6px;border-radius:14px;cursor:pointer;";
+        var avHtml = photo ? ('<img src="' + escapeHtml(photo) + '" alt="프로필">') : escapeHtml(nick.charAt(0));
+        item.innerHTML =
+          '<div class="ig-avatar-sm" style="flex-shrink:0;"><div class="ig-avatar-sm-in">' + avHtml + '</div></div>' +
+          '<div class="dm-inbox-main" style="flex:1;min-width:0;display:block;">' +
+            '<div class="dm-inbox-top" style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;">' +
+              '<span class="dm-inbox-nick" style="font-size:13.5px;font-weight:800;">' + escapeHtml(nick) + '</span>' +
+              '<span class="dm-inbox-time" style="font-size:11px;">' + escapeHtml(timeText) + '</span>' +
+            '</div>' +
+            '<div class="dm-inbox-last" style="display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(lastMsg) + '</div>' +
+          '</div>' +
+          (d.unread ? '<span class="dm-unread-dot" aria-label="안 읽음"></span>' : '');
+        item.onclick = function () { openDmRoom(ok, nick, photo); };
+        body.appendChild(item);
+      } catch (e) {}
     });
   }
+
   function openDmInboxSheet() {
     var s = byId("igDmInboxSheet");
     if (s) { s.classList.add("show"); syncBodyScrollLock(); }
