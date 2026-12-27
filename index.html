@@ -349,20 +349,11 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 .drawer-auth-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:96px;padding:0 12px;border-radius:10px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(225,48,108,0.22)}
 .drawer-auth-btn.logout{min-width:76px;border:1px solid #fecdd3;background:#fff1f2;color:#be123c;box-shadow:none}
 
-.drawer-myinfo-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border-radius:13px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text);font:inherit;font-size:13px;font-weight:800;line-height:1.2;cursor:pointer;margin-bottom:8px;text-align:left}
-.drawer-myinfo-toggle:hover{border-color:var(--ig-rose);color:var(--ig-rose-dark)}
-.drawer-myinfo-meta{display:inline-flex;align-items:center;gap:6px}
-.drawer-myinfo-caret{display:inline-flex;align-items:center;font-size:11px;line-height:1;color:var(--text-muted)}
-
-.drawer-profile-card{display:none;gap:7px;padding:10px;border-radius:13px;background-color:var(--surface-2);border:1px solid var(--border);margin-bottom:10px}
-.drawer-profile-card.open{display:grid}
-.drawer-profile-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.drawer-profile-title{font-size:12px;font-weight:800;color:var(--text)}
 .gender-pill{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1;border:1px solid var(--border);background-color:var(--surface);color:var(--text-muted)}
 .gender-pill.male{background-color:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
 .gender-pill.female{background-color:#fdf2f8;border-color:#fbcfe8;color:#be185d}
 .drawer-profile-row{display:grid;grid-template-columns:1.25fr 0.9fr;gap:6px}
-.drawer-profile-save{display:inline-flex;align-items:center;justify-content:center;height:34px;border:0;border-radius:10px;background:#111318;color:#ffffff;font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer}
+.drawer-profile-save{display:inline-flex;align-items:center;justify-content:center;height:36px;border:0;border-radius:10px;background:#111318;color:#ffffff;font:inherit;font-size:12.5px;font-weight:700;line-height:1;cursor:pointer}
 
 .drawer-group-label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--text-muted);margin:12px 2px 6px}
 .drawer-group-label.is-hidden-menu{opacity:0.65}
@@ -407,10 +398,8 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 
 main{position:relative;min-height:calc(100dvh - 130px);touch-action:pan-y;backface-visibility:hidden}
 main.swiping{transition:none !important;will-change:transform}
-main.slide-in-from-right{transform:translate3d(16%,0,0);opacity:0.75;transition:none !important}
-main.slide-in-from-left{transform:translate3d(-16%,0,0);opacity:0.75;transition:none !important}
-main.slide-in-active{transform:translate3d(0,0,0);opacity:1;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .18s ease;will-change:transform,opacity}
-main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .18s ease}
+main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-change:transform}
+.swipe-peek-pane{display:block !important;position:absolute !important;left:0;width:100%;pointer-events:none;z-index:2}
 
 .panel{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:var(--card-shadow)}
 .panel.compact-board-panel{padding:12px 13px;margin:0 0 12px;border-radius:18px}
@@ -469,7 +458,7 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .filter-expand-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:30px;height:32px;padding:0;border-radius:9px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text-muted);font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .16s}
 .filter-line.expanded .filter-expand-btn{transform:rotate(180deg);border-color:var(--ig-rose);color:var(--ig-rose-dark)}
 
-/* ===== 업소 카드 (렌더링 격리로 스와이프 렉 제거) ===== */
+/* ===== 업소 카드 ===== */
 .venue-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--card-shadow);scroll-margin-top:calc(var(--sticky-header-h,58px) + 64px);transition:border-color .2s,box-shadow .2s;contain:layout style}
 .venue-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.26),var(--card-shadow)}
 .venue-top{margin-bottom:12px}
@@ -530,7 +519,7 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .photo-preview-box img{display:block;width:100%;max-height:260px;object-fit:cover}
 .photo-remove-btn{position:absolute;top:8px;right:8px;height:28px;padding:0 11px;border-radius:999px;border:0;background-color:rgba(24,24,27,0.78);color:#ffffff;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
 .post-photo-img{display:block;width:100%;max-height:380px;object-fit:cover;border-radius:13px;border:1px solid var(--border-soft);margin-top:10px;cursor:pointer}
-.post-link{color:var(--ig-rose-dark);font-weight:700;text-decoration:none;text-underline-offset:2px;word-break:break-all}
+.post-link{color:var(--ig-rose-dark);font-weight:700;text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 
 .info-gallery-wrap{position:relative;margin-bottom:10px}
 .info-gallery-loading{padding:16px;text-align:center;font-size:12px;font-weight:700;color:var(--text-muted);background-color:var(--surface-2);border:1px solid var(--border-soft);border-radius:13px}
@@ -738,6 +727,17 @@ main.slide-snap-back{transform:translate3d(0,0,0);opacity:1;transition:transform
 .toast{position:fixed;left:50%;bottom:calc(var(--bottom-nav-h) + 18px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background-color:#111318;color:#ffffff;padding:10px 18px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9999;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,0.28)}
 .toast.show{opacity:1}
 
+/* ===== 프로필 썸네일 · 자기소개 ===== */
+.ig-avatar-lg-in,.ig-avatar-sm-in{overflow:hidden}
+.ig-avatar-lg-in img,.ig-avatar-sm-in img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-profile-bio{font-size:13px;color:var(--text-body);line-height:1.5;margin:0 0 12px;white-space:pre-line;word-break:break-word}
+.ig-profile-bio.empty{color:var(--text-muted);font-size:12px}
+.ig-profile-editor{display:none;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border-soft)}
+.ig-profile-editor.open{display:grid}
+.ig-profile-photo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.member-modal-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.member-modal-bio{font-size:12.5px;color:var(--text-body);line-height:1.5;margin:6px 0 0;white-space:pre-line;word-break:break-word}
+
 /* ===== 다크모드 세부 색상 ===== */
 html[data-theme="dark"] .notice-ticker{background-color:#29180c;border-color:#9a3412;color:#fdba74}
 html[data-theme="dark"] .drawer-visitor-box{background-color:rgba(244,63,125,0.12);border-color:rgba(244,63,125,0.35)}
@@ -824,31 +824,6 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
     <span>|</span>
     <span>누적 <strong id="totalCount">-</strong></span>
   </div>
-  <div id="authBox" class="drawer-auth-box" aria-label="Google 계정 가입 및 로그인">
-    <span id="authUserInfo" class="drawer-auth-info">비회원 모드 (비번 수정·삭제 가능)</span>
-    <span class="drawer-auth-actions">
-      <button type="button" id="googleLoginBtn" class="drawer-auth-btn" onclick="nightApp.loginWithGoogle()">가입 / 로그인</button>
-      <button type="button" id="googleLogoutBtn" class="drawer-auth-btn logout" style="display:none;" onclick="nightApp.logoutGoogle()">로그아웃</button>
-    </span>
-  </div>
-
-  <button type="button" id="myInfoToggleBtn" class="drawer-myinfo-toggle" aria-expanded="false" aria-controls="myInfoCard" onclick="nightApp.toggleMyInfoEditor()">
-    <span>👤 내 정보</span>
-    <span class="drawer-myinfo-meta">
-      <span id="drawerGenderBadge" class="gender-pill">미선택</span>
-      <span id="myInfoCaret" class="drawer-myinfo-caret">▼</span>
-    </span>
-  </button>
-  <form id="myInfoCard" class="drawer-profile-card" autocomplete="off" onsubmit="return nightApp.saveProfileSettings(event)" aria-label="내 정보 입력 및 수정">
-    <div class="drawer-profile-head"><span class="drawer-profile-title">닉네임 · 성별 입력/수정</span></div>
-    <div class="drawer-profile-row">
-      <input id="profileNicknameInput" class="board-input" type="text" maxlength="16" autocomplete="off" placeholder="닉네임 입력" style="padding:7px 9px;font-size:12.5px;">
-      <select id="profileGenderSelect" class="board-select" aria-label="성별 선택" style="padding:7px 28px 7px 8px;font-size:12.5px;">
-        <option value="">성별 미선택</option><option value="male">남성</option><option value="female">여성</option>
-      </select>
-    </div>
-    <button type="submit" class="drawer-profile-save">저장</button>
-  </form>
 
   <div id="dynamicDrawerMenus"></div>
 
@@ -922,7 +897,6 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
         <div class="board-title-group"><h2 class="board-title">🤝 조각모임</h2><span id="jogakNowMeta" class="jogak-now-meta"></span></div>
         <div class="board-head-actions">
           <button type="button" id="jogakOpenOnlyBtn" class="jogak-openonly-btn on" onclick="nightApp.toggleJogakOpenOnly()" aria-pressed="true">✓ 모집중만</button>
-          <button type="button" id="jogakMineFilterBtn" class="jogak-mine-btn" onclick="nightApp.toggleJogakMineFilter()">내 글</button>
         </div>
       </div>
       <div class="jogak-create-grid">
@@ -943,7 +917,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
     <nav id="jogakPagination" class="board-pagination" aria-label="조각모임 페이지"></nav>
   </section>
 
-  <!-- 3. 인스타 피드 탭 (상단 스토리 바 포함) -->
+  <!-- 3. 인스타 피드 탭 -->
   <section id="tabPanelFeed" class="board-section" aria-label="실시간 피드">
     <div id="igStorySection" class="ig-story-section" aria-label="실시간 모집중 조각 스토리">
       <div class="ig-story-head">
@@ -953,7 +927,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
       <div id="igStoryTrack" class="ig-story-track"></div>
     </div>
     <div class="panel compact-board-panel">
-      <div class="board-head"><h2 class="board-title">⚡ 실시간 피드</h2><button type="button" id="feedMineFilterBtn" class="jogak-mine-btn" onclick="nightApp.toggleBoardMineFilter('feed')">내 글 모아보기</button></div>
+      <div class="board-head"><h2 class="board-title">⚡ 실시간 피드</h2></div>
       <form class="board-write-form" autocomplete="off" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
         <div id="feedGuestMetaRow" class="guest-meta-row">
           <input id="feedGuestNickname" class="board-input" type="text" maxlength="16" placeholder="닉네임 (필수)">
@@ -979,9 +953,16 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
     <nav id="feedPagination" class="board-pagination" aria-label="피드 페이지"></nav>
   </section>
 
-  <!-- 4. 내 프로필 탭 -->
+  <!-- 4. 내 프로필 탭 (가입/로그인 + 내 정보 + 프로필 사진/자기소개 통합) -->
   <section id="tabPanelProfile" class="board-section" aria-label="내 프로필">
     <div class="ig-profile-card">
+      <div id="authBox" class="drawer-auth-box" style="margin-bottom:12px;" aria-label="Google 계정 가입 및 로그인">
+        <span id="authUserInfo" class="drawer-auth-info">비회원 모드 (비번 수정·삭제 가능)</span>
+        <span class="drawer-auth-actions">
+          <button type="button" id="googleLoginBtn" class="drawer-auth-btn" onclick="nightApp.loginWithGoogle()">가입 / 로그인</button>
+          <button type="button" id="googleLogoutBtn" class="drawer-auth-btn logout" style="display:none;" onclick="nightApp.logoutGoogle()">로그아웃</button>
+        </span>
+      </div>
       <div class="ig-profile-top">
         <div class="ig-avatar-lg"><div id="igProfileAvatar" class="ig-avatar-lg-in">😎</div></div>
         <div class="ig-profile-stats">
@@ -994,10 +975,26 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
         <span id="igProfileNick" class="ig-profile-nick">비회원</span>
         <span id="igProfileGenderPill" class="gender-pill">미선택</span>
       </div>
+      <p id="igProfileBio" class="ig-profile-bio empty">자기소개를 입력해 보세요.</p>
       <div class="ig-profile-actions">
-        <button type="button" class="ig-profile-btn" onclick="nightApp.toggleMenuDrawer(true);nightApp.toggleMyInfoEditor(true)">프로필 편집</button>
-        <button type="button" id="igProfileAuthBtn" class="ig-profile-btn primary" onclick="nightApp.loginWithGoogle()">Google 로그인</button>
+        <button type="button" id="myInfoToggleBtn" class="ig-profile-btn" aria-expanded="false" aria-controls="myInfoCard" onclick="nightApp.toggleMyInfoEditor()">프로필 편집</button>
+        <button type="button" id="igProfileAuthBtn" class="ig-profile-btn primary" onclick="nightApp.loginWithGoogle()">가입 / 로그인</button>
       </div>
+      <form id="myInfoCard" class="ig-profile-editor" autocomplete="off" onsubmit="return nightApp.saveProfileSettings(event)" aria-label="내 정보 입력 및 수정">
+        <div class="ig-profile-photo-row">
+          <input id="profilePhotoInput" type="file" accept="image/*" style="display:none;" onchange="nightApp.handleProfilePhotoChange(event)">
+          <button type="button" class="photo-attach-btn" onclick="nightApp.triggerProfilePhotoSelect()">📷 프로필 사진 변경</button>
+          <button type="button" id="profilePhotoClearBtn" class="photo-attach-btn" style="display:none;" onclick="nightApp.clearProfilePhoto()">사진 삭제</button>
+        </div>
+        <div class="drawer-profile-row">
+          <input id="profileNicknameInput" class="board-input" type="text" maxlength="16" autocomplete="off" placeholder="닉네임 입력" style="padding:8px 10px;font-size:12.5px;">
+          <select id="profileGenderSelect" class="board-select" aria-label="성별 선택" style="padding:8px 28px 8px 8px;font-size:12.5px;">
+            <option value="">성별 미선택</option><option value="male">남성</option><option value="female">여성</option>
+          </select>
+        </div>
+        <textarea id="profileBioInput" class="board-textarea" rows="2" maxlength="150" placeholder="자기소개글을 입력해 주세요 (다른 회원에게 공개됩니다)" oninput="nightApp.autoGrowTextarea(this)" style="min-height:60px;font-size:12.5px;"></textarea>
+        <button type="submit" class="drawer-profile-save">프로필 저장</button>
+      </form>
     </div>
     <div id="igProfileList" class="board-list"></div>
   </section>
@@ -1119,8 +1116,20 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
         <div><label class="field-label" for="jogakGuestPass">비밀번호 (비회원 4자+)</label><input id="jogakGuestPass" class="board-input" type="password" maxlength="24" placeholder="비번 (4자+)"></div>
       </div>
       <div><label class="field-label" for="jogakTitle">제목 (필수)</label><input id="jogakTitle" class="board-input" type="text" maxlength="40" autocomplete="off" placeholder="예: 오늘 수원 찬스 나이트 같이 가실 분" required></div>
+      <div class="board-row-2">
+        <div>
+          <label class="field-label" for="jogakVenueType">조각 종류 (필수)</label>
+          <select id="jogakVenueType" class="board-select" required>
+            <option value="나이트">나이트</option>
+            <option value="클럽">클럽</option>
+            <option value="감주">감주 (감성주점)</option>
+            <option value="헌팅">헌팅 (헌팅포차)</option>
+          </select>
+        </div>
+        <div id="jogakSeatGroup"><label class="field-label" for="jogakSeat">자리 선택</label><select id="jogakSeat" class="board-select"><option value="">자리 선택</option><option value="테이블">테이블</option><option value="부스">부스</option><option value="룸">룸</option><option value="협의">협의</option></select></div>
+      </div>
       <div class="board-row-2"><div><label class="field-label" for="jogakDate">날짜 (필수)</label><input id="jogakDate" class="board-input" type="date" required></div><div><label class="field-label" for="jogakTime">시간 (필수)</label><input id="jogakTime" class="board-input" type="time" required></div></div>
-      <div class="board-row-2" id="jogakLocationSeatRow"><div><label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label><input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 나이트 앞" required></div><div id="jogakSeatGroup"><label class="field-label" for="jogakSeat">자리 선택 (필수)</label><select id="jogakSeat" class="board-select"><option value="">자리 선택</option><option value="테이블">테이블</option><option value="부스">부스</option><option value="룸">룸</option><option value="협의">협의</option></select></div></div>
+      <div><label class="field-label" for="jogakRegion">장소 / 지역 (선택)</label><input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 수원 찬스돔, 홍대 등 (선택)"></div>
       <div id="jogakMaleGroup">
         <div class="board-row-2">
           <div><label class="field-label" for="jogakMaleCur">남자 현재 인원</label><select id="jogakMaleCur" class="board-select" onchange="nightApp.syncJogakQuotaSelects('male')"><option value="1" selected>1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option><option value="6">6명</option><option value="7">7명</option><option value="8">8명</option><option value="9">9명</option><option value="10">10명</option></select></div>
@@ -1546,6 +1555,7 @@ window.nightApp = (function () {
     }, 80);
   }
 
+  var memberProfileCache = {};
   function openMemberInfoModal(uid, fallbackNick, fallbackGender, boardType) {
     var m = byId("memberInfoModal"), body = byId("memberInfoBody"), filterBtn = byId("memberFilterPostsBtn");
     if (!m || !body) return;
@@ -1557,21 +1567,35 @@ window.nightApp = (function () {
       Object.keys(map).forEach(function (k) {
         var p = map[k] || {};
         if ((cleanUid && p.authorUid === cleanUid) || (!cleanUid && p.author === nick)) {
-          posts.push({ key: k, type: t, label: t === "jogak" ? "조각" : "피드", title: p.title || p.content || "", at: Number(p.createdAt) || 0 });
+          posts.push({ key: k, type: t, label: t === "jogak" ? "조각" : "피드", title: p.title || p.content || "", at: Number(p.createdAt) || 0, photo: p.authorPhoto || "" });
         }
       });
     });
     posts.sort(function (a, b) { return b.at - a.at; });
-    var html = '<div class="info-doc-sec"><div class="info-doc-sec-title">' + escapeHtml(memberModalTarget.display) + '</div><p class="info-doc-sec-desc">경고 횟수: ' + getUserWarnCount(cleanUid) + '회 · 상태: ' + (isUserBanned(cleanUid) ? "차단됨" : "정상") + '</p></div>';
-    if (isRealAdminAccount() && cleanUid) html += '<div class="info-doc-sec"><div class="info-doc-sec-title">UID</div><p class="info-doc-sec-desc">' + escapeHtml(cleanUid) + '</p></div>';
-    html += '<div class="info-doc-sec"><div class="info-doc-sec-title">작성글 (' + posts.length + '건) · 누르면 이동</div>';
-    if (posts.length) {
-      posts.slice(0, 15).forEach(function (it) {
-        html += '<button type="button" class="member-post-jump-btn" onclick="nightApp.closeMemberInfoModal();nightApp.jumpToBoardPost(\'' + escapeHtml(it.type) + '\',\'' + escapeHtml(it.key) + '\');">[' + escapeHtml(it.label) + '] ' + escapeHtml(String(it.title).slice(0, 60)) + '</button>';
-      });
-    } else html += '<p class="info-doc-sec-desc">작성글이 없습니다.</p>';
-    html += '</div>';
-    body.innerHTML = html;
+
+    var renderBody = function (prof) {
+      var photo = (prof && prof.photo) || (posts[0] && posts[0].photo) || "";
+      var bio = (prof && prof.bio) ? String(prof.bio).trim() : "";
+      var avatarInner = photo ? ('<img src="' + escapeHtml(photo) + '" alt="프로필 사진">') : escapeHtml(String(nick).charAt(0));
+      var html = '<div class="info-doc-sec"><div class="member-modal-head"><div class="ig-avatar-lg" style="width:52px;height:52px;"><div class="ig-avatar-lg-in" style="font-size:20px;">' + avatarInner + '</div></div><div><div class="info-doc-sec-title" style="margin:0 0 3px;">' + escapeHtml(memberModalTarget.display) + '</div><p class="info-doc-sec-desc" style="margin:0;">경고 ' + getUserWarnCount(cleanUid) + '회 · ' + (isUserBanned(cleanUid) ? "차단됨" : "정상") + '</p></div></div>' + (bio ? ('<p class="member-modal-bio">' + escapeHtml(bio) + '</p>') : '') + '</div>';
+      if (isRealAdminAccount() && cleanUid) html += '<div class="info-doc-sec"><div class="info-doc-sec-title">UID</div><p class="info-doc-sec-desc">' + escapeHtml(cleanUid) + '</p></div>';
+      html += '<div class="info-doc-sec"><div class="info-doc-sec-title">작성글 (' + posts.length + '건) · 누르면 이동</div>';
+      if (posts.length) {
+        posts.slice(0, 15).forEach(function (it) {
+          html += '<button type="button" class="member-post-jump-btn" onclick="nightApp.closeMemberInfoModal();nightApp.jumpToBoardPost(\'' + escapeHtml(it.type) + '\',\'' + escapeHtml(it.key) + '\');">[' + escapeHtml(it.label) + '] ' + escapeHtml(String(it.title).slice(0, 60)) + '</button>';
+        });
+      } else html += '<p class="info-doc-sec-desc">작성글이 없습니다.</p>';
+      html += '</div>';
+      body.innerHTML = html;
+    };
+
+    renderBody(cleanUid ? memberProfileCache[cleanUid] : null);
+    if (cleanUid && !memberProfileCache[cleanUid]) {
+      fetch(getUserEndpoint(cleanUid), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && typeof d === "object") { memberProfileCache[cleanUid] = d; renderBody(d); } })
+        .catch(function () {});
+    }
     if (filterBtn) filterBtn.onclick = function () { closeMemberInfoModal(); filterByAuthor(memberModalTarget.boardType, memberModalTarget.uid, memberModalTarget.name, memberModalTarget.display); };
     m.classList.add("show"); syncBodyScrollLock();
   }
@@ -2133,7 +2157,7 @@ window.nightApp = (function () {
 
   /* ===== 유틸 & 네비게이션 ===== */
   function getKstDateOffsetString(offsetDays) { return new Date(Date.now() + 9 * 3600000 + (Number(offsetDays) || 0) * 86400000).toISOString().slice(0, 10); }
-  function autoGrowTextarea(el) { if (!el) return; var minH = el.id === "feedContent" ? 42 : 76; el.style.height = "auto"; el.style.height = Math.max(minH, el.scrollHeight) + "px"; }
+  function autoGrowTextarea(el) { if (!el) return; var minH = el.id === "feedContent" ? 42 : (el.id === "profileBioInput" ? 60 : 76); el.style.height = "auto"; el.style.height = Math.max(minH, el.scrollHeight) + "px"; }
   function toMobileCafeUrl(url) {
     var raw = String(url || "").trim(), m = raw.match(/^https?:\/\/(?:m\.)?cafe\.naver\.com\/(?:f-e\/cafes\/|ca-fe\/web\/cafes\/)(\d+)\/menus\/(\d+)/i);
     if (m) return "https://m.cafe.naver.com/ca-fe/web/cafes/" + m[1] + "/menus/" + m[2];
@@ -2242,31 +2266,84 @@ window.nightApp = (function () {
   }
   function getCategoryCounts() { var c = { "전체": VENUES.length }; VENUES.forEach(function (v) { if (v.category) c[v.category] = (c[v.category] || 0) + 1; }); return c; }
 
+  /* ===== 프로필 (닉네임 · 성별 · 사진 썸네일 · 자기소개글) ===== */
+  var profilePhotoDraft = null;
   function readJsonStorage(key) { try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; } }
   function writeJsonStorage(key, map) { try { localStorage.setItem(key, JSON.stringify(map || {})); } catch (e) {} }
-  function getSavedProfile() { var p = readJsonStorage(PROFILE_STORAGE_KEY); return { nickname: String(p.nickname || "").trim(), gender: (p.gender === "male" || p.gender === "female") ? p.gender : "" }; }
-  function saveProfileToStorage(nickname, gender) { writeJsonStorage(PROFILE_STORAGE_KEY, { nickname: String(nickname || "").trim(), gender: (gender === "male" || gender === "female") ? gender : "" }); }
+  function getSavedProfile() {
+    var p = readJsonStorage(PROFILE_STORAGE_KEY);
+    return {
+      nickname: String(p.nickname || "").trim(),
+      gender: (p.gender === "male" || p.gender === "female") ? p.gender : "",
+      bio: String(p.bio || "").trim(),
+      photo: String(p.photo || "").trim()
+    };
+  }
+  function saveProfileToStorage(nickname, gender, bio, photo) {
+    var cur = getSavedProfile();
+    writeJsonStorage(PROFILE_STORAGE_KEY, {
+      nickname: String(nickname !== undefined ? nickname : cur.nickname).trim(),
+      gender: (gender === "male" || gender === "female") ? gender : (gender === "" ? "" : cur.gender),
+      bio: String(bio !== undefined ? bio : cur.bio).trim(),
+      photo: String(photo !== undefined ? photo : cur.photo).trim()
+    });
+  }
   function getGenderLabel(g) { return g === "male" ? "남성" : g === "female" ? "여성" : "미선택"; }
   function getCurrentAuthorName() { return (getSavedProfile().nickname || (currentUser && (currentUser.displayName || currentUser.email)) || "비회원").trim(); }
   function getCurrentAuthorGender() { return getSavedProfile().gender || ""; }
+  function getCurrentAuthorPhoto() { return getSavedProfile().photo || ""; }
   function formatAuthorWithGender(name, gender, fallbackKind) { var nick = String(name || "회원").trim() || "회원", g = (gender === "male" || gender === "female") ? gender : ((fallbackKind === "male" || fallbackKind === "female") ? fallbackKind : ""); return g === "male" ? nick + " 🩵" : g === "female" ? nick + " 🩷" : nick; }
 
-  function toggleMyInfoEditor(forceOpen) { var c = byId("myInfoCard"), b = byId("myInfoToggleBtn"), cr = byId("myInfoCaret"); if (!c) return; var next = typeof forceOpen === "boolean" ? forceOpen : !c.classList.contains("open"); c.classList.toggle("open", next); if (b) b.setAttribute("aria-expanded", next ? "true" : "false"); if (cr) cr.textContent = next ? "▲" : "▼"; if (next) syncProfileUi(); }
+  function triggerProfilePhotoSelect() { var el = byId("profilePhotoInput"); if (el) el.click(); }
+  function handleProfilePhotoChange(ev) {
+    var file = ev && ev.target && ev.target.files && ev.target.files[0]; if (ev && ev.target) ev.target.value = "";
+    if (!file || !/^image\//i.test(file.type || "")) return;
+    compressImageFile(file, 260, 0.78, function (err, dataUrl) {
+      if (err || !dataUrl || dataUrl.length > 400000) { openNoticeModal("용량 안내", "프로필 사진 용량이 너무 큽니다."); return; }
+      profilePhotoDraft = dataUrl;
+      var av = byId("igProfileAvatar"); if (av) av.innerHTML = '<img src="' + escapeHtml(dataUrl) + '" alt="프로필 사진">';
+      var clr = byId("profilePhotoClearBtn"); if (clr) clr.style.display = "inline-flex";
+      showToast("사진이 선택되었습니다. [프로필 저장]을 눌러주세요.");
+    });
+  }
+  function clearProfilePhoto() {
+    profilePhotoDraft = "";
+    var nick = getCurrentAuthorName(), av = byId("igProfileAvatar");
+    if (av) av.textContent = nick ? nick.charAt(0) : "😎";
+    var clr = byId("profilePhotoClearBtn"); if (clr) clr.style.display = "none";
+  }
+
+  function toggleMyInfoEditor(forceOpen) {
+    var c = byId("myInfoCard"), b = byId("myInfoToggleBtn"); if (!c) return;
+    var next = typeof forceOpen === "boolean" ? forceOpen : !c.classList.contains("open");
+    c.classList.toggle("open", next);
+    if (b) { b.setAttribute("aria-expanded", next ? "true" : "false"); b.textContent = next ? "편집 닫기" : "프로필 편집"; }
+    if (next) { profilePhotoDraft = null; syncProfileUi(); setTimeout(function () { autoGrowTextarea(byId("profileBioInput")); }, 20); }
+  }
   function syncProfileUi() {
     var p = getSavedProfile();
-    byId("profileNicknameInput").value = p.nickname || (currentUser && currentUser.displayName) || "";
-    byId("profileGenderSelect").value = p.gender || "";
-    var badge = byId("drawerGenderBadge"); badge.textContent = getGenderLabel(p.gender); badge.className = "gender-pill" + (p.gender ? " " + p.gender : "");
+    if (byId("profileNicknameInput")) byId("profileNicknameInput").value = p.nickname || (currentUser && currentUser.displayName) || "";
+    if (byId("profileGenderSelect")) byId("profileGenderSelect").value = p.gender || "";
+    if (byId("profileBioInput")) byId("profileBioInput").value = p.bio || "";
+    var clr = byId("profilePhotoClearBtn"); if (clr) clr.style.display = (profilePhotoDraft !== null ? Boolean(profilePhotoDraft) : Boolean(p.photo)) ? "inline-flex" : "none";
     var fn = byId("feedGuestNickname"); if (fn && !fn.value && p.nickname) fn.value = p.nickname;
     if (activeMainTab === "profile") renderProfileTab();
   }
   function saveProfileSettings(ev) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    var nick = byId("profileNicknameInput").value.trim(), gender = byId("profileGenderSelect").value;
+    var nick = byId("profileNicknameInput").value.trim(), gender = byId("profileGenderSelect").value, bio = compactText(byId("profileBioInput") && byId("profileBioInput").value);
     if (!nick) { openNoticeModal("입력 안내", "닉네임을 입력해 주세요."); return false; }
-    var prevNick = getSavedProfile().nickname;
-    var done = function () { saveProfileToStorage(nick, gender); rememberMyNickname(nick); if (isRegisteredMember() && currentUser) authedFetch(getUserEndpoint(currentUser.uid), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nickname: nick, gender: gender, updatedAt: Date.now() }) }, function () {}); syncProfileUi(); toggleMyInfoEditor(false); showToast("내 정보가 저장되었습니다."); };
-    if (isRegisteredMember() && currentUser) claimNickname(nick, currentUser.uid, prevNick, function (err) { if (err) { openNoticeModal("닉네임 안내", err.message); return; } done(); });
+    var prev = getSavedProfile(), nextPhoto = (profilePhotoDraft !== null) ? profilePhotoDraft : prev.photo;
+    var done = function () {
+      saveProfileToStorage(nick, gender, bio, nextPhoto); rememberMyNickname(nick); profilePhotoDraft = null;
+      if (isRegisteredMember() && currentUser) {
+        var patchObj = { nickname: nick, gender: gender, bio: bio, photo: nextPhoto, updatedAt: Date.now() };
+        memberProfileCache[currentUser.uid] = Object.assign({}, memberProfileCache[currentUser.uid] || {}, patchObj);
+        authedFetch(getUserEndpoint(currentUser.uid), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patchObj) }, function () {});
+      }
+      syncProfileUi(); toggleMyInfoEditor(false); renderProfileTab(); showToast("프로필이 저장되었습니다.");
+    };
+    if (isRegisteredMember() && currentUser) claimNickname(nick, currentUser.uid, prev.nickname, function (err) { if (err) { openNoticeModal("닉네임 안내", err.message); return; } done(); });
     else { if (isReservedOrBadNick(nick)) { openNoticeModal("닉네임 안내", "사용할 수 없는 닉네임입니다."); return false; } done(); }
     return false;
   }
@@ -2326,10 +2403,10 @@ window.nightApp = (function () {
     var btn = byId("signupSubmitBtn"); btn.disabled = true; currentUser = user;
     claimNickname(nick, user.uid, "", function (claimErr) {
       if (claimErr) { btn.disabled = false; currentUser = null; openNoticeModal("가입 실패", claimErr.message); return; }
-      var profile = { uid: user.uid, email: user.email || "", nickname: nick, gender: gender, registered: true, createdAt: Date.now(), updatedAt: Date.now() };
+      var profile = { uid: user.uid, email: user.email || "", nickname: nick, gender: gender, bio: "", photo: "", registered: true, createdAt: Date.now(), updatedAt: Date.now() };
       authedFetch(getUserEndpoint(user.uid), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(profile) }, function (err) {
         btn.disabled = false; if (err) { currentUser = null; openNoticeModal("가입 실패", "회원정보 저장에 실패했습니다."); return; }
-        isRegisteredMemberFlag = true; pendingSignupUser = null; saveProfileToStorage(nick, gender); rememberMyNickname(nick); writeJsonStorage(USER_STORAGE_KEY, profile);
+        isRegisteredMemberFlag = true; pendingSignupUser = null; saveProfileToStorage(nick, gender, "", ""); rememberMyNickname(nick); writeJsonStorage(USER_STORAGE_KEY, profile);
         restoreAdminModeIfEligible();
         byId("signupModal").classList.remove("show"); syncBodyScrollLock(); syncAuthUi(); openNoticeModal("가입 완료", nick + "님, 회원가입이 완료되었습니다.");
       });
@@ -2361,7 +2438,8 @@ window.nightApp = (function () {
         .then(function (record) {
           if (record && record.registered) {
             currentUser = user; isRegisteredMemberFlag = true; pendingSignupUser = null;
-            saveProfileToStorage(record.nickname || user.displayName || "회원", record.gender || "");
+            memberProfileCache[user.uid] = record;
+            saveProfileToStorage(record.nickname || user.displayName || "회원", record.gender || "", record.bio || "", record.photo || "");
             rememberMyNickname(record.nickname || user.displayName || "회원");
             writeJsonStorage(USER_STORAGE_KEY, record);
             restoreAdminModeIfEligible(); syncAuthUi();
@@ -2423,8 +2501,7 @@ window.nightApp = (function () {
   function applyJogakModalKindUi(kind, isEdit) {
     var mode = kind === "female" ? "female" : "male";
     byId("jogakCreateModalTitle").textContent = mode === "female" ? (isEdit ? "+여자조각 수정" : "+여자조각") : (isEdit ? "+남자조각 수정" : "+남자조각");
-    byId("jogakLocationSeatRow").style.gridTemplateColumns = mode === "female" ? "1fr" : "1fr 1fr";
-    byId("jogakSeatGroup").style.display = mode === "female" ? "none" : "block";
+    if (byId("jogakSeatGroup")) byId("jogakSeatGroup").style.display = mode === "female" ? "none" : "block";
     byId("jogakMaleGroup").style.display = mode === "female" ? "none" : "block";
     byId("jogakFemaleGroup").style.display = mode === "female" ? "block" : "none";
     byId("jogakGuestFields").style.display = (isRegisteredMember() || isEdit) ? "none" : "grid";
@@ -2432,6 +2509,7 @@ window.nightApp = (function () {
   }
   function resetJogakCreateForm() {
     ["jogakEditKey","jogakEditGuestPassHash","jogakGuestNick","jogakGuestPass","jogakTitle","jogakDate","jogakTime","jogakRegion","jogakSeat","jogakLink","jogakContent"].forEach(function (id) { if (byId(id)) byId(id).value = ""; });
+    if (byId("jogakVenueType")) byId("jogakVenueType").value = "나이트";
     if (byId("jogakMaleCur")) byId("jogakMaleCur").value = "1";
     if (byId("jogakMaleTotal")) byId("jogakMaleTotal").value = "2";
     if (byId("jogakFemaleCur")) byId("jogakFemaleCur").value = "1";
@@ -2450,7 +2528,9 @@ window.nightApp = (function () {
     var proceed = function (passHash) {
       resetJogakCreateForm(); var mode = post.kind === "female" ? "female" : "male", totals = getJogakTotals(post);
       byId("jogakEditKey").value = key; byId("jogakEditGuestPassHash").value = passHash || ""; byId("jogakKind").value = mode;
-      byId("jogakTitle").value = post.title || ""; byId("jogakDate").value = post.date || ""; byId("jogakTime").value = post.time || "";
+      byId("jogakTitle").value = post.title || "";
+      if (byId("jogakVenueType")) byId("jogakVenueType").value = post.venueType || "나이트";
+      byId("jogakDate").value = post.date || ""; byId("jogakTime").value = post.time || "";
       byId("jogakRegion").value = post.region || ""; byId("jogakSeat").value = normalizeJogakSeat(post.seat);
       byId("jogakMaleCur").value = String(Math.max(1, Math.min(10, totals.maleCur || 1))); byId("jogakMaleTotal").value = String(Math.max(2, Math.min(10, totals.maleTotal || 2)));
       byId("jogakFemaleCur").value = String(Math.max(1, Math.min(10, totals.femaleCur || 1))); byId("jogakFemaleTotal").value = String(Math.max(2, Math.min(10, totals.femaleTotal || 2)));
@@ -2466,14 +2546,14 @@ window.nightApp = (function () {
   function submitJogakModalForm(ev) {
     if (ev && ev.preventDefault) ev.preventDefault(); if (isSubmittingJogak) return false;
     if (currentUser && isUserBanned(currentUser.uid)) { openNoticeModal("이용 제한", "차단된 계정입니다."); return false; }
-    var editKey = byId("jogakEditKey").value.trim(), kind = byId("jogakKind").value === "female" ? "female" : "male", title = byId("jogakTitle").value.trim(), date = byId("jogakDate").value.trim(), time = byId("jogakTime").value.trim(), region = byId("jogakRegion").value.trim(), seat = kind === "female" ? "" : normalizeJogakSeat(byId("jogakSeat").value), linkRaw = byId("jogakLink").value.trim(), content = compactText(byId("jogakContent").value);
+    var editKey = byId("jogakEditKey").value.trim(), kind = byId("jogakKind").value === "female" ? "female" : "male", venueType = (byId("jogakVenueType") && byId("jogakVenueType").value) || "나이트", title = byId("jogakTitle").value.trim(), date = byId("jogakDate").value.trim(), time = byId("jogakTime").value.trim(), region = byId("jogakRegion").value.trim(), seat = kind === "female" ? "" : normalizeJogakSeat(byId("jogakSeat").value), linkRaw = byId("jogakLink").value.trim(), content = compactText(byId("jogakContent").value);
     syncJogakQuotaSelects(kind);
     var maleTotal = kind === "female" ? 0 : Math.max(2, Math.min(10, Number(byId("jogakMaleTotal").value) || 2)), femaleTotal = kind === "male" ? 0 : Math.max(2, Math.min(10, Number(byId("jogakFemaleTotal").value) || 2)), maleCur = kind === "female" ? 0 : Math.max(1, Math.min(maleTotal, Number(byId("jogakMaleCur").value) || 1)), femaleCur = kind === "male" ? 0 : Math.max(1, Math.min(femaleTotal, Number(byId("jogakFemaleCur").value) || 1));
-    if (!title || !date || !time || !region || !linkRaw || !content) return false;
+    if (!title || !date || !time || !linkRaw || !content) return false;
     var submitBtn = byId("jogakSubmitBtn"), unlock = function () { isSubmittingJogak = false; if (submitBtn) submitBtn.disabled = false; };
     if (editKey) {
       isSubmittingJogak = true; if (submitBtn) submitBtn.disabled = true;
-      authedFetch(getBoardItemEndpoint("jogak", editKey), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: kind, title: title, date: date, time: time, region: region, seat: seat, maleCur: maleCur, maleMax: maleTotal, femaleCur: femaleCur, femaleMax: femaleTotal, link: linkRaw, content: content, updatedAt: Date.now() }) }, function (err) {
+      authedFetch(getBoardItemEndpoint("jogak", editKey), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: kind, venueType: venueType, title: title, date: date, time: time, region: region, seat: seat, maleCur: maleCur, maleMax: maleTotal, femaleCur: femaleCur, femaleMax: femaleTotal, link: linkRaw, content: content, updatedAt: Date.now() }) }, function (err) {
         unlock(); if (err) { openNoticeModal("수정 실패", "권한을 확인해 주세요."); return; }
         closeJogakCreateModal(); loadBoardPosts("jogak"); showToast("조각모임이 수정되었습니다.");
       });
@@ -2491,8 +2571,8 @@ window.nightApp = (function () {
       var payload = {
         createdAt: Date.now(), likes: 0, authorUid: isRegisteredMember() ? currentUser.uid : "", authorEmail: isRegisteredMember() ? (currentUser.email || "") : "",
         isGuest: !isRegisteredMember(), guestPassHash: isRegisteredMember() ? "" : passHash,
-        kind: kind, title: title, date: date, time: time, region: region, seat: seat, maleCur: maleCur, maleMax: maleTotal, femaleCur: femaleCur, femaleMax: femaleTotal,
-        closed: false, link: linkRaw, author: isRegisteredMember() ? getCurrentAuthorName() : guestNick, authorGender: getCurrentAuthorGender(), content: content
+        kind: kind, venueType: venueType, title: title, date: date, time: time, region: region, seat: seat, maleCur: maleCur, maleMax: maleTotal, femaleCur: femaleCur, femaleMax: femaleTotal,
+        closed: false, link: linkRaw, author: isRegisteredMember() ? getCurrentAuthorName() : guestNick, authorGender: getCurrentAuthorGender(), authorPhoto: getCurrentAuthorPhoto(), content: content
       };
       authedFetch(getBoardEndpoint("jogak"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err, created) {
         unlock(); if (err) { openNoticeModal("등록 실패", "권한을 확인해 주세요."); return; }
@@ -2508,7 +2588,7 @@ window.nightApp = (function () {
     if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "jogak", key, function (ok) { if (ok) run(); }); return; }
     run();
   }
-  /* ===== 인스타 스토리 바 (실시간 모집중 조각) ===== */
+  /* ===== 인스타 스토리 바 (실시간 모집중 조각 · +숫자 표시) ===== */
   function renderStoryBar() {
     var track = byId("igStoryTrack"); if (!track) return;
     track.innerHTML = "";
@@ -2527,10 +2607,12 @@ window.nightApp = (function () {
       var kind = p.kind === "female" ? "female" : "male";
       var t = getJogakTotals(p);
       var remain = kind === "female" ? Math.max(0, t.femaleTotal - t.femaleCur) : Math.max(0, t.maleTotal - t.maleCur);
+      var innerText = String(p.venueType || p.region || "조각").slice(0, 3);
+      var labelText = p.region || p.venueType || p.title || "조각";
       var btn = document.createElement("button"); btn.type = "button"; btn.className = "ig-story-item";
       btn.innerHTML =
-        '<span class="ig-story-ring ' + kind + '"><span class="ig-story-inner">' + escapeHtml(String(p.region || "조각").slice(0, 3)) + '</span><span class="ig-story-pill">' + (remain > 0 ? ("-" + remain) : "모집") + '</span></span>' +
-        '<span class="ig-story-label">' + escapeHtml(p.region || p.title || "조각") + '</span>';
+        '<span class="ig-story-ring ' + kind + '"><span class="ig-story-inner">' + escapeHtml(innerText) + '</span><span class="ig-story-pill">' + (remain > 0 ? ("+" + remain) : "모집") + '</span></span>' +
+        '<span class="ig-story-label">' + escapeHtml(labelText) + '</span>';
       btn.onclick = function () { jumpToBoardPost("jogak", p._key); };
       track.appendChild(btn);
     });
@@ -2678,16 +2760,26 @@ window.nightApp = (function () {
     run();
   }
 
-  /* ===== 인스타 프로필 탭 ===== */
+  /* ===== 인스타 프로필 탭 (썸네일 · 자기소개 · 뒤로가기 복귀) ===== */
   function renderProfileTab() {
     var prof = getSavedProfile(), nick = getCurrentAuthorName();
     if (byId("igProfileNick")) byId("igProfileNick").textContent = nick;
-    if (byId("igProfileAvatar")) byId("igProfileAvatar").textContent = nick ? nick.charAt(0) : "😎";
+    var av = byId("igProfileAvatar");
+    if (av) {
+      var showPhoto = profilePhotoDraft !== null ? profilePhotoDraft : prof.photo;
+      if (showPhoto) av.innerHTML = '<img src="' + escapeHtml(showPhoto) + '" alt="내 프로필 사진">';
+      else av.textContent = nick ? nick.charAt(0) : "😎";
+    }
+    var bioEl = byId("igProfileBio");
+    if (bioEl) {
+      bioEl.textContent = prof.bio || "자기소개를 입력해 보세요.";
+      bioEl.classList.toggle("empty", !prof.bio);
+    }
     var gp = byId("igProfileGenderPill");
     if (gp) { gp.textContent = getGenderLabel(prof.gender); gp.className = "gender-pill" + (prof.gender ? " " + prof.gender : ""); }
     var authBtn = byId("igProfileAuthBtn");
     if (authBtn) {
-      authBtn.textContent = isRegisteredMember() ? "로그아웃" : "Google 로그인";
+      authBtn.textContent = isRegisteredMember() ? "로그아웃" : "가입 / 로그인";
       authBtn.onclick = isRegisteredMember() ? logoutGoogle : loginWithGoogle;
     }
     var myJogak = Object.keys(boardCache.jogak || {}).filter(function (k) { return isMyPost("jogak", k); });
@@ -2717,10 +2809,19 @@ window.nightApp = (function () {
     }
   }
   function openProfileShortcut(kind) {
+    try { window.history.pushState({ fromProfile: true, kind: kind }, "", window.location.href); } catch (e) {}
     if (kind === "fav") { favFilterOnly = true; guidePageState = 1; switchMainTab("guide"); render(); }
     else if (kind === "jogak") { boardMineOnly.jogak = true; jogakFilter = "all"; switchMainTab("jogak"); syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); }
     else if (kind === "feed") { boardMineOnly.feed = true; switchMainTab("feed"); syncBoardMineFilterUi("feed"); renderBoardList("feed", boardCache.feed); }
   }
+  window.addEventListener("popstate", function () {
+    if (boardMineOnly.jogak || boardMineOnly.feed || favFilterOnly) {
+      boardMineOnly.jogak = false; boardMineOnly.feed = false; favFilterOnly = false;
+      jogakFilter = "open"; syncJogakFilterUi();
+      renderBoardList("jogak", boardCache.jogak); renderBoardList("feed", boardCache.feed);
+      switchMainTab("profile");
+    }
+  });
 
   /* ===== 게시판 CRUD & 인스타 피드/조각 렌더링 ===== */
   function getBoardEndpoint(boardType) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/" + (boardType === "jogak" ? "nightGuideJogakPosts" : "nightGuideFeedPosts") + ".json"; }
@@ -2824,6 +2925,7 @@ window.nightApp = (function () {
       var meta = document.createElement("div"); meta.className = "post-meta";
       if (isJogak) {
         var kb = document.createElement("span"); kb.className = "jogak-kind-badge " + (post.kind === "female" ? "female" : "male"); kb.textContent = post.kind === "female" ? "여자조각" : "남자조각"; meta.appendChild(kb);
+        if (post.venueType) { var vt = document.createElement("span"); vt.className = "region-badge"; vt.textContent = post.venueType; meta.appendChild(vt); }
         var sb = document.createElement("span"); sb.className = "status-badge " + status.code; sb.textContent = status.label; meta.appendChild(sb);
       }
       headTop.appendChild(meta);
@@ -2854,7 +2956,8 @@ window.nightApp = (function () {
       var headSub = document.createElement("div"); headSub.className = "post-head-sub";
       var authorWrap = document.createElement("div"); authorWrap.className = "post-author-wrap";
       var av = document.createElement("span"); av.className = "ig-avatar-sm" + (post.authorGender ? " " + post.authorGender : (isJogak ? " " + post.kind : ""));
-      av.innerHTML = '<span class="ig-avatar-sm-in">' + escapeHtml(String(post.author || "회").charAt(0)) + '</span>';
+      var avatarPhoto = post.authorPhoto || (mine ? getCurrentAuthorPhoto() : "") || (post.authorUid && memberProfileCache[post.authorUid] && memberProfileCache[post.authorUid].photo) || "";
+      av.innerHTML = '<span class="ig-avatar-sm-in">' + (avatarPhoto ? ('<img src="' + escapeHtml(avatarPhoto) + '" alt="프로필">') : escapeHtml(String(post.author || "회").charAt(0))) + '</span>';
       var authorBtn = document.createElement("button"); authorBtn.type = "button"; authorBtn.className = "post-author-nick";
       authorBtn.textContent = formatAuthorWithGender(post.author || "회원", post.authorGender, isJogak ? post.kind : "");
       authorBtn.onclick = function () { openMemberInfoModal(post.authorUid, post.author, post.authorGender, boardType); };
@@ -2879,10 +2982,11 @@ window.nightApp = (function () {
         body.appendChild(tHead);
         if (!status.isClosed || expandedClosedJogak[key]) {
           var totals = getJogakTotals(post), mg = document.createElement("div"); mg.className = "jogak-meta-grid";
+          var placeText = post.region ? (post.venueType ? (post.venueType + " · " + post.region) : post.region) : (post.venueType || "미정");
           mg.innerHTML =
             '<div class="jogak-meta-row"><span class="jogak-meta-left"><span class="jogak-meta-label">일시</span><span class="jogak-meta-value">' + escapeHtml((post.date || "") + " " + (post.time || "")) + '</span></span>' +
             (post.seat ? '<span class="jogak-meta-right"><span class="jogak-seat-pill">' + escapeHtml(post.seat) + '</span></span>' : '') + '</div>' +
-            '<div class="jogak-meta-row"><span class="jogak-meta-left"><span class="jogak-meta-label">장소</span><span class="jogak-meta-value">' + escapeHtml(post.region || "") + '</span></span>' +
+            '<div class="jogak-meta-row"><span class="jogak-meta-left"><span class="jogak-meta-label">장소</span><span class="jogak-meta-value">' + escapeHtml(placeText) + '</span></span>' +
             '<span class="jogak-meta-right"><span class="quota-pill ' + (post.kind === "female" ? "female" : "male") + '">' + escapeHtml(post.kind === "female" ? formatGenderQuotaText("여자", totals.femaleCur, totals.femaleTotal) : formatGenderQuotaText("남자", totals.maleCur, totals.maleTotal)) + '</span></span></div>';
           body.appendChild(mg);
           if (post.content) { var q = document.createElement("div"); q.className = "jogak-quote-box"; appendLinkifiedText(q, post.content); body.appendChild(q); }
@@ -2955,7 +3059,7 @@ window.nightApp = (function () {
     hashPassword(guestPass).then(function (passHash) {
       var payload = {
         createdAt: Date.now(), likes: 0, author: isRegisteredMember() ? getCurrentAuthorName() : guestNick,
-        authorGender: getCurrentAuthorGender(), authorUid: isRegisteredMember() ? currentUser.uid : "",
+        authorGender: getCurrentAuthorGender(), authorPhoto: getCurrentAuthorPhoto(), authorUid: isRegisteredMember() ? currentUser.uid : "",
         isGuest: !isRegisteredMember(), guestPassHash: isRegisteredMember() ? "" : passHash,
         content: content, photoDataUrl: feedPhotoDraft.dataUrl || ""
       };
@@ -3018,7 +3122,7 @@ window.nightApp = (function () {
   function shareJogakPost(key) {
     var p = boardCache.jogak && boardCache.jogak[key]; if (!p) return;
     var url = DEFAULT_SHARE_BASE_URL + "?tab=jogak&jogak=" + encodeURIComponent(key);
-    var txt = "[" + (p.kind === "female" ? "여자조각" : "남자조각") + "] " + (p.title || "") + "\n일시: " + (p.date || "") + " " + (p.time || "") + "\n장소: " + (p.region || "") + "\n" + url;
+    var txt = "[" + (p.kind === "female" ? "여자조각" : "남자조각") + "] " + (p.title || "") + "\n일시: " + (p.date || "") + " " + (p.time || "") + "\n장소: " + (p.region || p.venueType || "") + "\n" + url;
     if (tryKakaoSdkShare(p.title || "조각모임", txt, url)) return;
     copyTextSilently(txt);
     if (navigator.share) navigator.share({ title: p.title || "조각모임", text: txt }).catch(function () {});
@@ -3554,7 +3658,9 @@ window.nightApp = (function () {
     switchMainTab: switchMainTab, toggleTheme: toggleTheme, toggleMenuDrawer: toggleMenuDrawer,
     openNoticeDetailModal: openNoticeDetailModal, dismissGlobalNotice: dismissGlobalNotice,
     loginWithGoogle: loginWithGoogle, logoutGoogle: logoutGoogle, toggleMyInfoEditor: toggleMyInfoEditor,
-    saveProfileSettings: saveProfileSettings, setAdminMode: setAdminMode,
+    saveProfileSettings: saveProfileSettings, triggerProfilePhotoSelect: triggerProfilePhotoSelect,
+    handleProfilePhotoChange: handleProfilePhotoChange, clearProfilePhoto: clearProfilePhoto,
+    setAdminMode: setAdminMode,
     openVenueCreateModal: openVenueCreateModal, openVenueEditModal: openVenueEditModal, closeVenueEditModal: closeVenueEditModal,
     saveVenueOverride: saveVenueOverride, resetVenueOverride: resetVenueOverride, addWaiterEditorRow: addWaiterEditorRow,
     triggerVenuePhotoSelect: triggerVenuePhotoSelect, handleVenuePhotoChange: handleVenuePhotoChange,
