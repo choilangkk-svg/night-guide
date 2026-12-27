@@ -2702,7 +2702,7 @@ window.nightApp = (function () {
     var favMap = readFavMap(), favVenues = VENUES.filter(function (v) { return Boolean(favMap[v.id]); });
     if (title) title.textContent = "⭐ 내가 찜한 단골 업소 (" + favVenues.length + ")";
     if (!favVenues.length) {
-      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">아직 찜한 업소가 없습니다.\n업소검색에서 ☆를 눌러 저장해 보세요.</div>';
+      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">아직 찜한 업소가 없습니다.\n업소탐색에서 ☆를 눌러 저장해 보세요.</div>';
       return;
     }
     body.innerHTML = "";
@@ -2865,7 +2865,7 @@ window.nightApp = (function () {
     run();
   }
 
-  /* ===== 1:1 DM 쪽지함(닉네임 리스트 · 삭제 · 새 쪽지 브라우저 알림) ===== */
+  /* ===== 1:1 DM 쪽지함(닉네임 리스트 · 삭제 · 상단 알림 배너 · 진동) ===== */
   var dmInboxCache = {}, activeDmTarget = null, dmPollTimer = null, dmInboxPollTimer = null, isSendingDm = false;
   var dmKnownLastAt = {}, dmInitialLoaded = false;
 
@@ -2877,8 +2877,20 @@ window.nightApp = (function () {
     } catch (e) {}
   }
   function notifyNewDm(nick, msg, otherUid, photo) {
-    showToast("✉️ " + nick + "님의 새 쪽지: " + String(msg || "").slice(0, 24));
     try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+    var old = byId("dmFloatAlert");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var bar = document.createElement("div");
+    bar.id = "dmFloatAlert";
+    bar.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;width:min(92vw,420px);padding:12px 14px;border-radius:14px;background:var(--ig-grad);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,0.32);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px;font-weight:800;";
+    bar.innerHTML = '<div style="min-width:0;flex:1;"><div style="font-size:12px;opacity:0.9;">✉️ 새 1:1 쪽지</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(nick) + ': ' + escapeHtml(String(msg || "").slice(0, 40)) + '</div></div><span style="flex-shrink:0;font-size:11px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,0.22);">보기</span>';
+    bar.onclick = function () {
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+      openDmRoom(otherUid, nick, photo);
+    };
+    document.body.appendChild(bar);
+    setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 5000);
+
     try {
       if ("Notification" in window && Notification.permission === "granted") {
         var n = new Notification("✉️ " + nick + "님의 1:1 쪽지", {
@@ -2886,10 +2898,7 @@ window.nightApp = (function () {
           icon: "https://choilangkk-svg.github.io/ggulbam_logo_96x96.png",
           tag: "dm-" + otherUid
         });
-        n.onclick = function () {
-          try { window.focus(); } catch (e) {}
-          openDmRoom(otherUid, nick, photo);
-        };
+        n.onclick = function () { try { window.focus(); } catch (e) {} openDmRoom(otherUid, nick, photo); };
       }
     } catch (e) {}
   }
@@ -3064,26 +3073,28 @@ window.nightApp = (function () {
   }
   function refreshDmRoom(scrollBottom) {
     if (!activeDmTarget || !currentUser) return;
-    authedFetch(getDmRoomEndpoint(activeDmTarget.roomId), { cache: "no-store" }, function (err, data) {
+    var targetSnap = Object.assign({}, activeDmTarget);
+    authedFetch(getDmRoomEndpoint(targetSnap.roomId), { cache: "no-store" }, function (err, data) {
       if (err) return;
       renderDmMessages(data, Boolean(scrollBottom));
       if (data && typeof data === "object") {
         var keys = Object.keys(data).sort(function (a, b) { return (Number(data[a].createdAt) || 0) - (Number(data[b].createdAt) || 0); });
-        if (keys.length && !dmInboxCache[activeDmTarget.uid]) {
+        if (keys.length && !dmInboxCache[targetSnap.uid]) {
           var last = data[keys[keys.length - 1]] || {};
           var entry = {
-            roomId: activeDmTarget.roomId,
-            otherUid: activeDmTarget.uid,
-            otherNick: activeDmTarget.nick,
-            otherPhoto: activeDmTarget.photo,
+            roomId: targetSnap.roomId,
+            otherUid: targetSnap.uid,
+            otherNick: targetSnap.nick,
+            otherPhoto: targetSnap.photo,
             lastMsg: last.text || "",
             lastAt: Number(last.createdAt) || Date.now(),
             unread: false
           };
-          dmInboxCache[activeDmTarget.uid] = entry;
-          dmKnownLastAt[activeDmTarget.uid] = entry.lastAt;
+          dmInboxCache[targetSnap.uid] = entry;
+          dmKnownLastAt[targetSnap.uid] = entry.lastAt;
           updateDmBadge();
-          authedFetch(getUserDmEndpoint(currentUser.uid, activeDmTarget.uid), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) }, function () {});
+          if (activeMainTab === "profile") renderProfileTab();
+          authedFetch(getUserDmEndpoint(currentUser.uid, targetSnap.uid), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) }, function () {});
         }
       }
     });
@@ -3108,7 +3119,8 @@ window.nightApp = (function () {
   function closeDmSheet() {
     clearInterval(dmPollTimer); dmPollTimer = null; activeDmTarget = null;
     var s = byId("igDmSheet"); if (s) s.classList.remove("show");
-    syncBodyScrollLock(); loadDmInbox();
+    syncBodyScrollLock();
+    setTimeout(loadDmInbox, 400);
   }
   function sendDmMessage(ev) {
     if (ev && ev.preventDefault) ev.preventDefault();
@@ -3760,7 +3772,7 @@ window.nightApp = (function () {
     var t = byId("infoDocTitle"), b = byId("infoDocBody");
     if (type === "guide") {
       t.textContent = "📖 사용가이드";
-      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">하단 5탭 인스타 구조</div><p class="info-doc-sec-desc">🔍 업소검색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.</p></div><div class="info-doc-sec"><div class="info-doc-sec-title">피드 & 댓글 · 1:1 쪽지</div><p class="info-doc-sec-desc">피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.</p></div>';
+      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">하단 5탭 인스타 구조</div><p class="info-doc-sec-desc">🔍 업소탐색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.</p></div><div class="info-doc-sec"><div class="info-doc-sec-title">피드 & 댓글 · 1:1 쪽지</div><p class="info-doc-sec-desc">피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.</p></div>';
     } else {
       t.textContent = "📜 이용약관";
       b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">커뮤니티 운영정책</div><p class="info-doc-sec-desc">욕설, 비방, 도배, 허위 정보 및 불법 홍보 게시물은 예고 없이 삭제 및 이용 제한될 수 있습니다.</p></div>';
@@ -4123,4 +4135,3 @@ window.nightApp = (function () {
 </body>
 </html>
 <!-- === [PART 7/7 END] === -->
-
