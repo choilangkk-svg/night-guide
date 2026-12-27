@@ -789,6 +789,41 @@ html[data-theme="dark"] .post-close-btn.reopen{background-color:rgba(16,185,129,
   html:not([data-theme="light"]) .post-close-btn{background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
   html:not([data-theme="light"]) .post-close-btn.reopen{background-color:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.4);color:#6ee7b7}
 }
+/* 업소 카드 지역·업종 알약 제거 → 깔끔한 텍스트 + 구분점(·) */
+.venue-card .region-badge,
+.venue-card .cat-badge{
+  height:auto;padding:0;border:0;border-radius:0;background:transparent !important;
+  font-size:12.5px;font-weight:800;line-height:1.2;
+}
+.venue-card .region-badge{color:var(--text-muted);font-weight:700}
+.venue-card .cat-badge::before{
+  content:"·";margin:0 5px 0 0;color:var(--text-muted);font-weight:700;opacity:.6;
+}
+.venue-card.cat-night .cat-badge{color:#d97706}
+.venue-card.cat-club .cat-badge{color:#7c3aed}
+.venue-card.cat-pub .cat-badge{color:#db2777}
+.venue-card.cat-partner .cat-badge{color:#0f766e}
+
+html[data-theme="dark"] .venue-card.cat-night .cat-badge{color:#fbbf24}
+html[data-theme="dark"] .venue-card.cat-club .cat-badge{color:#a78bfa}
+html[data-theme="dark"] .venue-card.cat-pub .cat-badge{color:#f472b6}
+html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]) .venue-card.cat-night .cat-badge{color:#fbbf24}
+  html:not([data-theme="light"]) .venue-card.cat-club .cat-badge{color:#a78bfa}
+  html:not([data-theme="light"]) .venue-card.cat-pub .cat-badge{color:#f472b6}
+  html:not([data-theme="light"]) .venue-card.cat-partner .cat-badge{color:#5eead4}
+}
+
+/* 지도 · 티맵 버튼 크기 동일하게 통일 */
+.map-btn,.tmap-btn{
+  min-width:52px;height:32px;padding:0 12px;line-height:1;box-sizing:border-box;
+}
+/* 담당자 버튼(인스타·오픈채팅·전화·네이버) 크기 통일 */
+.insta-btn,.kakao-btn,.call-btn,.naver-link-btn{
+  min-width:68px;height:32px;padding:0 10px;line-height:1;box-sizing:border-box;
+}
+
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -4187,5 +4222,4 @@ window.nightApp = (function () {
 </body>
 </html>
 <!-- === [PART 7/7 END] === -->
-
 
