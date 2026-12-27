@@ -740,6 +740,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 }
 
 #feedPostList .post-head-top:not(:has(.post-meta > *, .post-actions > *)) { display: none; }
+#igProfileList{display:none !important}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -963,7 +964,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
     <span id="jogakCountBadge" class="ig-nav-badge" aria-hidden="true"></span>
   </button>
   <button type="button" class="ig-nav-btn" onclick="nightApp.openQuickCreateSheet()" aria-label="글 작성">
-    <span class="ig-nav-create-pill">＋</span>
+    <span class="ig-nav-create-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
   </button>
   <button type="button" role="tab" id="navBtnFeed" class="ig-nav-btn" aria-selected="false" onclick="nightApp.switchMainTab('feed')">
     <span class="ig-nav-icon">⚡</span><span class="ig-nav-label">피드</span>
@@ -2254,28 +2255,21 @@ window.nightApp = (function () {
 
   function syncStickySearchTop() { var h = document.querySelector("header.sticky-top"); if (h) document.documentElement.style.setProperty("--sticky-header-h", Math.round(h.getBoundingClientRect().height || 58) + "px"); }
   var OVERLAY_IDS = ["lightboxModal","noticeModal","connectModal","exitModal","igDmSheet","igDmInboxSheet","igFavListSheet","igReplySheet","igCreateSheet","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","reportsModal","priceModal","infoDocModal","menuDrawer"];
-  var uiOverlayDepth = 0, isHandlingPopstate = false, ignorePopCount = 0, tabHistory = [];
+  var uiOverlayDepth = 0, isHandlingPopstate = false, tabHistory = [];
   function getOpenOverlayIds() { return OVERLAY_IDS.filter(function (id) { var el = byId(id); return el && el.classList.contains("show"); }); }
   function isAnyModalOrDrawerOpen() { return getOpenOverlayIds().length > 0; }
   function restoreScrollImmediate(y) { var ty = Math.max(0, Number(y) || 0), he = document.documentElement, prev = he.style.scrollBehavior; he.style.scrollBehavior = "auto"; window.scrollTo(0, ty); requestAnimationFrame(function () { window.scrollTo(0, ty); he.style.scrollBehavior = prev || ""; syncStickySearchTop(); }); }
   function syncBodyScrollLock() {
     var openCount = getOpenOverlayIds().length;
-    if (!isHandlingPopstate) {
-      if (openCount > uiOverlayDepth) {
-        for (var i = uiOverlayDepth; i < openCount; i++) {
-          try { window.history.pushState({ uiStep: "overlay" }, "", window.location.href); } catch (e) {}
-        }
-      } else if (openCount < uiOverlayDepth) {
-        var diff = uiOverlayDepth - openCount;
-        ignorePopCount += diff;
-        try { window.history.go(-diff); } catch (e) { ignorePopCount = Math.max(0, ignorePopCount - diff); }
-      }
+    if (!isHandlingPopstate && openCount > uiOverlayDepth) {
+      try { window.history.pushState({ uiStep: "overlay" }, "", window.location.href); } catch (e) {}
     }
     uiOverlayDepth = openCount;
     if (openCount > 0) { if (!isBodyScrollLocked) { lockedScrollY = window.scrollY || 0; document.documentElement.classList.add("modal-locked"); document.body.style.top = "-" + lockedScrollY + "px"; document.body.classList.add("modal-locked"); isBodyScrollLocked = true; } return; }
     var was = isBodyScrollLocked; document.documentElement.classList.remove("modal-locked"); document.body.classList.remove("modal-locked"); document.body.style.top = ""; isBodyScrollLocked = false;
     if (was) restoreScrollImmediate(lockedScrollY); else syncStickySearchTop();
   }
+
   function initScrollLockGuards() {
     var block = function (e) {
       if (!isBodyScrollLocked && !isAnyModalOrDrawerOpen()) return;
@@ -2396,7 +2390,7 @@ window.nightApp = (function () {
   function getKstDateString() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
   function resetBadgesIfNewKstDay() { var t = getKstDateString(), s = ""; try { s = localStorage.getItem(BADGE_DAY_STORAGE_KEY) || ""; } catch (e) {} if (s === t) return false; try { localStorage.setItem(BADGE_DAY_STORAGE_KEY, t); } catch (e) {} updateBoardCountBadge("jogak", 0); updateBoardCountBadge("feed", 0); return true; }
   function countTodayBoardPosts(boardType, mapData) { var t = getKstDateString(); return Object.keys(mapData || {}).filter(function (k) { var p = mapData[k] || {}, d = new Date((Number(p.createdAt) || 0) + 9 * 3600000).toISOString().slice(0, 10); return boardType === "jogak" ? (d === t && !getJogakStatus(p).isClosed) : (d === t); }).length; }
-  function saveActiveTab(tab) { var n = tab === "talk" ? "feed" : tab; try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, n); } catch (e) {} try { var u = new URL(window.location.href); if (n === "guide") u.searchParams.delete("tab"); else u.searchParams.set("tab", n); window.history.replaceState(null, "", u.toString()); } catch (e) {} }
+  function saveActiveTab(tab) { var n = tab === "talk" ? "feed" : tab; try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, n); } catch (e) {} }
   function getSavedTab() { if (getTargetVenueId()) return "guide"; if (getTargetJogakKey()) return "jogak"; try { var q = new URLSearchParams(window.location.search || "").get("tab"); if (q && MAIN_TABS.indexOf(q === "talk" ? "feed" : q) !== -1) return q === "talk" ? "feed" : q; } catch (e) {} try { var s = localStorage.getItem(ACTIVE_TAB_STORAGE_KEY); if (s && MAIN_TABS.indexOf(s === "talk" ? "feed" : s) !== -1) return s === "talk" ? "feed" : s; } catch (e) {} return "guide"; }
 
   function getPostStorageId(boardType, key) { return boardType + ":" + key; }
@@ -3026,43 +3020,8 @@ window.nightApp = (function () {
     if (byId("igStatFav")) byId("igStatFav").textContent = String(favCount);
     if (byId("igStatDm")) byId("igStatDm").textContent = String(dmKeys.length);
 
-    var list = byId("igProfileList"); if (!list) return;
-    list.innerHTML = "";
-    if (isRegisteredMember()) {
-      var dmBox = document.createElement("div"); dmBox.id = "profileDmInboxBox"; dmBox.className = "panel";
-      dmBox.innerHTML = '<div class="board-head"><h3 class="board-title">✉️ 1:1 쪽지함 (' + dmKeys.length + ')</h3><button type="button" class="jogak-view-btn" onclick="nightApp.loadDmInbox()">↻</button></div>';
-      if (!dmKeys.length) {
-        dmBox.innerHTML += '<p class="info-doc-sec-desc" style="margin:4px 0 0;">주고받은 쪽지가 없습니다. 게시글에서 닉네임을 눌러 쪽지를 보내보세요.</p>';
-      } else {
-        dmKeys.forEach(function (오케이) {
-          var d = dmInboxCache[ok] || {};
-          var item = document.createElement("button"); item.type = "button"; item.className = "dm-inbox-item";
-          var avHtml = d.otherPhoto ? ('<img src="' + escapeHtml(d.otherPhoto) + '" alt="프로필">') : escapeHtml(String(d.otherNick || "회").charAt(0));
-          item.innerHTML =
-            '<span class="ig-avatar-sm"><span class="ig-avatar-sm-in">' + avHtml + '</span></span>' +
-            '<span class="dm-inbox-main"><span class="dm-inbox-top"><span class="dm-inbox-nick">' + escapeHtml(d.otherNick || "회원") + '</span><span class="dm-inbox-time">' + escapeHtml(formatRelativeTime(d.lastAt)) + '</span></span><span class="dm-inbox-last">' + escapeHtml(d.lastMsg || "") + '</span></span>' +
-            (d.unread ? '<span class="dm-unread-dot" aria-label="안 읽음"></span>' : '');
-          item.onclick = function () { openDmRoom(ok, d.otherNick, d.otherPhoto); };
-          dmBox.appendChild(item);
-        });
-      }
-      list.appendChild(dmBox);
-    }
-
-    var favMap = readFavMap(), favVenues = VENUES.filter(function (v) { return Boolean(favMap[v.id]); });
-    var box = document.createElement("div"); box.className = "panel";
-    box.innerHTML = '<div class="board-head"><h3 class="board-title">⭐ 내가 찜한 단골 업소 (' + favVenues.length + ')</h3></div>';
-    if (favVenues.length) {
-      favVenues.forEach(function (v) {
-        var b = document.createElement("button"); b.type = "button"; b.className = "member-post-jump-btn";
-        b.textContent = "[" + (v.region || "") + " · " + (v.category || "") + "] " + (v.name || "");
-        b.onclick = function () { jumpToPartnerVenue(v.id); };
-        box.appendChild(b);
-      });
-    } else {
-      box.innerHTML += '<p class="info-doc-sec-desc" style="margin:4px 0 0;">아직 찜한 업소가 없습니다. 업소탐색에서 ☆를 눌러 저장해 보세요.</p>';
-    }
-    list.appendChild(box);
+    var list = byId("igProfileList");
+    if (list) list.innerHTML = "";
   }
   function openProfileShortcut(kind) {
     if (kind === "dm") { openDmInboxSheet(); return; }
@@ -3086,7 +3045,6 @@ window.nightApp = (function () {
     return true;
   }
   window.addEventListener("popstate", function () {
-    if (ignorePopCount > 0) { ignorePopCount--; return; }
     isHandlingPopstate = true;
     try {
       if (closeTopmostOverlayByBack()) return;
@@ -3103,6 +3061,7 @@ window.nightApp = (function () {
       isHandlingPopstate = false;
     }
   });
+
 
   /* ===== 게시판 CRUD & 인스타 피드/조각 렌더링 ===== */
   function getBoardEndpoint(boardType) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/" + (boardType === "jogak" ? "nightGuideJogakPosts" : "nightGuideFeedPosts") + ".json"; }
@@ -3893,14 +3852,14 @@ window.nightApp = (function () {
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       tracking = false; dx = 0; d.classList.remove("dragging"); d.style.transform = "";
     };
-    d.addEventListener("touchstart", function (e) {
+    document.addEventListener("touchstart", function (e) {
       if (!d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; tracking = true;
     }, { passive: true });
-    d.addEventListener("touchmove", function (e) {
-      if (!tracking || !e.touches || e.touches.length !== 1) return;
+    document.addEventListener("touchmove", function (e) {
+      if (!tracking || !d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
       var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
-      if (cx > 12 && Math.abs(cx) > Math.abs(cy) * 1.2) {
+      if (cx > 10 && Math.abs(cx) > Math.abs(cy) * 1.15) {
         if (e.cancelable) e.preventDefault();
         dx = cx;
         if (!rafId) {
@@ -3913,13 +3872,14 @@ window.nightApp = (function () {
         }
       }
     }, { passive: false });
-    d.addEventListener("touchend", function () {
+    document.addEventListener("touchend", function () {
       if (!tracking) return;
       var moved = dx; resetDrawer();
-      if (moved > 70) toggleMenuDrawer(false);
+      if (moved > 55) toggleMenuDrawer(false);
     }, { passive: true });
-    d.addEventListener("touchcancel", resetDrawer, { passive: true });
+    document.addEventListener("touchcancel", resetDrawer, { passive: true });
   }
+
 
   /* ===== 초기화 ===== */
   function init() {
