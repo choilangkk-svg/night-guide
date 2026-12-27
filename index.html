@@ -743,6 +743,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 
 #feedPostList .post-head-top:not(:has(.post-meta > *, .post-actions > *)) { display: none; }
 #igProfileList{display:none !important}
+.ig-profile-name-row,.ig-profile-bio{padding-left:4px}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -817,7 +818,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 </aside>
 
 <main id="swipeMain">
-  <!-- 1. 업소검색 탭 -->
+  <!-- 1. 업소탐색 탭 -->
   <div id="tabPanelGuide">
     <div class="search-sticky-wrap">
       <div class="search-box">
@@ -959,7 +960,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 <!-- 인스타 하단 고정 5탭 바 -->
 <nav class="ig-bottom-nav" role="tablist" aria-label="하단 내비게이션">
   <button type="button" role="tab" id="navBtnGuide" class="ig-nav-btn active" aria-selected="true" onclick="nightApp.switchMainTab('guide')">
-    <span class="ig-nav-icon">🔍</span><span class="ig-nav-label">업소검색</span>
+    <span class="ig-nav-icon">🔍</span><span class="ig-nav-label">업소탐색</span>
   </button>
   <button type="button" role="tab" id="navBtnJogak" class="ig-nav-btn" aria-selected="false" onclick="nightApp.switchMainTab('jogak')">
     <span class="ig-nav-icon">🤝</span><span class="ig-nav-label">조각</span>
@@ -2701,7 +2702,7 @@ window.nightApp = (function () {
     var favMap = readFavMap(), favVenues = VENUES.filter(function (v) { return Boolean(favMap[v.id]); });
     if (title) title.textContent = "⭐ 내가 찜한 단골 업소 (" + favVenues.length + ")";
     if (!favVenues.length) {
-      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">아직 찜한 업소가 없습니다.\n업소검색에서 ☆를 눌러 저장해 보세요.</div>';
+      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">아직 찜한 업소가 없습니다.\n업소탐색에서 ☆를 눌러 저장해 보세요.</div>';
       return;
     }
     body.innerHTML = "";
@@ -2877,6 +2878,7 @@ window.nightApp = (function () {
   }
   function notifyNewDm(nick, msg, otherUid, photo) {
     showToast("✉️ " + nick + "님의 새 쪽지: " + String(msg || "").slice(0, 24));
+    try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
     try {
       if ("Notification" in window && Notification.permission === "granted") {
         var n = new Notification("✉️ " + nick + "님의 1:1 쪽지", {
@@ -2899,8 +2901,8 @@ window.nightApp = (function () {
     loadDmInbox();
     if (isRegisteredMember() && currentUser) {
       dmInboxPollTimer = setInterval(function () {
-        if (!document.hidden && isRegisteredMember() && currentUser) loadDmInbox();
-      }, 20000);
+        if (isRegisteredMember() && currentUser) loadDmInbox();
+      }, 10000);
     }
   }
   function getDmRoomId(uid1, uid2) { return [String(uid1), String(uid2)].sort().join("_"); }
@@ -3063,7 +3065,27 @@ window.nightApp = (function () {
   function refreshDmRoom(scrollBottom) {
     if (!activeDmTarget || !currentUser) return;
     authedFetch(getDmRoomEndpoint(activeDmTarget.roomId), { cache: "no-store" }, function (err, data) {
-      if (!err) renderDmMessages(data, Boolean(scrollBottom));
+      if (err) return;
+      renderDmMessages(data, Boolean(scrollBottom));
+      if (data && typeof data === "object") {
+        var keys = Object.keys(data).sort(function (a, b) { return (Number(data[a].createdAt) || 0) - (Number(data[b].createdAt) || 0); });
+        if (keys.length && !dmInboxCache[activeDmTarget.uid]) {
+          var last = data[keys[keys.length - 1]] || {};
+          var entry = {
+            roomId: activeDmTarget.roomId,
+            otherUid: activeDmTarget.uid,
+            otherNick: activeDmTarget.nick,
+            otherPhoto: activeDmTarget.photo,
+            lastMsg: last.text || "",
+            lastAt: Number(last.createdAt) || Date.now(),
+            unread: false
+          };
+          dmInboxCache[activeDmTarget.uid] = entry;
+          dmKnownLastAt[activeDmTarget.uid] = entry.lastAt;
+          updateDmBadge();
+          authedFetch(getUserDmEndpoint(currentUser.uid, activeDmTarget.uid), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) }, function () {});
+        }
+      }
     });
   }
   function openDmRoom(otherUid, otherNick, otherPhoto) {
@@ -3738,7 +3760,7 @@ window.nightApp = (function () {
     var t = byId("infoDocTitle"), b = byId("infoDocBody");
     if (type === "guide") {
       t.textContent = "📖 사용가이드";
-      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">하단 5탭 인스타 구조</div><p class="info-doc-sec-desc">🔍 업소검색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.</p></div><div class="info-doc-sec"><div class="info-doc-sec-title">피드 & 댓글 · 1:1 쪽지</div><p class="info-doc-sec-desc">피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.</p></div>';
+      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">하단 5탭 인스타 구조</div><p class="info-doc-sec-desc">🔍 업소탐색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.</p></div><div class="info-doc-sec"><div class="info-doc-sec-title">피드 & 댓글 · 1:1 쪽지</div><p class="info-doc-sec-desc">피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.</p></div>';
     } else {
       t.textContent = "📜 이용약관";
       b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">커뮤니티 운영정책</div><p class="info-doc-sec-desc">욕설, 비방, 도배, 허위 정보 및 불법 홍보 게시물은 예고 없이 삭제 및 이용 제한될 수 있습니다.</p></div>';
@@ -4101,3 +4123,4 @@ window.nightApp = (function () {
 </body>
 </html>
 <!-- === [PART 7/7 END] === -->
+
