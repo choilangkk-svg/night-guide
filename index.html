@@ -1019,7 +1019,10 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
           </select>
         </div>
         <textarea id="profileBioInput" class="board-textarea" rows="2" maxlength="150" placeholder="자기소개글을 입력해 주세요 (다른 회원에게 공개됩니다)" oninput="nightApp.autoGrowTextarea(this)" style="min-height:60px;font-size:12.5px;"></textarea>
-        <button type="submit" class="drawer-profile-save">프로필 저장</button>
+        <div class="jogak-modal-foot" style="margin-top:4px;padding-top:8px;">
+          <button type="button" class="jogak-modal-cancel" style="height:36px;font-size:12.5px;" onclick="nightApp.toggleMyInfoEditor(false)">닫기</button>
+          <button type="submit" class="drawer-profile-save">프로필 저장</button>
+        </div>
       </form>
     </div>
     <div id="igProfileList" class="board-list"></div>
@@ -1089,7 +1092,20 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
     </form>
   </div>
 </div>
-
+<!-- 인스타 1:1 쪽지함 바텀시트 -->
+<div id="igDmInboxSheet" class="ig-sheet-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this)nightApp.closeDmInboxSheet()">
+  <div class="ig-sheet-card" style="height:72vh;">
+    <div class="ig-sheet-handle"></div>
+    <div class="ig-sheet-head">
+      <h2 class="ig-sheet-title">✉️ 1:1 쪽지함</h2>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="info-doc-close" onclick="nightApp.loadDmInbox()" title="새로고침">↻</button>
+        <button type="button" class="info-doc-close" onclick="nightApp.closeDmInboxSheet()">✕</button>
+      </div>
+    </div>
+    <div id="igDmInboxSheetBody" class="ig-sheet-body"></div>
+  </div>
+</div>
 <!-- 인스타 1:1 DM 대화방 바텀시트 -->
 <div id="igDmSheet" class="ig-sheet-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this)nightApp.closeDmSheet()">
   <div class="ig-sheet-card" style="height:78vh;">
@@ -2298,10 +2314,26 @@ window.nightApp = (function () {
   function clearAuthorFilter(boardType) { var n = boardType === "talk" ? "feed" : boardType; authorFilterState[n] = null; boardPageState[n] = 1; if (n === "jogak") { jogakFilter = "open"; syncJogakFilterUi(); } renderBoardList(n, boardCache[n]); }
 
   function syncStickySearchTop() { var h = document.querySelector("header.sticky-top"); if (h) document.documentElement.style.setProperty("--sticky-header-h", Math.round(h.getBoundingClientRect().height || 58) + "px"); }
-  function isAnyModalOrDrawerOpen() { return ["menuDrawer","igCreateSheet","igReplySheet","igDmSheet","lightboxModal","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","reportsModal","noticeModal","connectModal","priceModal","exitModal","infoDocModal"].some(function (id) { var el = byId(id); return el && el.classList.contains("show"); }); }
+  var OVERLAY_IDS = ["lightboxModal","noticeModal","connectModal","exitModal","igDmSheet","igDmInboxSheet","igReplySheet","igCreateSheet","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","reportsModal","priceModal","infoDocModal","menuDrawer"];
+  var uiOverlayDepth = 0, isHandlingPopstate = false, ignorePopCount = 0, tabHistory = [];
+  function getOpenOverlayIds() { return OVERLAY_IDS.filter(function (id) { var el = byId(id); return el && el.classList.contains("show"); }); }
+  function isAnyModalOrDrawerOpen() { return getOpenOverlayIds().length > 0; }
   function restoreScrollImmediate(y) { var ty = Math.max(0, Number(y) || 0), he = document.documentElement, prev = he.style.scrollBehavior; he.style.scrollBehavior = "auto"; window.scrollTo(0, ty); requestAnimationFrame(function () { window.scrollTo(0, ty); he.style.scrollBehavior = prev || ""; syncStickySearchTop(); }); }
   function syncBodyScrollLock() {
-    if (isAnyModalOrDrawerOpen()) { if (!isBodyScrollLocked) { lockedScrollY = window.scrollY || 0; document.documentElement.classList.add("modal-locked"); document.body.style.top = "-" + lockedScrollY + "px"; document.body.classList.add("modal-locked"); isBodyScrollLocked = true; } return; }
+    var openCount = getOpenOverlayIds().length;
+    if (!isHandlingPopstate) {
+      if (openCount > uiOverlayDepth) {
+        for (var i = uiOverlayDepth; i < openCount; i++) {
+          try { window.history.pushState({ uiStep: "overlay" }, "", window.location.href); } catch (e) {}
+        }
+      } else if (openCount < uiOverlayDepth) {
+        var diff = uiOverlayDepth - openCount;
+        ignorePopCount += diff;
+        try { window.history.go(-diff); } catch (e) { ignorePopCount = Math.max(0, ignorePopCount - diff); }
+      }
+    }
+    uiOverlayDepth = openCount;
+    if (openCount > 0) { if (!isBodyScrollLocked) { lockedScrollY = window.scrollY || 0; document.documentElement.classList.add("modal-locked"); document.body.style.top = "-" + lockedScrollY + "px"; document.body.classList.add("modal-locked"); isBodyScrollLocked = true; } return; }
     var was = isBodyScrollLocked; document.documentElement.classList.remove("modal-locked"); document.body.classList.remove("modal-locked"); document.body.style.top = ""; isBodyScrollLocked = false;
     if (was) restoreScrollImmediate(lockedScrollY); else syncStickySearchTop();
   }
@@ -2870,7 +2902,41 @@ window.nightApp = (function () {
       dmInboxCache = (data && typeof data === "object") ? data : {};
       updateDmBadge();
       if (activeMainTab === "profile") renderProfileTab();
+      if (byId("igDmInboxSheet") && byId("igDmInboxSheet").classList.contains("show")) renderDmInboxSheet();
     });
+  }
+  function renderDmInboxSheet() {
+    var body = byId("igDmInboxSheetBody"); if (!body) return;
+    if (!isRegisteredMember()) {
+      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">1:1 쪽지는 우측 상단 ☰ 메뉴에서\nGoogle 로그인 후 이용할 수 있습니다.</div>';
+      return;
+    }
+    var dmKeys = Object.keys(dmInboxCache || {}).sort(function (a, b) { return (Number(dmInboxCache[b].lastAt) || 0) - (Number(dmInboxCache[a].lastAt) || 0); });
+    if (!dmKeys.length) {
+      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">주고받은 쪽지가 없습니다.\n게시글에서 상대방 닉네임을 눌러 쪽지를 보내보세요.</div>';
+      return;
+    }
+    body.innerHTML = "";
+    dmKeys.forEach(function (오케이) {
+      var d = dmInboxCache[ok] || {};
+      var item = document.createElement("button"); item.type = "button"; item.className = "dm-inbox-item";
+      var avHtml = d.otherPhoto ? ('<img src="' + escapeHtml(d.otherPhoto) + '" alt="프로필">') : escapeHtml(String(d.otherNick || "회").charAt(0));
+      item.innerHTML =
+        '<span class="ig-avatar-sm"><span class="ig-avatar-sm-in">' + avHtml + '</span></span>' +
+        '<span class="dm-inbox-main"><span class="dm-inbox-top"><span class="dm-inbox-nick">' + escapeHtml(d.otherNick || "회원") + '</span><span class="dm-inbox-time">' + escapeHtml(formatRelativeTime(d.lastAt)) + '</span></span><span class="dm-inbox-last">' + escapeHtml(d.lastMsg || "") + '</span></span>' +
+        (d.unread ? '<span class="dm-unread-dot" aria-label="안 읽음"></span>' : '');
+      item.onclick = function () { openDmRoom(ok, d.otherNick, d.otherPhoto); };
+      body.appendChild(item);
+    });
+  }
+  function openDmInboxSheet() {
+    renderDmInboxSheet();
+    var s = byId("igDmInboxSheet"); if (s) { s.classList.add("show"); syncBodyScrollLock(); }
+    loadDmInbox();
+  }
+  function closeDmInboxSheet() {
+    var s = byId("igDmInboxSheet"); if (s) s.classList.remove("show");
+    syncBodyScrollLock();
   }
   function renderDmMessages(mapData, scrollBottom) {
     var body = byId("igDmChatList"); if (!body || !currentUser) return;
@@ -2895,7 +2961,7 @@ window.nightApp = (function () {
     });
   }
   function openDmRoom(otherUid, otherNick, otherPhoto) {
-    if (!isRegisteredMember() || !currentUser) { openNoticeModal("로그인 필요", "1:1 쪽지는 우측 상단 메뉴에서 Google 로그인 후 이용할 수 있습니다."); return; }
+    if (!isRegisteredMember() || !currentUser) { openNoticeModal("로그인 필요", "1:1 쪽지는 우측 상단 ☰ 메뉴에서 Google 로그인 후 이용할 수 있습니다."); return; }
     if (!otherUid || String(otherUid) === String(currentUser.uid)) return;
     var roomId = getDmRoomId(currentUser.uid, otherUid);
     activeDmTarget = { uid: String(otherUid), nick: otherNick || "회원", photo: otherPhoto || "", roomId: roomId };
@@ -2936,7 +3002,7 @@ window.nightApp = (function () {
     return false;
   }
 
-  /* ===== 인스타 프로필 탭 (사진 탭 편집 · 4칸 통계+쪽지 · 1:1 쪽지함 · 뒤로가기 복귀) ===== */
+  /* ===== 인스타 프로필 탭 (사진 탭 편집 · 4칸 통계+쪽지 · 1:1 쪽지함 · 찜한 업소 상시 표시) ===== */
   function renderProfileTab() {
     var prof = getSavedProfile(), nick = getCurrentAuthorName();
     if (byId("igProfileNick")) byId("igProfileNick").textContent = nick;
@@ -2987,41 +3053,56 @@ window.nightApp = (function () {
     }
 
     var favMap = readFavMap(), favVenues = VENUES.filter(function (v) { return Boolean(favMap[v.id]); });
-    if (!favVenues.length && !myJogak.length && !myFeed.length && !isRegisteredMember()) {
-      list.innerHTML = '<div class="empty-state">아직 찜한 업소나 작성한 글이 없습니다.\n우측 상단 ☰ 메뉴에서 로그인하거나 업소 ⭐찜하기를 이용해 보세요!</div>';
-      return;
-    }
+    var box = document.createElement("div"); box.className = "panel";
+    box.innerHTML = '<div class="board-head"><h3 class="board-title">⭐ 내가 찜한 단골 업소 (' + favVenues.length + ')</h3></div>';
     if (favVenues.length) {
-      var box = document.createElement("div"); box.className = "panel";
-      box.innerHTML = '<div class="board-head"><h3 class="board-title">⭐ 내가 찜한 단골 업소 (' + favVenues.length + ')</h3></div>';
       favVenues.forEach(function (v) {
         var b = document.createElement("button"); b.type = "button"; b.className = "member-post-jump-btn";
         b.textContent = "[" + v.region + " · " + v.category + "] " + v.name;
         b.onclick = function () { jumpToPartnerVenue(v.id); };
         box.appendChild(b);
       });
-      list.appendChild(box);
+    } else {
+      box.innerHTML += '<p class="info-doc-sec-desc" style="margin:4px 0 0;">아직 찜한 업소가 없습니다. 업소탐색에서 ☆를 눌러 저장해 보세요.</p>';
     }
+    list.appendChild(box);
   }
   function openProfileShortcut(kind) {
-    if (kind === "dm") {
-      if (!isRegisteredMember()) { openNoticeModal("로그인 필요", "1:1 쪽지함은 우측 상단 ☰ 메뉴에서 Google 로그인 후 이용할 수 있습니다."); return; }
-      var dmEl = byId("profileDmInboxBox");
-      if (dmEl) dmEl.scrollIntoView({ behavior: "smooth", block: "start" });
-      loadDmInbox();
-      return;
-    }
+    if (kind === "dm") { openDmInboxSheet(); return; }
     try { window.history.pushState({ fromProfile: true, kind: kind }, "", window.location.href); } catch (e) {}
-    if (kind === "fav") { favFilterOnly = true; guidePageState = 1; switchMainTab("guide"); render(); }
-    else if (kind === "jogak") { boardMineOnly.jogak = true; jogakFilter = "all"; switchMainTab("jogak"); syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); }
-    else if (kind === "feed") { boardMineOnly.feed = true; switchMainTab("feed"); syncBoardMineFilterUi("feed"); renderBoardList("feed", boardCache.feed); }
+    if (kind === "fav") { favFilterOnly = true; guidePageState = 1; applyTabPanels("guide", false, false); render(); }
+    else if (kind === "jogak") { boardMineOnly.jogak = true; jogakFilter = "all"; applyTabPanels("jogak", false, false); syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); }
+    else if (kind === "feed") { boardMineOnly.feed = true; applyTabPanels("feed", false, false); syncBoardMineFilterUi("feed"); renderBoardList("feed", boardCache.feed); }
+  }
+  function closeTopmostOverlayByBack() {
+    var open = getOpenOverlayIds(); if (!open.length) return false;
+    var topId = open[0];
+    if (topId === "lightboxModal") closeLightbox();
+    else if (topId === "igDmSheet") closeDmSheet();
+    else if (topId === "igDmInboxSheet") closeDmInboxSheet();
+    else if (topId === "igReplySheet") closeReplySheet();
+    else if (topId === "igCreateSheet") closeQuickCreateSheet();
+    else if (topId === "menuDrawer") toggleMenuDrawer(false);
+    else if (topId === "jogakCreateModal") { closeJogakCreateModal(); resetJogakCreateForm(); }
+    else { var el = byId(topId); if (el) el.classList.remove("show"); syncBodyScrollLock(); }
+    return true;
   }
   window.addEventListener("popstate", function () {
-    if (boardMineOnly.jogak || boardMineOnly.feed || favFilterOnly) {
-      boardMineOnly.jogak = false; boardMineOnly.feed = false; favFilterOnly = false;
-      jogakFilter = "open"; syncJogakFilterUi();
-      renderBoardList("jogak", boardCache.jogak); renderBoardList("feed", boardCache.feed);
-      switchMainTab("profile");
+    if (ignorePopCount > 0) { ignorePopCount--; return; }
+    isHandlingPopstate = true;
+    try {
+      if (closeTopmostOverlayByBack()) return;
+      if (boardMineOnly.jogak || boardMineOnly.feed || favFilterOnly) {
+        boardMineOnly.jogak = false; boardMineOnly.feed = false; favFilterOnly = false;
+        jogakFilter = "open"; syncJogakFilterUi();
+        renderBoardList("jogak", boardCache.jogak); renderBoardList("feed", boardCache.feed);
+        applyTabPanels("profile", true, false);
+        return;
+      }
+      if (tabHistory.length > 0) { applyTabPanels(tabHistory.pop(), true, false); return; }
+      if (activeMainTab !== "guide") { applyTabPanels("guide", true, false); return; }
+    } finally {
+      isHandlingPopstate = false;
     }
   });
 
@@ -3562,7 +3643,7 @@ window.nightApp = (function () {
     else openNoticeModal("홈 화면 추가", "브라우저 메뉴에서 '홈 화면에 추가'를 눌러 앱처럼 사용해 보세요.");
   }
 
-  /* ===== 하단 5탭 전환 (15초 쿨다운으로 반복 로딩 렉 제거) ===== */
+  /* ===== 하단 5탭 전환 (15초 쿨다운 + 뒤로가기 히스토리) ===== */
   var lastTabFetchAt = { jogak: 0, feed: 0 };
   function refreshTabData(tab, force) {
     var now = Date.now();
@@ -3597,7 +3678,14 @@ window.nightApp = (function () {
     if (!skipAnim) window.scrollTo({ top: 0, behavior: "auto" });
     syncStickySearchTop();
   }
-  function switchMainTab(tab) { applyTabPanels(tab, false, false); }
+  function switchMainTab(tab) {
+    if (tab && tab !== activeMainTab) {
+      tabHistory.push(activeMainTab);
+      if (tabHistory.length > 15) tabHistory.shift();
+      try { window.history.pushState({ uiStep: "tab" }, "", window.location.href); } catch (e) {}
+    }
+    applyTabPanels(tab, false, false);
+  }
 
   /* ===== 방문자 통계 (천단위 콤마) ===== */
   function formatCount(n) { return (Number(n) || 0).toLocaleString("ko-KR"); }
@@ -3881,6 +3969,7 @@ window.nightApp = (function () {
     submitBoardPost: submitBoardPost, autoGrowTextarea: autoGrowTextarea, handleFeedPhotoChange: handleFeedPhotoChange, triggerFeedPhotoSelect: triggerFeedPhotoSelect, clearFeedPhoto: clearFeedPhoto,
     openProfileShortcut: openProfileShortcut, openQuickCreateSheet: openQuickCreateSheet, closeQuickCreateSheet: closeQuickCreateSheet,
     closeReplySheet: closeReplySheet, submitSheetReply: submitSheetReply,
+    openDmInboxSheet: openDmInboxSheet, closeDmInboxSheet: closeDmInboxSheet,
     openDmRoom: openDmRoom, closeDmSheet: closeDmSheet, sendDmMessage: sendDmMessage, refreshDmRoom: refreshDmRoom, loadDmInbox: loadDmInbox,
     cancelSignupModal: cancelSignupModal, completeSignup: completeSignup,
     closeLightbox: closeLightbox, stepLightbox: stepLightbox,
