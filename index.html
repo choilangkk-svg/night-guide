@@ -817,7 +817,7 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 </aside>
 
 <main id="swipeMain">
-  <!-- 1. 업소탐색 탭 -->
+  <!-- 1. 업소검색 탭 -->
   <div id="tabPanelGuide">
     <div class="search-sticky-wrap">
       <div class="search-box">
@@ -2701,7 +2701,7 @@ window.nightApp = (function () {
     var favMap = readFavMap(), favVenues = VENUES.filter(function (v) { return Boolean(favMap[v.id]); });
     if (title) title.textContent = "⭐ 내가 찜한 단골 업소 (" + favVenues.length + ")";
     if (!favVenues.length) {
-      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">아직 찜한 업소가 없습니다.\n업소탐색에서 ☆를 눌러 저장해 보세요.</div>';
+      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">아직 찜한 업소가 없습니다.\n업소검색에서 ☆를 눌러 저장해 보세요.</div>';
       return;
     }
     body.innerHTML = "";
@@ -3738,7 +3738,7 @@ window.nightApp = (function () {
     var t = byId("infoDocTitle"), b = byId("infoDocBody");
     if (type === "guide") {
       t.textContent = "📖 사용가이드";
-      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">하단 5탭 인스타 구조</div><p class="info-doc-sec-desc">🔍 업소탐색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.</p></div><div class="info-doc-sec"><div class="info-doc-sec-title">피드 & 댓글 · 1:1 쪽지</div><p class="info-doc-sec-desc">피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.</p></div>';
+      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">하단 5탭 인스타 구조</div><p class="info-doc-sec-desc">🔍 업소검색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.</p></div><div class="info-doc-sec"><div class="info-doc-sec-title">피드 & 댓글 · 1:1 쪽지</div><p class="info-doc-sec-desc">피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.</p></div>';
     } else {
       t.textContent = "📜 이용약관";
       b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">커뮤니티 운영정책</div><p class="info-doc-sec-desc">욕설, 비방, 도배, 허위 정보 및 불법 홍보 게시물은 예고 없이 삭제 및 이용 제한될 수 있습니다.</p></div>';
