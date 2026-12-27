@@ -3025,8 +3025,10 @@ window.nightApp = (function () {
     if (byId("igStatFav")) byId("igStatFav").textContent = String(favCount);
     if (byId("igStatDm")) byId("igStatDm").textContent = String(dmKeys.length);
 
-    var list = byId("igProfileList"); if (!list) return;
-    list.innerHTML = "";
+    var list = byId("igProfileList");
+    if (list) list.innerHTML = "";
+  }
+
     if (isRegisteredMember()) {
       var dmBox = document.createElement("div"); dmBox.id = "profileDmInboxBox"; dmBox.className = "panel";
       dmBox.innerHTML = '<div class="board-head"><h3 class="board-title">✉️ 1:1 쪽지함 (' + dmKeys.length + ')</h3><button type="button" class="jogak-view-btn" onclick="nightApp.loadDmInbox()">↻</button></div>';
