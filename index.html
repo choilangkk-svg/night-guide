@@ -2948,15 +2948,15 @@ window.nightApp = (function () {
         return;
       }
       var nextCache = (data && typeof data === "object" && !Array.isArray(data)) ? data : {};
-      Object.keys(nextCache).forEach(function (오케이) {
-        var d = nextCache[ok];
+      Object.keys(nextCache).forEach(function (k) {
+        var d = nextCache[k];
         if (!d || typeof d !== "object") return;
         var ts = Number(d.lastAt) || 0;
-        var prevTs = dmKnownLastAt[ok] || 0;
-        if (dmInitialLoaded && d.unread && ts > prevTs && (!activeDmTarget || activeDmTarget.uid !== ok)) {
-          notifyNewDm(d.otherNick || "회원", d.lastMsg || "", ok, d.otherPhoto || "");
+        var prevTs = dmKnownLastAt[k] || 0;
+        if (dmInitialLoaded && d.unread && ts > prevTs && (!activeDmTarget || activeDmTarget.uid !== k)) {
+          notifyNewDm(d.otherNick || "회원", d.lastMsg || "", k, d.otherPhoto || "");
         }
-        if (ts > prevTs) dmKnownLastAt[ok] = ts;
+        if (ts > prevTs) dmKnownLastAt[k] = ts;
       });
       dmInitialLoaded = true;
       dmInboxCache = nextCache;
@@ -2965,7 +2965,6 @@ window.nightApp = (function () {
       if (byId("igDmInboxSheet") && byId("igDmInboxSheet").classList.contains("show")) renderDmInboxSheet();
     });
   }
-
   function renderDmInboxSheet() {
     var body = byId("igDmInboxSheetBody"), title = byId("igDmInboxSheetTitle");
     if (!body) return;
@@ -2981,9 +2980,9 @@ window.nightApp = (function () {
       return;
     }
     body.innerHTML = "";
-    dmKeys.forEach(function (오케이) {
-      var d = (dmInboxCache && dmInboxCache[ok]) || {};
-      var otherUid = String(d.otherUid || ok || "").trim();
+    dmKeys.forEach(function (k) {
+      var d = (dmInboxCache && dmInboxCache[k]) || {};
+      var otherUid = String(d.otherUid || k || "").trim();
       var nick = String(d.otherNick || d.senderNick || "회원").trim() || "회원";
       var lastMsg = String(d.lastMsg || "대화 내용 보기").trim();
       var photo = String(d.otherPhoto || "").trim();
@@ -3033,6 +3032,7 @@ window.nightApp = (function () {
       body.appendChild(row);
     });
   }
+
   function leaveDmRoom(targetUid) {
     if (!isRegisteredMember() || !currentUser) return;
     var uid = String(targetUid || (activeDmTarget && activeDmTarget.uid) || "").trim();
