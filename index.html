@@ -3244,7 +3244,9 @@ window.nightApp = (function () {
     }
     var bioEl = byId("igProfileBio");
     if (bioEl) {
-      bioEl.textContent = prof.bio || "자기소개를 입력해 보세요. (프로필 사진 탭)";
+      bioEl.innerHTML = "";
+      if (prof.bio) appendLinkifiedText(bioEl, prof.bio);
+      else bioEl.textContent = "자기소개를 입력해 보세요. (프로필 사진 탭)";
       bioEl.classList.toggle("empty", !prof.bio);
     }
     var gp = byId("igProfileGenderPill");
