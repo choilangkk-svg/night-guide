@@ -2959,7 +2959,7 @@ window.nightApp = (function () {
       var p = getSavedProfile(); if (!isRegisteredMember() && p.nickname && byId("igReplyGuestNick") && !byId("igReplyGuestNick").value) byId("igReplyGuestNick").value = p.nickname;
     }
     var post = boardCache[boardType] && boardCache[boardType][postKey];
-    if (post && post.replies) setSeenReplyCount(boardType, postKey, Object.keys(post.replies).length);
+    if (post && post.replies) { setSeenReplyCount(boardType, postKey, Object.keys(post.replies).length); updateDmBadge(); }
   }
   function closeReplySheet() {
     var s = byId("igReplySheet"); if (s) s.classList.remove("show");
@@ -3085,9 +3085,10 @@ window.nightApp = (function () {
     run();
   }
 
-  /* ===== 1:1 DM 쪽지함(닉네임 리스트 · 삭제 · 상단 알림 배너 · 진동) ===== */
+  /* ===== 1:1 DM 쪽지함 & 내 글 새 댓글 알림 ===== */
   var dmInboxCache = {}, activeDmTarget = null, dmPollTimer = null, dmInboxPollTimer = null, isSendingDm = false;
   var dmKnownLastAt = {}, dmInitialLoaded = false;
+  var replyInitDone = { jogak: false, feed: false };
 
   function requestDmNotificationPermission() {
     try {
@@ -3122,6 +3123,61 @@ window.nightApp = (function () {
       }
     } catch (e) {}
   }
+
+  function notifyNewReply(boardType, postKey, nick, msg) {
+    try { if (navigator.vibrate) navigator.vibrate([100, 50, 100]); } catch (e) {}
+    var old = byId("replyFloatAlert");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var bar = document.createElement("div");
+    bar.id = "replyFloatAlert";
+    bar.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;width:min(92vw,420px);padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,0.32);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px;font-weight:800;";
+    bar.innerHTML = '<div style="min-width:0;flex:1;"><div style="font-size:12px;opacity:0.9;">💬 내 글에 새 댓글</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(nick || "회원") + ': ' + escapeHtml(String(msg || "").slice(0, 40)) + '</div></div><span style="flex-shrink:0;font-size:11px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,0.22);">보기</span>';
+    bar.onclick = function () {
+      if (bar.parentNode) bar.parentNode.removeChild(bar);
+      applyTabPanels(boardType, true, true);
+      openReplySheet(boardType, postKey);
+    };
+    document.body.appendChild(bar);
+    setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 5000);
+  }
+
+  function getUnreadMyReplyCount() {
+    var seenMap = readJsonStorage(SEEN_REPLIES_STORAGE_KEY), total = 0;
+    ["jogak", "feed"].forEach(function (bt) {
+      var map = boardCache[bt] || {};
+      Object.keys(map).forEach(function (k) {
+        if (!isMyPost(bt, k)) return;
+        var p = map[k] || {}, cnt = (p.replies && typeof p.replies === "object") ? Object.keys(p.replies).length : 0;
+        var seen = Number(seenMap[getPostStorageId(bt, k)]);
+        if (!Number.isNaN(seen) && cnt > seen) total += (cnt - seen);
+      });
+    });
+    return total;
+  }
+
+  function checkMyNewReplies(boardType, mapData) {
+    var map = mapData || {}, seenMap = readJsonStorage(SEEN_REPLIES_STORAGE_KEY), changed = false;
+    Object.keys(map).forEach(function (k) {
+      if (!isMyPost(boardType, k)) return;
+      var p = map[k] || {}, rMap = (p.replies && typeof p.replies === "object") ? p.replies : {};
+      var rKeys = Object.keys(rMap).sort(function (a, b) { return (Number(rMap[a].createdAt) || 0) - (Number(rMap[b].createdAt) || 0); });
+      var cnt = rKeys.length, sid = getPostStorageId(boardType, k);
+      if (seenMap[sid] === undefined) {
+        seenMap[sid] = cnt; changed = true; return;
+      }
+      var prev = Number(seenMap[sid]) || 0;
+      if (replyInitDone[boardType] && cnt > prev) {
+        var lastR = rMap[rKeys[cnt - 1]] || {};
+        if (!isAuthorOwner(lastR)) {
+          notifyNewReply(boardType, k, lastR.author || "회원", lastR.content || "새 댓글이 달렸습니다.");
+        }
+      }
+    });
+    if (changed) writeJsonStorage(SEEN_REPLIES_STORAGE_KEY, seenMap);
+    replyInitDone[boardType] = true;
+    updateDmBadge();
+  }
+
   function startDmInboxPolling() {
     clearInterval(dmInboxPollTimer);
     dmInboxPollTimer = null;
@@ -3151,9 +3207,10 @@ window.nightApp = (function () {
   function updateDmBadge() {
     var el = byId("dmCountBadge"), keys = getValidDmKeys();
     var unreadCnt = keys.filter(function (k) { return Boolean(dmInboxCache[k] && dmInboxCache[k].unread); }).length;
+    var totalBadge = unreadCnt + getUnreadMyReplyCount();
     if (el) {
-      el.textContent = unreadCnt > 99 ? "99+" : String(unreadCnt);
-      el.classList.toggle("show", unreadCnt > 0);
+      el.textContent = totalBadge > 99 ? "99+" : String(totalBadge);
+      el.classList.toggle("show", totalBadge > 0);
     }
     if (byId("igStatDm")) byId("igStatDm").textContent = String(keys.length);
   }
@@ -3535,6 +3592,7 @@ window.nightApp = (function () {
         boardCache[boardType] = map;
         lastTabFetchAt[boardType] = Date.now();
         updateBoardCountBadge(boardType, countTodayBoardPosts(boardType, map));
+        checkMyNewReplies(boardType, map);
         if (boardType === "jogak") { syncJogakFilterUi(map); renderStoryBar(); }
         renderBoardList(boardType, map);
         if (activeReplySheet && activeReplySheet.boardType === boardType) renderReplySheet();
@@ -3605,10 +3663,12 @@ window.nightApp = (function () {
 
       var headSub = document.createElement("div"); headSub.className = "post-head-sub";
       var authorWrap = document.createElement("div"); authorWrap.className = "post-author-wrap";
-      var avatarPhoto = post.authorPhoto || (mine ? getCurrentAuthorPhoto() : "") || (post.authorUid && memberProfileCache[post.authorUid] && memberProfileCache[post.authorUid].photo) || "";
+      var avatarPhoto = (mine ? getCurrentAuthorPhoto() : "") || (post.authorUid && memberProfileCache[post.authorUid] && memberProfileCache[post.authorUid].photo) || post.authorPhoto || "";
       if (avatarPhoto) {
         var av = document.createElement("span"); av.className = "ig-avatar-sm" + (post.authorGender ? " " + post.authorGender : (isJogak ? " " + post.kind : ""));
+        av.style.cursor = "pointer";
         av.innerHTML = '<span class="ig-avatar-sm-in"><img src="' + escapeHtml(avatarPhoto) + '" alt="프로필"></span>';
+        av.onclick = function () { openMemberInfoModal(post.authorUid, post.author, post.authorGender, boardType); };
         authorWrap.appendChild(av);
       }
       var authorBtn = document.createElement("button"); authorBtn.type = "button"; authorBtn.className = "post-author-nick";
@@ -4377,6 +4437,7 @@ window.nightApp = (function () {
     var tJogak = getTargetJogakKey();
     if (tJogak) setTimeout(function () { jumpToBoardPost("jogak", tJogak); }, 600);
     jogakTickTimer = setInterval(updateJogakNowMeta, 60000);
+    setInterval(function () { if (!document.hidden) { loadBoardPosts("jogak", true); loadBoardPosts("feed", true); } }, 20000);
   }
   document.addEventListener("DOMContentLoaded", init);
 
