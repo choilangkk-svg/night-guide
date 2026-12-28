@@ -1080,7 +1080,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
         <input id="igReplyGuestNick" class="board-input" style="height:34px;font-size:12px;" maxlength="16" placeholder="닉네임 (필수)">
         <input id="igReplyGuestPass" type="password" class="board-input" style="height:34px;font-size:12px;" maxlength="24" placeholder="비번 (선택)">
       </div>
-      <input id="igReplyInput" class="board-input" maxlength="200" placeholder="댓글 달기..." required>
+      <input id="igReplyInput" class="board-input" maxlength="200" autocomplete="off" placeholder="댓글 달기..." required>
       <button type="submit" id="igReplySubmitBtn" class="reply-submit-btn">게시</button>
     </form>
   </div>
@@ -3060,6 +3060,7 @@ window.nightApp = (function () {
           if (created && created.name) boardCache[bt][pk].replies[created.name] = payload;
         }
         renderReplySheet(); renderBoardList(bt, boardCache[bt]);
+        if (activeMainTab === "profile") renderProfileTab();
       });
     });
     return false;
@@ -3081,7 +3082,9 @@ window.nightApp = (function () {
         var url = getBoardItemEndpoint(bt, pk).replace(/\.json$/, "/replies/" + encodeURIComponent(rk) + ".json");
         authedFetch(url, { method: "DELETE" }, function (err) {
           if (err) { openNoticeModal("삭제 실패", "권한을 확인해 주세요."); return; }
-          delete post.replies[rk]; renderReplySheet(); renderBoardList(bt, boardCache[bt]); showToast("댓글이 삭제되었습니다.");
+          delete post.replies[rk]; renderReplySheet(); renderBoardList(bt, boardCache[bt]);
+          if (activeMainTab === "profile") renderProfileTab();
+          showToast("댓글이 삭제되었습니다.");
         });
       }, "댓글 삭제");
     };
@@ -3469,7 +3472,57 @@ window.nightApp = (function () {
     if (byId("igStatDm")) byId("igStatDm").textContent = String(dmKeys.length);
 
     var list = byId("igProfileList");
-    if (list) list.innerHTML = "";
+    if (list) {
+      list.innerHTML = "";
+      var myWritten = [], receivedOnMine = [];
+      ["jogak", "feed"].forEach(function (bt) {
+        var map = boardCache[bt] || {};
+        Object.keys(map).forEach(function (pk) {
+          var post = map[pk] || {}, rMap = (post.replies && typeof post.replies === "object") ? post.replies : {};
+          var isMinePost = isMyPost(bt, pk);
+          var postTitle = bt === "jogak" ? (post.title || "조각모임") : String(post.content || "피드").replace(/\s+/g, " ").trim().slice(0, 22);
+          Object.keys(rMap).forEach(function (rk) {
+            var r = rMap[rk] || {};
+            var item = { bt: bt, pk: pk, postTitle: postTitle, author: r.author || "회원", content: r.content || "", parentAuthor: r.parentAuthor || "", createdAt: Number(r.createdAt) || 0 };
+            if (isAuthorOwner(r) || (!r.authorUid && r.author === getCurrentAuthorName())) myWritten.push(item);
+            if (isMinePost && !isAuthorOwner(r)) receivedOnMine.push(item);
+          });
+        });
+      });
+      myWritten.sort(function (a, b) { return b.createdAt - a.createdAt; });
+      receivedOnMine.sort(function (a, b) { return b.createdAt - a.createdAt; });
+
+      var makeSection = function (title, items, emptyMsg) {
+        var box = document.createElement("div");
+        box.className = "panel";
+        box.style.cssText = "margin-top:10px;padding:12px;";
+        box.innerHTML = '<div style="font-size:13px;font-weight:800;margin-bottom:8px;">' + title + ' (' + items.length + ')</div>';
+        if (!items.length) {
+          box.innerHTML += '<div style="font-size:12px;color:var(--text-muted);padding:8px 0;">' + emptyMsg + '</div>';
+          return box;
+        }
+        items.slice(0, 15).forEach(function (it) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "member-post-jump-btn";
+          btn.style.cssText = "display:block;width:100%;text-align:left;margin-top:6px;";
+          var tag = it.bt === "jogak" ? "[조각]" : "[피드]";
+          var prefix = it.parentAuthor ? ("↳ @" + it.parentAuthor + " ") : "";
+          btn.innerHTML =
+            '<div style="font-size:11px;color:var(--text-muted);margin-bottom:2px;">' + escapeHtml(tag + " " + it.postTitle) + ' · ' + escapeHtml(formatRelativeTime(it.createdAt)) + '</div>' +
+            '<div style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(it.author + ": " + prefix + it.content) + '</div>';
+          btn.onclick = function () {
+            jumpToBoardPost(it.bt, it.pk, { type: "tab", prevTab: "profile" });
+            setTimeout(function () { openReplySheet(it.bt, it.pk); }, 250);
+          };
+          box.appendChild(btn);
+        });
+        return box;
+      };
+
+      list.appendChild(makeSection("💬 내 글에 달린 댓글·답글", receivedOnMine, "아직 내 글에 달린 댓글이 없습니다."));
+      list.appendChild(makeSection("✍️ 내가 쓴 댓글·답글", myWritten, "아직 작성한 댓글이 없습니다."));
+    }
   }
   function openProfileShortcut(kind) {
     if (kind === "dm") { openDmInboxSheet(); return; }
@@ -4454,14 +4507,20 @@ window.nightApp = (function () {
 
     if (window.visualViewport) {
       var syncSheetKeyboard = function () {
-        var kb = Math.max(0, Math.round(window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop));
+        var vh = Math.round(window.visualViewport.height);
+        var vt = Math.round(window.visualViewport.offsetTop || 0);
         ["igReplySheet", "igDmSheet"].forEach(function (id) {
           var el = byId(id);
-          if (el) el.style.paddingBottom = kb > 60 ? (kb + "px") : "";
+          if (!el) return;
+          el.style.height = vh + "px";
+          el.style.top = vt + "px";
+          el.style.bottom = "auto";
+          el.style.paddingBottom = "";
         });
       };
       window.visualViewport.addEventListener("resize", syncSheetKeyboard);
       window.visualViewport.addEventListener("scroll", syncSheetKeyboard);
+      syncSheetKeyboard();
     }
   }
   document.addEventListener("DOMContentLoaded", init);
