@@ -899,14 +899,14 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 
   <!-- 2. 조각모임 탭 -->
   <section id="tabPanelJogak" class="board-section" aria-label="조각모임">
+    <div id="igStorySection" class="ig-story-section" aria-label="실시간 모집중 조각 스토리">
+      <div class="ig-story-head">
+        <span class="ig-story-title">🔥 실시간 모집중 조각</span>
+        <span id="jogakNowMeta" class="jogak-now-meta"></span>
+      </div>
+      <div id="igStoryTrack" class="ig-story-track"></div>
+    </div>
     <div class="panel compact-board-panel">
-      <div class="board-head">
-        <div class="board-title-group"><h2 class="board-title">🤝 조각모임</h2><span id="jogakNowMeta" class="jogak-now-meta"></span></div>
-      </div>
-      <div class="jogak-create-grid">
-        <button type="button" class="jogak-create-btn male-btn" onclick="nightApp.openJogakCreateModal('male')">+ 남자조각</button>
-        <button type="button" class="jogak-create-btn female-btn" onclick="nightApp.openJogakCreateModal('female')">+ 여자조각</button>
-      </div>
       <div class="jogak-filter-bar">
         <div class="filter-line">
           <div class="filter-row" id="jogakStatusFilters" aria-label="조각 상태 및 지역 필터"></div>
@@ -925,6 +925,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
     <div id="jogakPostList" class="board-list"></div>
     <nav id="jogakPagination" class="board-pagination" aria-label="조각모임 페이지"></nav>
   </section>
+
 
   <!-- 3. 인스타 피드 탭 -->
   <section id="tabPanelFeed" class="board-section" aria-label="실시간 피드">
