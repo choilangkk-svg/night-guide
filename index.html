@@ -1688,11 +1688,29 @@ window.nightApp = (function () {
   function reportContent(boardType, postKey, replyKey, authorName) {
     var reason = window.prompt("신고 사유를 입력해 주세요.", "");
     if (reason === null || !String(reason).trim()) return;
-    authedFetch(getReportsEndpoint(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ boardType: boardType, postKey: postKey, replyKey: replyKey || "", targetAuthor: authorName || "", reason: String(reason).trim().slice(0, 120), reporterUid: (currentUser && currentUser.uid) || "guest", reporterEmail: (currentUser && currentUser.email) || "", createdAt: Date.now() }) }, function (err) {
+    var reporterName = isRegisteredMember()
+      ? (getCurrentAuthorName() || (currentUser && (currentUser.displayName || currentUser.email)) || "회원")
+      : ("비회원(" + (getSavedProfile().nickname || "익명") + ")");
+    authedFetch(getReportsEndpoint(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        boardType: boardType,
+        postKey: postKey,
+        replyKey: replyKey || "",
+        targetAuthor: authorName || "",
+        reason: String(reason).trim().slice(0, 120),
+        reporterName: reporterName,
+        reporterUid: (currentUser && currentUser.uid) || "guest",
+        reporterEmail: (currentUser && currentUser.email) || "",
+        createdAt: Date.now()
+      })
+    }, function (err) {
       if (err) openNoticeModal("신고 실패", "잠시 후 다시 시도해 주세요.");
       else showToast("운영자에게 신고가 접수되었습니다.");
     });
   }
+
   function openNoticeAdminModal() { if (!isAdminUser()) return; byId("adminNoticeInput").value = currentNoticeObj.text || ""; byId("noticeAdminModal").classList.add("show"); syncBodyScrollLock(); setTimeout(function () { autoGrowTextarea(byId("adminNoticeInput")); }, 20); }
   function closeNoticeAdminModal() { byId("noticeAdminModal").classList.remove("show"); syncBodyScrollLock(); }
   function hideGlobalNoticeNow() { if (!isAdminUser()) return; byId("adminNoticeInput").value = ""; saveGlobalNotice(null); }
