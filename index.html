@@ -949,7 +949,6 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
     <nav id="jogakPagination" class="board-pagination" aria-label="조각모임 페이지"></nav>
   </section>
 
-
   <!-- 3. 인스타 피드 탭 -->
   <section id="tabPanelFeed" class="board-section" aria-label="실시간 피드">
     <div class="panel compact-board-panel">
@@ -1125,7 +1124,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
       </div>
     </div>
     <div id="igDmChatList" class="ig-sheet-body"><div class="dm-chat-list"></div></div>
-    <form class="reply-form" onsubmit="return nightApp.sendDmMessage(event)">
+    <form id="igDmForm" class="reply-form" onsubmit="return nightApp.sendDmMessage(event)">
       <input id="igDmInput" class="board-input" maxlength="300" autocomplete="off" placeholder="메시지 보내기..." required>
       <button type="submit" id="igDmSubmitBtn" class="reply-submit-btn">전송</button>
     </form>
@@ -1272,8 +1271,6 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 <div id="infoDocModal" class="info-doc-modal" role="dialog" aria-modal="true"><div class="info-doc-card"><div class="info-doc-head"><h2 id="infoDocTitle" class="info-doc-title">안내</h2><button type="button" id="infoDocCloseBtn" class="info-doc-close">✕</button></div><div id="infoDocBody" class="info-doc-body"></div><div class="info-doc-foot"><button type="button" id="infoDocOkBtn" class="info-doc-ok">닫기</button></div></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <!-- === [PART 3/7 END] === -->
-
-
 <!-- === [PART 4/7 START] === -->
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1641,6 +1638,12 @@ window.nightApp = (function () {
   /* ===== 회원 정보 모달 (프로필 사진 클릭 확대 + 작성글 10개 페이징 + 1:1 쪽지) ===== */
   var memberProfileCache = {}, memberModalState = { prof: null, posts: [], page: 1, photo: "", uid: "", nick: "", display: "" };
   function openMemberAvatarLightbox() { if (memberModalState.photo) openLightbox(memberModalState.photo); }
+  function openMemberDm() {
+    var st = memberModalState;
+    if (!st || !st.uid) return;
+    closeMemberInfoModal();
+    openDmRoom(st.uid, st.nick, st.photo);
+  }
   function setMemberModalPage(p) { memberModalState.page = Math.max(1, Number(p) || 1); renderMemberInfoModalBody(); }
   function renderMemberInfoModalBody() {
     var body = byId("memberInfoBody"); if (!body) return;
@@ -1651,7 +1654,7 @@ window.nightApp = (function () {
     var avatarInner = photo ? ('<img src="' + escapeHtml(photo) + '" alt="프로필 사진">') : "";
     var avatarClick = photo ? ' onclick="nightApp.openMemberAvatarLightbox()" title="눌러서 크게 보기" style="width:54px;height:54px;cursor:zoom-in;"' : ' style="width:54px;height:54px;cursor:default;"';
     var canDm = Boolean(st.uid && (!currentUser || String(currentUser.uid) !== st.uid));
-    var dmBtnHtml = canDm ? ('<button type="button" class="dm-send-profile-btn" onclick="nightApp.closeMemberInfoModal();nightApp.openDmRoom(\'' + escapeHtml(st.uid) + '\',\'' + escapeHtml(st.nick) + '\',\'' + escapeHtml(photo) + '\')">✉️ 1:1 쪽지 보내기</button>') : '';
+    var dmBtnHtml = canDm ? '<button type="button" class="dm-send-profile-btn" onclick="nightApp.openMemberDm()">✉️ 1:1 쪽지 보내기</button>' : '';
     var html = '<div class="info-doc-sec"><div class="member-modal-head"><div class="ig-avatar-lg"' + avatarClick + '><div class="ig-avatar-lg-in" style="font-size:20px;">' + avatarInner + '</div></div><div><div class="info-doc-sec-title" style="margin:0 0 3px;">' + escapeHtml(st.display) + '</div><p class="info-doc-sec-desc" style="margin:0;">경고 ' + getUserWarnCount(st.uid) + '회 · ' + (isUserBanned(st.uid) ? "차단됨" : "정상") + (photo ? ' · 사진 탭 시 확대' : '') + '</p></div></div>' + (bio ? ('<p class="member-modal-bio"></p>') : '') + dmBtnHtml + '</div>';
     if (isRealAdminAccount() && st.uid) html += '<div class="info-doc-sec"><div class="info-doc-sec-title">UID</div><p class="info-doc-sec-desc">' + escapeHtml(st.uid) + '</p></div>';
 
@@ -2994,6 +2997,7 @@ window.nightApp = (function () {
     keys.forEach(function (rk) {
       var r = repliesMap[rk] || {};
       var item = document.createElement("div"); item.className = "reply-item" + (r.parentAuthor ? " is-nested" : "");
+      item.setAttribute("data-reply-key", rk);
       if (r.parentAuthor) {
         var q = document.createElement("div"); q.className = "reply-quote"; q.textContent = "↳ @" + r.parentAuthor; item.appendChild(q);
       }
@@ -3001,7 +3005,7 @@ window.nightApp = (function () {
       var meta = document.createElement("div"); meta.className = "reply-item-meta";
       var aBtn = document.createElement("button"); aBtn.type = "button"; aBtn.className = "reply-author";
       aBtn.textContent = formatAuthorWithGender(r.author || "회원", r.authorGender);
-      aBtn.onclick = function () { openMemberInfoModal(r.authorUid, r.author, r.authorGender, bt); };
+      aBtn.onclick = function () { closeReplySheet(); openMemberInfoModal(r.authorUid, r.author, r.authorGender, bt); };
       var tm = document.createElement("span"); tm.className = "reply-time"; tm.textContent = formatRelativeTime(r.createdAt);
       meta.appendChild(aBtn); meta.appendChild(tm);
       if (isAuthorOwner(r)) { var mb = document.createElement("span"); mb.className = "mine-badge"; mb.textContent = "내 글"; meta.appendChild(mb); }
@@ -3113,6 +3117,7 @@ window.nightApp = (function () {
   var dmInboxCache = {}, activeDmTarget = null, dmPollTimer = null, dmInboxPollTimer = null, isSendingDm = false;
   var dmKnownLastAt = {}, dmInitialLoaded = false;
   var replyInitDone = { jogak: false, feed: false };
+  var replyNotifiedMap = {};
 
   function requestDmNotificationPermission() {
     try {
@@ -3194,10 +3199,12 @@ window.nightApp = (function () {
       var rKeys = Object.keys(rMap).sort(function (a, b) { return (Number(rMap[a].createdAt) || 0) - (Number(rMap[b].createdAt) || 0); });
       var cnt = rKeys.length, sid = getPostStorageId(boardType, k);
       if (seenMap[sid] === undefined) {
-        seenMap[sid] = cnt; changed = true; return;
+        seenMap[sid] = cnt; replyNotifiedMap[sid] = cnt; changed = true; return;
       }
       var prev = Number(seenMap[sid]) || 0;
-      if (replyInitDone[boardType] && cnt > prev) {
+      var lastNotified = Math.max(prev, Number(replyNotifiedMap[sid]) || 0);
+      if (replyInitDone[boardType] && cnt > lastNotified) {
+        replyNotifiedMap[sid] = cnt;
         var lastR = rMap[rKeys[cnt - 1]] || {};
         if (!isAuthorOwner(lastR)) {
           var rawPreview = boardType === "jogak" ? (p.title || "") : (p.content || "");
@@ -3688,6 +3695,15 @@ window.nightApp = (function () {
     authedFetch(getBoardItemEndpoint(boardType, key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ likes: next }) }, function () {});
   }
 
+  var boardSignature = { jogak: "", feed: "" };
+  function getBoardSignature(map) {
+    return Object.keys(map || {}).sort().map(function (k) {
+      var p = map[k] || {};
+      var rCnt = (p.replies && typeof p.replies === "object") ? Object.keys(p.replies).length : 0;
+      return k + ":" + (p.updatedAt || p.createdAt || 0) + ":" + (p.likes || 0) + ":" + (p.closed ? 1 : 0) + ":" + rCnt;
+    }).join("|");
+  }
+
   function loadBoardPosts(boardType, silent) {
     var listEl = byId(boardType === "jogak" ? "jogakPostList" : "feedPostList");
     if (!silent && listEl && !Object.keys(boardCache[boardType] || {}).length) {
@@ -3697,10 +3713,14 @@ window.nightApp = (function () {
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (data) {
         var map = (data && typeof data === "object") ? data : {};
+        var nextSig = getBoardSignature(map);
+        var isUnchanged = silent && boardSignature[boardType] === nextSig && Object.keys(boardCache[boardType] || {}).length > 0;
         boardCache[boardType] = map;
+        boardSignature[boardType] = nextSig;
         lastTabFetchAt[boardType] = Date.now();
         updateBoardCountBadge(boardType, countTodayBoardPosts(boardType, map));
         checkMyNewReplies(boardType, map);
+        if (isUnchanged) return map;
         if (boardType === "jogak") { syncJogakFilterUi(map); renderStoryBar(); }
         renderBoardList(boardType, map);
         if (activeReplySheet && activeReplySheet.boardType === boardType) renderReplySheet();
@@ -4545,9 +4565,9 @@ window.nightApp = (function () {
     var tJogak = getTargetJogakKey();
     if (tJogak) setTimeout(function () { jumpToBoardPost("jogak", tJogak); }, 600);
     jogakTickTimer = setInterval(updateJogakNowMeta, 60000);
-    setInterval(function () { if (!document.hidden) { loadBoardPosts("jogak", true); loadBoardPosts("feed", true); } }, 20000);
+    setInterval(function () { if (!document.hidden) { loadBoardPosts("jogak", true); loadBoardPosts("feed", true); } }, 60000);
 
-            if (window.visualViewport) {
+    if (window.visualViewport) {
       var lastVh = 0, lastVt = -1;
       var syncSheetKeyboard = function () {
         var vh = Math.round(window.visualViewport.height);
@@ -4599,7 +4619,7 @@ window.nightApp = (function () {
     openDmRoom: openDmRoom, closeDmSheet: closeDmSheet, leaveDmRoom: leaveDmRoom, sendDmMessage: sendDmMessage, refreshDmRoom: refreshDmRoom, loadDmInbox: loadDmInbox,
     cancelSignupModal: cancelSignupModal, completeSignup: completeSignup,
     closeLightbox: closeLightbox, stepLightbox: stepLightbox,
-    closeMemberInfoModal: closeMemberInfoModal, openMemberAvatarLightbox: openMemberAvatarLightbox, setMemberModalPage: setMemberModalPage, jumpFromMemberModal: jumpFromMemberModal, jumpToBoardPost: jumpToBoardPost,
+    closeMemberInfoModal: closeMemberInfoModal, openMemberAvatarLightbox: openMemberAvatarLightbox, openMemberDm: openMemberDm, setMemberModalPage: setMemberModalPage, jumpFromMemberModal: jumpFromMemberModal, jumpToBoardPost: jumpToBoardPost,
     closeFeedEditModal: closeFeedEditModal, submitFeedEditForm: submitFeedEditForm,
     confirmCancelJogakCreate: confirmCancelJogakCreate, submitJogakModalForm: submitJogakModalForm, syncJogakQuotaSelects: syncJogakQuotaSelects
   };
