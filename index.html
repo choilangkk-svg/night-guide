@@ -858,8 +858,8 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
   <div class="drawer-group-label">바로가기 · 안내</div>
   <div class="drawer-list">
     <button type="button" id="installShortcutBtn" class="drawer-item" onclick="nightApp.installShortcut()">📲 홈 화면에 추가 / 바로가기</button>
-    <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openDocModal('guide')">📖 사용가이드</button>
-    <button type="button" class="drawer-item" onclick="nightApp.toggleMenuDrawer(false);nightApp.openDocModal('terms')">📜 이용약관</button>
+    <button type="button" class="drawer-item" onclick="nightApp.openDocModal('guide')">📖 사용가이드</button>
+    <button type="button" class="drawer-item" onclick="nightApp.openDocModal('terms')">📜 이용약관</button>
   </div>
 </aside>
 
@@ -907,7 +907,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
         <button type="button" class="jogak-create-btn male-btn" onclick="nightApp.openJogakCreateModal('male')">+ 남자조각</button>
         <button type="button" class="jogak-create-btn female-btn" onclick="nightApp.openJogakCreateModal('female')">+ 여자조각</button>
       </div>
-            <div class="jogak-filter-bar">
+      <div class="jogak-filter-bar">
         <div class="filter-line">
           <div class="filter-row" id="jogakStatusFilters" aria-label="조각 상태 및 지역 필터"></div>
         </div>
@@ -919,7 +919,6 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
           <div class="filter-row" id="jogakFemaleTypeFilters" aria-label="여자조각 종류 필터"></div>
         </div>
       </div>
-
     </div>
     <div id="jogakAuthorFilterBanner" class="author-filter-banner" style="display:none;" aria-live="polite"></div>
     <div id="jogakPtrIndicator" class="ptr-indicator" aria-hidden="true">↓ 아래로 당겨서 새로고침</div>
@@ -929,6 +928,13 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 
   <!-- 3. 인스타 피드 탭 -->
   <section id="tabPanelFeed" class="board-section" aria-label="실시간 피드">
+    <div id="igStorySection" class="ig-story-section" aria-label="실시간 모집중 조각 스토리">
+      <div class="ig-story-head">
+        <span class="ig-story-title">🔥 실시간 모집중 조각</span>
+        <span class="ig-story-sub">누르면 바로 이동</span>
+      </div>
+      <div id="igStoryTrack" class="ig-story-track"></div>
+    </div>
     <div class="panel compact-board-panel">
       <div class="board-head"><h2 class="board-title">⚡ 실시간 피드</h2></div>
       <form class="board-write-form" autocomplete="off" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
@@ -956,7 +962,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
     <nav id="feedPagination" class="board-pagination" aria-label="피드 페이지"></nav>
   </section>
 
-  <!-- 4. 내 프로필 탭 (사진 탭 편집 · 4칸 1줄 통계+쪽지 · 성별 표시 숨김) -->
+  <!-- 4. 내 프로필 탭 -->
   <section id="tabPanelProfile" class="board-section" aria-label="내 프로필">
     <div class="ig-profile-card">
       <div class="ig-profile-top">
@@ -1236,7 +1242,9 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 
 <div id="menuAdminModal" class="info-doc-modal" role="dialog" aria-modal="true"><div class="info-doc-card"><div class="info-doc-head"><h2 class="info-doc-title">🔗 메뉴·그룹 추가/수정</h2><button type="button" class="info-doc-close" onclick="nightApp.closeMenuAdminModal()">✕</button></div><div class="info-doc-body"><form class="menu-admin-box board-write-form" onsubmit="return nightApp.saveMenuGroup(event)"><div class="menu-admin-box-title">📂 메뉴 그룹 추가 / 수정</div><input type="hidden" id="menuGroupEditId"><div class="feed-inline-form"><input id="menuGroupTitleInput" class="board-input" type="text" maxlength="30" required><button type="submit" id="menuGroupSaveBtn" class="board-submit-btn" style="width:auto;padding:0 14px;height:40px;">저장</button></div><button type="button" id="menuGroupCancelBtn" class="admin-chip-btn" style="display:none;justify-self:start;" onclick="nightApp.resetMenuGroupForm()">그룹 수정 취소</button></form><form class="menu-admin-box board-write-form" onsubmit="return nightApp.saveMenuItem(event)"><div class="menu-admin-box-title">🔗 하위 메뉴 추가 / 수정</div><input type="hidden" id="menuEditId"><div class="board-row-2"><div><label class="field-label" for="menuGroupSelect">소속 그룹</label><select id="menuGroupSelect" class="board-select"></select></div><div><label class="field-label" for="menuStyleSelect">버튼 색상</label><select id="menuStyleSelect" class="board-select"><option value="">기본</option><option value="cafe">초록</option><option value="calc">핑크</option><option value="blue">파랑</option><option value="purple">보라</option><option value="amber">주황</option><option value="red">레드</option><option value="teal">청록</option><option value="indigo">남색</option><option value="dark">다크</option><option value="grad">그라데이션</option></select></div></div><div><label class="field-label" for="menuLabelInput">메뉴 이름</label><input id="menuLabelInput" class="board-input" type="text" maxlength="30" required></div><div><label class="field-label" for="menuUrlInput">이동 링크 (URL)</label><input id="menuUrlInput" class="board-input" type="text" maxlength="200" required></div><div class="jogak-modal-foot" style="margin-top:4px;padding-top:8px;"><button type="button" class="jogak-modal-cancel" onclick="nightApp.resetMenuAdminForm()">초기화</button><button type="submit" id="menuItemSaveBtn" class="jogak-modal-submit">메뉴 저장</button></div></form><div id="menuAdminList" style="margin-top:8px;"></div></div></div></div>
 
-<div id="noticeAdminModal" class="info-doc-modal" role="dialog" aria-modal="true"><div class="info-doc-card"><div class="info-doc-head"><h2 class="info-doc-title">📢 상단 공지 발행/수정</h2><button type="button" class="info-doc-close" onclick="nightApp.closeNoticeAdminModal()">✕</button></div><form class="board-write-form info-doc-body" onsubmit="return nightApp.saveGlobalNotice(event)"><div><label class="field-label" for="adminNoticeInput">공지 내용 (비워두고 저장하면 숨김)</label><textarea id="adminNoticeInput" class="board-textarea" maxlength="500" oninput="nightApp.autoGrowTextarea(this)"></textarea></div><div class="jogak-modal-foot"><button type="button" class="jogak-modal-cancel" onclick="nightApp.hideGlobalNoticeNow()">공지 숨김</button><button type="submit" class="jogak-modal-submit">공지 저장</button></div></form></div></div>
+<div id="noticeAdminModal" class="info-doc-modal" role="dialog" aria-modal="true"><div class="info-doc-card"><div class="info-doc-head"><h2 id="noticeAdminTitle" class="info-doc-title">📢 상단 공지 발행/수정</h2><button type="button" class="info-doc-close" onclick="nightApp.closeNoticeAdminModal()">✕</button></div><form class="board-write-form info-doc-body" onsubmit="return nightApp.saveGlobalNotice(event)"><div><label class="field-label" for="adminNoticeInput">공지 내용 (비워두고 저장하면 숨김)</label><textarea id="adminNoticeInput" class="board-textarea" maxlength="500" oninput="nightApp.autoGrowTextarea(this)"></textarea></div><div class="jogak-modal-foot"><button type="button" class="jogak-modal-cancel" onclick="nightApp.hideGlobalNoticeNow()">공지 숨김</button><button type="submit" class="jogak-modal-submit">공지 저장</button></div></form></div></div>
+
+<div id="docAdminModal" class="info-doc-modal" role="dialog" aria-modal="true"><div class="info-doc-card"><div class="info-doc-head"><h2 id="docAdminTitle" class="info-doc-title">📖 안내 문서 수정</h2><button type="button" class="info-doc-close" onclick="nightApp.closeDocAdminModal()">✕</button></div><form class="board-write-form info-doc-body" onsubmit="return nightApp.saveDocContent(event)"><input type="hidden" id="docAdminType" value="guide"><div><label class="field-label" for="docAdminInput">내용 (엔터 줄바꿈 그대로 적용)</label><textarea id="docAdminInput" class="board-textarea" rows="8" style="min-height:180px;" oninput="nightApp.autoGrowTextarea(this)" required></textarea></div><div class="jogak-modal-foot"><button type="button" class="jogak-modal-cancel" onclick="nightApp.closeDocAdminModal()">취소</button><button type="submit" class="jogak-modal-submit">DB 저장</button></div></form></div></div>
 
 <div id="reportsModal" class="info-doc-modal" role="dialog" aria-modal="true"><div class="info-doc-card"><div class="info-doc-head"><h2 class="info-doc-title">🚨 신고 내역 · 운영 로그</h2><button type="button" class="info-doc-close" onclick="nightApp.closeReportsModal()">✕</button></div><div id="reportsModalBody" class="info-doc-body"></div><div class="info-doc-foot"><button type="button" class="info-doc-ok" onclick="nightApp.closeReportsModal()">닫기</button></div></div></div>
 
@@ -1247,6 +1255,8 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 <div id="infoDocModal" class="info-doc-modal" role="dialog" aria-modal="true"><div class="info-doc-card"><div class="info-doc-head"><h2 id="infoDocTitle" class="info-doc-title">안내</h2><button type="button" id="infoDocCloseBtn" class="info-doc-close">✕</button></div><div id="infoDocBody" class="info-doc-body"></div><div class="info-doc-foot"><button type="button" id="infoDocOkBtn" class="info-doc-ok">닫기</button></div></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <!-- === [PART 3/7 END] === -->
+
+
 <!-- === [PART 4/7 START] === -->
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -2338,7 +2348,7 @@ window.nightApp = (function () {
 
   /* ===== 통합 뒤로가기 히스토리 & 스크롤 락 ===== */
   function syncStickySearchTop() { var h = document.querySelector("header.sticky-top"); if (h) document.documentElement.style.setProperty("--sticky-header-h", Math.round(h.getBoundingClientRect().height || 58) + "px"); }
-  var OVERLAY_IDS = ["lightboxModal","noticeModal","connectModal","exitModal","igDmSheet","igDmInboxSheet","igFavListSheet","igReplySheet","igCreateSheet","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","reportsModal","priceModal","infoDocModal","menuDrawer"];
+  var OVERLAY_IDS = ["lightboxModal","noticeModal","connectModal","exitModal","igDmSheet","igDmInboxSheet","igFavListSheet","igReplySheet","igCreateSheet","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","docAdminModal","reportsModal","priceModal","infoDocModal","menuDrawer"];
   var uiOverlayDepth = 0, isHandlingPopstate = false, backStepStack = [];
   function pushBackStep(step) {
     if (isHandlingPopstate || !step) return;
@@ -2579,7 +2589,7 @@ window.nightApp = (function () {
   function loginWithGoogle() { if (!firebaseAuth) return; var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); firebaseAuth.signInWithPopup(p).catch(function (err) { if (err && err.code === "auth/popup-blocked") firebaseAuth.signInWithRedirect(p); else openNoticeModal("로그인 실패", (err && err.code) || "unknown"); }); }
   function logoutGoogle() { if (!firebaseAuth) return; firebaseAuth.signOut().then(function () { currentUser = null; isRegisteredMemberFlag = false; pendingSignupUser = null; adminModeEnabled = false; saveAdminModePref(false); syncAuthUi(); showToast("로그아웃되었습니다."); }); }
 
-  /* ===== 조각모임 3줄 칩 필터 (전체 · 지역 ▾ · 모집중 · 마감조각 / 남자전체 / 여자전체) ===== */
+  /* ===== 조각모임 3줄 칩 필터 (전체 · 지역 ▾ · 모집중 · 마감 / 남자 · 여자) ===== */
   function parseJogakDeadlineMs(post) {
     if (!post) return null;
     if (post._deadlineMs !== undefined) return post._deadlineMs;
@@ -2688,7 +2698,7 @@ window.nightApp = (function () {
 
       [
         { key: "open", label: "모집중", cnt: openCnt, cls: "jogak-open" },
-        { key: "closed", label: "마감조각", cnt: closedCnt, cls: "jogak-closed" }
+        { key: "closed", label: "마감", cnt: closedCnt, cls: "jogak-closed" }
       ].forEach(function (it) {
         var b = document.createElement("button");
         b.type = "button";
@@ -2741,8 +2751,8 @@ window.nightApp = (function () {
       });
     }
 
-    renderGenderRow("jogakMaleTypeFilters", "male", "남자전체", "jogak-male");
-    renderGenderRow("jogakFemaleTypeFilters", "female", "여자전체", "jogak-female");
+    renderGenderRow("jogakMaleTypeFilters", "male", "남자", "jogak-male");
+    renderGenderRow("jogakFemaleTypeFilters", "female", "여자", "jogak-female");
     syncBoardMineFilterUi("jogak");
   }
   function toggleJogakOpenOnly() { setJogakStatusFilter(jogakFilter === "closed" ? "open" : "closed"); }
@@ -3972,17 +3982,70 @@ window.nightApp = (function () {
     openConnectModal(KAKAO_MENT + "\n[" + name + "] 오픈채팅으로 이동할까요?", function () { window.open(url, "_blank", "noopener,noreferrer"); }, "오픈채팅 연결");
     return false;
   }
-  function openDocModal(type) {
-    var t = byId("infoDocTitle"), b = byId("infoDocBody");
-    if (type === "guide") {
-      t.textContent = "📖 사용가이드";
-      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">하단 5탭 인스타 구조</div><p class="info-doc-sec-desc">🔍 업소검색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.</p></div><div class="info-doc-sec"><div class="info-doc-sec-title">피드 & 댓글 · 1:1 쪽지</div><p class="info-doc-sec-desc">피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.</p></div>';
-    } else {
-      t.textContent = "📜 이용약관";
-      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">커뮤니티 운영정책</div><p class="info-doc-sec-desc">욕설, 비방, 도배, 허위 정보 및 불법 홍보 게시물은 예고 없이 삭제 및 이용 제한될 수 있습니다.</p></div>';
-    }
-    byId("infoDocModal").classList.add("show"); syncBodyScrollLock();
+
+  /* ===== 사용가이드 / 이용약관 DB 조회 및 운영자 수정 ===== */
+  var DEFAULT_GUIDE_DOC = "🔍 업소검색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.\n\n피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.";
+  var DEFAULT_TERMS_DOC = "욕설, 비방, 도배, 허위 정보 및 불법 홍보 게시물은 예고 없이 삭제 및 이용 제한될 수 있습니다.";
+  var docContentsCache = { guide: "", terms: "" };
+
+  function getDocEndpoint(type) {
+    return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideDocs/" + encodeURIComponent(type) + ".json";
   }
+  function openDocModal(type) {
+    var docType = type === "terms" ? "terms" : "guide";
+    var t = byId("infoDocTitle"), b = byId("infoDocBody"), m = byId("infoDocModal");
+    if (!t || !b || !m) return;
+    t.textContent = docType === "guide" ? "📖 사용가이드" : "📜 이용약관";
+    var renderBody = function (text) {
+      var showText = String(text || "").trim() || (docType === "guide" ? DEFAULT_GUIDE_DOC : DEFAULT_TERMS_DOC);
+      b.innerHTML = '<div class="info-doc-sec"><p class="info-doc-sec-desc"></p></div>' +
+        (isAdminUser() ? '<button type="button" class="admin-chip-btn" style="width:100%;height:34px;margin-top:4px;" onclick="nightApp.openDocAdminModal(\'' + docType + '\')">✏️ 내용 수정 (운영자)</button>' : '');
+      var desc = b.querySelector(".info-doc-sec-desc");
+      if (desc) appendLinkifiedText(desc, showText);
+    };
+    renderBody(docContentsCache[docType]);
+    m.classList.add("show");
+    syncBodyScrollLock();
+    fetch(getDocEndpoint(docType), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var txt = (d && typeof d === "object" && d.text) ? String(d.text) : (typeof d === "string" ? d : "");
+        if (txt) { docContentsCache[docType] = txt; renderBody(txt); }
+      }).catch(function () {});
+  }
+  function openDocAdminModal(type) {
+    if (!isAdminUser()) return;
+    var docType = type === "terms" ? "terms" : "guide";
+    byId("docAdminType").value = docType;
+    byId("docAdminTitle").textContent = docType === "guide" ? "📖 사용가이드 수정" : "📜 이용약관 수정";
+    byId("docAdminInput").value = docContentsCache[docType] || (docType === "guide" ? DEFAULT_GUIDE_DOC : DEFAULT_TERMS_DOC);
+    byId("docAdminModal").classList.add("show");
+    syncBodyScrollLock();
+    setTimeout(function () { autoGrowTextarea(byId("docAdminInput")); }, 20);
+  }
+  function closeDocAdminModal() {
+    byId("docAdminModal").classList.remove("show");
+    syncBodyScrollLock();
+  }
+  function saveDocContent(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (!isAdminUser()) return false;
+    var docType = byId("docAdminType").value === "terms" ? "terms" : "guide";
+    var text = String(byId("docAdminInput").value || "").trim();
+    authedFetch(getDocEndpoint(docType), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text, updatedAt: Date.now() })
+    }, function (err) {
+      if (err) { openNoticeModal("저장 실패", "Firebase nightGuideDocs 권한을 확인해 주세요."); return; }
+      docContentsCache[docType] = text;
+      closeDocAdminModal();
+      openDocModal(docType);
+      showToast("안내 문서가 저장되었습니다.");
+    });
+    return false;
+  }
+
   function copyTextSilently(text) {
     var str = String(text || ""); if (!str) return;
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(str).catch(function () {}); return; }
@@ -4317,6 +4380,7 @@ window.nightApp = (function () {
     openRegionAdminModal: openRegionAdminModal, closeRegionAdminModal: closeRegionAdminModal, saveRegionItem: saveRegionItem,
     openMenuAdminModal: openMenuAdminModal, closeMenuAdminModal: closeMenuAdminModal, saveMenuGroup: saveMenuGroup, resetMenuGroupForm: resetMenuGroupForm, saveMenuItem: saveMenuItem, resetMenuAdminForm: resetMenuAdminForm,
     openNoticeAdminModal: openNoticeAdminModal, closeNoticeAdminModal: closeNoticeAdminModal, saveGlobalNotice: saveGlobalNotice, hideGlobalNoticeNow: hideGlobalNoticeNow,
+    openDocAdminModal: openDocAdminModal, closeDocAdminModal: closeDocAdminModal, saveDocContent: saveDocContent,
     openReportsModal: openReportsModal, closeReportsModal: closeReportsModal, migrateVenuesToDb: migrateVenuesToDb, backupVenuesJson: backupVenuesJson,
     installShortcut: installShortcut, openDocModal: openDocModal,
     onSearchInput: onSearchInput, clearSearch: clearSearch, toggleFavFilter: toggleFavFilter, toggleFilterExpand: toggleFilterExpand,
