@@ -780,6 +780,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 #feedPostList .post-head-top:not(:has(.post-meta > *, .post-actions > *)) { display: none; }
 #igProfileList{display:none !important}
 .ig-profile-name-row,.ig-profile-bio{padding-left:4px}
+.jogak-filter-bar:has(#jogakStatusFilters:empty){display:none}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -4259,6 +4260,7 @@ window.nightApp = (function () {
     document.addEventListener("click", function (e) { if (!e.target.closest(".search-box")) { var sb = byId("searchSuggestBox"); if (sb) sb.classList.remove("show"); } });
 
     var startTab = getSavedTab();
+    syncJogakFilterUi();
     applyTabPanels(startTab, true, false);
     loadBoardPosts("jogak", true);
     loadBoardPosts("feed", true);
