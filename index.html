@@ -908,12 +908,12 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
       <div class="filter-line" id="categoryFilterLine">
         <span class="filter-line-label">업종</span>
         <div class="filter-row is-scroll" id="categoryFilters" aria-label="업종 필터"></div>
-        <button type="button" class="filter-expand-btn" id="catExpandBtn" onclick="nightApp.toggleFilterExpand('cat')" aria-expanded="false">▾</button>
+        <button type="button" class="filter-expand-btn" id="catExpandBtn" onclick="nightApp.toggleFilterExpand('cat')" aria-expanded="false">▼</button>
       </div>
       <div class="filter-line" id="regionFilterLine">
         <span class="filter-line-label">지역</span>
         <div class="filter-row is-scroll" id="regionFilters" aria-label="지역 필터"></div>
-        <button type="button" class="filter-expand-btn" id="regExpandBtn" onclick="nightApp.toggleFilterExpand('reg')" aria-expanded="false">▾</button>
+        <button type="button" class="filter-expand-btn" id="regExpandBtn" onclick="nightApp.toggleFilterExpand('reg')" aria-expanded="false">▼</button>
       </div>
     </section>
     <section id="venueList" aria-label="업소 목록"></section>
@@ -2606,7 +2606,7 @@ window.nightApp = (function () {
   function loginWithGoogle() { if (!firebaseAuth) return; var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); firebaseAuth.signInWithPopup(p).catch(function (err) { if (err && err.code === "auth/popup-blocked") firebaseAuth.signInWithRedirect(p); else openNoticeModal("로그인 실패", (err && err.code) || "unknown"); }); }
   function logoutGoogle() { if (!firebaseAuth) return; firebaseAuth.signOut().then(function () { currentUser = null; isRegisteredMemberFlag = false; pendingSignupUser = null; adminModeEnabled = false; saveAdminModePref(false); syncAuthUi(); showToast("로그아웃되었습니다."); }); }
 
-  /* ===== 조각모임 3줄 칩 필터 (전체 · 지역 ▾ · 모집중 · 마감 / 남자 · 여자) ===== */
+  /* ===== 조각모임 3줄 칩 필터 (전체 · 지역 ▼ · 모집중 · 마감 / 남자 · 여자) ===== */
   function parseJogakDeadlineMs(post) {
     if (!post) return null;
     if (post._deadlineMs !== undefined) return post._deadlineMs;
@@ -2709,7 +2709,7 @@ window.nightApp = (function () {
       var regBtn = document.createElement("button");
       regBtn.type = "button";
       regBtn.className = "filter-chip jogak-reg" + ((jogakRegionFilter !== "전체" || jogakRegionDropdownOpen) ? " on" : "");
-      regBtn.textContent = (jogakRegionFilter !== "전체" ? ("지역: " + jogakRegionFilter) : "지역") + (jogakRegionDropdownOpen ? " ▴" : " ▾");
+      regBtn.textContent = (jogakRegionFilter !== "전체" ? ("지역: " + jogakRegionFilter) : "지역") + (jogakRegionDropdownOpen ? " ▲" : " ▼");
       regBtn.onclick = function () { toggleJogakRegionDropdown(); };
       statusWrap.appendChild(regBtn);
 
