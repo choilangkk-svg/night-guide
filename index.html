@@ -813,6 +813,8 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 .ig-sheet-card{max-height:92% !important;display:flex !important;flex-direction:column !important}
 .ig-sheet-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important}
 #igReplyTargetBanner,#igReplySheetForm,#igDmForm{flex-shrink:0 !important}
+.jogak-meta-grid .quota-pill{height:auto !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;font-size:12px !important}
+#jogakPostList.post-created-at{padding-rig ht:12px}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -2119,7 +2121,7 @@ window.nightApp = (function () {
         var a = document.createElement("a"); a.className = "drawer-item" + (styleCls ? (" " + styleCls) : "") + (isHidden ? " is-hidden-menu" : ""); a.href = it.url || "#"; a.appendChild(document.createTextNode(it.label || "메뉴"));
         if (it.hidden) { var hp2 = document.createElement("span"); hp2.className = "hidden-pill"; hp2.textContent = "숨김"; a.appendChild(hp2); }
         if (/cafe\.naver\.com/i.test(it.url || "")) a.onclick = function (e) { return openNaverDirect(e, it.url); };
-        else if (/open\.kakao\.com/i.test(it.url || "")) { a.target = "_blank"; a.rel = "noopener noreferrer"; a.onclick = function (e) { return confirmJogakOpen(e, String(it.label || "오픈채팅").replace(/^[^\w가-힣]+/, "").trim() || "오픈채팅", it.url); }; }
+        else if (/open\.kakao\.com/i.test(it.url || "")) { a.target = "_blank"; a.rel = "noopener noreferrer"; a.onclick = function (e) { return confirmJogakOpen(e, String(it.label || "오픈채팅").replace(/^[^\w가-힣]+/, "").trim() || "오픈채팅", it.url,true); }; }
         else { a.target = "_blank"; a.rel = "noopener noreferrer"; }
         listEl.appendChild(a);
       });
@@ -3831,20 +3833,28 @@ window.nightApp = (function () {
           tHead.appendChild(vBtn);
         }
         body.appendChild(tHead);
-        if (!status.isClosed || expandedClosedJogak[key]) {
+             if (!status.isClosed || expandedClosedJogak[key]) {
           var totals = getJogakTotals(post), mg = document.createElement("div"); mg.className = "jogak-meta-grid";
           var placeText = post.region ? (post.venueType ? (post.venueType + " · " + post.region) : post.region) : (post.venueType || "미정");
           mg.innerHTML =
             '<div class="jogak-meta-row"><span class="jogak-meta-left"><span class="jogak-meta-label">일시</span><span class="jogak-meta-value">' + escapeHtml((post.date || "") + " " + (post.time || "")) + '</span></span>' +
-            (post.seat ? '<span class="jogak-meta-right"><span class="jogak-seat-pill">' + escapeHtml(post.seat) + '</span></span>' : '') + '</div>' +
+            '<span class="jogak-meta-right"><span class="quota-pill ' + (post.kind === "female" ? "female" : "male") + '">' + escapeHtml(post.kind === "female" ? formatGenderQuotaText("여자", totals.femaleCur, totals.femaleTotal) : formatGenderQuotaText("남자", totals.maleCur, totals.maleTotal)) + '</span></span></div>' +
             '<div class="jogak-meta-row"><span class="jogak-meta-left"><span class="jogak-meta-label">장소</span><span class="jogak-meta-value">' + escapeHtml(placeText) + '</span></span>' +
-            '<span class="jogak-meta-right"><span class="quota-pill ' + (post.kind === "female" ? "female" : "male") + '">' + escapeHtml(post.kind === "female" ? formatGenderQuotaText("여자", totals.femaleCur, totals.femaleTotal) : formatGenderQuotaText("남자", totals.maleCur, totals.maleTotal)) + '</span></span></div>';
+            (post.seat ? '<span class="jogak-meta-right"><span class="jogak-meta-label">자리</span><span class="jogak-meta-value">' + escapeHtml(post.seat) + '</span></span>' : '') + '</div>';
           body.appendChild(mg);
           if (post.content) { var q = document.createElement("div"); q.className = "jogak-quote-box"; appendLinkifiedText(q, post.content); body.appendChild(q); }
           var contact = normalizeContactTarget(post.link);
           if (contact && !status.isClosed) {
             var cBtn = document.createElement("a"); cBtn.className = "jogak-openchat-btn" + (contact.type === "tel" ? " call-mode" : ""); cBtn.href = contact.href; cBtn.textContent = contact.label;
-            if (contact.type === "url") { cBtn.target = "_blank"; cBtn.rel = "noopener noreferrer"; }
+            if (contact.type === "url") {
+              cBtn.target = "_blank"; cBtn.rel = "noopener noreferrer";
+              cBtn.onclick = function (e) { return confirmJogakOpen(e, post.title || "조각모임", contact.href, true); };
+            } else {
+              cBtn.onclick = function (e) {
+                e.preventDefault();
+                openConnectModal("[" + (post.title || "조각모임") + "]\n전화 연결할까요?", function () { window.location.href = contact.href; }, "전화 연결");
+              };
+            }
             body.appendChild(cBtn);
           }
         }
@@ -4179,9 +4189,10 @@ window.nightApp = (function () {
     byId("connectYesBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); if (onYes) onYes(); };
     m.classList.add("show"); syncBodyScrollLock();
   }
-  function confirmJogakOpen(ev, name, url) {
+    function confirmJogakOpen(ev, name, url, skipMent) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    openConnectModal(KAKAO_MENT + "\n[" + name + "] 오픈채팅으로 이동할까요?", function () { window.open(url, "_blank", "noopener,noreferrer"); }, "오픈채팅 연결");
+    var msg = (skipMent ? "" : (KAKAO_MENT + "\n")) + "[" + name + "] 오픈채팅으로 이동할까요?";
+    openConnectModal(msg, function () { window.open(url, "_blank", "noopener,noreferrer"); }, "오픈채팅 연결");
     return false;
   }
 
