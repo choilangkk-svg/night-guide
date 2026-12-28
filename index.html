@@ -363,11 +363,8 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .filter-fav-btn.on .filter-fav-count{background-color:rgba(255,255,255,0.28);color:#ffffff}
 
 .filter-line{display:flex;align-items:flex-start;gap:7px}
-.filter-line + .filter-line{margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft)}
+.filter-line + .filter-line,.jogak-region-dropdown + .filter-line{margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft)}
 .filter-line-label{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 9px;border-radius:9px;background-color:var(--surface-3);color:var(--text-muted);font-size:11px;font-weight:800}
-.filter-line-label.jogak-lbl{min-width:54px}
-.filter-line-label.jogak-lbl.male{background-color:#eff6ff;color:#1d4ed8}
-.filter-line-label.jogak-lbl.female{background-color:#fdf2f8;color:#be185d}
 .filter-row.is-scroll{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .filter-row.is-scroll::-webkit-scrollbar{display:none}
 .filter-line.expanded .filter-row.is-scroll{flex-wrap:wrap;overflow-x:visible}
@@ -380,6 +377,9 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .filter-chip.jogak-closed.on{background-color:#475569;border-color:#475569;color:#ffffff;box-shadow:none}
 .filter-chip.jogak-male.on{background-color:#2563eb;border-color:#2563eb;color:#ffffff;box-shadow:0 3px 9px rgba(37,99,235,0.24)}
 .filter-chip.jogak-female.on{background-color:#db2777;border-color:#db2777;color:#ffffff;box-shadow:0 3px 9px rgba(219,39,119,0.24)}
+.filter-chip.jogak-reg.on{background-color:#111318;border-color:#111318;color:#ffffff}
+.jogak-region-dropdown{display:none;flex-wrap:wrap;gap:6px;padding:8px 0 2px;border-top:1px dashed var(--border-soft);margin-top:8px}
+.jogak-region-dropdown.show{display:flex}
 .filter-chip.cat-night.on{background-color:#ea8c00;border-color:#ea8c00;color:#ffffff}
 .filter-chip.cat-club.on{background-color:#833ab4;border-color:#833ab4;color:#ffffff}
 .filter-chip.cat-pub.on{background-color:#e1306c;border-color:#e1306c;color:#ffffff}
@@ -718,9 +718,7 @@ html[data-theme="dark"] .drawer-profile-save{background:var(--ig-grad)}
 html[data-theme="dark"] .admin-mode-box{background-color:rgba(37,99,235,0.16);border-color:rgba(96,165,250,0.35)}
 html[data-theme="dark"] .admin-toggle-btn{color:#93c5fd}
 html[data-theme="dark"] .filter-fav-btn{background-color:rgba(245,158,11,0.14);border-color:rgba(251,191,36,0.42);color:#fcd34d}
-html[data-theme="dark"] .filter-line-label.jogak-lbl.male{background-color:rgba(59,130,246,0.18);color:#93c5fd}
-html[data-theme="dark"] .filter-line-label.jogak-lbl.female{background-color:rgba(244,63,125,0.16);color:#fda4af}
-html[data-theme="dark"] .filter-chip.all-chip.on,html[data-theme="dark"] #regionFilters .filter-chip.on{background-color:#f4f5f8;border-color:#f4f5f8;color:#111318}
+html[data-theme="dark"] .filter-chip.all-chip.on,html[data-theme="dark"] #regionFilters .filter-chip.on,html[data-theme="dark"] .filter-chip.jogak-reg.on{background-color:#f4f5f8;border-color:#f4f5f8;color:#111318}
 html[data-theme="dark"] .venue-fav-btn.on{background-color:rgba(245,158,11,0.18);border-color:rgba(251,191,36,0.45)}
 html[data-theme="dark"] .partner-benefit-box{background-color:rgba(15,118,110,0.16);border-color:rgba(94,234,212,0.35)}
 html[data-theme="dark"] .partner-benefit-text{color:#5eead4}
@@ -753,9 +751,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
   html:not([data-theme="light"]) .admin-mode-box{background-color:rgba(37,99,235,0.16);border-color:rgba(96,165,250,0.35)}
   html:not([data-theme="light"]) .admin-toggle-btn{color:#93c5fd}
   html:not([data-theme="light"]) .filter-fav-btn{background-color:rgba(245,158,11,0.14);border-color:rgba(251,191,36,0.42);color:#fcd34d}
-  html:not([data-theme="light"]) .filter-line-label.jogak-lbl.male{background-color:rgba(59,130,246,0.18);color:#93c5fd}
-  html:not([data-theme="light"]) .filter-line-label.jogak-lbl.female{background-color:rgba(244,63,125,0.16);color:#fda4af}
-  html:not([data-theme="light"]) .filter-chip.all-chip.on,html:not([data-theme="light"]) #regionFilters .filter-chip.on{background-color:#f4f5f8;border-color:#f4f5f8;color:#111318}
+  html:not([data-theme="light"]) .filter-chip.all-chip.on,html:not([data-theme="light"]) #regionFilters .filter-chip.on,html:not([data-theme="light"]) .filter-chip.jogak-reg.on{background-color:#f4f5f8;border-color:#f4f5f8;color:#111318}
   html:not([data-theme="light"]) .venue-fav-btn.on{background-color:rgba(245,158,11,0.18);border-color:rgba(251,191,36,0.45)}
   html:not([data-theme="light"]) .partner-benefit-box{background-color:rgba(15,118,110,0.16);border-color:rgba(94,234,212,0.35)}
   html:not([data-theme="light"]) .partner-benefit-text{color:#5eead4}
@@ -903,15 +899,13 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
       </div>
       <div class="jogak-filter-bar">
         <div class="filter-line">
-          <span class="filter-line-label jogak-lbl">전체</span>
-          <div class="filter-row is-scroll" id="jogakStatusFilters" aria-label="조각 상태 필터"></div>
+          <div class="filter-row is-scroll" id="jogakStatusFilters" aria-label="조각 상태 및 지역 필터"></div>
         </div>
+        <div id="jogakRegionDropdown" class="jogak-region-dropdown" aria-label="조각 지역 선택"></div>
         <div class="filter-line">
-          <span class="filter-line-label jogak-lbl male">남자조각</span>
           <div class="filter-row is-scroll" id="jogakMaleTypeFilters" aria-label="남자조각 종류 필터"></div>
         </div>
         <div class="filter-line">
-          <span class="filter-line-label jogak-lbl female">여자조각</span>
           <div class="filter-row is-scroll" id="jogakFemaleTypeFilters" aria-label="여자조각 종류 필터"></div>
         </div>
       </div>
@@ -1177,7 +1171,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
         <div id="jogakSeatGroup"><label class="field-label" for="jogakSeat">자리 선택 (필수)</label><select id="jogakSeat" class="board-select" required><option value="">자리 선택</option><option value="테이블">테이블</option><option value="부스">부스</option><option value="룸">룸</option><option value="협의">협의</option></select></div>
       </div>
       <div class="board-row-2"><div><label class="field-label" for="jogakDate">날짜 (필수)</label><input id="jogakDate" class="board-input" type="date" required></div><div><label class="field-label" for="jogakTime">시간 (필수)</label><input id="jogakTime" class="board-input" type="time" required></div></div>
-      <div><label class="field-label" for="jogakRegion">장소 / 지역 (필수)</label><input id="jogakRegion" class="board-input" type="text" maxlength="30" placeholder="예: 수원 찬스돔, 홍대 등" required></div>
+      <div><label class="field-label" for="jogakRegion">지역 (필수)</label><select id="jogakRegion" class="board-select" required><option value="">지역 선택</option></select></div>
       <div id="jogakMaleGroup">
         <div class="board-row-2">
           <div><label class="field-label" for="jogakMaleCur">남자 현재 인원 (필수)</label><select id="jogakMaleCur" class="board-select" onchange="nightApp.syncJogakQuotaSelects('male')" required><option value="1" selected>1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option><option value="6">6명</option><option value="7">7명</option><option value="8">8명</option><option value="9">9명</option><option value="10">10명</option></select></div>
@@ -1384,7 +1378,7 @@ window.nightApp = (function () {
   var MAIN_TABS = ["guide", "jogak", "feed", "profile"];
   var activeCategory = "전체", activeRegion = "전체", guidePageState = 1, activeMainTab = "guide";
   var favFilterOnly = false;
-  var jogakFilter = "open", jogakGenderFilter = "all", jogakTypeFilter = "all";
+  var jogakFilter = "open", jogakGenderFilter = "all", jogakTypeFilter = "all", jogakRegionFilter = "전체", jogakRegionDropdownOpen = false;
   var boardMineOnly = { jogak: false, feed: false }, authorFilterState = { jogak: null, feed: null };
   var expandedClosedJogak = {}, replyTargetState = {};
   var activeReplySheet = null;
@@ -1594,6 +1588,8 @@ window.nightApp = (function () {
       jogakFilter = closed ? "closed" : "open";
       jogakGenderFilter = "all";
       jogakTypeFilter = "all";
+      jogakRegionFilter = "전체";
+      jogakRegionDropdownOpen = false;
       if (closed) expandedClosedJogak[postKey] = true;
     }
     var posts = Object.keys(map).map(function (k) { return Object.assign({}, map[k] || {}, { _key: k }); })
@@ -2309,10 +2305,10 @@ window.nightApp = (function () {
     pushBackStep({ type: "authorFilter", boardType: n, prevTab: activeMainTab });
     authorFilterState[n] = { uid: authorUid || "", name: authorName || "회원", display: authorDisplay || authorName || "회원" };
     boardMineOnly[n] = false; boardPageState[n] = 1; syncBoardMineFilterUi(n);
-    if (n === "jogak") { jogakFilter = "all"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi(); }
+    if (n === "jogak") { jogakFilter = "all"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi(); }
     applyTabPanels(n, true); renderBoardList(n, boardCache[n]);
   }
-  function clearAuthorFilter(boardType) { var n = boardType === "talk" ? "feed" : boardType; authorFilterState[n] = null; boardPageState[n] = 1; if (n === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi(); } renderBoardList(n, boardCache[n]); }
+  function clearAuthorFilter(boardType) { var n = boardType === "talk" ? "feed" : boardType; authorFilterState[n] = null; boardPageState[n] = 1; if (n === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi(); } renderBoardList(n, boardCache[n]); }
 
   /* ===== 통합 뒤로가기 히스토리 & 스크롤 락 ===== */
   function syncStickySearchTop() { var h = document.querySelector("header.sticky-top"); if (h) document.documentElement.style.setProperty("--sticky-header-h", Math.round(h.getBoundingClientRect().height || 58) + "px"); }
@@ -2557,7 +2553,7 @@ window.nightApp = (function () {
   function loginWithGoogle() { if (!firebaseAuth) return; var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); firebaseAuth.signInWithPopup(p).catch(function (err) { if (err && err.code === "auth/popup-blocked") firebaseAuth.signInWithRedirect(p); else openNoticeModal("로그인 실패", (err && err.code) || "unknown"); }); }
   function logoutGoogle() { if (!firebaseAuth) return; firebaseAuth.signOut().then(function () { currentUser = null; isRegisteredMemberFlag = false; pendingSignupUser = null; adminModeEnabled = false; saveAdminModePref(false); syncAuthUi(); showToast("로그아웃되었습니다."); }); }
 
-  /* ===== 조각모임 3줄 칩 필터 (전체/모집중/마감조각 · 남자조각 · 여자조각) ===== */
+  /* ===== 조각모임 3줄 칩 필터 (전체 · 지역 ▾ · 모집중 · 마감조각 / 남자전체 / 여자전체) ===== */
   function parseJogakDeadlineMs(post) {
     if (!post) return null;
     if (post._deadlineMs !== undefined) return post._deadlineMs;
@@ -2576,8 +2572,44 @@ window.nightApp = (function () {
     var btn = byId(boardType === "jogak" ? "jogakMineFilterBtn" : "feedMineFilterBtn"), on = Boolean(boardMineOnly[boardType]);
     if (btn) { btn.classList.toggle("on", on); btn.textContent = boardType === "jogak" ? (on ? "✓ 내 글" : "내 글") : (on ? "✓ 내 글 모아보기" : "내 글 모아보기"); }
   }
+  function syncJogakRegionSelect(selectedRegion) {
+    var sel = byId("jogakRegion"); if (!sel) return;
+    var regions = getRegions().filter(function (r) { return r !== "전체"; });
+    var target = String(selectedRegion || "").trim();
+    sel.innerHTML = '<option value="">지역 선택</option>';
+    regions.forEach(function (r) {
+      var opt = document.createElement("option");
+      opt.value = r; opt.textContent = r;
+      sel.appendChild(opt);
+    });
+    if (target && regions.indexOf(target) === -1) {
+      var extraOpt = document.createElement("option");
+      extraOpt.value = target; extraOpt.textContent = target;
+      sel.appendChild(extraOpt);
+    }
+    sel.value = target;
+  }
   function setJogakStatusFilter(st) {
-    jogakFilter = (st === "all" || st === "closed") ? st : "open";
+    if (st === "all") {
+      jogakFilter = "all";
+      jogakGenderFilter = "all";
+      jogakTypeFilter = "all";
+      jogakRegionFilter = "전체";
+      jogakRegionDropdownOpen = false;
+    } else {
+      jogakFilter = (st === "closed") ? "closed" : "open";
+    }
+    boardPageState.jogak = 1;
+    syncJogakFilterUi();
+    renderBoardList("jogak", boardCache.jogak);
+  }
+  function toggleJogakRegionDropdown() {
+    jogakRegionDropdownOpen = !jogakRegionDropdownOpen;
+    syncJogakFilterUi();
+  }
+  function setJogakRegionFilter(reg) {
+    jogakRegionFilter = reg || "전체";
+    jogakRegionDropdownOpen = false;
     boardPageState.jogak = 1;
     syncJogakFilterUi();
     renderBoardList("jogak", boardCache.jogak);
@@ -2596,20 +2628,39 @@ window.nightApp = (function () {
     syncJogakFilterUi();
     renderBoardList("jogak", boardCache.jogak);
   }
+  function matchesJogakRegion(post, reg) {
+    if (!reg || reg === "전체") return true;
+    var pr = String((post && post.region) || "").trim();
+    return pr === reg || pr.indexOf(reg) === 0;
+  }
   function syncJogakFilterUi(mapData) {
     var data = mapData || boardCache.jogak || {}, nowMs = Date.now();
     var allPosts = Object.keys(data).map(function (k) { return Object.assign({}, data[k] || {}, { _key: k }); });
     if (boardMineOnly.jogak) allPosts = allPosts.filter(function (p) { return isMyPost("jogak", p._key); });
     if (authorFilterState.jogak) allPosts = allPosts.filter(function (p) { return matchesAuthorFilter(p, authorFilterState.jogak); });
 
-    var openCnt = allPosts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; }).length;
-    var closedCnt = allPosts.length - openCnt;
+    var regPosts = allPosts.filter(function (p) { return matchesJogakRegion(p, jogakRegionFilter); });
+    var openCnt = regPosts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; }).length;
+    var closedCnt = regPosts.length - openCnt;
 
     var statusWrap = byId("jogakStatusFilters");
     if (statusWrap) {
       statusWrap.innerHTML = "";
+      var allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "filter-chip all-chip" + ((jogakFilter === "all" && jogakGenderFilter === "all" && jogakRegionFilter === "전체") ? " on" : "");
+      allBtn.innerHTML = '전체 <span class="chip-count">' + allPosts.length + '</span>';
+      allBtn.onclick = function () { setJogakStatusFilter("all"); };
+      statusWrap.appendChild(allBtn);
+
+      var regBtn = document.createElement("button");
+      regBtn.type = "button";
+      regBtn.className = "filter-chip jogak-reg" + ((jogakRegionFilter !== "전체" || jogakRegionDropdownOpen) ? " on" : "");
+      regBtn.textContent = (jogakRegionFilter !== "전체" ? ("지역: " + jogakRegionFilter) : "지역") + (jogakRegionDropdownOpen ? " ▴" : " ▾");
+      regBtn.onclick = function () { toggleJogakRegionDropdown(); };
+      statusWrap.appendChild(regBtn);
+
       [
-        { key: "all", label: "전체", cnt: allPosts.length, cls: "all-chip" },
         { key: "open", label: "모집중", cnt: openCnt, cls: "jogak-open" },
         { key: "closed", label: "마감조각", cnt: closedCnt, cls: "jogak-closed" }
       ].forEach(function (it) {
@@ -2622,20 +2673,36 @@ window.nightApp = (function () {
       });
     }
 
-    var scoped = allPosts;
-    if (jogakFilter === "open") scoped = allPosts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; });
-    else if (jogakFilter === "closed") scoped = allPosts.filter(function (p) { return getJogakStatus(p, nowMs).isClosed; });
+    var regDrop = byId("jogakRegionDropdown");
+    if (regDrop) {
+      regDrop.classList.toggle("show", jogakRegionDropdownOpen);
+      regDrop.innerHTML = "";
+      if (jogakRegionDropdownOpen) {
+        getRegions().forEach(function (r) {
+          var rb = document.createElement("button");
+          rb.type = "button";
+          rb.className = "filter-chip jogak-reg" + (jogakRegionFilter === r ? " on" : "");
+          rb.textContent = r;
+          rb.onclick = function () { setJogakRegionFilter(r); };
+          regDrop.appendChild(rb);
+        });
+      }
+    }
 
-    function renderGenderRow(wrapId, genderKey, chipCls) {
+    var scoped = regPosts;
+    if (jogakFilter === "open") scoped = regPosts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; });
+    else if (jogakFilter === "closed") scoped = regPosts.filter(function (p) { return getJogakStatus(p, nowMs).isClosed; });
+
+    function renderGenderRow(wrapId, genderKey, allLabel, chipCls) {
       var wrap = byId(wrapId); if (!wrap) return;
       wrap.innerHTML = "";
       var gPosts = scoped.filter(function (p) { return p.kind === genderKey; });
-      var allBtn = document.createElement("button");
-      allBtn.type = "button";
-      allBtn.className = "filter-chip " + chipCls + ((jogakGenderFilter === genderKey && jogakTypeFilter === "all") ? " on" : "");
-      allBtn.innerHTML = '전체 <span class="chip-count">' + gPosts.length + '</span>';
-      allBtn.onclick = function () { setJogakGenderTypeFilter(genderKey, "all"); };
-      wrap.appendChild(allBtn);
+      var gAllBtn = document.createElement("button");
+      gAllBtn.type = "button";
+      gAllBtn.className = "filter-chip " + chipCls + ((jogakGenderFilter === genderKey && jogakTypeFilter === "all") ? " on" : "");
+      gAllBtn.innerHTML = escapeHtml(allLabel) + ' <span class="chip-count">' + gPosts.length + '</span>';
+      gAllBtn.onclick = function () { setJogakGenderTypeFilter(genderKey, "all"); };
+      wrap.appendChild(gAllBtn);
 
       JOGAK_VENUE_TYPES.forEach(function (vt) {
         var cnt = gPosts.filter(function (p) { return p.venueType === vt; }).length;
@@ -2648,8 +2715,8 @@ window.nightApp = (function () {
       });
     }
 
-    renderGenderRow("jogakMaleTypeFilters", "male", "jogak-male");
-    renderGenderRow("jogakFemaleTypeFilters", "female", "jogak-female");
+    renderGenderRow("jogakMaleTypeFilters", "male", "남자전체", "jogak-male");
+    renderGenderRow("jogakFemaleTypeFilters", "female", "여자전체", "jogak-female");
     syncBoardMineFilterUi("jogak");
   }
   function toggleJogakOpenOnly() { setJogakStatusFilter(jogakFilter === "closed" ? "open" : "closed"); }
@@ -2666,7 +2733,7 @@ window.nightApp = (function () {
     if (cur > total) total = cur;
     curEl.value = String(cur); totalEl.value = String(total);
   }
-  function refreshJogakAntiAutofillNames() { var s = String(Date.now()); ["jogakTitle","jogakRegion","jogakLink"].forEach(function (id) { var el = byId(id); if (el) el.setAttribute("name", id + "_" + s); }); }
+  function refreshJogakAntiAutofillNames() { var s = String(Date.now()); ["jogakTitle","jogakLink"].forEach(function (id) { var el = byId(id); if (el) el.setAttribute("name", id + "_" + s); }); }
   function applyJogakModalKindUi(kind, isEdit) {
     var mode = kind === "female" ? "female" : "male";
     byId("jogakCreateModalTitle").textContent = mode === "female" ? (isEdit ? "+여자조각 수정" : "+여자조각") : (isEdit ? "+남자조각 수정" : "+남자조각");
@@ -2689,7 +2756,9 @@ window.nightApp = (function () {
   }
   function openJogakCreateModal(kind) {
     if (currentUser && isUserBanned(currentUser.uid)) { openNoticeModal("이용 제한", "차단된 계정입니다."); return; }
-    resetJogakCreateForm(); byId("jogakDate").value = getKstDateOffsetString(0); byId("jogakTime").value = "22:00";
+    resetJogakCreateForm();
+    syncJogakRegionSelect("");
+    byId("jogakDate").value = getKstDateOffsetString(0); byId("jogakTime").value = "22:00";
     byId("jogakKind").value = kind === "female" ? "female" : "male"; applyJogakModalKindUi(kind, false);
     byId("jogakCreateModal").classList.add("show"); syncBodyScrollLock();
   }
@@ -2701,7 +2770,7 @@ window.nightApp = (function () {
       byId("jogakTitle").value = post.title || "";
       if (byId("jogakVenueType")) byId("jogakVenueType").value = post.venueType || "나이트";
       byId("jogakDate").value = post.date || ""; byId("jogakTime").value = post.time || "";
-      byId("jogakRegion").value = post.region || ""; byId("jogakSeat").value = normalizeJogakSeat(post.seat);
+      syncJogakRegionSelect(post.region || ""); byId("jogakSeat").value = normalizeJogakSeat(post.seat);
       byId("jogakMaleCur").value = String(Math.max(1, Math.min(10, totals.maleCur || 1))); byId("jogakMaleTotal").value = String(Math.max(2, Math.min(10, totals.maleTotal || 2)));
       byId("jogakFemaleCur").value = String(Math.max(1, Math.min(10, totals.femaleCur || 1))); byId("jogakFemaleTotal").value = String(Math.max(2, Math.min(10, totals.femaleTotal || 2)));
       syncJogakQuotaSelects(mode); byId("jogakLink").value = post.link || ""; byId("jogakContent").value = post.content || "";
@@ -3286,7 +3355,7 @@ window.nightApp = (function () {
     if (kind === "dm") { openDmInboxSheet(); return; }
     if (kind === "fav") { openFavListSheet(); return; }
     pushBackStep({ type: "profileShortcut", kind: kind });
-    if (kind === "jogak") { boardMineOnly.jogak = true; jogakFilter = "all"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; applyTabPanels("jogak", false, false); syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); }
+    if (kind === "jogak") { boardMineOnly.jogak = true; jogakFilter = "all"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; applyTabPanels("jogak", false, false); syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); }
     else if (kind === "feed") { boardMineOnly.feed = true; applyTabPanels("feed", false, false); syncBoardMineFilterUi("feed"); renderBoardList("feed", boardCache.feed); }
   }
   function closeTopmostOverlayByBack() {
@@ -3321,14 +3390,14 @@ window.nightApp = (function () {
         }
         if (step.type === "profileShortcut") {
           boardMineOnly.jogak = false; boardMineOnly.feed = false; favFilterOnly = false;
-          jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi();
+          jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi();
           renderBoardList("jogak", boardCache.jogak); renderBoardList("feed", boardCache.feed);
           applyTabPanels("profile", true, false);
           return;
         }
         if (step.type === "authorFilter") {
           authorFilterState[step.boardType] = null;
-          if (step.boardType === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi(); }
+          if (step.boardType === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi(); }
           renderBoardList(step.boardType, boardCache[step.boardType]);
           applyTabPanels(step.prevTab || step.boardType, true, false);
           return;
@@ -3350,7 +3419,7 @@ window.nightApp = (function () {
       }
       if (boardMineOnly.jogak || boardMineOnly.feed || favFilterOnly) {
         boardMineOnly.jogak = false; boardMineOnly.feed = false; favFilterOnly = false;
-        jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi();
+        jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi();
         renderBoardList("jogak", boardCache.jogak); renderBoardList("feed", boardCache.feed);
         applyTabPanels("profile", true, false);
         return;
@@ -3437,6 +3506,7 @@ window.nightApp = (function () {
     if (boardType === "jogak") {
       if (jogakFilter === "open") posts = posts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; });
       else if (jogakFilter === "closed") posts = posts.filter(function (p) { return getJogakStatus(p, nowMs).isClosed; });
+      if (jogakRegionFilter !== "전체") posts = posts.filter(function (p) { return matchesJogakRegion(p, jogakRegionFilter); });
       if (jogakGenderFilter !== "all") posts = posts.filter(function (p) { return p.kind === jogakGenderFilter; });
       if (jogakTypeFilter !== "all") posts = posts.filter(function (p) { return p.venueType === jogakTypeFilter; });
     }
@@ -4225,7 +4295,8 @@ window.nightApp = (function () {
     onSearchInput: onSearchInput, clearSearch: clearSearch, toggleFavFilter: toggleFavFilter, toggleFilterExpand: toggleFilterExpand,
     toggleFavoriteVenue: toggleFavoriteVenue, shareVenue: shareVenue, jumpToPartnerVenue: jumpToPartnerVenue,
     toggleJogakOpenOnly: toggleJogakOpenOnly, toggleJogakMineFilter: toggleJogakMineFilter, openJogakCreateModal: openJogakCreateModal,
-    setJogakGenderFilter: setJogakGenderFilter, setJogakStatusFilter: setJogakStatusFilter, setJogakGenderTypeFilter: setJogakGenderTypeFilter, toggleBoardMineFilter: toggleBoardMineFilter,
+    setJogakGenderFilter: setJogakGenderFilter, setJogakStatusFilter: setJogakStatusFilter, setJogakGenderTypeFilter: setJogakGenderTypeFilter,
+    toggleJogakRegionDropdown: toggleJogakRegionDropdown, setJogakRegionFilter: setJogakRegionFilter, toggleBoardMineFilter: toggleBoardMineFilter,
     submitBoardPost: submitBoardPost, autoGrowTextarea: autoGrowTextarea, handleFeedPhotoChange: handleFeedPhotoChange, triggerFeedPhotoSelect: triggerFeedPhotoSelect, clearFeedPhoto: clearFeedPhoto,
     openProfileShortcut: openProfileShortcut, openQuickCreateSheet: openQuickCreateSheet, closeQuickCreateSheet: closeQuickCreateSheet,
     openFavListSheet: openFavListSheet, closeFavListSheet: closeFavListSheet,
