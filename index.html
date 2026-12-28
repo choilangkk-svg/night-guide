@@ -781,6 +781,15 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 #igProfileList{display:none !important}
 .ig-profile-name-row,.ig-profile-bio{padding-left:4px}
 .jogak-filter-bar:has(#jogakStatusFilters:empty){display:none}
+#jogakStatusFilters,#jogakMaleTypeFilters,#jogakFemaleTypeFilters{
+  flex:1;min-width:0;width:100%;display:grid;gap:5px;overflow:visible;
+}
+#jogakStatusFilters{grid-template-columns:repeat(4,minmax(0,1fr))}
+#jogakMaleTypeFilters,#jogakFemaleTypeFilters{grid-template-columns:repeat(5,minmax(0,1fr))}
+#jogakStatusFilters .filter-chip,#jogakMaleTypeFilters .filter-chip,#jogakFemaleTypeFilters .filter-chip{
+  width:100%;min-width:0;padding:0 2px;gap:3px;font-size:11.5px;white-space:nowrap;
+}
+
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -898,18 +907,19 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
         <button type="button" class="jogak-create-btn male-btn" onclick="nightApp.openJogakCreateModal('male')">+ 남자조각</button>
         <button type="button" class="jogak-create-btn female-btn" onclick="nightApp.openJogakCreateModal('female')">+ 여자조각</button>
       </div>
-      <div class="jogak-filter-bar">
+            <div class="jogak-filter-bar">
         <div class="filter-line">
-          <div class="filter-row is-scroll" id="jogakStatusFilters" aria-label="조각 상태 및 지역 필터"></div>
+          <div class="filter-row" id="jogakStatusFilters" aria-label="조각 상태 및 지역 필터"></div>
         </div>
         <div id="jogakRegionDropdown" class="jogak-region-dropdown" aria-label="조각 지역 선택"></div>
         <div class="filter-line">
-          <div class="filter-row is-scroll" id="jogakMaleTypeFilters" aria-label="남자조각 종류 필터"></div>
+          <div class="filter-row" id="jogakMaleTypeFilters" aria-label="남자조각 종류 필터"></div>
         </div>
         <div class="filter-line">
-          <div class="filter-row is-scroll" id="jogakFemaleTypeFilters" aria-label="여자조각 종류 필터"></div>
+          <div class="filter-row" id="jogakFemaleTypeFilters" aria-label="여자조각 종류 필터"></div>
         </div>
       </div>
+
     </div>
     <div id="jogakAuthorFilterBanner" class="author-filter-banner" style="display:none;" aria-live="polite"></div>
     <div id="jogakPtrIndicator" class="ptr-indicator" aria-hidden="true">↓ 아래로 당겨서 새로고침</div>
