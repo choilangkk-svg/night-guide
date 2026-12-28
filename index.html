@@ -3472,7 +3472,14 @@ window.nightApp = (function () {
     if (byId("igStatDm")) byId("igStatDm").textContent = String(dmKeys.length);
 
     var list = byId("igProfileList");
+    if (!list && byId("tabPanelProfile")) {
+      list = document.createElement("div");
+      list.id = "igProfileList";
+      byId("tabPanelProfile").appendChild(list);
+    }
     if (list) {
+      list.style.display = "block";
+
       list.innerHTML = "";
       var myWritten = [], receivedOnMine = [];
       ["jogak", "feed"].forEach(function (bt) {
