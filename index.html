@@ -809,10 +809,10 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 .venue-card .triple-info-box,.venue-card .info-box{margin:0 !important}
 .venue-card .meta-grid{margin:0 !important;gap:10px !important}
 
-.ig-sheet-backdrop{height:100dvh !important}
-.ig-sheet-card{max-height:86dvh !important;display:flex !important;flex-direction:column !important}
+.ig-sheet-backdrop{align-items:flex-end !important}
+.ig-sheet-card{max-height:92% !important;display:flex !important;flex-direction:column !important}
 .ig-sheet-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important}
-#igReplyTargetBanner,#igReplySheetForm{flex-shrink:0 !important}
+#igReplyTargetBanner,#igReplySheetForm,#igDmForm{flex-shrink:0 !important}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -2994,7 +2994,6 @@ window.nightApp = (function () {
     keys.forEach(function (rk) {
       var r = repliesMap[rk] || {};
       var item = document.createElement("div"); item.className = "reply-item" + (r.parentAuthor ? " is-nested" : "");
-      item.setAttribute("data-reply-key", rk);
       if (r.parentAuthor) {
         var q = document.createElement("div"); q.className = "reply-quote"; q.textContent = "↳ @" + r.parentAuthor; item.appendChild(q);
       }
@@ -3015,18 +3014,23 @@ window.nightApp = (function () {
       lBtn.onclick = function () { toggleReplyLike(bt, pk, rk, lBtn); };
       var cBtn = document.createElement("button"); cBtn.type = "button"; cBtn.className = "reply-action-btn reply-child"; cBtn.textContent = "답글";
       cBtn.onclick = function () {
+        var listBox = byId("igReplySheetList");
+        var prevScroll = listBox ? listBox.scrollTop : 0;
         replyTargetState[tKey] = { key: rk, author: r.author || "회원" };
         renderReplySheet();
+        if (listBox) listBox.scrollTop = prevScroll;
         var inp = byId("igReplyInput");
-        if (inp) inp.focus();
-        var scrollTarget = function () {
-          var listBox = byId("igReplySheetList");
-          if (!listBox) return;
-          var el = listBox.querySelector('[data-reply-key="' + rk + '"]');
-          if (el) el.scrollIntoView({ behavior: "smooth", block: "end" });
-        };
-        setTimeout(scrollTarget, 120);
-        setTimeout(scrollTarget, 350);
+        if (inp) {
+          try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+        }
+        setTimeout(function () {
+          var lb = byId("igReplySheetList");
+          var el = lb && lb.querySelector('[data-reply-key="' + rk + '"]');
+          if (lb && el) {
+            var diff = el.getBoundingClientRect().bottom - lb.getBoundingClientRect().bottom;
+            lb.scrollTop += diff + 12;
+          }
+        }, 280);
       };
       acts.appendChild(lBtn); acts.appendChild(cBtn);
       if (canDeleteItem(r)) {
@@ -4543,10 +4547,13 @@ window.nightApp = (function () {
     jogakTickTimer = setInterval(updateJogakNowMeta, 60000);
     setInterval(function () { if (!document.hidden) { loadBoardPosts("jogak", true); loadBoardPosts("feed", true); } }, 20000);
 
-    if (window.visualViewport) {
+            if (window.visualViewport) {
+      var lastVh = 0, lastVt = -1;
       var syncSheetKeyboard = function () {
         var vh = Math.round(window.visualViewport.height);
         var vt = Math.round(window.visualViewport.offsetTop || 0);
+        if (vh === lastVh && vt === lastVt) return;
+        lastVh = vh; lastVt = vt;
         ["igReplySheet", "igDmSheet"].forEach(function (id) {
           var el = byId(id);
           if (!el) return;
@@ -4554,14 +4561,6 @@ window.nightApp = (function () {
           el.style.setProperty("top", vt + "px", "important");
           el.style.setProperty("bottom", "auto", "important");
         });
-        if (activeReplySheet) {
-          var t = replyTargetState[activeReplySheet.boardType + ":" + activeReplySheet.postKey];
-          var listBox = byId("igReplySheetList");
-          if (t && listBox) {
-            var targetEl = listBox.querySelector('[data-reply-key="' + t.key + '"]');
-            if (targetEl) targetEl.scrollIntoView({ block: "end" });
-          }
-        }
       };
       window.visualViewport.addEventListener("resize", syncSheetKeyboard);
       window.visualViewport.addEventListener("scroll", syncSheetKeyboard);
