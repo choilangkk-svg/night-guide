@@ -365,6 +365,9 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .filter-line{display:flex;align-items:flex-start;gap:7px}
 .filter-line + .filter-line{margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft)}
 .filter-line-label{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 9px;border-radius:9px;background-color:var(--surface-3);color:var(--text-muted);font-size:11px;font-weight:800}
+.filter-line-label.jogak-lbl{min-width:54px}
+.filter-line-label.jogak-lbl.male{background-color:#eff6ff;color:#1d4ed8}
+.filter-line-label.jogak-lbl.female{background-color:#fdf2f8;color:#be185d}
 .filter-row.is-scroll{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:nowrap;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .filter-row.is-scroll::-webkit-scrollbar{display:none}
 .filter-line.expanded .filter-row.is-scroll{flex-wrap:wrap;overflow-x:visible}
@@ -373,6 +376,10 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .chip-count{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;opacity:0.78}
 .filter-chip.all-chip{background-color:var(--surface-3);border-color:var(--border);color:var(--text)}
 .filter-chip.all-chip.on{background-color:#111318;border-color:#111318;color:#ffffff}
+.filter-chip.jogak-open.on{background-color:#059669;border-color:#059669;color:#ffffff;box-shadow:0 3px 9px rgba(5,150,105,0.22)}
+.filter-chip.jogak-closed.on{background-color:#475569;border-color:#475569;color:#ffffff;box-shadow:none}
+.filter-chip.jogak-male.on{background-color:#2563eb;border-color:#2563eb;color:#ffffff;box-shadow:0 3px 9px rgba(37,99,235,0.24)}
+.filter-chip.jogak-female.on{background-color:#db2777;border-color:#db2777;color:#ffffff;box-shadow:0 3px 9px rgba(219,39,119,0.24)}
 .filter-chip.cat-night.on{background-color:#ea8c00;border-color:#ea8c00;color:#ffffff}
 .filter-chip.cat-club.on{background-color:#833ab4;border-color:#833ab4;color:#ffffff}
 .filter-chip.cat-pub.on{background-color:#e1306c;border-color:#e1306c;color:#ffffff}
@@ -491,23 +498,11 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .member-post-jump-btn{display:block;width:100%;text-align:left;padding:9px 11px;margin-top:6px;border-radius:11px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .member-post-jump-btn:active{transform:scale(0.985)}
 
-.jogak-create-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
+.jogak-create-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:10px}
 .jogak-create-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;height:40px;padding:0 12px;border:0;border-radius:12px;color:#ffffff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
 .jogak-create-btn.male-btn{background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%);box-shadow:0 4px 12px rgba(29,78,216,0.22)}
 .jogak-create-btn.female-btn{background:linear-gradient(135deg,#f472b6 0%,#db2777 100%);box-shadow:0 4px 12px rgba(219,39,119,0.22)}
-.jogak-mine-btn,.jogak-openonly-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background-color:var(--surface);color:var(--text);font:inherit;font-size:11.5px;font-weight:800;white-space:nowrap;cursor:pointer}
-.jogak-openonly-btn.on{background-color:#ecfdf5;border-color:#6ee7b7;color:#047857}
-.jogak-openonly-btn.closed-mode{background-color:var(--surface-3);border-color:var(--border);color:var(--text-muted)}
-
-.jogak-filter-bar{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft)}
-.jogak-seg-row{display:grid;gap:6px;padding:3px;border-radius:13px;background-color:var(--surface-3);border:1px solid var(--border-soft)}
-.jogak-seg-row.gender-row{grid-template-columns:repeat(3,minmax(0,1fr))}
-.jogak-seg-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 6px;border:1px solid transparent;border-radius:10px;background-color:transparent;color:var(--text-muted);font:inherit;font-size:11.8px;font-weight:800;white-space:nowrap;cursor:pointer}
-.jogak-seg-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background-color:rgba(128,128,128,0.16);color:inherit;font-size:10.5px;font-weight:800}
-.jogak-seg-btn.on{background-color:var(--surface);color:var(--text);border-color:var(--border);box-shadow:0 2px 6px rgba(0,0,0,0.08)}
-.jogak-seg-btn.gender-male.on{background-color:#2563eb;border-color:#2563eb;color:#ffffff}
-.jogak-seg-btn.gender-female.on{background-color:#db2777;border-color:#db2777;color:#ffffff}
-.jogak-seg-btn.gender-male.on .jogak-seg-count,.jogak-seg-btn.gender-female.on .jogak-seg-count{background-color:rgba(255,255,255,0.24);color:#ffffff}
+.jogak-filter-bar{display:flex;flex-direction:column;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-soft)}
 .jogak-now-meta{font-size:11px;font-weight:700;color:var(--text-muted)}
 
 .jogak-body{display:grid;gap:10px;margin:2px 0 8px}
@@ -547,11 +542,11 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .post-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.25),var(--card-shadow)}
 .post-head{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border-soft)}
 .post-head-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
-.post-head-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:5px 9px;border-radius:11px;background-color:var(--surface-2);border:1px solid var(--border-soft)}
+.post-head-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:2px 0 0;border:0;border-radius:0;background:transparent}
 .post-author-wrap{display:inline-flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
 .post-author-nick{border:0;background-color:transparent;padding:0;margin:0;font:inherit;font-size:13px;font-weight:800;color:var(--text);cursor:pointer}
 .post-created-at{font-size:11px;font-weight:600;color:var(--text-muted);white-space:nowrap}
-.post-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;flex:1}
+.post-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0;flex:1}
 .post-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
 .post-share-btn,.post-edit-btn,.post-del-btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 9px;border-radius:999px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text-body);font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
 .post-head-sub .post-edit-btn,.post-head-sub .post-del-btn{height:22px;padding:0 8px;font-size:10.5px}
@@ -611,7 +606,7 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .waiter-name{font-size:13.5px;font-weight:700;color:var(--text)}
 .waiter-phone{font-size:12.5px;font-weight:700;color:var(--text-muted);margin-top:2px}
 .waiter-btns{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.insta-btn,.kakao-btn,.call-btn,.naver-link-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 11px;border-radius:999px;font:inherit;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.insta-btn,.kakao-btn,.call-btn,.naver-link-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:68px;height:32px;padding:0 10px;line-height:1;box-sizing:border-box;border-radius:999px;font:inherit;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
 .insta-btn{background-color:#fdf2f8;border:1px solid #f5b8d0;color:#be185d}
 .kakao-btn{background-color:#fffbeb;border:1px solid #fde68a;color:#92400e}
 .call-btn{background-color:#f5f3ff;border:1px solid #ddd6fe;color:#6d28d9}
@@ -628,7 +623,7 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .addr-row{display:block;line-height:1.45}
 .addr-text{font-size:13px;color:var(--text)}
 .copy-addr-link{display:inline;border:0;background-color:transparent;color:var(--ig-rose);font:inherit;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;padding:0;margin-left:6px}
-.map-btn,.tmap-btn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 11px;border-radius:999px;background-color:var(--surface);border:1px solid var(--border);color:var(--text);font:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.map-btn,.tmap-btn{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:32px;padding:0 12px;line-height:1;box-sizing:border-box;border-radius:999px;background-color:var(--surface);border:1px solid var(--border);color:var(--text);font:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
 .tmap-btn{background-color:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
 
 .empty-state{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 16px;text-align:center;color:var(--text-muted);font-size:13px;font-weight:700;line-height:1.6;white-space:pre-line;margin:0 0 12px;box-shadow:var(--card-shadow)}
@@ -690,71 +685,12 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .dm-msg-time{font-size:10px;color:var(--text-muted);margin-top:3px;padding:0 4px}
 .dm-send-profile-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;height:36px;margin-top:10px;border-radius:11px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 
-html[data-theme="dark"] .notice-ticker{background-color:#29180c;border-color:#9a3412;color:#fdba74}
-html[data-theme="dark"] .drawer-visitor-box{background-color:rgba(244,63,125,0.12);border-color:rgba(244,63,125,0.35)}
-html[data-theme="dark"] .drawer-auth-btn.logout{background-color:rgba(190,18,60,0.2);border-color:rgba(251,113,133,0.4);color:#fda4af}
-html[data-theme="dark"] .drawer-profile-save{background:var(--ig-grad)}
-html[data-theme="dark"] .admin-mode-box{background-color:rgba(37,99,235,0.16);border-color:rgba(96,165,250,0.35)}
-html[data-theme="dark"] .admin-toggle-btn{color:#93c5fd}
-html[data-theme="dark"] .filter-fav-btn{background-color:rgba(245,158,11,0.14);border-color:rgba(251,191,36,0.42);color:#fcd34d}
-html[data-theme="dark"] .filter-chip.all-chip.on,html[data-theme="dark"] #regionFilters .filter-chip.on{background-color:#f4f5f8;border-color:#f4f5f8;color:#111318}
-html[data-theme="dark"] .venue-fav-btn.on{background-color:rgba(245,158,11,0.18);border-color:rgba(251,191,36,0.45)}
-html[data-theme="dark"] .partner-benefit-box{background-color:rgba(15,118,110,0.16);border-color:rgba(94,234,212,0.35)}
-html[data-theme="dark"] .partner-benefit-text{color:#5eead4}
-html[data-theme="dark"] .author-filter-banner,html[data-theme="dark"] .reply-target-banner{background-color:rgba(244,63,125,0.14);border-color:rgba(244,63,125,0.35)}
-html[data-theme="dark"] .jogak-openonly-btn.on{background-color:rgba(16,185,129,0.2);border-color:rgba(52,211,153,0.45);color:#6ee7b7}
-html[data-theme="dark"] .jogak-seg-btn.on:not(.gender-male):not(.gender-female){background-color:#2f3547;border-color:#4b556d;color:#ffffff}
-html[data-theme="dark"] .jogak-kind-badge.male,html[data-theme="dark"] .post-card.jogak-male .jogak-openchat-btn:not(.call-mode){background-color:rgba(59,130,246,0.18);border-color:rgba(96,165,250,0.45);color:#93c5fd}
-html[data-theme="dark"] .jogak-kind-badge.female,html[data-theme="dark"] .post-card.jogak-female .jogak-openchat-btn:not(.call-mode){background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.45);color:#fda4af}
-html[data-theme="dark"] .post-share-btn{background-color:rgba(245,158,11,0.16);border-color:rgba(251,191,36,0.35);color:#fcd34d}
-html[data-theme="dark"] .like-btn.liked,html[data-theme="dark"] .reply-action-btn.reply-like.liked{background-color:rgba(244,63,125,0.18);border-color:rgba(244,63,125,0.45)}
-html[data-theme="dark"] .triple-info-btn:not(.is-empty){background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
-html[data-theme="dark"] .venue-card.cat-night .triple-info-btn:not(.is-empty){background-color:rgba(245,158,11,0.16);border-color:rgba(251,191,36,0.4);color:#fcd34d}
-html[data-theme="dark"] .venue-card.cat-club .triple-info-btn:not(.is-empty){background-color:rgba(139,92,246,0.18);border-color:rgba(167,139,250,0.4);color:#c4b5fd}
-html[data-theme="dark"] .tmap-btn{background-color:rgba(37,99,235,0.2);border-color:rgba(96,165,250,0.4);color:#93c5fd}
-html[data-theme="dark"] .price-modal-notice{background-color:rgba(244,63,125,0.1);border-color:rgba(244,63,125,0.3)}
-html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
-
-@media (prefers-color-scheme: dark){
-  html:not([data-theme="light"]) .notice-ticker{background-color:#29180c;border-color:#9a3412;color:#fdba74}
-  html:not([data-theme="light"]) .drawer-visitor-box{background-color:rgba(244,63,125,0.12);border-color:rgba(244,63,125,0.35)}
-  html:not([data-theme="light"]) .drawer-auth-btn.logout{background-color:rgba(190,18,60,0.2);border-color:rgba(251,113,133,0.4);color:#fda4af}
-  html:not([data-theme="light"]) .drawer-profile-save{background:var(--ig-grad)}
-  html:not([data-theme="light"]) .admin-mode-box{background-color:rgba(37,99,235,0.16);border-color:rgba(96,165,250,0.35)}
-  html:not([data-theme="light"]) .admin-toggle-btn{color:#93c5fd}
-  html:not([data-theme="light"]) .filter-fav-btn{background-color:rgba(245,158,11,0.14);border-color:rgba(251,191,36,0.42);color:#fcd34d}
-  html:not([data-theme="light"]) .filter-chip.all-chip.on,html:not([data-theme="light"]) #regionFilters .filter-chip.on{background-color:#f4f5f8;border-color:#f4f5f8;color:#111318}
-  html:not([data-theme="light"]) .venue-fav-btn.on{background-color:rgba(245,158,11,0.18);border-color:rgba(251,191,36,0.45)}
-  html:not([data-theme="light"]) .partner-benefit-box{background-color:rgba(15,118,110,0.16);border-color:rgba(94,234,212,0.35)}
-  html:not([data-theme="light"]) .partner-benefit-text{color:#5eead4}
-  html:not([data-theme="light"]) .author-filter-banner,html:not([data-theme="light"]) .reply-target-banner{background-color:rgba(244,63,125,0.14);border-color:rgba(244,63,125,0.35)}
-  html:not([data-theme="light"]) .jogak-openonly-btn.on{background-color:rgba(16,185,129,0.2);border-color:rgba(52,211,153,0.45);color:#6ee7b7}
-  html:not([data-theme="light"]) .jogak-seg-btn.on:not(.gender-male):not(.gender-female){background-color:#2f3547;border-color:#4b556d;color:#ffffff}
-  html:not([data-theme="light"]) .jogak-kind-badge.male,html:not([data-theme="light"]) .post-card.jogak-male .jogak-openchat-btn:not(.call-mode){background-color:rgba(59,130,246,0.18);border-color:rgba(96,165,250,0.45);color:#93c5fd}
-  html:not([data-theme="light"]) .jogak-kind-badge.female,html:not([data-theme="light"]) .post-card.jogak-female .jogak-openchat-btn:not(.call-mode){background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.45);color:#fda4af}
-  html:not([data-theme="light"]) .post-share-btn{background-color:rgba(245,158,11,0.16);border-color:rgba(251,191,36,0.35);color:#fcd34d}
-  html:not([data-theme="light"]) .like-btn.liked,html:not([data-theme="light"]) .reply-action-btn.reply-like.liked{background-color:rgba(244,63,125,0.18);border-color:rgba(244,63,125,0.45)}
-  html:not([data-theme="light"]) .triple-info-btn:not(.is-empty){background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
-  html:not([data-theme="light"]) .venue-card.cat-night .triple-info-btn:not(.is-empty){background-color:rgba(245,158,11,0.16);border-color:rgba(251,191,36,0.4);color:#fcd34d}
-  html:not([data-theme="light"]) .venue-card.cat-club .triple-info-btn:not(.is-empty){background-color:rgba(139,92,246,0.18);border-color:rgba(167,139,250,0.4);color:#c4b5fd}
-  html:not([data-theme="light"]) .tmap-btn{background-color:rgba(37,99,235,0.2);border-color:rgba(96,165,250,0.4);color:#93c5fd}
-  html:not([data-theme="light"]) .price-modal-notice{background-color:rgba(244,63,125,0.1);border-color:rgba(244,63,125,0.3)}
-  html:not([data-theme="light"]) .toast{background-color:#f4f5f8;color:#111318}
-}
-
-#feedPostList .post-head-top:not(:has(.post-meta > *, .post-actions > *)) { display: none; }
-#igProfileList{display:none !important}
-.ig-profile-name-row,.ig-profile-bio{padding-left:4px}
-/* 클릭 불가 정보(종류·업종·상태·비회원·내글) 알약 제거 → 깔끔한 텍스트화 */
 .post-card .jogak-kind-badge,
 .post-card .post-meta .region-badge,
 .post-card .status-badge,
 .post-card .mine-badge,
 .post-card .guest-badge,
-.post-card .warn-badge{
-  height:auto;padding:0;border:0;border-radius:0;background:transparent !important;
-  font-size:12px;font-weight:800;line-height:1.2;
-}
+.post-card .warn-badge{height:auto;padding:0;border:0;border-radius:0;background:transparent !important;font-size:12px;font-weight:800;line-height:1.2}
 .post-card .jogak-kind-badge.male{color:#2563eb}
 .post-card .jogak-kind-badge.female{color:#db2777}
 .post-card .post-meta .region-badge{color:var(--text-muted);font-weight:700}
@@ -764,66 +700,90 @@ html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
 .post-card .mine-badge{color:var(--ig-rose);font-size:11px}
 .post-card .guest-badge{color:var(--text-muted);font-size:11px;font-weight:600}
 .post-card .warn-badge{color:#dc2626;font-size:11px}
+.post-card .post-meta > * + *::before{content:"·";margin:0 5px;color:var(--text-muted);font-weight:700;opacity:.6}
 
-/* 정보 사이 구분점(·) 자동 표시 */
-.post-card .post-meta{gap:0}
-.post-card .post-meta > * + *::before{
-  content:"·";margin:0 5px;color:var(--text-muted);font-weight:700;opacity:.6;
-}
-
-/* 2번째 줄 이중 테두리 박스 제거 */
-.post-head-sub{
-  padding:2px 0 0;border:0;border-radius:0;background:transparent;
-}
-
-/* 다크모드 시인성 및 마감 버튼 톤 통일 */
-html[data-theme="dark"] .post-card .jogak-kind-badge.male{color:#60a5fa}
-html[data-theme="dark"] .post-card .jogak-kind-badge.female{color:#f472b6}
-html[data-theme="dark"] .post-card .status-badge.open{color:#34d399}
-html[data-theme="dark"] .post-close-btn{background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
-html[data-theme="dark"] .post-close-btn.reopen{background-color:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.4);color:#6ee7b7}
-@media (prefers-color-scheme: dark){
-  html:not([data-theme="light"]) .post-card .jogak-kind-badge.male{color:#60a5fa}
-  html:not([data-theme="light"]) .post-card .jogak-kind-badge.female{color:#f472b6}
-  html:not([data-theme="light"]) .post-card .status-badge.open{color:#34d399}
-  html:not([data-theme="light"]) .post-close-btn{background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
-  html:not([data-theme="light"]) .post-close-btn.reopen{background-color:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.4);color:#6ee7b7}
-}
-/* 업소 카드 지역·업종 알약 제거 → 깔끔한 텍스트 + 구분점(·) */
 .venue-card .region-badge,
-.venue-card .cat-badge{
-  height:auto;padding:0;border:0;border-radius:0;background:transparent !important;
-  font-size:12.5px;font-weight:800;line-height:1.2;
-}
+.venue-card .cat-badge{height:auto;padding:0;border:0;border-radius:0;background:transparent !important;font-size:12.5px;font-weight:800;line-height:1.2}
 .venue-card .region-badge{color:var(--text-muted);font-weight:700}
-.venue-card .cat-badge::before{
-  content:"·";margin:0 5px 0 0;color:var(--text-muted);font-weight:700;opacity:.6;
-}
+.venue-card .cat-badge::before{content:"·";margin:0 5px 0 0;color:var(--text-muted);font-weight:700;opacity:.6}
 .venue-card.cat-night .cat-badge{color:#d97706}
 .venue-card.cat-club .cat-badge{color:#7c3aed}
 .venue-card.cat-pub .cat-badge{color:#db2777}
 .venue-card.cat-partner .cat-badge{color:#0f766e}
 
+html[data-theme="dark"] .notice-ticker{background-color:#29180c;border-color:#9a3412;color:#fdba74}
+html[data-theme="dark"] .drawer-visitor-box{background-color:rgba(244,63,125,0.12);border-color:rgba(244,63,125,0.35)}
+html[data-theme="dark"] .drawer-auth-btn.logout{background-color:rgba(190,18,60,0.2);border-color:rgba(251,113,133,0.4);color:#fda4af}
+html[data-theme="dark"] .drawer-profile-save{background:var(--ig-grad)}
+html[data-theme="dark"] .admin-mode-box{background-color:rgba(37,99,235,0.16);border-color:rgba(96,165,250,0.35)}
+html[data-theme="dark"] .admin-toggle-btn{color:#93c5fd}
+html[data-theme="dark"] .filter-fav-btn{background-color:rgba(245,158,11,0.14);border-color:rgba(251,191,36,0.42);color:#fcd34d}
+html[data-theme="dark"] .filter-line-label.jogak-lbl.male{background-color:rgba(59,130,246,0.18);color:#93c5fd}
+html[data-theme="dark"] .filter-line-label.jogak-lbl.female{background-color:rgba(244,63,125,0.16);color:#fda4af}
+html[data-theme="dark"] .filter-chip.all-chip.on,html[data-theme="dark"] #regionFilters .filter-chip.on{background-color:#f4f5f8;border-color:#f4f5f8;color:#111318}
+html[data-theme="dark"] .venue-fav-btn.on{background-color:rgba(245,158,11,0.18);border-color:rgba(251,191,36,0.45)}
+html[data-theme="dark"] .partner-benefit-box{background-color:rgba(15,118,110,0.16);border-color:rgba(94,234,212,0.35)}
+html[data-theme="dark"] .partner-benefit-text{color:#5eead4}
+html[data-theme="dark"] .author-filter-banner,html[data-theme="dark"] .reply-target-banner{background-color:rgba(244,63,125,0.14);border-color:rgba(244,63,125,0.35)}
+html[data-theme="dark"] .post-card.jogak-male .jogak-openchat-btn:not(.call-mode){background-color:rgba(59,130,246,0.18);border-color:rgba(96,165,250,0.45);color:#93c5fd}
+html[data-theme="dark"] .post-card.jogak-female .jogak-openchat-btn:not(.call-mode){background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.45);color:#fda4af}
+html[data-theme="dark"] .post-share-btn{background-color:rgba(245,158,11,0.16);border-color:rgba(251,191,36,0.35);color:#fcd34d}
+html[data-theme="dark"] .like-btn.liked,html[data-theme="dark"] .reply-action-btn.reply-like.liked{background-color:rgba(244,63,125,0.18);border-color:rgba(244,63,125,0.45)}
+html[data-theme="dark"] .triple-info-btn:not(.is-empty){background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
+html[data-theme="dark"] .venue-card.cat-night .triple-info-btn:not(.is-empty){background-color:rgba(245,158,11,0.16);border-color:rgba(251,191,36,0.4);color:#fcd34d}
+html[data-theme="dark"] .venue-card.cat-club .triple-info-btn:not(.is-empty){background-color:rgba(139,92,246,0.18);border-color:rgba(167,139,250,0.4);color:#c4b5fd}
+html[data-theme="dark"] .tmap-btn{background-color:rgba(37,99,235,0.2);border-color:rgba(96,165,250,0.4);color:#93c5fd}
+html[data-theme="dark"] .price-modal-notice{background-color:rgba(244,63,125,0.1);border-color:rgba(244,63,125,0.3)}
+html[data-theme="dark"] .toast{background-color:#f4f5f8;color:#111318}
+html[data-theme="dark"] .post-card .jogak-kind-badge.male{color:#60a5fa}
+html[data-theme="dark"] .post-card .jogak-kind-badge.female{color:#f472b6}
+html[data-theme="dark"] .post-card .status-badge.open{color:#34d399}
+html[data-theme="dark"] .post-close-btn{background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
+html[data-theme="dark"] .post-close-btn.reopen{background-color:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.4);color:#6ee7b7}
 html[data-theme="dark"] .venue-card.cat-night .cat-badge{color:#fbbf24}
 html[data-theme="dark"] .venue-card.cat-club .cat-badge{color:#a78bfa}
 html[data-theme="dark"] .venue-card.cat-pub .cat-badge{color:#f472b6}
 html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
+
 @media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]) .notice-ticker{background-color:#29180c;border-color:#9a3412;color:#fdba74}
+  html:not([data-theme="light"]) .drawer-visitor-box{background-color:rgba(244,63,125,0.12);border-color:rgba(244,63,125,0.35)}
+  html:not([data-theme="light"]) .drawer-auth-btn.logout{background-color:rgba(190,18,60,0.2);border-color:rgba(251,113,133,0.4);color:#fda4af}
+  html:not([data-theme="light"]) .drawer-profile-save{background:var(--ig-grad)}
+  html:not([data-theme="light"]) .admin-mode-box{background-color:rgba(37,99,235,0.16);border-color:rgba(96,165,250,0.35)}
+  html:not([data-theme="light"]) .admin-toggle-btn{color:#93c5fd}
+  html:not([data-theme="light"]) .filter-fav-btn{background-color:rgba(245,158,11,0.14);border-color:rgba(251,191,36,0.42);color:#fcd34d}
+  html:not([data-theme="light"]) .filter-line-label.jogak-lbl.male{background-color:rgba(59,130,246,0.18);color:#93c5fd}
+  html:not([data-theme="light"]) .filter-line-label.jogak-lbl.female{background-color:rgba(244,63,125,0.16);color:#fda4af}
+  html:not([data-theme="light"]) .filter-chip.all-chip.on,html:not([data-theme="light"]) #regionFilters .filter-chip.on{background-color:#f4f5f8;border-color:#f4f5f8;color:#111318}
+  html:not([data-theme="light"]) .venue-fav-btn.on{background-color:rgba(245,158,11,0.18);border-color:rgba(251,191,36,0.45)}
+  html:not([data-theme="light"]) .partner-benefit-box{background-color:rgba(15,118,110,0.16);border-color:rgba(94,234,212,0.35)}
+  html:not([data-theme="light"]) .partner-benefit-text{color:#5eead4}
+  html:not([data-theme="light"]) .author-filter-banner,html:not([data-theme="light"]) .reply-target-banner{background-color:rgba(244,63,125,0.14);border-color:rgba(244,63,125,0.35)}
+  html:not([data-theme="light"]) .post-card.jogak-male .jogak-openchat-btn:not(.call-mode){background-color:rgba(59,130,246,0.18);border-color:rgba(96,165,250,0.45);color:#93c5fd}
+  html:not([data-theme="light"]) .post-card.jogak-female .jogak-openchat-btn:not(.call-mode){background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.45);color:#fda4af}
+  html:not([data-theme="light"]) .post-share-btn{background-color:rgba(245,158,11,0.16);border-color:rgba(251,191,36,0.35);color:#fcd34d}
+  html:not([data-theme="light"]) .like-btn.liked,html:not([data-theme="light"]) .reply-action-btn.reply-like.liked{background-color:rgba(244,63,125,0.18);border-color:rgba(244,63,125,0.45)}
+  html:not([data-theme="light"]) .triple-info-btn:not(.is-empty){background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
+  html:not([data-theme="light"]) .venue-card.cat-night .triple-info-btn:not(.is-empty){background-color:rgba(245,158,11,0.16);border-color:rgba(251,191,36,0.4);color:#fcd34d}
+  html:not([data-theme="light"]) .venue-card.cat-club .triple-info-btn:not(.is-empty){background-color:rgba(139,92,246,0.18);border-color:rgba(167,139,250,0.4);color:#c4b5fd}
+  html:not([data-theme="light"]) .tmap-btn{background-color:rgba(37,99,235,0.2);border-color:rgba(96,165,250,0.4);color:#93c5fd}
+  html:not([data-theme="light"]) .price-modal-notice{background-color:rgba(244,63,125,0.1);border-color:rgba(244,63,125,0.3)}
+  html:not([data-theme="light"]) .toast{background-color:#f4f5f8;color:#111318}
+  html:not([data-theme="light"]) .post-card .jogak-kind-badge.male{color:#60a5fa}
+  html:not([data-theme="light"]) .post-card .jogak-kind-badge.female{color:#f472b6}
+  html:not([data-theme="light"]) .post-card .status-badge.open{color:#34d399}
+  html:not([data-theme="light"]) .post-close-btn{background-color:rgba(244,63,125,0.16);border-color:rgba(244,63,125,0.4);color:#fda4af}
+  html:not([data-theme="light"]) .post-close-btn.reopen{background-color:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.4);color:#6ee7b7}
   html:not([data-theme="light"]) .venue-card.cat-night .cat-badge{color:#fbbf24}
   html:not([data-theme="light"]) .venue-card.cat-club .cat-badge{color:#a78bfa}
   html:not([data-theme="light"]) .venue-card.cat-pub .cat-badge{color:#f472b6}
   html:not([data-theme="light"]) .venue-card.cat-partner .cat-badge{color:#5eead4}
 }
 
-/* 지도 · 티맵 버튼 크기 동일하게 통일 */
-.map-btn,.tmap-btn{
-  min-width:52px;height:32px;padding:0 12px;line-height:1;box-sizing:border-box;
-}
-/* 담당자 버튼(인스타·오픈채팅·전화·네이버) 크기 통일 */
-.insta-btn,.kakao-btn,.call-btn,.naver-link-btn{
-  min-width:68px;height:32px;padding:0 10px;line-height:1;box-sizing:border-box;
-}
-
+#feedPostList .post-head-top:not(:has(.post-meta > *, .post-actions > *)) { display: none; }
+#igProfileList{display:none !important}
+.ig-profile-name-row,.ig-profile-bio{padding-left:4px}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -936,19 +896,23 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
     <div class="panel compact-board-panel">
       <div class="board-head">
         <div class="board-title-group"><h2 class="board-title">🤝 조각모임</h2><span id="jogakNowMeta" class="jogak-now-meta"></span></div>
-        <div class="board-head-actions">
-          <button type="button" id="jogakOpenOnlyBtn" class="jogak-openonly-btn on" onclick="nightApp.toggleJogakOpenOnly()" aria-pressed="true">모집중</button>
-        </div>
       </div>
       <div class="jogak-create-grid">
         <button type="button" class="jogak-create-btn male-btn" onclick="nightApp.openJogakCreateModal('male')">+ 남자조각</button>
         <button type="button" class="jogak-create-btn female-btn" onclick="nightApp.openJogakCreateModal('female')">+ 여자조각</button>
       </div>
       <div class="jogak-filter-bar">
-        <div class="jogak-seg-row gender-row" role="tablist">
-          <button type="button" class="jogak-seg-btn on" data-jogak-gender="all" onclick="nightApp.setJogakGenderFilter('all')">전체 <span id="jogakAllCount" class="jogak-seg-count">0</span></button>
-          <button type="button" class="jogak-seg-btn gender-male" data-jogak-gender="male" onclick="nightApp.setJogakGenderFilter('male')">남자조각 <span id="jogakMaleCount" class="jogak-seg-count">0</span></button>
-          <button type="button" class="jogak-seg-btn gender-female" data-jogak-gender="female" onclick="nightApp.setJogakGenderFilter('female')">여자조각 <span id="jogakFemaleCount" class="jogak-seg-count">0</span></button>
+        <div class="filter-line">
+          <span class="filter-line-label jogak-lbl">전체</span>
+          <div class="filter-row is-scroll" id="jogakStatusFilters" aria-label="조각 상태 필터"></div>
+        </div>
+        <div class="filter-line">
+          <span class="filter-line-label jogak-lbl male">남자조각</span>
+          <div class="filter-row is-scroll" id="jogakMaleTypeFilters" aria-label="남자조각 종류 필터"></div>
+        </div>
+        <div class="filter-line">
+          <span class="filter-line-label jogak-lbl female">여자조각</span>
+          <div class="filter-row is-scroll" id="jogakFemaleTypeFilters" aria-label="여자조각 종류 필터"></div>
         </div>
       </div>
     </div>
@@ -970,7 +934,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
     <div class="panel compact-board-panel">
       <div class="board-head"><h2 class="board-title">⚡ 실시간 피드</h2></div>
       <form class="board-write-form" autocomplete="off" onsubmit="return nightApp.submitBoardPost(event, 'feed')">
-        <div id="feedGuestMetaRow" class="guest-meta-row">
+        <div id="feedGuestMetaRow" class="guest-meta-row" style="display:none;">
           <input id="feedGuestNickname" class="board-input" type="text" maxlength="16" placeholder="닉네임 (필수)">
           <input id="feedGuestPassword" class="board-input" type="password" maxlength="24" placeholder="비번 (4자+)">
         </div>
@@ -994,7 +958,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
     <nav id="feedPagination" class="board-pagination" aria-label="피드 페이지"></nav>
   </section>
 
-  <!-- 4. 내 프로필 탭 (사진 탭 편집 · 4칸 1줄 통계+쪽지) -->
+  <!-- 4. 내 프로필 탭 (사진 탭 편집 · 4칸 1줄 통계+쪽지 · 성별 표시 숨김) -->
   <section id="tabPanelProfile" class="board-section" aria-label="내 프로필">
     <div class="ig-profile-card">
       <div class="ig-profile-top">
@@ -1011,7 +975,6 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
       </div>
       <div class="ig-profile-name-row">
         <span id="igProfileNick" class="ig-profile-nick">비회원</span>
-        <span id="igProfileGenderPill" class="gender-pill">미선택</span>
       </div>
       <p id="igProfileBio" class="ig-profile-bio empty">자기소개를 입력해 보세요.</p>
       <form id="myInfoCard" class="ig-profile-editor" autocomplete="off" onsubmit="return nightApp.saveProfileSettings(event)" aria-label="내 정보 입력 및 수정">
@@ -1207,8 +1170,8 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
           <select id="jogakVenueType" class="board-select" required>
             <option value="나이트">나이트</option>
             <option value="클럽">클럽</option>
-            <option value="감주">감주 (감성주점)</option>
             <option value="헌팅">헌팅 (헌팅포차)</option>
+            <option value="감주">감주 (감성주점)</option>
           </select>
         </div>
         <div id="jogakSeatGroup"><label class="field-label" for="jogakSeat">자리 선택 (필수)</label><select id="jogakSeat" class="board-select" required><option value="">자리 선택</option><option value="테이블">테이블</option><option value="부스">부스</option><option value="룸">룸</option><option value="협의">협의</option></select></div>
@@ -1262,7 +1225,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
         <label class="field-label" for="veEvents">이벤트 정보</label><textarea id="veEvents" class="board-textarea" oninput="nightApp.autoGrowTextarea(this)"></textarea>
         <div class="ve-photo-box"><div class="photo-attach-bar"><input id="veEventsPhotoInput" type="file" accept="image/*" multiple style="display:none;" onchange="nightApp.handleVenuePhotoChange(event,'events')"><button type="button" class="photo-attach-btn" onclick="nightApp.triggerVenuePhotoSelect('events')">📷 이벤트 사진 추가</button><span id="veEventsPhotoCount" class="photo-attach-note">0 / 5장</span></div><div id="veEventsPhotoList" class="ve-photo-grid"></div></div>
       </div>
-      <div class="board-row-2"><div><label class="field-label" for="veHoliday">영업일·휴무</label><input id="veHoliday" class="board-input" type="text"></div><div><label class="field-label" for="veParking">주차 안내</label><input id="veParking" class="board-input" type="text"></div></div>
+      <div class="board-row-2"><div><label class="field-label" for="veHoliday">영업일·휴무</label><textarea id="veHoliday" class="board-textarea" rows="2" style="min-height:46px;" oninput="nightApp.autoGrowTextarea(this)"></textarea></div><div><label class="field-label" for="veParking">주차 안내</label><textarea id="veParking" class="board-textarea" rows="2" style="min-height:46px;" oninput="nightApp.autoGrowTextarea(this)"></textarea></div></div>
       <div><label class="field-label">담당자 목록 (간편 편집)</label><div id="veWaitersEditor" class="waiter-editor-wrap"></div><button type="button" class="waiter-add-btn" style="width:100%;margin-top:6px;" onclick="nightApp.addWaiterEditorRow()">+ 담당자 추가</button></div>
       <div class="jogak-modal-foot"><button type="button" class="jogak-modal-cancel" onclick="nightApp.resetVenueOverride()">업소 삭제</button><button type="submit" id="veSubmitBtn" class="jogak-modal-submit">DB 저장</button></div>
     </form>
@@ -1323,6 +1286,7 @@ window.nightApp = (function () {
   var BOARD_PAGE_SIZE = 10;
   var MEMBER_POSTS_PAGE_SIZE = 10;
   var JOGAK_SEATS = ["테이블", "부스", "룸", "협의"];
+  var JOGAK_VENUE_TYPES = ["나이트", "클럽", "헌팅", "감주"];
 
   var DEFAULT_MENU_GROUPS = [
     { id: "calc", title: "N비 프로그램", order: 10 },
@@ -1420,7 +1384,7 @@ window.nightApp = (function () {
   var MAIN_TABS = ["guide", "jogak", "feed", "profile"];
   var activeCategory = "전체", activeRegion = "전체", guidePageState = 1, activeMainTab = "guide";
   var favFilterOnly = false;
-  var jogakFilter = "open", jogakGenderFilter = "all";
+  var jogakFilter = "open", jogakGenderFilter = "all", jogakTypeFilter = "all";
   var boardMineOnly = { jogak: false, feed: false }, authorFilterState = { jogak: null, feed: null };
   var expandedClosedJogak = {}, replyTargetState = {};
   var activeReplySheet = null;
@@ -1528,12 +1492,12 @@ window.nightApp = (function () {
     if (migBtn) migBtn.style.display = isVenuesDbMigrated ? "none" : "flex";
   }
   function refreshAdminReportCount() {
-    var pill = byId("adminReportCountPill");
-    if (!pill || !isAdminUser()) return;
+    var repPill = byId("adminReportCountPill");
+    if (!repPill || !isAdminUser()) return;
     authedFetch(getReportsEndpoint(), { cache: "no-store" }, function (err, data) {
       var cnt = (!err && data && typeof data === "object") ? Object.keys(data).length : 0;
-      pill.textContent = String(cnt);
-      pill.classList.toggle("show", cnt > 0);
+      repPill.textContent = String(cnt);
+      repPill.classList.toggle("show", cnt > 0);
     });
   }
 
@@ -1629,6 +1593,7 @@ window.nightApp = (function () {
       var closed = getJogakStatus(map[postKey]).isClosed;
       jogakFilter = closed ? "closed" : "open";
       jogakGenderFilter = "all";
+      jogakTypeFilter = "all";
       if (closed) expandedClosedJogak[postKey] = true;
     }
     var posts = Object.keys(map).map(function (k) { return Object.assign({}, map[k] || {}, { _key: k }); })
@@ -1684,7 +1649,6 @@ window.nightApp = (function () {
     var bioP = body.querySelector(".member-modal-bio");
     if (bioP && bio) appendLinkifiedText(bioP, bio);
   }
-
   function jumpFromMemberModal(boardType, postKey) {
     var prevTab = activeMainTab;
     var snap = memberModalTarget ? Object.assign({}, memberModalTarget) : null;
@@ -1749,8 +1713,8 @@ window.nightApp = (function () {
     byId("reportsModal").classList.add("show"); syncBodyScrollLock();
     authedFetch(getReportsEndpoint(), { cache: "no-store" }, function (err, data) {
       var keys = (!err && data && typeof data === "object") ? Object.keys(data).sort(function (a, b) { return (Number(data[b].createdAt) || 0) - (Number(data[a].createdAt) || 0); }) : [];
-      var pill = byId("adminReportCountPill");
-      if (알약) { pill.textContent = String(keys.length); pill.classList.toggle("show", keys.length > 0); }
+      var repPill = byId("adminReportCountPill");
+      if (repPill) { repPill.textContent = String(keys.length); repPill.classList.toggle("show", keys.length > 0); }
       if (!keys.length) { body.innerHTML = '<div class="empty-state">신고 내역이 없습니다.</div>'; return; }
       body.innerHTML = "";
       keys.forEach(function (rk) {
@@ -1933,7 +1897,7 @@ window.nightApp = (function () {
     }).catch(function () {});
     renderWaiterEditor(v.waiters || []);
     byId("venueEditModal").classList.add("show"); syncBodyScrollLock();
-    setTimeout(function () { ["veServiceInfo","vePrices","veEntry","veEvents"].forEach(function (id) { autoGrowTextarea(byId(id)); }); }, 20);
+    setTimeout(function () { ["veServiceInfo","vePrices","veEntry","veEvents","veHoliday","veParking"].forEach(function (id) { autoGrowTextarea(byId(id)); }); }, 20);
   }
   function closeVenueEditModal() { byId("venueEditModal").classList.remove("show"); syncBodyScrollLock(); }
   function saveVenueOverride(ev) {
@@ -2282,7 +2246,7 @@ window.nightApp = (function () {
 
   /* ===== 유틸 & 네비게이션 ===== */
   function getKstDateOffsetString(offsetDays) { return new Date(Date.now() + 9 * 3600000 + (Number(offsetDays) || 0) * 86400000).toISOString().slice(0, 10); }
-  function autoGrowTextarea(el) { if (!el) return; var minH = el.id === "feedContent" ? 42 : (el.id === "profileBioInput" ? 60 : 76); el.style.height = "auto"; el.style.height = Math.max(minH, el.scrollHeight) + "px"; }
+  function autoGrowTextarea(el) { if (!el) return; var minH = el.id === "feedContent" ? 42 : (el.id === "profileBioInput" ? 60 : (el.id === "veHoliday" || el.id === "veParking" ? 46 : 76)); el.style.height = "auto"; el.style.height = Math.max(minH, el.scrollHeight) + "px"; }
   function toMobileCafeUrl(url) {
     var raw = String(url || "").trim(), m = raw.match(/^https?:\/\/(?:m\.)?cafe\.naver\.com\/(?:f-e\/cafes\/|ca-fe\/web\/cafes\/)(\d+)\/menus\/(\d+)/i);
     if (m) return "https://m.cafe.naver.com/ca-fe/web/cafes/" + m[1] + "/menus/" + m[2];
@@ -2345,10 +2309,10 @@ window.nightApp = (function () {
     pushBackStep({ type: "authorFilter", boardType: n, prevTab: activeMainTab });
     authorFilterState[n] = { uid: authorUid || "", name: authorName || "회원", display: authorDisplay || authorName || "회원" };
     boardMineOnly[n] = false; boardPageState[n] = 1; syncBoardMineFilterUi(n);
-    if (n === "jogak") { jogakFilter = "all"; jogakGenderFilter = "all"; syncJogakFilterUi(); }
+    if (n === "jogak") { jogakFilter = "all"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi(); }
     applyTabPanels(n, true); renderBoardList(n, boardCache[n]);
   }
-  function clearAuthorFilter(boardType) { var n = boardType === "talk" ? "feed" : boardType; authorFilterState[n] = null; boardPageState[n] = 1; if (n === "jogak") { jogakFilter = "open"; syncJogakFilterUi(); } renderBoardList(n, boardCache[n]); }
+  function clearAuthorFilter(boardType) { var n = boardType === "talk" ? "feed" : boardType; authorFilterState[n] = null; boardPageState[n] = 1; if (n === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi(); } renderBoardList(n, boardCache[n]); }
 
   /* ===== 통합 뒤로가기 히스토리 & 스크롤 락 ===== */
   function syncStickySearchTop() { var h = document.querySelector("header.sticky-top"); if (h) document.documentElement.style.setProperty("--sticky-header-h", Math.round(h.getBoundingClientRect().height || 58) + "px"); }
@@ -2593,7 +2557,7 @@ window.nightApp = (function () {
   function loginWithGoogle() { if (!firebaseAuth) return; var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); firebaseAuth.signInWithPopup(p).catch(function (err) { if (err && err.code === "auth/popup-blocked") firebaseAuth.signInWithRedirect(p); else openNoticeModal("로그인 실패", (err && err.code) || "unknown"); }); }
   function logoutGoogle() { if (!firebaseAuth) return; firebaseAuth.signOut().then(function () { currentUser = null; isRegisteredMemberFlag = false; pendingSignupUser = null; adminModeEnabled = false; saveAdminModePref(false); syncAuthUi(); showToast("로그아웃되었습니다."); }); }
 
-  /* ===== 조각모임 필터 (기본 모집중 / 클릭 시 마감조각) ===== */
+  /* ===== 조각모임 3줄 칩 필터 (전체/모집중/마감조각 · 남자조각 · 여자조각) ===== */
   function parseJogakDeadlineMs(post) {
     if (!post) return null;
     if (post._deadlineMs !== undefined) return post._deadlineMs;
@@ -2612,30 +2576,84 @@ window.nightApp = (function () {
     var btn = byId(boardType === "jogak" ? "jogakMineFilterBtn" : "feedMineFilterBtn"), on = Boolean(boardMineOnly[boardType]);
     if (btn) { btn.classList.toggle("on", on); btn.textContent = boardType === "jogak" ? (on ? "✓ 내 글" : "내 글") : (on ? "✓ 내 글 모아보기" : "내 글 모아보기"); }
   }
+  function setJogakStatusFilter(st) {
+    jogakFilter = (st === "all" || st === "closed") ? st : "open";
+    boardPageState.jogak = 1;
+    syncJogakFilterUi();
+    renderBoardList("jogak", boardCache.jogak);
+  }
+  function setJogakGenderTypeFilter(gender, venueType) {
+    var nextG = (gender === "male" || gender === "female") ? gender : "all";
+    var nextT = venueType || "all";
+    if (jogakGenderFilter === nextG && jogakTypeFilter === nextT) {
+      jogakGenderFilter = "all";
+      jogakTypeFilter = "all";
+    } else {
+      jogakGenderFilter = nextG;
+      jogakTypeFilter = nextT;
+    }
+    boardPageState.jogak = 1;
+    syncJogakFilterUi();
+    renderBoardList("jogak", boardCache.jogak);
+  }
   function syncJogakFilterUi(mapData) {
     var data = mapData || boardCache.jogak || {}, nowMs = Date.now();
     var allPosts = Object.keys(data).map(function (k) { return Object.assign({}, data[k] || {}, { _key: k }); });
     if (boardMineOnly.jogak) allPosts = allPosts.filter(function (p) { return isMyPost("jogak", p._key); });
     if (authorFilterState.jogak) allPosts = allPosts.filter(function (p) { return matchesAuthorFilter(p, authorFilterState.jogak); });
+
+    var openCnt = allPosts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; }).length;
+    var closedCnt = allPosts.length - openCnt;
+
+    var statusWrap = byId("jogakStatusFilters");
+    if (statusWrap) {
+      statusWrap.innerHTML = "";
+      [
+        { key: "all", label: "전체", cnt: allPosts.length, cls: "all-chip" },
+        { key: "open", label: "모집중", cnt: openCnt, cls: "jogak-open" },
+        { key: "closed", label: "마감조각", cnt: closedCnt, cls: "jogak-closed" }
+      ].forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-chip " + it.cls + (jogakFilter === it.key ? " on" : "");
+        b.innerHTML = escapeHtml(it.label) + ' <span class="chip-count">' + it.cnt + '</span>';
+        b.onclick = function () { setJogakStatusFilter(it.key); };
+        statusWrap.appendChild(b);
+      });
+    }
+
     var scoped = allPosts;
     if (jogakFilter === "open") scoped = allPosts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; });
     else if (jogakFilter === "closed") scoped = allPosts.filter(function (p) { return getJogakStatus(p, nowMs).isClosed; });
-    var openBtn = byId("jogakOpenOnlyBtn");
-    if (openBtn) {
-      var isClosedView = jogakFilter === "closed";
-      openBtn.classList.toggle("on", !isClosedView);
-      openBtn.classList.toggle("closed-mode", isClosedView);
-      openBtn.setAttribute("aria-pressed", isClosedView ? "false" : "true");
-      openBtn.textContent = isClosedView ? "마감조각" : "모집중";
+
+    function renderGenderRow(wrapId, genderKey, chipCls) {
+      var wrap = byId(wrapId); if (!wrap) return;
+      wrap.innerHTML = "";
+      var gPosts = scoped.filter(function (p) { return p.kind === genderKey; });
+      var allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "filter-chip " + chipCls + ((jogakGenderFilter === genderKey && jogakTypeFilter === "all") ? " on" : "");
+      allBtn.innerHTML = '전체 <span class="chip-count">' + gPosts.length + '</span>';
+      allBtn.onclick = function () { setJogakGenderTypeFilter(genderKey, "all"); };
+      wrap.appendChild(allBtn);
+
+      JOGAK_VENUE_TYPES.forEach(function (vt) {
+        var cnt = gPosts.filter(function (p) { return p.venueType === vt; }).length;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-chip " + chipCls + ((jogakGenderFilter === genderKey && jogakTypeFilter === vt) ? " on" : "");
+        b.innerHTML = escapeHtml(vt) + ' <span class="chip-count">' + cnt + '</span>';
+        b.onclick = function () { setJogakGenderTypeFilter(genderKey, vt); };
+        wrap.appendChild(b);
+      });
     }
-    if (byId("jogakAllCount")) byId("jogakAllCount").textContent = String(scoped.length);
-    if (byId("jogakMaleCount")) byId("jogakMaleCount").textContent = String(scoped.filter(function (p) { return p.kind === "male"; }).length);
-    if (byId("jogakFemaleCount")) byId("jogakFemaleCount").textContent = String(scoped.filter(function (p) { return p.kind === "female"; }).length);
-    document.querySelectorAll("[data-jogak-gender]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-jogak-gender") === jogakGenderFilter); });
+
+    renderGenderRow("jogakMaleTypeFilters", "male", "jogak-male");
+    renderGenderRow("jogakFemaleTypeFilters", "female", "jogak-female");
     syncBoardMineFilterUi("jogak");
   }
-  function toggleJogakOpenOnly() { jogakFilter = (jogakFilter === "closed") ? "open" : "closed"; boardPageState.jogak = 1; syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); }
-  function setJogakGenderFilter(g) { jogakGenderFilter = (g === "male" || g === "female") ? g : "all"; boardPageState.jogak = 1; syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); }
+  function toggleJogakOpenOnly() { setJogakStatusFilter(jogakFilter === "closed" ? "open" : "closed"); }
+  function setJogakGenderFilter(g) { setJogakGenderTypeFilter(g, "all"); }
   function toggleJogakMineFilter() { toggleBoardMineFilter("jogak"); }
   function toggleBoardMineFilter(boardType) { boardMineOnly[boardType] = !boardMineOnly[boardType]; if (boardMineOnly[boardType]) authorFilterState[boardType] = null; boardPageState[boardType] = 1; syncBoardMineFilterUi(boardType); if (boardType === "jogak") syncJogakFilterUi(); renderBoardList(boardType, boardCache[boardType]); }
   function toggleJogakDetailView(key) { expandedClosedJogak[key] = !expandedClosedJogak[key]; renderBoardList("jogak", boardCache.jogak); }
@@ -2690,7 +2708,7 @@ window.nightApp = (function () {
       applyJogakModalKindUi(mode, true); byId("jogakCreateModal").classList.add("show"); syncBodyScrollLock();
       setTimeout(function () { autoGrowTextarea(byId("jogakContent")); }, 20);
     };
-    if (!isAuthorOwner(post) && !isAdminUser() && post.guestPassHash) { verifyGuestPassword(post, "jogak", key, function (ok, h) { if (오케이) proceed(h); }); return; }
+    if (!isAuthorOwner(post) && !isAdminUser() && post.guestPassHash) { verifyGuestPassword(post, "jogak", key, function (passOk, h) { if (passOk) proceed(h); }); return; }
     proceed("");
   }
   function closeJogakCreateModal() { byId("jogakCreateModal").classList.remove("show"); syncBodyScrollLock(); }
@@ -2740,7 +2758,7 @@ window.nightApp = (function () {
   function toggleJogakClose(key) {
     var p = boardCache.jogak && boardCache.jogak[key]; if (!p || !canEditItem(p)) return;
     var next = !Boolean(p.closed), run = function () { authedFetch(getBoardItemEndpoint("jogak", key), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ closed: next, updatedAt: Date.now() }) }, function () { p.closed = next; syncJogakFilterUi(boardCache.jogak); renderBoardList("jogak", boardCache.jogak); renderStoryBar(); showToast(next ? "마감 처리되었습니다." : "모집이 재개되었습니다."); }); };
-    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "jogak", key, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(p) && !isAdminUser() && p.guestPassHash) { verifyGuestPassword(p, "jogak", key, function (passOk) { if (passOk) run(); }); return; }
     run();
   }
   /* === [PART 6/7 END] === */
@@ -2785,7 +2803,7 @@ window.nightApp = (function () {
     var favMap = readFavMap(), favVenues = VENUES.filter(function (v) { return Boolean(favMap[v.id]); });
     if (title) title.textContent = "⭐ 내가 찜한 단골 업소 (" + favVenues.length + ")";
     if (!favVenues.length) {
-      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">아직 찜한 업소가 없습니다.\n업소탐색에서 ☆를 눌러 저장해 보세요.</div>';
+      body.innerHTML = '<div class="empty-state" style="margin:20px 0;">아직 찜한 업소가 없습니다.\n업소검색에서 ☆를 눌러 저장해 보세요.</div>';
       return;
     }
     body.innerHTML = "";
@@ -2944,7 +2962,7 @@ window.nightApp = (function () {
         });
       }, "댓글 삭제");
     };
-    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, bt + "_r_" + pk, rk, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(r) && !isAdminUser() && r.guestPassHash) { verifyGuestPassword(r, bt + "_r_" + pk, rk, function (passOk) { if (passOk) run(); }); return; }
     run();
   }
 
@@ -3115,7 +3133,6 @@ window.nightApp = (function () {
       body.appendChild(row);
     });
   }
-
   function leaveDmRoom(targetUid) {
     if (!isRegisteredMember() || !currentUser) return;
     var uid = String(targetUid || (activeDmTarget && activeDmTarget.uid) || "").trim();
@@ -3252,8 +3269,6 @@ window.nightApp = (function () {
       else bioEl.textContent = "자기소개를 입력해 보세요. (프로필 사진 탭)";
       bioEl.classList.toggle("empty", !prof.bio);
     }
-    var gp = byId("igProfileGenderPill");
-    if (gp) { gp.textContent = getGenderLabel(prof.gender); gp.className = "gender-pill" + (prof.gender ? " " + prof.gender : ""); }
 
     var myJogak = Object.keys(boardCache.jogak || {}).filter(function (k) { return isMyPost("jogak", k); });
     var myFeed = Object.keys(boardCache.feed || {}).filter(function (k) { return isMyPost("feed", k); });
@@ -3271,7 +3286,7 @@ window.nightApp = (function () {
     if (kind === "dm") { openDmInboxSheet(); return; }
     if (kind === "fav") { openFavListSheet(); return; }
     pushBackStep({ type: "profileShortcut", kind: kind });
-    if (kind === "jogak") { boardMineOnly.jogak = true; jogakFilter = "all"; applyTabPanels("jogak", false, false); syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); }
+    if (kind === "jogak") { boardMineOnly.jogak = true; jogakFilter = "all"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; applyTabPanels("jogak", false, false); syncJogakFilterUi(); renderBoardList("jogak", boardCache.jogak); }
     else if (kind === "feed") { boardMineOnly.feed = true; applyTabPanels("feed", false, false); syncBoardMineFilterUi("feed"); renderBoardList("feed", boardCache.feed); }
   }
   function closeTopmostOverlayByBack() {
@@ -3306,14 +3321,14 @@ window.nightApp = (function () {
         }
         if (step.type === "profileShortcut") {
           boardMineOnly.jogak = false; boardMineOnly.feed = false; favFilterOnly = false;
-          jogakFilter = "open"; syncJogakFilterUi();
+          jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi();
           renderBoardList("jogak", boardCache.jogak); renderBoardList("feed", boardCache.feed);
           applyTabPanels("profile", true, false);
           return;
         }
         if (step.type === "authorFilter") {
           authorFilterState[step.boardType] = null;
-          if (step.boardType === "jogak") { jogakFilter = "open"; syncJogakFilterUi(); }
+          if (step.boardType === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi(); }
           renderBoardList(step.boardType, boardCache[step.boardType]);
           applyTabPanels(step.prevTab || step.boardType, true, false);
           return;
@@ -3335,7 +3350,7 @@ window.nightApp = (function () {
       }
       if (boardMineOnly.jogak || boardMineOnly.feed || favFilterOnly) {
         boardMineOnly.jogak = false; boardMineOnly.feed = false; favFilterOnly = false;
-        jogakFilter = "open"; syncJogakFilterUi();
+        jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; syncJogakFilterUi();
         renderBoardList("jogak", boardCache.jogak); renderBoardList("feed", boardCache.feed);
         applyTabPanels("profile", true, false);
         return;
@@ -3423,6 +3438,7 @@ window.nightApp = (function () {
       if (jogakFilter === "open") posts = posts.filter(function (p) { return !getJogakStatus(p, nowMs).isClosed; });
       else if (jogakFilter === "closed") posts = posts.filter(function (p) { return getJogakStatus(p, nowMs).isClosed; });
       if (jogakGenderFilter !== "all") posts = posts.filter(function (p) { return p.kind === jogakGenderFilter; });
+      if (jogakTypeFilter !== "all") posts = posts.filter(function (p) { return p.venueType === jogakTypeFilter; });
     }
     if (!posts.length) {
       listEl.innerHTML = '<div class="empty-state">' + (boardType === "jogak" ? (jogakFilter === "closed" ? "마감된 조각모임이 없습니다." : "조건에 맞는 조각모임이 없습니다.") : "아직 등록된 피드가 없습니다. 첫 피드를 올려보세요!") + '</div>';
@@ -3607,7 +3623,7 @@ window.nightApp = (function () {
       byId("feedEditKey").value = key; byId("feedEditGuestPassHash").value = h || ""; byId("feedEditContent").value = post.content || "";
       byId("feedEditModal").classList.add("show"); syncBodyScrollLock(); setTimeout(function () { autoGrowTextarea(byId("feedEditContent")); }, 20);
     };
-    if (!isAuthorOwner(post) && !isAdminUser() && post.guestPassHash) { verifyGuestPassword(post, "feed", key, function (ok, h) { if (오케이) run(h); }); return; }
+    if (!isAuthorOwner(post) && !isAdminUser() && post.guestPassHash) { verifyGuestPassword(post, "feed", key, function (passOk, h) { if (passOk) run(h); }); return; }
     run("");
   }
   function closeFeedEditModal() { byId("feedEditModal").classList.remove("show"); syncBodyScrollLock(); }
@@ -3631,7 +3647,7 @@ window.nightApp = (function () {
         });
       }, "게시글 삭제");
     };
-    if (!isAuthorOwner(post) && !isAdminUser() && post.guestPassHash) { verifyGuestPassword(post, boardType, key, function (오케이) { if (오케이) run(); }); return; }
+    if (!isAuthorOwner(post) && !isAdminUser() && post.guestPassHash) { verifyGuestPassword(post, boardType, key, function (passOk) { if (passOk) run(); }); return; }
     run();
   }
 
@@ -3864,7 +3880,7 @@ window.nightApp = (function () {
     var t = byId("infoDocTitle"), b = byId("infoDocBody");
     if (type === "guide") {
       t.textContent = "📖 사용가이드";
-      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">하단 5탭 인스타 구조</div><p class="info-doc-sec-desc">🔍 업소탐색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.</p></div><div class="info-doc-sec"><div class="info-doc-sec-title">피드 & 댓글 · 1:1 쪽지</div><p class="info-doc-sec-desc">피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.</p></div>';
+      b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">하단 5탭 인스타 구조</div><p class="info-doc-sec-desc">🔍 업소검색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.</p></div><div class="info-doc-sec"><div class="info-doc-sec-title">피드 & 댓글 · 1:1 쪽지</div><p class="info-doc-sec-desc">피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.</p></div>';
     } else {
       t.textContent = "📜 이용약관";
       b.innerHTML = '<div class="info-doc-sec"><div class="info-doc-sec-title">커뮤니티 운영정책</div><p class="info-doc-sec-desc">욕설, 비방, 도배, 허위 정보 및 불법 홍보 게시물은 예고 없이 삭제 및 이용 제한될 수 있습니다.</p></div>';
@@ -4209,7 +4225,7 @@ window.nightApp = (function () {
     onSearchInput: onSearchInput, clearSearch: clearSearch, toggleFavFilter: toggleFavFilter, toggleFilterExpand: toggleFilterExpand,
     toggleFavoriteVenue: toggleFavoriteVenue, shareVenue: shareVenue, jumpToPartnerVenue: jumpToPartnerVenue,
     toggleJogakOpenOnly: toggleJogakOpenOnly, toggleJogakMineFilter: toggleJogakMineFilter, openJogakCreateModal: openJogakCreateModal,
-    setJogakGenderFilter: setJogakGenderFilter, toggleBoardMineFilter: toggleBoardMineFilter,
+    setJogakGenderFilter: setJogakGenderFilter, setJogakStatusFilter: setJogakStatusFilter, setJogakGenderTypeFilter: setJogakGenderTypeFilter, toggleBoardMineFilter: toggleBoardMineFilter,
     submitBoardPost: submitBoardPost, autoGrowTextarea: autoGrowTextarea, handleFeedPhotoChange: handleFeedPhotoChange, triggerFeedPhotoSelect: triggerFeedPhotoSelect, clearFeedPhoto: clearFeedPhoto,
     openProfileShortcut: openProfileShortcut, openQuickCreateSheet: openQuickCreateSheet, closeQuickCreateSheet: closeQuickCreateSheet,
     openFavListSheet: openFavListSheet, closeFavListSheet: closeFavListSheet,
@@ -4227,4 +4243,3 @@ window.nightApp = (function () {
 </body>
 </html>
 <!-- === [PART 7/7 END] === -->
-
