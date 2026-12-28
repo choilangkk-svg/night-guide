@@ -809,10 +809,10 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 .venue-card .triple-info-box,.venue-card .info-box{margin:0 !important}
 .venue-card .meta-grid{margin:0 !important;gap:10px !important}
 
-.ig-sheet-backdrop{height:100dvh !important}
-.ig-sheet-card{max-height:86dvh !important;display:flex !important;flex-direction:column !important}
+.ig-sheet-backdrop{align-items:flex-end !important}
+.ig-sheet-card{max-height:92% !important;display:flex !important;flex-direction:column !important}
 .ig-sheet-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important}
-#igReplyTargetBanner,#igReplySheetForm{flex-shrink:0 !important}
+#igReplyTargetBanner,#igReplySheetForm,#igDmForm{flex-shrink:0 !important}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -4529,17 +4529,16 @@ window.nightApp = (function () {
     jogakTickTimer = setInterval(updateJogakNowMeta, 60000);
     setInterval(function () { if (!document.hidden) { loadBoardPosts("jogak", true); loadBoardPosts("feed", true); } }, 20000);
 
-    if (window.visualViewport) {
+        if (window.visualViewport) {
       var syncSheetKeyboard = function () {
         var vh = Math.round(window.visualViewport.height);
         var vt = Math.round(window.visualViewport.offsetTop || 0);
         ["igReplySheet", "igDmSheet"].forEach(function (id) {
           var el = byId(id);
           if (!el) return;
-          el.style.height = vh + "px";
-          el.style.top = vt + "px";
-          el.style.bottom = "auto";
-          el.style.paddingBottom = "";
+          el.style.setProperty("height", vh + "px", "important");
+          el.style.setProperty("top", vt + "px", "important");
+          el.style.setProperty("bottom", "auto", "important");
         });
       };
       window.visualViewport.addEventListener("resize", syncSheetKeyboard);
