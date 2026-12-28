@@ -3444,6 +3444,9 @@ window.nightApp = (function () {
   }
 
   /* ===== 인스타 프로필 탭 & 통합 뒤로가기 복귀 ===== */
+  var profileReplyPageState = { received: 1, written: 1 };
+  var PROFILE_REPLY_PAGE_SIZE = 10;
+
   function renderProfileTab() {
     var prof = getSavedProfile(), nick = getCurrentAuthorName();
     if (byId("igProfileNick")) byId("igProfileNick").textContent = nick;
@@ -3478,7 +3481,6 @@ window.nightApp = (function () {
     }
     if (list) {
       list.style.display = "block";
-
       list.innerHTML = "";
       var myWritten = [], receivedOnMine = [];
       ["jogak", "feed"].forEach(function (bt) {
@@ -3498,7 +3500,7 @@ window.nightApp = (function () {
       myWritten.sort(function (a, b) { return b.createdAt - a.createdAt; });
       receivedOnMine.sort(function (a, b) { return b.createdAt - a.createdAt; });
 
-      var makeSection = function (title, items, emptyMsg) {
+      var makeSection = function (stateKey, title, items, emptyMsg) {
         var box = document.createElement("div");
         box.className = "panel";
         box.style.cssText = "margin-top:10px;padding:12px;";
@@ -3507,7 +3509,12 @@ window.nightApp = (function () {
           box.innerHTML += '<div style="font-size:12px;color:var(--text-muted);padding:8px 0;">' + emptyMsg + '</div>';
           return box;
         }
-        items.slice(0, 15).forEach(function (it) {
+        var totalPages = Math.max(1, Math.ceil(items.length / PROFILE_REPLY_PAGE_SIZE));
+        var page = Math.max(1, Math.min(totalPages, profileReplyPageState[stateKey] || 1));
+        profileReplyPageState[stateKey] = page;
+        var slice = items.slice((page - 1) * PROFILE_REPLY_PAGE_SIZE, page * PROFILE_REPLY_PAGE_SIZE);
+
+        slice.forEach(function (it) {
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "member-post-jump-btn";
@@ -3523,11 +3530,22 @@ window.nightApp = (function () {
           };
           box.appendChild(btn);
         });
+
+        if (totalPages > 1) {
+          var pag = document.createElement("nav");
+          pag.className = "board-pagination";
+          pag.style.marginTop = "10px";
+          renderPagination(pag, totalPages, page, function (p) {
+            profileReplyPageState[stateKey] = p;
+            renderProfileTab();
+          });
+          box.appendChild(pag);
+        }
         return box;
       };
 
-      list.appendChild(makeSection("💬 내 글에 달린 댓글·답글", receivedOnMine, "아직 내 글에 달린 댓글이 없습니다."));
-      list.appendChild(makeSection("✍️ 내가 쓴 댓글·답글", myWritten, "아직 작성한 댓글이 없습니다."));
+      list.appendChild(makeSection("received", "💬 내 글에 달린 댓글·답글", receivedOnMine, "아직 내 글에 달린 댓글이 없습니다."));
+      list.appendChild(makeSection("written", "✍️ 내가 쓴 댓글·답글", myWritten, "아직 작성한 댓글이 없습니다."));
     }
   }
   function openProfileShortcut(kind) {
