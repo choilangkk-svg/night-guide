@@ -1727,11 +1727,7 @@ window.nightApp = (function () {
   }
   function openReportsModal() {
     if (!isAdminUser()) return;
-        var reporterLabel = r.reporterName || (r.reporterEmail ? r.reporterEmail : (r.reporterUid === "guest" || !r.reporterUid ? "비회원" : r.reporterUid));
-        div.innerHTML =
-          '<div class="report-item-head"><span>[' + escapeHtml(r.boardType || "") + (r.replyKey ? '·댓글' : '·글') + '] ' + escapeHtml(r.targetAuthor || "회원") + '</span><span>' + escapeHtml(formatKstDateTime(r.createdAt)) + '</span></div>' +
-          '<div>신고자: ' + escapeHtml(reporterLabel) + '</div>' +
-          '<div>사유: ' + escapeHtml(r.reason || "") + '</div>';
+    var body = byId("reportsModalBody"); body.innerHTML = '<div class="empty-state">불러오는 중...</div>';
     byId("reportsModal").classList.add("show"); syncBodyScrollLock();
     authedFetch(getReportsEndpoint(), { cache: "no-store" }, function (err, data) {
       var keys = (!err && data && typeof data === "object") ? Object.keys(data).sort(function (a, b) { return (Number(data[b].createdAt) || 0) - (Number(data[a].createdAt) || 0); }) : [];
@@ -1741,7 +1737,11 @@ window.nightApp = (function () {
       body.innerHTML = "";
       keys.forEach(function (rk) {
         var r = data[rk] || {}, div = document.createElement("div"); div.className = "report-item";
-        div.innerHTML = '<div class="report-item-head"><span>[' + escapeHtml(r.boardType || "") + (r.replyKey ? '·댓글' : '·글') + '] ' + escapeHtml(r.targetAuthor || "회원") + '</span><span>' + escapeHtml(formatKstDateTime(r.createdAt)) + '</span></div><div>사유: ' + escapeHtml(r.reason || "") + '</div>';
+        var reporterLabel = r.reporterName || (r.reporterEmail ? r.reporterEmail : (r.reporterUid === "guest" || !r.reporterUid ? "비회원" : r.reporterUid));
+        div.innerHTML =
+          '<div class="report-item-head"><span>[' + escapeHtml(r.boardType || "") + (r.replyKey ? '·댓글' : '·글') + '] ' + escapeHtml(r.targetAuthor || "회원") + '</span><span>' + escapeHtml(formatKstDateTime(r.createdAt)) + '</span></div>' +
+          '<div>신고자: ' + escapeHtml(reporterLabel) + '</div>' +
+          '<div>사유: ' + escapeHtml(r.reason || "") + '</div>';
         var acts = document.createElement("div"); acts.className = "report-item-actions";
         if (r.boardType && r.postKey) {
           var goBtn = document.createElement("button"); goBtn.type = "button"; goBtn.className = "admin-chip-btn"; goBtn.textContent = "원글 이동";
