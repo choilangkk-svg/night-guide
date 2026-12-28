@@ -810,6 +810,10 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 .venue-card .triple-info-box,.venue-card .info-box{margin:0 !important}
 .venue-card .meta-grid{margin:0 !important;gap:10px !important}
 
+.ig-sheet-backdrop{height:100dvh !important}
+.ig-sheet-card{max-height:86dvh !important;display:flex !important;flex-direction:column !important}
+.ig-sheet-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important}
+#igReplyTargetBanner,#igReplySheetForm{flex-shrink:0 !important}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -3124,21 +3128,28 @@ window.nightApp = (function () {
     } catch (e) {}
   }
 
-  function notifyNewReply(boardType, postKey, nick, msg) {
+  function notifyNewReply(boardType, postKey, postPreview, nick, msg) {
     try { if (navigator.vibrate) navigator.vibrate([100, 50, 100]); } catch (e) {}
     var old = byId("replyFloatAlert");
     if (old && old.parentNode) old.parentNode.removeChild(old);
+    var boardLabel = boardType === "jogak" ? "조각" : "피드";
+    var titleText = postPreview ? ("[" + boardLabel + "] " + postPreview) : ("내 " + boardLabel + " 글에 새 댓글");
     var bar = document.createElement("div");
     bar.id = "replyFloatAlert";
     bar.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;width:min(92vw,420px);padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,0.32);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px;font-weight:800;";
-    bar.innerHTML = '<div style="min-width:0;flex:1;"><div style="font-size:12px;opacity:0.9;">💬 내 글에 새 댓글</div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(nick || "회원") + ': ' + escapeHtml(String(msg || "").slice(0, 40)) + '</div></div><span style="flex-shrink:0;font-size:11px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,0.22);">보기</span>';
+    bar.innerHTML =
+      '<div style="min-width:0;flex:1;">' +
+        '<div style="font-size:11.5px;opacity:0.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">💬 ' + escapeHtml(titleText) + '</div>' +
+        '<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;">' + escapeHtml(nick || "회원") + ': ' + escapeHtml(String(msg || "").slice(0, 40)) + '</div>' +
+      '</div>' +
+      '<span style="flex-shrink:0;font-size:11px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,0.22);">보기</span>';
     bar.onclick = function () {
       if (bar.parentNode) bar.parentNode.removeChild(bar);
-      applyTabPanels(boardType, true, true);
-      openReplySheet(boardType, postKey);
+      jumpToBoardPost(boardType, postKey);
+      setTimeout(function () { openReplySheet(boardType, postKey); }, 250);
     };
     document.body.appendChild(bar);
-    setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 5000);
+    setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 5500);
   }
 
   function getUnreadMyReplyCount() {
@@ -3169,7 +3180,9 @@ window.nightApp = (function () {
       if (replyInitDone[boardType] && cnt > prev) {
         var lastR = rMap[rKeys[cnt - 1]] || {};
         if (!isAuthorOwner(lastR)) {
-          notifyNewReply(boardType, k, lastR.author || "회원", lastR.content || "새 댓글이 달렸습니다.");
+          var rawPreview = boardType === "jogak" ? (p.title || "") : (p.content || "");
+          var preview = String(rawPreview).replace(/\s+/g, " ").trim().slice(0, 18);
+          notifyNewReply(boardType, k, preview, lastR.author || "회원", lastR.content || "새 댓글이 달렸습니다.");
         }
       }
     });
@@ -4438,6 +4451,18 @@ window.nightApp = (function () {
     if (tJogak) setTimeout(function () { jumpToBoardPost("jogak", tJogak); }, 600);
     jogakTickTimer = setInterval(updateJogakNowMeta, 60000);
     setInterval(function () { if (!document.hidden) { loadBoardPosts("jogak", true); loadBoardPosts("feed", true); } }, 20000);
+
+    if (window.visualViewport) {
+      var syncSheetKeyboard = function () {
+        var kb = Math.max(0, Math.round(window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop));
+        ["igReplySheet", "igDmSheet"].forEach(function (id) {
+          var el = byId(id);
+          if (el) el.style.paddingBottom = kb > 60 ? (kb + "px") : "";
+        });
+      };
+      window.visualViewport.addEventListener("resize", syncSheetKeyboard);
+      window.visualViewport.addEventListener("scroll", syncSheetKeyboard);
+    }
   }
   document.addEventListener("DOMContentLoaded", init);
 
