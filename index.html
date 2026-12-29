@@ -4205,20 +4205,27 @@ window.nightApp = (function () {
   }
   function closePriceModal() { byId("priceModal").classList.remove("show"); syncBodyScrollLock(); }
 
-  function openConnectModal(desc, onYes, title) {
+    function openConnectModal(desc, onYes, title) {
     var m = byId("connectModal"), noBtn = byId("connectNoBtn"), yesBtn = byId("connectYesBtn");
     byId("connectModalTitle").textContent = title || "연결하시겠습니까?";
     byId("connectModalDesc").textContent = desc || "";
     noBtn.textContent = "아니요";
     yesBtn.textContent = "예";
+    noBtn.style.cssText = "";
+    yesBtn.style.cssText = "";
     m.onclick = null;
     noBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); };
     yesBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); if (onYes) onYes(); };
     m.classList.add("show"); syncBodyScrollLock();
   }
+
   function openPhoneChoiceModal(desc, rawPhone, title, smsBody) {
-    var digits = String(rawPhone || "").replace(/^tel:/i, "").replace(/[^0-9+]/g, "");
+    var digits = String(rawPhone || "").replace(/^tel:/i, "").replace(/[^0-9]/g, "");
     if (!digits) return;
+    if (!/^010/.test(digits)) {
+      openConnectModal(desc, function () { window.location.href = "tel:" + digits; }, "전화 연결");
+      return;
+    }
     var sep = /iphone|ipad|ipod/i.test(navigator.userAgent || "") ? "&" : "?";
     var smsHref = "sms:" + digits + (smsBody ? (sep + "body=" + encodeURIComponent(smsBody)) : "");
     var m = byId("connectModal"), noBtn = byId("connectNoBtn"), yesBtn = byId("connectYesBtn");
@@ -4226,59 +4233,15 @@ window.nightApp = (function () {
     byId("connectModalDesc").textContent = desc || "";
     noBtn.textContent = "문자";
     yesBtn.textContent = "전화";
+    var btnStyle = "background:#3b495e;color:#ffffff;border:none;";
+    noBtn.style.cssText = btnStyle;
+    yesBtn.style.cssText = btnStyle;
     m.onclick = function (e) { if (e.target === m) { m.classList.remove("show"); syncBodyScrollLock(); } };
     noBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); window.location.href = smsHref; };
     yesBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); window.location.href = "tel:" + digits; };
     m.classList.add("show"); syncBodyScrollLock();
   }
-  function confirmJogakOpen(ev, name, url, skipMent) {
-    if (ev && ev.preventDefault) ev.preventDefault();
-    var hideMent = Boolean(skipMent) || String(name || "").indexOf("조각방") !== -1;
-    var msg = (hideMent ? "" : (KAKAO_MENT + "\n")) + "[" + name + "] 오픈채팅으로 이동할까요?";
-    openConnectModal(msg, function () { window.open(url, "_blank", "noopener,noreferrer"); }, "오픈채팅 연결");
-    return false;
-  }
 
-  /* ===== 사용가이드 / 이용약관 DB 조회 및 운영자 수정 ===== */
-  var DEFAULT_GUIDE_DOC = "🔍 업소검색 · 🤝 조각 · ➕ 빠른 작성 · ⚡ 피드 · 👤 내 정보를 하단 바 또는 좌우 스와이프로 바로 이동할 수 있습니다.\n\n피드 사진을 두 번 탭하면 좋아요가 눌리며, 로그인 후 닉네임을 눌러 1:1 쪽지를 주고받을 수 있습니다.";
-  var DEFAULT_TERMS_DOC = "욕설, 비방, 도배, 허위 정보 및 불법 홍보 게시물은 예고 없이 삭제 및 이용 제한될 수 있습니다.";
-  var docContentsCache = { guide: "", terms: "" };
-
-  function getDocEndpoint(type) {
-    return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideDocs/" + encodeURIComponent(type) + ".json";
-  }
-  function openDocModal(type) {
-    var docType = type === "terms" ? "terms" : "guide";
-    var t = byId("infoDocTitle"), b = byId("infoDocBody"), m = byId("infoDocModal");
-    if (!t || !b || !m) return;
-    t.textContent = docType === "guide" ? "📖 사용가이드" : "📜 이용약관";
-    var renderBody = function (text) {
-      var showText = String(text || "").trim() || (docType === "guide" ? DEFAULT_GUIDE_DOC : DEFAULT_TERMS_DOC);
-      b.innerHTML = '<div class="info-doc-sec"><p class="info-doc-sec-desc"></p></div>' +
-        (isAdminUser() ? '<button type="button" class="admin-chip-btn" style="width:100%;height:34px;margin-top:4px;" onclick="nightApp.openDocAdminModal(\'' + docType + '\')">✏️ 내용 수정 (운영자)</button>' : '');
-      var desc = b.querySelector(".info-doc-sec-desc");
-      if (desc) appendLinkifiedText(desc, showText);
-    };
-    renderBody(docContentsCache[docType]);
-    m.classList.add("show");
-    syncBodyScrollLock();
-    fetch(getDocEndpoint(docType), { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        var txt = (d && typeof d === "object" && d.text) ? String(d.text) : (typeof d === "string" ? d : "");
-        if (txt) { docContentsCache[docType] = txt; renderBody(txt); }
-      }).catch(function () {});
-  }
-  function openDocAdminModal(type) {
-    if (!isAdminUser()) return;
-    var docType = type === "terms" ? "terms" : "guide";
-    byId("docAdminType").value = docType;
-    byId("docAdminTitle").textContent = docType === "guide" ? "📖 사용가이드 수정" : "📜 이용약관 수정";
-    byId("docAdminInput").value = docContentsCache[docType] || (docType === "guide" ? DEFAULT_GUIDE_DOC : DEFAULT_TERMS_DOC);
-    byId("docAdminModal").classList.add("show");
-    syncBodyScrollLock();
-    setTimeout(function () { autoGrowTextarea(byId("docAdminInput")); }, 20);
-  }
   function closeDocAdminModal() {
     byId("docAdminModal").classList.remove("show");
     syncBodyScrollLock();
