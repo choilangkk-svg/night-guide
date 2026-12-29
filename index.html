@@ -2325,6 +2325,30 @@ window.nightApp = (function () {
     document.addEventListener("visibilitychange", function () { if (document.hidden) cancel(); }, { once: true });
     window.location.href = scheme;
   }
+  function toMobileNaverUrl(url) {
+    var raw = String(url || "").trim();
+    if (!raw) return "";
+    if (/cafe\.naver\.com/i.test(raw)) return toMobileCafeUrl(raw);
+    return raw.replace(/^https?:\/\/(?!m\.)((?:map|place|blog|search|news|kin|shopping)\.)?naver\.com\//i, function (_, sub) {
+      return "https://m." + (sub || "") + "naver.com/";
+    });
+  }
+  function openNaverMapRoute(venueName, address, region, lat, lng) {
+    var target = cleanAddressForTmap(address, region) || String(venueName || "").trim();
+    if (!target) { showToast("등록된 주소가 없습니다."); return; }
+    var webUrl = "https://m.map.naver.com/route.nhn?menu=route&ename=" + encodeURIComponent(target) + "&pathType=0&showMap=true";
+    if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent || "") || !(lat && lng)) {
+      window.open(webUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+    var appUrl = "nmap://route/car?dlat=" + encodeURIComponent(lat) + "&dlng=" + encodeURIComponent(lng) + "&dname=" + encodeURIComponent(venueName || target) + "&appname=choilangkk-svg.github.io";
+    var timer = setTimeout(function () { window.location.href = webUrl; }, 1200);
+    var cancel = function () { clearTimeout(timer); };
+    window.addEventListener("pagehide", cancel, { once: true });
+    window.addEventListener("blur", cancel, { once: true });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) cancel(); }, { once: true });
+    window.location.href = appUrl;
+  }
   function appendLinkifiedText(container, rawText) {
     var text = compactText(rawText), tokenRegex = /(https?:\/\/[^\s<>"']+|tel:[0-9+\-\s()]+)/gi, lastIndex = 0, match;
     while ((match = tokenRegex.exec(text)) !== null) {
@@ -2889,6 +2913,7 @@ window.nightApp = (function () {
     run();
   }
   /* === [PART 6/7 END] === */
+
   /* === [PART 7/7 START] === */
   /* ===== 인스타 스토리 바 (실시간 모집중 조각 · +숫자 표시) ===== */
   function renderStoryBar() {
@@ -4105,9 +4130,9 @@ window.nightApp = (function () {
           wbEmpty.appendChild(iaEmpty);
         }
         if (hasActualInfo(v.naverUrl)) {
-          var naEmpty = document.createElement("a"); naEmpty.className = "naver-link-btn"; naEmpty.href = v.naverUrl; naEmpty.target = "_blank"; naEmpty.rel = "noopener noreferrer"; naEmpty.textContent = "네이버";
-          wbEmpty.appendChild(naEmpty);
-        }
+  var naEmpty = document.createElement("a"); naEmpty.className = "naver-link-btn"; naEmpty.href = toMobileNaverUrl(v.naverUrl); naEmpty.target = "_blank"; naEmpty.rel = "noopener noreferrer"; naEmpty.textContent = "네이버";
+  wbEmpty.appendChild(naEmpty);
+}
         if (hasActualInfo(v.phone)) {
           var caEmpty = document.createElement("a"); caEmpty.className = "call-btn";
           caEmpty.href = "tel:" + String(v.phone).replace(/[^0-9+]/g, "");
@@ -4143,8 +4168,9 @@ window.nightApp = (function () {
         ab.innerHTML = '<div class="addr-main"><div class="info-label">📍 주소</div><div class="addr-row"><span class="addr-text">' + escapeHtml(v.address) + '</span><button type="button" class="copy-addr-link">복사</button></div></div>';
         ab.querySelector(".copy-addr-link").onclick = function () { copyTextSilently(v.address); showToast("주소가 복사되었습니다."); };
         var aa = document.createElement("div"); aa.className = "addr-actions";
-        var mapHref = "https://m.map.naver.com/search2/search.naver?query=" + encodeURIComponent(cleanAddressForTmap(v.address, v.region) || v.name || "");
-        var nm = document.createElement("a"); nm.className = "map-btn"; nm.href = mapHref; nm.target = "_blank"; nm.rel = "noopener noreferrer"; nm.textContent = "지도"; aa.appendChild(nm);
+        var nm = document.createElement("button"); nm.type = "button"; nm.className = "map-btn"; nm.textContent = "지도";
+nm.onclick = function () { openNaverMapRoute(v.name, v.address, v.region, v.lat, v.lng); };
+aa.appendChild(nm);
         var tm = document.createElement("button"); tm.type = "button"; tm.className = "tmap-btn"; tm.textContent = "티맵";
         tm.onclick = function () { openTmapRoute(v.name, v.address, v.region, v.lat, v.lng); };
         aa.appendChild(tm); ab.appendChild(aa); ig.appendChild(ab);
