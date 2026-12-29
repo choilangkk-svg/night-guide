@@ -88,7 +88,7 @@
   color:#111318;
   background-color:#fafafa;
   --bg:#fafafa;
-  --bg-glass:rgba(250,250,250,0.92);
+  --bg-glass:rgba(250,250,250,0.97);
   --surface:#ffffff;
   --surface-2:#f5f6f9;
   --surface-3:#eceef3;
@@ -138,7 +138,7 @@ html[data-theme="light"]{ color-scheme:light; }
 html[data-theme="dark"]{
   color-scheme:dark;
   color:#f4f5f8;background-color:#090a0e;
-  --bg:#090a0e;--bg-glass:rgba(9,10,14,0.92);
+  --bg:#090a0e;--bg-glass:rgba(9,10,14,0.97);
   --surface:#12141c;--surface-2:#1a1d27;--surface-3:#232735;
   --border:#2a2f3e;--border-soft:#202431;
   --text:#f4f5f8;--text-body:#e2e4ec;--text-muted:#989eb0;
@@ -174,7 +174,7 @@ html[data-theme="dark"]{
   html:not([data-theme="light"]){
     color-scheme:dark;
     color:#f4f5f8;background-color:#090a0e;
-    --bg:#090a0e;--bg-glass:rgba(9,10,14,0.92);
+    --bg:#090a0e;--bg-glass:rgba(9,10,14,0.97);
     --surface:#12141c;--surface-2:#1a1d27;--surface-3:#232735;
     --border:#2a2f3e;--border-soft:#202431;
     --text:#f4f5f8;--text-body:#e2e4ec;--text-muted:#989eb0;
@@ -223,7 +223,7 @@ body{
 body.modal-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ig-rose);outline-offset:2px}
 
-.sticky-top{position:sticky;top:0;z-index:120;margin:0 -12px 10px;padding:8px 12px;background-color:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border-soft)}
+.sticky-top{position:sticky;top:0;z-index:120;margin:0 -12px 10px;padding:8px 12px;background-color:var(--bg-glass);border-bottom:1px solid var(--border-soft)}
 .title-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0}
 h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-wrap:wrap;gap:6px;flex:1;min-width:0;color:var(--text);font-weight:900;letter-spacing:-0.03em;cursor:pointer}
 .title-main{display:inline-flex;align-items:center;gap:5px}
@@ -258,7 +258,7 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 .ig-story-ring.female .ig-story-pill{background-color:#db2777}
 .ig-story-label{width:64px;font-size:11px;font-weight:700;color:var(--text-body);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.ig-bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:130;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));padding:4px 6px env(safe-area-inset-bottom, 0px);background-color:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);box-shadow:0 -4px 20px rgba(0,0,0,0.06)}
+.ig-bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:560px;z-index:130;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));padding:4px 6px env(safe-area-inset-bottom, 0px);background-color:var(--bg-glass);border-top:1px solid var(--border);box-shadow:0 -4px 20px rgba(0,0,0,0.06)}
 .ig-nav-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:52px;border:0;background:transparent;color:var(--text-muted);font:inherit;cursor:pointer;touch-action:manipulation;padding:0}
 .ig-nav-btn:active{transform:scale(0.9)}
 .ig-nav-btn.active{color:var(--text)}
@@ -269,7 +269,7 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 .ig-nav-badge.show{display:inline-flex}
 .ig-nav-create-pill{width:42px;height:36px;border-radius:13px;background:var(--ig-grad);color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;line-height:1;box-shadow:0 4px 14px rgba(225,48,108,0.34)}
 
-.ig-sheet-backdrop{position:fixed;inset:0;z-index:1002;background-color:rgba(0,0,0,0.54);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.ig-sheet-backdrop{position:fixed;inset:0;z-index:1002;background-color:rgba(0,0,0,0.58);display:none;align-items:flex-end;justify-content:center}
 .ig-sheet-backdrop.show{display:flex}
 .ig-sheet-card{width:100%;max-width:560px;max-height:92%;background-color:var(--surface);border:1px solid var(--border);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;box-shadow:0 -12px 36px rgba(0,0,0,0.28);animation:sheetUp .22s cubic-bezier(.22,1,.36,1)}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:.6}to{transform:translateY(0);opacity:1}}
@@ -321,7 +321,7 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 .skeleton-line.w-40{width:40%}.skeleton-line.w-70{width:70%}.skeleton-line.w-100{width:100%;height:42px}
 @keyframes skShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-.drawer-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,0.54);backdrop-filter:blur(4px);z-index:990;display:none;overscroll-behavior:contain;touch-action:none}
+.drawer-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,0.58);z-index:990;display:none;overscroll-behavior:contain;touch-action:none}
 .drawer-backdrop.show{display:block}
 .drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);background-color:var(--surface);box-shadow:none;visibility:hidden;z-index:995;transform:translate3d(100%,0,0);transition:transform .22s cubic-bezier(.22,1,.36,1),visibility .22s;display:flex;flex-direction:column;padding:16px 14px calc(22px + env(safe-area-inset-bottom, 0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;will-change:transform}
 .drawer-panel.show,.drawer-panel.dragging{visibility:visible;box-shadow:-14px 0 38px rgba(0,0,0,0.32)}
@@ -681,7 +681,7 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 
 .empty-state{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px 16px;text-align:center;color:var(--text-muted);font-size:13px;font-weight:700;line-height:1.6;white-space:pre-line;margin:0 0 12px;box-shadow:var(--card-shadow)}
 
-.exit-modal-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,.54);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:24px;z-index:1005}
+.exit-modal-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,.58);display:none;align-items:center;justify-content:center;padding:24px;z-index:1005}
 .exit-modal-backdrop.show{display:flex}
 .exit-modal-card{width:100%;max-width:340px;background-color:var(--surface);border:1px solid var(--border);border-radius:22px;padding:20px 18px 16px;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,0.26)}
 .exit-modal-title{font-size:16px;font-weight:800;margin:0 0 10px;color:var(--text)}
@@ -690,7 +690,7 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .exit-btn-no{height:42px;border-radius:12px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .exit-btn-yes{height:42px;border-radius:12px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 
-.info-doc-modal{position:fixed;inset:0;background-color:rgba(0,0,0,.54);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px;z-index:998}
+.info-doc-modal{position:fixed;inset:0;background-color:rgba(0,0,0,.58);display:none;align-items:center;justify-content:center;padding:20px;z-index:998}
 .info-doc-modal.show{display:flex}
 .info-doc-card{width:100%;max-width:440px;max-height:86vh;display:flex;flex-direction:column;background-color:var(--surface);border:1px solid var(--border);border-radius:22px;padding:16px;box-shadow:0 20px 44px rgba(0,0,0,0.26)}
 .info-doc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -1701,7 +1701,7 @@ window.nightApp = (function () {
     });
   }
   function closeReportsModal() { byId("reportsModal").classList.remove("show"); syncBodyScrollLock(); }
-  /* === [PART 3/7 END] === -->
+  /* === [PART 3/7 END] === */
 /* === [PART 4/7 START] === */
   /* ===== 공용 이미지 압축 · Cloudinary 업로드 ===== */
   function compressImageFile(file, maxSide, quality, cb) {
@@ -1830,7 +1830,7 @@ window.nightApp = (function () {
     if (!listEl) return; listEl.innerHTML = "";
     arr.forEach(function (src, idx) {
       var box = document.createElement("div"); box.className = "ve-photo-thumb";
-      var img = document.createElement("img"); img.src = src; img.alt = "첨부 사진 " + (idx + 1); img.loading = "lazy"; img.onclick = function () { openLightboxGallery(arr, idx); };
+      var img = document.createElement("img"); img.src = src; img.alt = "첨부 사진 " + (idx + 1); img.loading = "lazy"; img.decoding = "async"; img.onclick = function () { openLightboxGallery(arr, idx); };
       var del = document.createElement("button"); del.type = "button"; del.className = "ve-photo-del"; del.textContent = "✕"; del.onclick = function () { removeVenueEditPhoto(field, idx); };
       box.appendChild(img); box.appendChild(del); listEl.appendChild(box);
     });
@@ -2522,7 +2522,16 @@ window.nightApp = (function () {
   function clearAuthorFilter(boardType) { var n = boardType === "talk" ? "feed" : boardType; authorFilterState[n] = null; boardPageState[n] = 1; if (n === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi(); } renderBoardList(n, boardCache[n]); }
 
   /* ===== 통합 뒤로가기 히스토리 & 스크롤 락 ===== */
-  function syncStickySearchTop() { var h = document.querySelector("header.sticky-top"); if (h) document.documentElement.style.setProperty("--sticky-header-h", Math.round(h.getBoundingClientRect().height || 58) + "px"); }
+  var lastStickyHeaderH = 0;
+  function syncStickySearchTop() {
+    var h = document.querySelector("header.sticky-top");
+    if (!h) return;
+    var nextH = Math.round(h.getBoundingClientRect().height || 58);
+    if (nextH !== lastStickyHeaderH) {
+      lastStickyHeaderH = nextH;
+      document.documentElement.style.setProperty("--sticky-header-h", nextH + "px");
+    }
+  }
   var OVERLAY_IDS = ["lightboxModal","noticeModal","connectModal","igDmSheet","igDmInboxSheet","igFavListSheet","igReplySheet","igCreateSheet","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","docAdminModal","reportsModal","priceModal","infoDocModal","menuDrawer"];
   var uiOverlayDepth = 0, isHandlingPopstate = false, backStepStack = [];
   function pushBackStep(step) {
@@ -3273,12 +3282,19 @@ window.nightApp = (function () {
     run();
   }
 
-  /* ===== 1:1 DM 쪽지함 & 내 글 새 댓글 알림 (백그라운드 폴링 중단 · 상대 대화 보존) ===== */
+  /* ===== 1:1 DM 쪽지함 & 내 글 새 댓글 알림 (중복 렌더 방지 · 백그라운드 폴링 중단) ===== */
   var DM_CLEARED_STORAGE_KEY = "nightGuideDmClearedV1";
-  var dmInboxCache = {}, activeDmTarget = null, dmPollTimer = null, dmInboxPollTimer = null, isSendingDm = false;
+  var dmInboxCache = {}, dmInboxSignature = "", activeDmTarget = null, dmPollTimer = null, dmInboxPollTimer = null, isSendingDm = false;
   var dmKnownLastAt = {}, dmInitialLoaded = false;
   var replyInitDone = { jogak: false, feed: false };
   var replyNotifiedMap = {};
+
+  function getDmInboxSignature(cache) {
+    return Object.keys(cache || {}).sort().map(function (k) {
+      var d = cache[k] || {};
+      return k + ":" + (Number(d.lastAt) || 0) + ":" + (d.unread ? 1 : 0) + ":" + (d.lastMsg || "");
+    }).join("|");
+  }
 
   function getDmClearedAt(roomId) {
     if (!currentUser || !roomId) return 0;
@@ -3396,6 +3412,7 @@ window.nightApp = (function () {
     dmInboxPollTimer = null;
     dmKnownLastAt = {};
     dmInitialLoaded = false;
+    dmInboxSignature = "";
     loadDmInbox();
     if (isRegisteredMember() && currentUser) {
       dmInboxPollTimer = setInterval(function () {
@@ -3434,7 +3451,7 @@ window.nightApp = (function () {
     if (byId("igStatDm")) byId("igStatDm").textContent = String(keys.length);
   }
   function loadDmInbox() {
-    if (!isRegisteredMember() || !currentUser) { dmInboxCache = {}; updateDmBadge(); return; }
+    if (!isRegisteredMember() || !currentUser) { dmInboxCache = {}; dmInboxSignature = ""; updateDmBadge(); return; }
     authedFetch(getUserDmEndpoint(currentUser.uid), { cache: "no-store" }, function (err, data) {
       if (err) {
         var b = byId("igDmInboxSheetBody");
@@ -3444,6 +3461,8 @@ window.nightApp = (function () {
         return;
       }
       var nextCache = (data && typeof data === "object" && !Array.isArray(data)) ? data : {};
+      var nextSig = getDmInboxSignature(nextCache);
+      var isChanged = (nextSig !== dmInboxSignature) || !dmInitialLoaded;
       Object.keys(nextCache).forEach(function (k) {
         var d = nextCache[k];
         if (!d || typeof d !== "object") return;
@@ -3456,9 +3475,10 @@ window.nightApp = (function () {
       });
       dmInitialLoaded = true;
       dmInboxCache = nextCache;
+      dmInboxSignature = nextSig;
       updateDmBadge();
-      if (activeMainTab === "profile") renderProfileTab();
-      if (byId("igDmInboxSheet") && byId("igDmInboxSheet").classList.contains("show")) renderDmInboxSheet();
+      if (isChanged && activeMainTab === "profile") renderProfileTab();
+      if (isChanged && byId("igDmInboxSheet") && byId("igDmInboxSheet").classList.contains("show")) renderDmInboxSheet();
     });
   }
   function renderDmInboxSheet() {
@@ -3534,6 +3554,7 @@ window.nightApp = (function () {
         setDmClearedAt(roomId, Date.now());
         delete dmInboxCache[uid];
         delete dmKnownLastAt[uid];
+        dmInboxSignature = getDmInboxSignature(dmInboxCache);
         updateDmBadge();
         if (activeDmTarget && activeDmTarget.uid === uid) closeDmSheet();
         if (byId("igDmInboxSheet") && byId("igDmInboxSheet").classList.contains("show")) renderDmInboxSheet();
@@ -3596,6 +3617,7 @@ window.nightApp = (function () {
           };
           dmInboxCache[targetSnap.uid] = entry;
           dmKnownLastAt[targetSnap.uid] = entry.lastAt;
+          dmInboxSignature = getDmInboxSignature(dmInboxCache);
           updateDmBadge();
           if (activeMainTab === "profile") renderProfileTab();
           authedFetch(getUserDmEndpoint(currentUser.uid, targetSnap.uid), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(entry) }, function () {});
@@ -3613,7 +3635,9 @@ window.nightApp = (function () {
     if (byId("igDmChatList")) byId("igDmChatList").innerHTML = '<div class="empty-state" style="margin:24px 0;">대화 불러오는 중...</div>';
     var s = byId("igDmSheet"); if (s) { s.classList.add("show"); syncBodyScrollLock(); }
     if (dmInboxCache[otherUid] && dmInboxCache[otherUid].unread) {
-      dmInboxCache[otherUid].unread = false; updateDmBadge();
+      dmInboxCache[otherUid].unread = false;
+      dmInboxSignature = getDmInboxSignature(dmInboxCache);
+      updateDmBadge();
       authedFetch(getUserDmEndpoint(currentUser.uid, otherUid), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ unread: false }) }, function () {});
     }
     refreshDmRoom(true);
@@ -3644,6 +3668,7 @@ window.nightApp = (function () {
       var otherEntry = { roomId: targetSnap.roomId, otherUid: currentUser.uid, otherNick: myNick, otherPhoto: myPhoto, lastMsg: text, lastAt: now, unread: true };
       dmInboxCache[targetSnap.uid] = myEntry;
       dmKnownLastAt[targetSnap.uid] = now;
+      dmInboxSignature = getDmInboxSignature(dmInboxCache);
       updateDmBadge();
       authedFetch(getUserDmEndpoint(currentUser.uid, targetSnap.uid), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(myEntry) }, function () {});
       authedFetch(getUserDmEndpoint(targetSnap.uid, currentUser.uid), { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(otherEntry) }, function () {});
@@ -3993,7 +4018,7 @@ window.nightApp = (function () {
       if (avatarPhoto) {
         var av = document.createElement("span"); av.className = "ig-avatar-sm" + (post.authorGender ? " " + post.authorGender : (isJogak ? " " + post.kind : ""));
         av.style.cursor = "pointer";
-        av.innerHTML = '<span class="ig-avatar-sm-in"><img src="' + escapeHtml(avatarPhoto) + '" alt="프로필"></span>';
+        av.innerHTML = '<span class="ig-avatar-sm-in"><img src="' + escapeHtml(avatarPhoto) + '" alt="프로필" loading="lazy" decoding="async"></span>';
         av.onclick = function () { openMemberInfoModal(post.authorUid, post.author, post.authorGender, boardType); };
         authorWrap.appendChild(av);
       }
@@ -4060,7 +4085,7 @@ window.nightApp = (function () {
         var postPhoto = post.photoDataUrl || post.photoUrl || post.photo || post.imageDataUrl || post.image || "";
         if (postPhoto) {
           var pWrap = document.createElement("div"); pWrap.className = "ig-photo-wrap";
-          var img = document.createElement("img"); img.className = "post-photo-img"; img.src = postPhoto; img.alt = "피드 사진"; img.loading = "lazy";
+          var img = document.createElement("img"); img.className = "post-photo-img"; img.src = postPhoto; img.alt = "피드 사진"; img.loading = "lazy"; img.decoding = "async";
           var heartEl = document.createElement("span"); heartEl.className = "ig-dbl-heart"; heartEl.textContent = "♥";
           var lastTap = 0;
           pWrap.onclick = function () {
@@ -4395,7 +4420,7 @@ window.nightApp = (function () {
         var tr = gWrap.querySelector(".info-gallery-track"), cnt = gWrap.querySelector(".info-gallery-counter");
         arr.forEach(function (src, i) {
           var sl = document.createElement("div"); sl.className = "info-gallery-slide";
-          var im = document.createElement("img"); im.src = src; im.alt = label + " 사진 " + (i + 1); im.loading = "lazy";
+          var im = document.createElement("img"); im.src = src; im.alt = label + " 사진 " + (i + 1); im.loading = "lazy"; im.decoding = "async";
           sl.onclick = function () { openLightboxGallery(arr, i); }; sl.appendChild(im); tr.appendChild(sl);
         });
         tr.addEventListener("scroll", function () { var idx = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth * 0.88)) + 1; if (cnt) cnt.textContent = Math.min(arr.length, Math.max(1, idx)) + " / " + arr.length; }, { passive: true });
@@ -4546,7 +4571,6 @@ window.nightApp = (function () {
       updateJogakNowMeta();
       if (force || (now - lastTabFetchAt.jogak > 15000)) loadBoardPosts("jogak", true);
     } else if (tab === "feed") {
-      renderStoryBar();
       if (force || (now - lastTabFetchAt.feed > 15000)) loadBoardPosts("feed", true);
     } else if (tab === "profile") {
       renderProfileTab();
@@ -4607,13 +4631,13 @@ window.nightApp = (function () {
     });
   }
 
-  /* ===== 메인 탭 좌우 스와이프 ===== */
+  /* ===== 메인 탭 좌우 스와이프 (레이아웃 재계산 최소화) ===== */
   function initMainTabSwipe() {
     var mainEl = byId("swipeMain"); if (!mainEl) return;
     var drawerEl = byId("menuDrawer"), backdropEl = byId("menuBackdrop");
     var panelIds = { guide: "tabPanelGuide", jogak: "tabPanelJogak", feed: "tabPanelFeed", profile: "tabPanelProfile" };
     var sx = 0, sy = 0, dx = 0, startTime = 0, tracking = false, lockedAxis = "", pullingDrawer = false, rafId = 0;
-    var peekEl = null, peekDir = 0, isFinishing = false;
+    var peekEl = null, peekDir = 0, isFinishing = false, cachedDrawerW = 300;
 
     var isIgnoredTarget = function (el) {
       if (!el || !el.closest) return false;
@@ -4658,6 +4682,7 @@ window.nightApp = (function () {
       mainEl.classList.remove("swiping", "swipe-animating"); mainEl.style.transform = "";
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; startTime = Date.now();
       lockedAxis = ""; pullingDrawer = false; tracking = true;
+      if (drawerEl) cachedDrawerW = drawerEl.offsetWidth || 300;
     }, { passive: true });
 
     document.addEventListener("touchmove", function (e) {
@@ -4673,14 +4698,18 @@ window.nightApp = (function () {
       var curIdx = MAIN_TABS.indexOf(activeMainTab);
       dx = cx;
       if (curIdx === MAIN_TABS.length - 1 && cx < 0 && drawerEl) {
-        pullingDrawer = true; clearPeek(); mainEl.style.transform = "";
-        if (backdropEl) backdropEl.classList.add("show");
+        if (!pullingDrawer) {
+          pullingDrawer = true;
+          clearPeek();
+          mainEl.classList.remove("swiping");
+          mainEl.style.transform = "";
+          if (backdropEl) backdropEl.classList.add("show");
+          drawerEl.classList.add("dragging");
+        }
         if (!rafId) {
           rafId = requestAnimationFrame(function () {
             rafId = 0; if (!tracking || !pullingDrawer) return;
-            var dw = drawerEl.offsetWidth || 300;
-            drawerEl.classList.add("dragging");
-            drawerEl.style.transform = "translate3d(" + Math.max(0, dw + dx) + "px,0,0)";
+            drawerEl.style.transform = "translate3d(" + Math.max(0, cachedDrawerW + dx) + "px,0,0)";
           });
         }
         return;
@@ -4797,7 +4826,6 @@ window.nightApp = (function () {
     syncJogakFilterUi();
     applyTabPanels(startTab, true, true);
     if (startTab === "jogak") updateJogakNowMeta();
-    else if (startTab === "feed") renderStoryBar();
     else if (startTab === "profile") { renderProfileTab(); loadDmInbox(); }
 
     loadBoardPosts("jogak", startTab !== "jogak");
