@@ -2631,24 +2631,34 @@ window.nightApp = (function () {
   var CLOUDINARY_UPLOAD_PRESET = "ggulbam_feed";
 
   function uploadToCloudinary(file, cb) {
-    var fd = new FormData();
-    fd.append("file", file);
-    fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-    fetch("https://api.cloudinary.com/v1_1/" + CLOUDINARY_CLOUD_NAME + "/image/upload", {
-      method: "POST",
-      body: fd
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d && d.secure_url) {
-          var optUrl = d.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
-          cb(null, optUrl);
-        } else {
-          cb(new Error((d && d.error && d.error.message) || "업로드 실패"), "");
-        }
+    var send = function (uploadTarget) {
+      var fd = new FormData();
+      fd.append("file", uploadTarget);
+      fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+      fetch("https://api.cloudinary.com/v1_1/" + CLOUDINARY_CLOUD_NAME + "/image/upload", {
+        method: "POST",
+        body: fd
       })
-      .catch(function (e) { cb(e, ""); });
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.secure_url) {
+            var optUrl = d.secure_url.replace("/upload/", "/upload/w_1600,c_limit,f_auto,q_auto/");
+            cb(null, optUrl);
+          } else {
+            cb(new Error((d && d.error && d.error.message) || "업로드 실패"), "");
+          }
+        })
+        .catch(function (e) { cb(e, ""); });
+    };
+    if (file && file.size > 500 * 1024) {
+      compressImageFile(file, 1600, 0.88, function (err, dataUrl) {
+        send(!err && dataUrl ? dataUrl : file);
+      });
+    } else {
+      send(file);
+    }
   }
+
 
   function clearFeedPhoto() {
     if (feedPhotoDraft && feedPhotoDraft.objectUrl) { try { URL.revokeObjectURL(feedPhotoDraft.objectUrl); } catch (e) {} }
