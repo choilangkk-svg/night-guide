@@ -4210,14 +4210,20 @@ window.nightApp = (function () {
     byId("connectModalDesc").textContent = desc || "";
     noBtn.textContent = "아니요";
     yesBtn.textContent = "예";
+    noBtn.style.cssText = "";
+    yesBtn.style.cssText = "";
     m.onclick = null;
     noBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); };
     yesBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); if (onYes) onYes(); };
     m.classList.add("show"); syncBodyScrollLock();
   }
   function openPhoneChoiceModal(desc, rawPhone, title, smsBody) {
-    var digits = String(rawPhone || "").replace(/^tel:/i, "").replace(/[^0-9+]/g, "");
+    var digits = String(rawPhone || "").replace(/^tel:/i, "").replace(/[^0-9]/g, "");
     if (!digits) return;
+    if (!/^010/.test(digits)) {
+      openConnectModal(desc, function () { window.location.href = "tel:" + digits; }, "전화 연결");
+      return;
+    }
     var sep = /iphone|ipad|ipod/i.test(navigator.userAgent || "") ? "&" : "?";
     var smsHref = "sms:" + digits + (smsBody ? (sep + "body=" + encodeURIComponent(smsBody)) : "");
     var m = byId("connectModal"), noBtn = byId("connectNoBtn"), yesBtn = byId("connectYesBtn");
@@ -4225,11 +4231,15 @@ window.nightApp = (function () {
     byId("connectModalDesc").textContent = desc || "";
     noBtn.textContent = "문자";
     yesBtn.textContent = "전화";
+    var btnStyle = "background:#3b495e;color:#ffffff;border:none;";
+    noBtn.style.cssText = btnStyle;
+    yesBtn.style.cssText = btnStyle;
     m.onclick = function (e) { if (e.target === m) { m.classList.remove("show"); syncBodyScrollLock(); } };
     noBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); window.location.href = smsHref; };
     yesBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); window.location.href = "tel:" + digits; };
     m.classList.add("show"); syncBodyScrollLock();
   }
+
   function confirmJogakOpen(ev, name, url, skipMent) {
     if (ev && ev.preventDefault) ev.preventDefault();
     var hideMent = Boolean(skipMent) || String(name || "").indexOf("조각방") !== -1;
