@@ -4347,11 +4347,14 @@ window.nightApp = (function () {
     yesBtn.textContent = "예";
     noBtn.style.cssText = "";
     yesBtn.style.cssText = "";
+    var closeBtn = byId("connectPhoneCloseBtn");
+    if (closeBtn) closeBtn.style.display = "none";
     m.onclick = null;
     noBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); };
     yesBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); if (onYes) onYes(); };
     m.classList.add("show"); syncBodyScrollLock();
   }
+
   function openPhoneChoiceModal(desc, rawPhone, title, smsBody) {
     var digits = String(rawPhone || "").replace(/^tel:/i, "").replace(/[^0-9]/g, "");
     if (!digits) return;
@@ -4369,11 +4372,25 @@ window.nightApp = (function () {
     var btnStyle = "background:#3b495e;color:#ffffff;border:none;";
     noBtn.style.cssText = btnStyle;
     yesBtn.style.cssText = btnStyle;
+    var closeBtn = byId("connectPhoneCloseBtn");
+    if (!closeBtn && noBtn && noBtn.parentNode && noBtn.parentNode.parentNode) {
+      closeBtn = document.createElement("button");
+      closeBtn.id = "connectPhoneCloseBtn";
+      closeBtn.type = "button";
+      closeBtn.textContent = "닫기";
+      closeBtn.style.cssText = "width:100%;height:40px;margin-top:8px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-muted);font-size:13.5px;font-weight:700;cursor:pointer;";
+      noBtn.parentNode.parentNode.appendChild(closeBtn);
+    }
+    if (closeBtn) {
+      closeBtn.style.display = "block";
+      closeBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); };
+    }
     m.onclick = function (e) { if (e.target === m) { m.classList.remove("show"); syncBodyScrollLock(); } };
     noBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); window.location.href = smsHref; };
     yesBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); window.location.href = "tel:" + digits; };
     m.classList.add("show"); syncBodyScrollLock();
   }
+
   function confirmJogakOpen(ev, name, url, skipMent) {
     if (ev && ev.preventDefault) ev.preventDefault();
     var hideMent = Boolean(skipMent) || String(name || "").indexOf("조각방") !== -1;
