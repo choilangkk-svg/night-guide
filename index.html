@@ -813,8 +813,6 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 .ig-sheet-card{max-height:92% !important;display:flex !important;flex-direction:column !important}
 .ig-sheet-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important}
 #igReplyTargetBanner,#igReplySheetForm,#igDmForm{flex-shrink:0 !important}
-.jogak-meta-grid .quota-pill{height:auto !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;font-size:12px !important}
-#jogakPostList.post-created-at{padding-rig ht:12px}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -2121,7 +2119,7 @@ window.nightApp = (function () {
         var a = document.createElement("a"); a.className = "drawer-item" + (styleCls ? (" " + styleCls) : "") + (isHidden ? " is-hidden-menu" : ""); a.href = it.url || "#"; a.appendChild(document.createTextNode(it.label || "메뉴"));
         if (it.hidden) { var hp2 = document.createElement("span"); hp2.className = "hidden-pill"; hp2.textContent = "숨김"; a.appendChild(hp2); }
         if (/cafe\.naver\.com/i.test(it.url || "")) a.onclick = function (e) { return openNaverDirect(e, it.url); };
-        else if (/open\.kakao\.com/i.test(it.url || "")) { a.target = "_blank"; a.rel = "noopener noreferrer"; a.onclick = function (e) { return confirmJogakOpen(e, String(it.label || "오픈채팅").replace(/^[^\w가-힣]+/, "").trim() || "오픈채팅", it.url,true); }; }
+        else if (/open\.kakao\.com/i.test(it.url || "")) { a.target = "_blank"; a.rel = "noopener noreferrer"; a.onclick = function (e) { return confirmJogakOpen(e, String(it.label || "오픈채팅").replace(/^[^\w가-힣]+/, "").trim() || "오픈채팅", it.url); }; }
         else { a.target = "_blank"; a.rel = "noopener noreferrer"; }
         listEl.appendChild(a);
       });
@@ -2333,32 +2331,19 @@ window.nightApp = (function () {
       return "https://m." + (sub || "") + "naver.com/";
     });
   }
-  function openNaverMapRoute(venueName, address, region, lat, lng) {
+  function openNaverMapRoute(venueName, address, region) {
     var target = cleanAddressForTmap(address, region) || String(venueName || "").trim();
-    if (!target) { showToast("등록된 주소가 없습니다."); return; }
+    if (!target) return;
     var ua = navigator.userAgent || "";
-    if (!/android|iphone|ipad|ipod/i.test(ua)) {
-      copyTextSilently(target);
-      openNoticeModal("지도 안내", "주소가 복사되었습니다.\n모바일에서 누르면 네이버 지도 앱으로 바로 연결됩니다.");
-      return;
+    var path = "search?query=" + encodeURIComponent(target) + "&appname=choilangkk-svg.github.io";
+    if (/android/i.test(ua)) {
+      window.location.href = "intent://" + path + "#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;end";
+    } else if (/iphone|ipad|ipod/i.test(ua)) {
+      window.location.href = "nmap://" + path;
+    } else {
+      window.open("https://map.naver.com/p/search/" + encodeURIComponent(target), "_blank", "noopener,noreferrer");
     }
-    var path = (lat && lng)
-      ? ("route/car?dlat=" + encodeURIComponent(lat) + "&dlng=" + encodeURIComponent(lng) + "&dname=" + encodeURIComponent(venueName || target) + "&appname=choilangkk-svg.github.io")
-      : ("search?query=" + encodeURIComponent(target) + "&appname=choilangkk-svg.github.io");
-    var appUrl = /android/i.test(ua)
-      ? ("intent://" + path + "#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;end")
-      : ("nmap://" + path);
-    var timer = setTimeout(function () {
-      copyTextSilently(target);
-      showToast("네이버 지도가 열리지 않으면 복사된 주소를 붙여넣어 주세요.");
-    }, 1200);
-    var cancel = function () { clearTimeout(timer); };
-    window.addEventListener("pagehide", cancel, { once: true });
-    window.addEventListener("blur", cancel, { once: true });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) cancel(); }, { once: true });
-    window.location.href = appUrl;
   }
-
   function appendLinkifiedText(container, rawText) {
     var text = compactText(rawText), tokenRegex = /(https?:\/\/[^\s<>"']+|tel:[0-9+\-\s()]+)/gi, lastIndex = 0, match;
     while ((match = tokenRegex.exec(text)) !== null) {
@@ -2923,7 +2908,6 @@ window.nightApp = (function () {
     run();
   }
   /* === [PART 6/7 END] === */
-
   /* === [PART 7/7 START] === */
   /* ===== 인스타 스토리 바 (실시간 모집중 조각 · +숫자 표시) ===== */
   function renderStoryBar() {
@@ -3868,7 +3852,7 @@ window.nightApp = (function () {
           tHead.appendChild(vBtn);
         }
         body.appendChild(tHead);
-             if (!status.isClosed || expandedClosedJogak[key]) {
+        if (!status.isClosed || expandedClosedJogak[key]) {
           var totals = getJogakTotals(post), mg = document.createElement("div"); mg.className = "jogak-meta-grid";
           var placeText = post.region ? (post.venueType ? (post.venueType + " · " + post.region) : post.region) : (post.venueType || "미정");
           mg.innerHTML =
@@ -4125,7 +4109,7 @@ window.nightApp = (function () {
           var wr = document.createElement("div"); wr.className = "waiter-row";
           wr.innerHTML = '<div class="waiter-info"><span class="waiter-name">' + escapeHtml(w.name || "담당자") + '</span>' + (w.phone ? '<span class="waiter-phone">' + escapeHtml(formatPhoneDisplay(w.phone)) + '</span>' : '') + '</div>';
           var wb = document.createElement("div"); wb.className = "waiter-btns";
-          if (w.insta) { var ia = document.createElement("a"); ia.className = "insta-btn"; ia.href = w.insta; ia.target = "_blank"; ia.rel = "noopener noreferrer"; ia.textContent = "인스타"; wb.appendChild(ia); }
+          if (w.insta) { var ia = document.createElement("a"); ia.className = "insta-btn"; ia.href = w.insta; ia.target = "_blank"; ia.rel = "noopener noreferrer"; ia.textContent = "인스타"; ia.onclick = function (e) { e.preventDefault(); openConnectModal(KAKAO_MENT + "\n[" + (w.name || "담당자") + "] 인스타그램으로 이동할까요?", function () { window.open(w.insta, "_blank", "noopener,noreferrer"); }, "인스타 연결"); }; wb.appendChild(ia); }
           if (w.kakao) { var ka = document.createElement("a"); ka.className = "kakao-btn"; ka.href = w.kakao; ka.target = "_blank"; ka.rel = "noopener noreferrer"; ka.textContent = "오픈채팅"; ka.onclick = function (e) { return confirmJogakOpen(e, w.name || "담당자", w.kakao); }; wb.appendChild(ka); }
           if (w.phone) { var ca = document.createElement("a"); ca.className = "call-btn"; ca.href = "tel:" + String(w.phone).replace(/[^0-9+]/g, ""); ca.textContent = "전화"; ca.onclick = function (e) { e.preventDefault(); openConnectModal(KAKAO_MENT + "\n" + (w.name || "담당자") + "에게 전화 연결할까요?", function () { window.location.href = ca.href; }, "전화 연결"); }; wb.appendChild(ca); }
           wr.appendChild(wb); wl.appendChild(wr);
@@ -4137,12 +4121,13 @@ window.nightApp = (function () {
         var wbEmpty = document.createElement("div"); wbEmpty.className = "waiter-btns";
         if (hasActualInfo(v.instaUrl)) {
           var iaEmpty = document.createElement("a"); iaEmpty.className = "insta-btn"; iaEmpty.href = v.instaUrl; iaEmpty.target = "_blank"; iaEmpty.rel = "noopener noreferrer"; iaEmpty.textContent = "인스타";
+          iaEmpty.onclick = function (e) { e.preventDefault(); openConnectModal(KAKAO_MENT + "\n[" + (v.name || "업소") + "] 인스타그램으로 이동할까요?", function () { window.open(v.instaUrl, "_blank", "noopener,noreferrer"); }, "인스타 연결"); };
           wbEmpty.appendChild(iaEmpty);
         }
         if (hasActualInfo(v.naverUrl)) {
-  var naEmpty = document.createElement("a"); naEmpty.className = "naver-link-btn"; naEmpty.href = toMobileNaverUrl(v.naverUrl); naEmpty.target = "_blank"; naEmpty.rel = "noopener noreferrer"; naEmpty.textContent = "네이버";
-  wbEmpty.appendChild(naEmpty);
-}
+          var naEmpty = document.createElement("a"); naEmpty.className = "naver-link-btn"; naEmpty.href = toMobileNaverUrl(v.naverUrl); naEmpty.target = "_blank"; naEmpty.rel = "noopener noreferrer"; naEmpty.textContent = "네이버";
+          wbEmpty.appendChild(naEmpty);
+        }
         if (hasActualInfo(v.phone)) {
           var caEmpty = document.createElement("a"); caEmpty.className = "call-btn";
           caEmpty.href = "tel:" + String(v.phone).replace(/[^0-9+]/g, "");
@@ -4179,10 +4164,10 @@ window.nightApp = (function () {
         ab.querySelector(".copy-addr-link").onclick = function () { copyTextSilently(v.address); showToast("주소가 복사되었습니다."); };
         var aa = document.createElement("div"); aa.className = "addr-actions";
         var nm = document.createElement("button"); nm.type = "button"; nm.className = "map-btn"; nm.textContent = "지도";
-nm.onclick = function () { openNaverMapRoute(v.name, v.address, v.region, v.lat, v.lng); };
-aa.appendChild(nm);
+        nm.onclick = function () { openConnectModal("[" + (v.name || "업소") + "] 네이버 지도로 연결할까요?", function () { openNaverMapRoute(v.name, v.address, v.region); }, "지도 연결"); };
+        aa.appendChild(nm);
         var tm = document.createElement("button"); tm.type = "button"; tm.className = "tmap-btn"; tm.textContent = "티맵";
-        tm.onclick = function () { openTmapRoute(v.name, v.address, v.region, v.lat, v.lng); };
+        tm.onclick = function () { openConnectModal("[" + (v.name || "업소") + "] 티맵으로 연결할까요?", function () { openTmapRoute(v.name, v.address, v.region, v.lat, v.lng); }, "티맵 연결"); };
         aa.appendChild(tm); ab.appendChild(aa); ig.appendChild(ab);
       }
       var mg = document.createElement("div"); mg.className = "meta-grid";
@@ -4225,7 +4210,7 @@ aa.appendChild(nm);
     byId("connectYesBtn").onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); if (onYes) onYes(); };
     m.classList.add("show"); syncBodyScrollLock();
   }
-    function confirmJogakOpen(ev, name, url, skipMent) {
+  function confirmJogakOpen(ev, name, url, skipMent) {
     if (ev && ev.preventDefault) ev.preventDefault();
     var msg = (skipMent ? "" : (KAKAO_MENT + "\n")) + "[" + name + "] 오픈채팅으로 이동할까요?";
     openConnectModal(msg, function () { window.open(url, "_blank", "noopener,noreferrer"); }, "오픈채팅 연결");
