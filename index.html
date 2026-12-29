@@ -2336,19 +2336,29 @@ window.nightApp = (function () {
   function openNaverMapRoute(venueName, address, region, lat, lng) {
     var target = cleanAddressForTmap(address, region) || String(venueName || "").trim();
     if (!target) { showToast("등록된 주소가 없습니다."); return; }
-    var webUrl = "https://m.map.naver.com/route.nhn?menu=route&ename=" + encodeURIComponent(target) + "&pathType=0&showMap=true";
-    if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent || "") || !(lat && lng)) {
-      window.open(webUrl, "_blank", "noopener,noreferrer");
+    var ua = navigator.userAgent || "";
+    if (!/android|iphone|ipad|ipod/i.test(ua)) {
+      copyTextSilently(target);
+      openNoticeModal("지도 안내", "주소가 복사되었습니다.\n모바일에서 누르면 네이버 지도 앱으로 바로 연결됩니다.");
       return;
     }
-    var appUrl = "nmap://route/car?dlat=" + encodeURIComponent(lat) + "&dlng=" + encodeURIComponent(lng) + "&dname=" + encodeURIComponent(venueName || target) + "&appname=choilangkk-svg.github.io";
-    var timer = setTimeout(function () { window.location.href = webUrl; }, 1200);
+    var path = (lat && lng)
+      ? ("route/car?dlat=" + encodeURIComponent(lat) + "&dlng=" + encodeURIComponent(lng) + "&dname=" + encodeURIComponent(venueName || target) + "&appname=choilangkk-svg.github.io")
+      : ("search?query=" + encodeURIComponent(target) + "&appname=choilangkk-svg.github.io");
+    var appUrl = /android/i.test(ua)
+      ? ("intent://" + path + "#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;end")
+      : ("nmap://" + path);
+    var timer = setTimeout(function () {
+      copyTextSilently(target);
+      showToast("네이버 지도가 열리지 않으면 복사된 주소를 붙여넣어 주세요.");
+    }, 1200);
     var cancel = function () { clearTimeout(timer); };
     window.addEventListener("pagehide", cancel, { once: true });
     window.addEventListener("blur", cancel, { once: true });
     document.addEventListener("visibilitychange", function () { if (document.hidden) cancel(); }, { once: true });
     window.location.href = appUrl;
   }
+
   function appendLinkifiedText(container, rawText) {
     var text = compactText(rawText), tokenRegex = /(https?:\/\/[^\s<>"']+|tel:[0-9+\-\s()]+)/gi, lastIndex = 0, match;
     while ((match = tokenRegex.exec(text)) !== null) {
