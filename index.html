@@ -4212,7 +4212,8 @@ window.nightApp = (function () {
   }
   function confirmJogakOpen(ev, name, url, skipMent) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    var msg = (skipMent ? "" : (KAKAO_MENT + "\n")) + "[" + name + "] 오픈채팅으로 이동할까요?";
+    var hideMent = Boolean(skipMent) || String(name || "").indexOf("조각방") !== -1;
+    var msg = (hideMent ? "" : (KAKAO_MENT + "\n")) + "[" + name + "] 오픈채팅으로 이동할까요?";
     openConnectModal(msg, function () { window.open(url, "_blank", "noopener,noreferrer"); }, "오픈채팅 연결");
     return false;
   }
