@@ -2445,7 +2445,6 @@ window.nightApp = (function () {
     return ["전체"].concat(unique);
   }
   function getCategoryCounts() { var c = { "전체": VENUES.length }; VENUES.forEach(function (v) { if (v.category) c[v.category] = (c[v.category] || 0) + 1; }); return c; }
-
   /* ===== 프로필 (닉네임 · 성별 · 사진 썸네일 · 자기소개글) ===== */
   var profilePhotoDraft = null;
   function readJsonStorage(key) { try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { return {}; } }
@@ -2542,19 +2541,51 @@ window.nightApp = (function () {
   function rememberMyNickname(nick) { var t = String(nick || "").trim(); if (!t) return; var m = readJsonStorage(MY_NICKNAMES_STORAGE_KEY); m[t] = Date.now(); writeJsonStorage(MY_NICKNAMES_STORAGE_KEY, m); }
   function setSeenReplyCount(boardType, key, count) { var m = readJsonStorage(SEEN_REPLIES_STORAGE_KEY); m[getPostStorageId(boardType, key)] = Math.max(0, Number(count) || 0); writeJsonStorage(SEEN_REPLIES_STORAGE_KEY, m); }
 
+  var CLOUDINARY_CLOUD_NAME = "sbbbqltr";
+  var CLOUDINARY_UPLOAD_PRESET = "ggulbam_feed";
+
+  function uploadToCloudinary(file, cb) {
+    var fd = new FormData();
+    fd.append("file", file);
+    fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+    fetch("https://api.cloudinary.com/v1_1/" + CLOUDINARY_CLOUD_NAME + "/image/upload", {
+      method: "POST",
+      body: fd
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.secure_url) {
+          var optUrl = d.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
+          cb(null, optUrl);
+        } else {
+          cb(new Error((d && d.error && d.error.message) || "업로드 실패"), "");
+        }
+      })
+      .catch(function (e) { cb(e, ""); });
+  }
+
   function triggerFeedPhotoSelect() { byId("feedPhotoInput").click(); }
-  function clearFeedPhoto() { feedPhotoDraft = { dataUrl: "", name: "" }; byId("feedPhotoInput").value = ""; byId("feedPhotoName").textContent = "선택"; byId("feedPhotoPreviewBox").classList.remove("show"); byId("feedPhotoPreviewImg").removeAttribute("src"); }
+  function clearFeedPhoto() {
+    if (feedPhotoDraft && feedPhotoDraft.objectUrl) { try { URL.revokeObjectURL(feedPhotoDraft.objectUrl); } catch (e) {} }
+    feedPhotoDraft = { dataUrl: "", file: null, objectUrl: "", name: "" };
+    byId("feedPhotoInput").value = "";
+    byId("feedPhotoName").textContent = "선택";
+    byId("feedPhotoPreviewBox").classList.remove("show");
+    byId("feedPhotoPreviewImg").removeAttribute("src");
+  }
   function compressImageFile(file, maxSide, quality, cb) {
     var r = new FileReader(); r.onload = function (e) { var img = new Image(); img.onload = function () { var w = img.width, h = img.height; if (w > maxSide || h > maxSide) { if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; } else { w = Math.round(w * (maxSide / h)); h = maxSide; } } var c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); cb(null, c.toDataURL("image/jpeg", quality)); }; img.src = e.target.result; }; r.readAsDataURL(file);
   }
   function handleFeedPhotoChange(ev) {
     var file = ev && ev.target && ev.target.files && ev.target.files[0]; if (!file) return;
     if (!/^image\//i.test(file.type || "")) { openNoticeModal("파일 안내", "이미지 파일만 첨부할 수 있습니다."); return; }
-    compressImageFile(file, 1024, 0.78, function (err, dataUrl) {
-      if (err || !dataUrl || dataUrl.length > 2600000) { openNoticeModal("용량 안내", "사진 용량이 너무 큽니다."); return; }
-      feedPhotoDraft = { dataUrl: dataUrl, name: file.name || "사진" };
-      byId("feedPhotoName").textContent = feedPhotoDraft.name; byId("feedPhotoPreviewBox").classList.add("show"); byId("feedPhotoPreviewImg").src = dataUrl;
-    });
+    if (file.size > 10 * 1024 * 1024) { openNoticeModal("용량 안내", "10MB 이하의 사진만 올릴 수 있습니다."); return; }
+    if (feedPhotoDraft && feedPhotoDraft.objectUrl) { try { URL.revokeObjectURL(feedPhotoDraft.objectUrl); } catch (e) {} }
+    var objUrl = URL.createObjectURL(file);
+    feedPhotoDraft = { dataUrl: objUrl, file: file, objectUrl: objUrl, name: file.name || "사진" };
+    byId("feedPhotoName").textContent = feedPhotoDraft.name;
+    byId("feedPhotoPreviewBox").classList.add("show");
+    byId("feedPhotoPreviewImg").src = objUrl;
   }
 
   function authedFetch(url, options, callback) {
@@ -2629,6 +2660,7 @@ window.nightApp = (function () {
   }
   function loginWithGoogle() { if (!firebaseAuth) return; var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); firebaseAuth.signInWithPopup(p).catch(function (err) { if (err && err.code === "auth/popup-blocked") firebaseAuth.signInWithRedirect(p); else openNoticeModal("로그인 실패", (err && err.code) || "unknown"); }); }
   function logoutGoogle() { if (!firebaseAuth) return; firebaseAuth.signOut().then(function () { currentUser = null; isRegisteredMemberFlag = false; pendingSignupUser = null; adminModeEnabled = false; saveAdminModePref(false); syncAuthUi(); showToast("로그아웃되었습니다."); }); }
+
 
   /* ===== 조각모임 3줄 칩 필터 (전체 · 지역 ▼ · 모집중 · 마감 / 남자 · 여자) ===== */
   function parseJogakDeadlineMs(post) {
@@ -3926,7 +3958,7 @@ window.nightApp = (function () {
     if (ev && ev.preventDefault) ev.preventDefault();
     if (currentUser && isUserBanned(currentUser.uid)) { openNoticeModal("이용 제한", "차단된 계정입니다."); return false; }
     var contentEl = byId("feedContent"), content = compactText(contentEl && contentEl.value);
-    if (!content && !feedPhotoDraft.dataUrl) return false;
+    if (!content && !feedPhotoDraft.file && !feedPhotoDraft.dataUrl) return false;
     var guestNick = (byId("feedGuestNickname") && byId("feedGuestNickname").value || "").trim();
     var guestPass = (byId("feedGuestPassword") && byId("feedGuestPassword").value || "").trim();
     if (!isRegisteredMember()) {
@@ -3935,24 +3967,43 @@ window.nightApp = (function () {
       if (guestPass.length < 4) { openNoticeModal("입력 안내", "비밀번호를 4자 이상 입력해 주세요."); return false; }
       saveProfileToStorage(guestNick, getCurrentAuthorGender());
     }
-    var btn = byId("feedSubmitBtn"); if (btn) btn.disabled = true;
-    hashPassword(guestPass).then(function (passHash) {
-      var payload = {
-        createdAt: Date.now(), likes: 0, author: isRegisteredMember() ? getCurrentAuthorName() : guestNick,
-        authorGender: getCurrentAuthorGender(), authorPhoto: getCurrentAuthorPhoto(), authorUid: isRegisteredMember() ? currentUser.uid : "",
-        isGuest: !isRegisteredMember(), guestPassHash: isRegisteredMember() ? "" : passHash,
-        content: content, photoDataUrl: feedPhotoDraft.dataUrl || ""
-      };
-      authedFetch(getBoardEndpoint("feed"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err, created) {
-        if (btn) btn.disabled = false;
-        if (err) { openNoticeModal("등록 실패", "잠시 후 다시 시도해 주세요."); return; }
-        if (created && created.name) { markAsMyPost("feed", created.name); if (passHash) saveGuestPassHash("feed", created.name, passHash); }
-        if (contentEl) { contentEl.value = ""; autoGrowTextarea(contentEl); }
-        clearFeedPhoto(); boardPageState.feed = 1; loadBoardPosts("feed"); showToast("피드가 등록되었습니다.");
+    var btn = byId("feedSubmitBtn");
+    var origBtnText = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; if (feedPhotoDraft.file) btn.textContent = "사진 업로드 중..."; }
+
+    var doSave = function (uploadedUrl) {
+      hashPassword(guestPass).then(function (passHash) {
+        var payload = {
+          createdAt: Date.now(), likes: 0, author: isRegisteredMember() ? getCurrentAuthorName() : guestNick,
+          authorGender: getCurrentAuthorGender(), authorPhoto: getCurrentAuthorPhoto(), authorUid: isRegisteredMember() ? currentUser.uid : "",
+          isGuest: !isRegisteredMember(), guestPassHash: isRegisteredMember() ? "" : passHash,
+          content: content, photoUrl: uploadedUrl || "", photoDataUrl: ""
+        };
+        authedFetch(getBoardEndpoint("feed"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, function (err, created) {
+          if (btn) { btn.disabled = false; btn.textContent = origBtnText || "등록"; }
+          if (err) { openNoticeModal("등록 실패", "잠시 후 다시 시도해 주세요."); return; }
+          if (created && created.name) { markAsMyPost("feed", created.name); if (passHash) saveGuestPassHash("feed", created.name, passHash); }
+          if (contentEl) { contentEl.value = ""; autoGrowTextarea(contentEl); }
+          clearFeedPhoto(); boardPageState.feed = 1; loadBoardPosts("feed"); showToast("피드가 등록되었습니다.");
+        });
       });
-    });
+    };
+
+    if (feedPhotoDraft.file) {
+      uploadToCloudinary(feedPhotoDraft.file, function (err, url) {
+        if (err || !url) {
+          if (btn) { btn.disabled = false; btn.textContent = origBtnText || "등록"; }
+          openNoticeModal("업로드 실패", "사진 업로드에 실패했습니다.\n(" + ((err && err.message) || "오류") + ")");
+          return;
+        }
+        doSave(url);
+      });
+    } else {
+      doSave("");
+    }
     return false;
   }
+
 
   function openFeedEditModal(key) {
     var post = boardCache.feed && boardCache.feed[key]; if (!post || !canEditItem(post)) return;
