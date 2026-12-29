@@ -221,6 +221,7 @@ body{
   transition:background-color .22s ease,color .22s ease;
 }
 body.modal-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+body.is-swiping .sticky-top,body.is-swiping .ig-bottom-nav{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background-color:var(--bg)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ig-rose);outline-offset:2px}
 
 .sticky-top{position:sticky;top:0;z-index:120;margin:0 -12px 10px;padding:8px 12px;background-color:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border-soft)}
@@ -321,10 +322,10 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 .skeleton-line.w-40{width:40%}.skeleton-line.w-70{width:70%}.skeleton-line.w-100{width:100%;height:42px}
 @keyframes skShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-.drawer-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,0.54);backdrop-filter:blur(4px);z-index:990;display:none;overscroll-behavior:contain;touch-action:none}
+.drawer-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,0.56);z-index:990;display:none;overscroll-behavior:contain;touch-action:none}
 .drawer-backdrop.show{display:block}
-.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);background-color:var(--surface);box-shadow:none;visibility:hidden;z-index:995;transform:translate3d(100%,0,0);transition:transform .22s cubic-bezier(.22,1,.36,1),visibility .22s;display:flex;flex-direction:column;padding:16px 14px calc(22px + env(safe-area-inset-bottom, 0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;will-change:transform}
-.drawer-panel.show,.drawer-panel.dragging{visibility:visible;box-shadow:-14px 0 38px rgba(0,0,0,0.32)}
+.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);background-color:var(--surface);box-shadow:none;visibility:hidden;z-index:995;transform:translate3d(100%,0,0);transition:transform .22s cubic-bezier(.22,1,.36,1),visibility .22s;display:flex;flex-direction:column;padding:16px 14px calc(22px + env(safe-area-inset-bottom, 0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.drawer-panel.show,.drawer-panel.dragging{visibility:visible;box-shadow:-14px 0 38px rgba(0,0,0,0.32);will-change:transform}
 .drawer-panel.show{transform:translate3d(0,0,0)}
 .drawer-panel.dragging{transition:none !important}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border-soft)}
@@ -383,7 +384,8 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 main{position:relative;min-height:calc(100dvh - 130px);touch-action:pan-y}
 main.swiping{transition:none !important;will-change:transform}
 main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-change:transform}
-.swipe-peek-pane{display:block !important;position:absolute !important;left:0;top:0;width:100%;pointer-events:none;z-index:2}
+#tabPanelGuide.is-hidden:not(.swipe-peek-pane){display:none}
+.swipe-peek-pane{display:block !important;position:absolute !important;left:0;top:0;width:100%;pointer-events:none;z-index:2;contain:layout style}
 
 .panel{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:var(--card-shadow)}
 .panel.compact-board-panel{padding:12px 13px;margin:0 0 12px;border-radius:18px}
@@ -458,7 +460,7 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 #jogakStatusFilters .filter-chip.jogak-open.on{background:#059669;color:#fff}
 #jogakStatusFilters .filter-chip.jogak-closed.on{background:#64748b;color:#fff}
 
-.venue-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--card-shadow);scroll-margin-top:calc(var(--sticky-header-h,58px) + 64px);transition:border-color .2s,box-shadow .2s;contain:layout style}
+.venue-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--card-shadow);scroll-margin-top:calc(var(--sticky-header-h,58px) + 64px);transition:border-color .2s,box-shadow .2s;contain:layout style;content-visibility:auto;contain-intrinsic-size:auto 320px}
 .venue-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.26),var(--card-shadow)}
 .venue-top{margin-bottom:12px}
 .badges-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:9px}
@@ -580,7 +582,7 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .jogak-modal-submit{display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:12px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
 .jogak-modal-submit:disabled{opacity:0.55;cursor:not-allowed}
 
-.post-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 15px 13px;box-shadow:var(--card-shadow);scroll-margin-top:80px;contain:layout style}
+.post-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 15px 13px;box-shadow:var(--card-shadow);scroll-margin-top:80px;contain:layout style;content-visibility:auto;contain-intrinsic-size:auto 240px}
 .post-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.25),var(--card-shadow)}
 .post-head{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border-soft)}
 .post-head-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
@@ -729,14 +731,6 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .dm-msg-row.other .dm-bubble{background-color:var(--surface-2);border:1px solid var(--border);color:var(--text);border-bottom-left-radius:4px}
 .dm-msg-time{font-size:10px;color:var(--text-muted);margin-top:3px;padding:0 4px}
 .dm-send-profile-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;height:36px;margin-top:10px;border-radius:11px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-V7YHT4DDWY"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-V7YHT4DDWY', { send_page_view: false });
-</script>
 </style>
 </head>
 <!-- === [PART 1/7 END] === -->
@@ -1709,7 +1703,7 @@ window.nightApp = (function () {
     });
   }
   function closeReportsModal() { byId("reportsModal").classList.remove("show"); syncBodyScrollLock(); }
-  /* === [PART 3/7 END] === -->
+  /* === [PART 3/7 END] === */
 /* === [PART 4/7 START] === */
   /* ===== 공용 이미지 압축 · Cloudinary 업로드 ===== */
   function compressImageFile(file, maxSide, quality, cb) {
@@ -2303,15 +2297,7 @@ window.nightApp = (function () {
   function shareVenue(venueId) {
     var v = VENUES.filter(function (x) { return x.id === venueId; })[0]; if (!v) return;
     var url = DEFAULT_SHARE_BASE_URL + "?venue=" + encodeURIComponent(v.id), txt = "[" + v.region + " · " + v.category + "] " + v.name + (hasActualInfo(v.address) ? ("\n주소: " + v.address) : "") + "\n" + url;
-    var usedKakao = tryKakaoSdkShare(v.name, txt, url);
-    trackEvent("click_share", {
-      source: "venue_share",
-      venue_name: v.name || "",
-      target_name: v.name || "",
-      region: v.region || "",
-      share_method: usedKakao ? "kakao_sdk" : (navigator.share ? "copy_and_native" : "copy_only")
-    });
-    if (usedKakao) return;
+    if (tryKakaoSdkShare(v.name, txt, url)) return;
     copyTextSilently(txt);
     if (navigator.share) navigator.share({ title: v.name, text: txt }).catch(function () {});
   }
@@ -2458,12 +2444,6 @@ window.nightApp = (function () {
   function openTmapRoute(venueName, address, region, lat, lng) {
     var searchTarget = cleanAddressForTmap(address, region) || String(venueName || "").trim();
     if (!searchTarget) { showToast("등록된 주소가 없습니다."); return; }
-    trackEvent("click_tmap", {
-      source: "venue_map",
-      venue_name: venueName || searchTarget,
-      target_name: venueName || searchTarget,
-      region: region || ""
-    });
     if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent || "")) { copyTextSilently(searchTarget); openNoticeModal("티맵 안내", "주소가 복사되었습니다.\n모바일에서 누르면 티맵 앱으로 바로 연결됩니다."); return; }
     var scheme = (lat && lng) ? ("tmap://route?goalname=" + encodeURIComponent(venueName || searchTarget) + "&goalx=" + encodeURIComponent(lng) + "&goaly=" + encodeURIComponent(lat)) : ("tmap://search?name=" + encodeURIComponent(searchTarget));
     var onVis = function () { if (document.hidden) cancel(); };
@@ -2490,12 +2470,6 @@ window.nightApp = (function () {
   function openNaverMapRoute(venueName, address, region) {
     var target = cleanAddressForTmap(address, region) || String(venueName || "").trim();
     if (!target) return;
-    trackEvent("click_naver_map", {
-      source: "venue_map",
-      venue_name: venueName || target,
-      target_name: venueName || target,
-      region: region || ""
-    });
     var ua = navigator.userAgent || "";
     var path = "search?query=" + encodeURIComponent(target) + "&appname=choilangkk-svg.github.io";
     if (/android/i.test(ua)) {
@@ -2533,11 +2507,23 @@ window.nightApp = (function () {
     return Boolean(filter.name) && String((item && item.author) || "").trim().toLowerCase() === String(filter.name).toLowerCase();
   }
   function renderAuthorFilterBanner(boardType) {
-    var banner = byId(boardType === "jogak" ? "jogakAuthorFilterBanner" : "feedAuthorFilterBanner"), filter = authorFilterState[boardType];
-    if (!banner) return; if (!filter) { banner.style.display = "none"; banner.innerHTML = ""; return; }
+    var banner = byId(boardType === "jogak" ? "jogakAuthorFilterBanner" : "feedAuthorFilterBanner"), filter = authorFilterState[boardType], mineOnly = Boolean(boardMineOnly[boardType]);
+    if (!banner) return;
+    if (!filter && !mineOnly) { banner.style.display = "none"; banner.innerHTML = ""; return; }
     banner.style.display = "flex";
-    banner.innerHTML = '<span class="author-filter-banner-text">👤 ' + escapeHtml(filter.display || filter.name) + ' 작성 글 모아보기</span><button type="button" class="author-filter-clear-btn">전체 보기 ✕</button>';
-    banner.querySelector("button").onclick = function () { clearAuthorFilter(boardType); };
+    if (filter) {
+      banner.innerHTML = '<span class="author-filter-banner-text">👤 ' + escapeHtml(filter.display || filter.name) + ' 작성 글 모아보기</span><button type="button" class="author-filter-clear-btn">전체 보기 ✕</button>';
+      banner.querySelector("button").onclick = function () { clearAuthorFilter(boardType); };
+    } else {
+      banner.innerHTML = '<span class="author-filter-banner-text">📌 내가 작성한 ' + (boardType === "jogak" ? "조각" : "피드") + ' 모아보기</span><button type="button" class="author-filter-clear-btn">전체 보기 ✕</button>';
+      banner.querySelector("button").onclick = function () { clearBoardMineFilter(boardType); };
+    }
+  }
+  function clearBoardMineFilter(boardType) {
+    var n = boardType === "talk" ? "feed" : boardType;
+    boardMineOnly[n] = false; boardPageState[n] = 1;
+    if (n === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi(); }
+    renderBoardList(n, boardCache[n]);
   }
   function filterByAuthor(boardType, authorUid, authorName, authorDisplay) {
     var n = boardType === "talk" ? "feed" : boardType;
@@ -2549,10 +2535,28 @@ window.nightApp = (function () {
   }
   function clearAuthorFilter(boardType) { var n = boardType === "talk" ? "feed" : boardType; authorFilterState[n] = null; boardPageState[n] = 1; if (n === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi(); } renderBoardList(n, boardCache[n]); }
 
-  /* ===== 통합 뒤로가기 히스토리 & 스크롤 락 ===== */
+  /* ===== 통합 뒤로가기 히스토리 & 스크롤 락 (온디맨드 가드) ===== */
   function syncStickySearchTop() { var h = document.querySelector("header.sticky-top"); if (h) document.documentElement.style.setProperty("--sticky-header-h", Math.round(h.getBoundingClientRect().height || 58) + "px"); }
   var OVERLAY_IDS = ["lightboxModal","noticeModal","connectModal","igDmSheet","igDmInboxSheet","igFavListSheet","igReplySheet","igCreateSheet","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","docAdminModal","reportsModal","priceModal","infoDocModal","menuDrawer"];
-  var uiOverlayDepth = 0, isHandlingPopstate = false, backStepStack = [];
+  var uiOverlayDepth = 0, isHandlingPopstate = false, backStepStack = [], scrollLockGuardActive = false;
+  function scrollLockBlockHandler(e) {
+    if (!isBodyScrollLocked && !isAnyModalOrDrawerOpen()) return;
+    var d = byId("menuDrawer"); if (d && d.classList.contains("show") && d.contains(e.target)) return;
+    var mb = e.target && e.target.closest ? e.target.closest(".info-doc-body, .ig-sheet-body") : null;
+    if (mb && mb.scrollHeight > mb.clientHeight) return;
+    if (e.cancelable) e.preventDefault();
+  }
+  function setScrollLockGuardActive(on) {
+    if (on && !scrollLockGuardActive) {
+      window.addEventListener("wheel", scrollLockBlockHandler, { passive: false });
+      window.addEventListener("touchmove", scrollLockBlockHandler, { passive: false });
+      scrollLockGuardActive = true;
+    } else if (!on && scrollLockGuardActive) {
+      window.removeEventListener("wheel", scrollLockBlockHandler);
+      window.removeEventListener("touchmove", scrollLockBlockHandler);
+      scrollLockGuardActive = false;
+    }
+  }
   function pushBackStep(step) {
     if (isHandlingPopstate || !step) return;
     backStepStack.push(step);
@@ -2568,20 +2572,16 @@ window.nightApp = (function () {
       try { window.history.pushState({ uiStep: "overlay" }, "", window.location.href); } catch (e) {}
     }
     uiOverlayDepth = openCount;
-    if (openCount > 0) { if (!isBodyScrollLocked) { lockedScrollY = window.scrollY || 0; document.documentElement.classList.add("modal-locked"); document.body.style.top = "-" + lockedScrollY + "px"; document.body.classList.add("modal-locked"); isBodyScrollLocked = true; } return; }
+    if (openCount > 0) {
+      setScrollLockGuardActive(true);
+      if (!isBodyScrollLocked) { lockedScrollY = window.scrollY || 0; document.documentElement.classList.add("modal-locked"); document.body.style.top = "-" + lockedScrollY + "px"; document.body.classList.add("modal-locked"); isBodyScrollLocked = true; }
+      return;
+    }
+    setScrollLockGuardActive(false);
     var was = isBodyScrollLocked; document.documentElement.classList.remove("modal-locked"); document.body.classList.remove("modal-locked"); document.body.style.top = ""; isBodyScrollLocked = false;
     if (was) restoreScrollImmediate(lockedScrollY); else syncStickySearchTop();
   }
-  function initScrollLockGuards() {
-    var block = function (e) {
-      if (!isBodyScrollLocked && !isAnyModalOrDrawerOpen()) return;
-      var d = byId("menuDrawer"); if (d && d.classList.contains("show") && d.contains(e.target)) return;
-      var mb = e.target && e.target.closest ? e.target.closest(".info-doc-body, .ig-sheet-body") : null;
-      if (mb && mb.scrollHeight > mb.clientHeight) return;
-      e.preventDefault();
-    };
-    window.addEventListener("wheel", block, { passive: false }); window.addEventListener("touchmove", block, { passive: false });
-  }
+  function initScrollLockGuards() {}
 
   function normalizeContactTarget(raw) {
     var t = String(raw || "").trim(); if (!t) return null;
@@ -3866,42 +3866,6 @@ window.nightApp = (function () {
   });
 /* === [PART 6/7 END] === */
 /* === [PART 7/7 START] === */
-  /* ===== GA4 탭별 조회수 & 맞춤 클릭 이벤트 전송 ===== */
-  var lastTrackedTab = "";
-  var GA_TAB_META = {
-    guide: { path: "/night-guide/guide", title: "업소검색 · 나이트·클럽 가이드" },
-    jogak: { path: "/night-guide/jogak", title: "조각모임 · 나이트·클럽 가이드" },
-    feed: { path: "/night-guide/feed", title: "실시간 피드 · 나이트·클럽 가이드" },
-    profile: { path: "/night-guide/profile", title: "내 정보 · 나이트·클럽 가이드" }
-  };
-  function trackTabView(tab) {
-    var key = GA_TAB_META[tab] ? tab : "guide";
-    if (key === lastTrackedTab) return;
-    lastTrackedTab = key;
-    if (typeof window.gtag !== "function") return;
-    var meta = GA_TAB_META[key];
-    var baseOrigin = /^https?:$/i.test(window.location.protocol)
-      ? window.location.origin
-      : "https://choilangkk-svg.github.io";
-    window.gtag("event", "page_view", {
-      page_title: meta.title,
-      page_path: meta.path,
-      page_location: baseOrigin + meta.path
-    });
-  }
-  function trackEvent(eventName, params) {
-    if (!eventName || typeof window.gtag !== "function") return;
-    var payload = { transport_type: "beacon" };
-    if (params && typeof params === "object") {
-      Object.keys(params).forEach(function (k) {
-        var val = params[k];
-        if (val === undefined || val === null || val === "") return;
-        payload[k] = typeof val === "string" ? val.slice(0, 100) : val;
-      });
-    }
-    window.gtag("event", eventName, payload);
-  }
-
   /* ===== 게시판 CRUD & 피드/조각 렌더링 ===== */
   function getBoardEndpoint(boardType) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/" + (boardType === "jogak" ? "nightGuideJogakPosts" : "nightGuideFeedPosts") + ".json"; }
   function getBoardItemEndpoint(boardType, key) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/" + (boardType === "jogak" ? "nightGuideJogakPosts" : "nightGuideFeedPosts") + "/" + encodeURIComponent(key) + ".json"; }
@@ -4109,21 +4073,11 @@ window.nightApp = (function () {
             var cBtn = document.createElement("a"); cBtn.className = "jogak-openchat-btn" + (contact.type === "tel" ? " call-mode" : ""); cBtn.href = contact.href; cBtn.textContent = contact.label;
             if (contact.type === "url") {
               cBtn.target = "_blank"; cBtn.rel = "noopener noreferrer";
-              cBtn.onclick = function (e) {
-                return confirmJogakOpen(e, post.title || "조각모임", contact.href, true, {
-                  source: "jogak_post",
-                  target_name: post.title || "조각모임",
-                  region: post.region || ""
-                });
-              };
+              cBtn.onclick = function (e) { return confirmJogakOpen(e, post.title || "조각모임", contact.href, true); };
             } else {
               cBtn.onclick = function (e) {
                 e.preventDefault();
-                openPhoneChoiceModal("[" + (post.title || "조각모임") + "]\n연결 방법을 선택해 주세요.", contact.href, "전화 · 문자 연결", "", {
-                  source: "jogak_post",
-                  target_name: post.title || "조각모임",
-                  region: post.region || ""
-                });
+                openPhoneChoiceModal("[" + (post.title || "조각모임") + "]\n연결 방법을 선택해 주세요.", contact.href, "전화 · 문자 연결", "");
               };
             }
             body.appendChild(cBtn);
@@ -4276,14 +4230,7 @@ window.nightApp = (function () {
     var p = boardCache.jogak && boardCache.jogak[key]; if (!p) return;
     var url = DEFAULT_SHARE_BASE_URL + "?tab=jogak&jogak=" + encodeURIComponent(key);
     var txt = "[" + (p.kind === "female" ? "여자조각" : "남자조각") + "] " + (p.title || "") + "\n일시: " + (p.date || "") + " " + (p.time || "") + "\n장소: " + (p.region || p.venueType || "") + "\n" + url;
-    var usedKakao = tryKakaoSdkShare(p.title || "조각모임", txt, url);
-    trackEvent("click_share", {
-      source: "jogak_share",
-      target_name: p.title || "조각모임",
-      region: p.region || "",
-      share_method: usedKakao ? "kakao_sdk" : (navigator.share ? "copy_and_native" : "copy_only")
-    });
-    if (usedKakao) return;
+    if (tryKakaoSdkShare(p.title || "조각모임", txt, url)) return;
     copyTextSilently(txt);
     if (navigator.share) navigator.share({ title: p.title || "조각모임", text: txt }).catch(function () {});
   }
@@ -4389,47 +4336,9 @@ window.nightApp = (function () {
           var wr = document.createElement("div"); wr.className = "waiter-row";
           wr.innerHTML = '<div class="waiter-info"><span class="waiter-name">' + escapeHtml(w.name || "담당자") + '</span>' + (w.phone ? '<span class="waiter-phone">' + escapeHtml(formatPhoneDisplay(w.phone)) + '</span>' : '') + '</div>';
           var wb = document.createElement("div"); wb.className = "waiter-btns";
-          if (w.insta) {
-            var ia = document.createElement("a"); ia.className = "insta-btn"; ia.href = w.insta; ia.target = "_blank"; ia.rel = "noopener noreferrer"; ia.textContent = "인스타";
-            ia.onclick = function (e) {
-              e.preventDefault();
-              openConnectModal(KAKAO_MENT + "\n[" + (w.name || "담당자") + "] 인스타그램으로 이동할까요?", function () {
-                trackEvent("click_instagram", {
-                  source: "venue_waiter",
-                  venue_name: v.name || "",
-                  target_name: w.name || "담당자",
-                  region: v.region || ""
-                });
-                window.open(w.insta, "_blank", "noopener,noreferrer");
-              }, "인스타 연결");
-            };
-            wb.appendChild(ia);
-          }
-          if (w.kakao) {
-            var ka = document.createElement("a"); ka.className = "kakao-btn"; ka.href = w.kakao; ka.target = "_blank"; ka.rel = "noopener noreferrer"; ka.textContent = "오픈채팅";
-            ka.onclick = function (e) {
-              return confirmJogakOpen(e, w.name || "담당자", w.kakao, false, {
-                source: "venue_waiter",
-                venue_name: v.name || "",
-                target_name: w.name || "담당자",
-                region: v.region || ""
-              });
-            };
-            wb.appendChild(ka);
-          }
-          if (w.phone) {
-            var ca = document.createElement("a"); ca.className = "call-btn"; ca.href = "tel:" + String(w.phone).replace(/[^0-9+]/g, ""); ca.textContent = "전화";
-            ca.onclick = function (e) {
-              e.preventDefault();
-              openPhoneChoiceModal(KAKAO_MENT + "\n" + (w.name || "담당자") + "에게 연결할까요?", w.phone, "전화 · 문자 연결", "꿀밤 보고 연락드립니다.\n", {
-                source: "venue_waiter",
-                venue_name: v.name || "",
-                target_name: w.name || "담당자",
-                region: v.region || ""
-              });
-            };
-            wb.appendChild(ca);
-          }
+          if (w.insta) { var ia = document.createElement("a"); ia.className = "insta-btn"; ia.href = w.insta; ia.target = "_blank"; ia.rel = "noopener noreferrer"; ia.textContent = "인스타"; ia.onclick = function (e) { e.preventDefault(); openConnectModal(KAKAO_MENT + "\n[" + (w.name || "담당자") + "] 인스타그램으로 이동할까요?", function () { window.open(w.insta, "_blank", "noopener,noreferrer"); }, "인스타 연결"); }; wb.appendChild(ia); }
+          if (w.kakao) { var ka = document.createElement("a"); ka.className = "kakao-btn"; ka.href = w.kakao; ka.target = "_blank"; ka.rel = "noopener noreferrer"; ka.textContent = "오픈채팅"; ka.onclick = function (e) { return confirmJogakOpen(e, w.name || "담당자", w.kakao); }; wb.appendChild(ka); }
+          if (w.phone) { var ca = document.createElement("a"); ca.className = "call-btn"; ca.href = "tel:" + String(w.phone).replace(/[^0-9+]/g, ""); ca.textContent = "전화"; ca.onclick = function (e) { e.preventDefault(); openPhoneChoiceModal(KAKAO_MENT + "\n" + (w.name || "담당자") + "에게 연결할까요?", w.phone, "전화 · 문자 연결", "꿀밤 보고 연락드립니다.\n"); }; wb.appendChild(ca); }
           wr.appendChild(wb); wl.appendChild(wr);
         });
       } else {
@@ -4439,45 +4348,18 @@ window.nightApp = (function () {
         var wbEmpty = document.createElement("div"); wbEmpty.className = "waiter-btns";
         if (hasActualInfo(v.instaUrl)) {
           var iaEmpty = document.createElement("a"); iaEmpty.className = "insta-btn"; iaEmpty.href = v.instaUrl; iaEmpty.target = "_blank"; iaEmpty.rel = "noopener noreferrer"; iaEmpty.textContent = "인스타";
-          iaEmpty.onclick = function (e) {
-            e.preventDefault();
-            openConnectModal(KAKAO_MENT + "\n[" + (v.name || "업소") + "] 인스타그램으로 이동할까요?", function () {
-              trackEvent("click_instagram", {
-                source: "venue_main",
-                venue_name: v.name || "",
-                target_name: v.name || "업소",
-                region: v.region || ""
-              });
-              window.open(v.instaUrl, "_blank", "noopener,noreferrer");
-            }, "인스타 연결");
-          };
+          iaEmpty.onclick = function (e) { e.preventDefault(); openConnectModal(KAKAO_MENT + "\n[" + (v.name || "업소") + "] 인스타그램으로 이동할까요?", function () { window.open(v.instaUrl, "_blank", "noopener,noreferrer"); }, "인스타 연결"); };
           wbEmpty.appendChild(iaEmpty);
         }
         if (hasActualInfo(v.naverUrl)) {
           var naEmpty = document.createElement("a"); naEmpty.className = "naver-link-btn"; naEmpty.href = toMobileNaverUrl(v.naverUrl); naEmpty.target = "_blank"; naEmpty.rel = "noopener noreferrer"; naEmpty.textContent = "네이버";
-          naEmpty.onclick = function () {
-            trackEvent("click_naver_link", {
-              source: "venue_main",
-              venue_name: v.name || "",
-              target_name: v.name || "업소",
-              region: v.region || ""
-            });
-          };
           wbEmpty.appendChild(naEmpty);
         }
         if (hasActualInfo(v.phone)) {
           var caEmpty = document.createElement("a"); caEmpty.className = "call-btn";
           caEmpty.href = "tel:" + String(v.phone).replace(/[^0-9+]/g, "");
           caEmpty.textContent = "전화";
-          caEmpty.onclick = function (e) {
-            e.preventDefault();
-            openPhoneChoiceModal(KAKAO_MENT + "\n" + (v.name || "업소") + "로 연결할까요?", v.phone, "전화 · 문자 연결", "꿀밤 보고 연락드립니다.\n", {
-              source: "venue_main",
-              venue_name: v.name || "",
-              target_name: v.name || "업소",
-              region: v.region || ""
-            });
-          };
+          caEmpty.onclick = function (e) { e.preventDefault(); openPhoneChoiceModal(KAKAO_MENT + "\n" + (v.name || "업소") + "로 연결할까요?", v.phone, "전화 · 문자 연결", "꿀밤 보고 연락드립니다.\n"); };
           wbEmpty.appendChild(caEmpty);
         }
         if (wbEmpty.childNodes.length) wrEmpty.appendChild(wbEmpty);
@@ -4568,15 +4450,11 @@ window.nightApp = (function () {
     m.classList.add("show"); syncBodyScrollLock();
   }
 
-  function openPhoneChoiceModal(desc, rawPhone, title, smsBody, trackMeta) {
+  function openPhoneChoiceModal(desc, rawPhone, title, smsBody) {
     var digits = String(rawPhone || "").replace(/^tel:/i, "").replace(/[^0-9]/g, "");
     if (!digits) return;
-    var meta = Object.assign({ source: "unknown" }, trackMeta || {});
     if (!/^010/.test(digits)) {
-      openConnectModal(desc, function () {
-        trackEvent("click_call", meta);
-        window.location.href = "tel:" + digits;
-      }, "전화 연결");
+      openConnectModal(desc, function () { window.location.href = "tel:" + digits; }, "전화 연결");
       return;
     }
     var sep = /iphone|ipad|ipod/i.test(navigator.userAgent || "") ? "&" : "?";
@@ -4603,31 +4481,16 @@ window.nightApp = (function () {
       closeBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); };
     }
     m.onclick = function (e) { if (e.target === m) { m.classList.remove("show"); syncBodyScrollLock(); } };
-    noBtn.onclick = function () {
-      m.classList.remove("show"); syncBodyScrollLock();
-      trackEvent("click_sms", meta);
-      window.location.href = smsHref;
-    };
-    yesBtn.onclick = function () {
-      m.classList.remove("show"); syncBodyScrollLock();
-      trackEvent("click_call", meta);
-      window.location.href = "tel:" + digits;
-    };
+    noBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); window.location.href = smsHref; };
+    yesBtn.onclick = function () { m.classList.remove("show"); syncBodyScrollLock(); window.location.href = "tel:" + digits; };
     m.classList.add("show"); syncBodyScrollLock();
   }
 
-  function confirmJogakOpen(ev, name, url, skipMent, trackMeta) {
+  function confirmJogakOpen(ev, name, url, skipMent) {
     if (ev && ev.preventDefault) ev.preventDefault();
     var hideMent = Boolean(skipMent) || String(name || "").indexOf("조각방") !== -1;
     var msg = (hideMent ? "" : (KAKAO_MENT + "\n")) + "[" + name + "] 오픈채팅으로 이동할까요?";
-    var meta = Object.assign({
-      source: String(name || "").indexOf("조각방") !== -1 ? "menu_room" : "openchat",
-      target_name: String(name || "오픈채팅")
-    }, trackMeta || {});
-    openConnectModal(msg, function () {
-      trackEvent("click_openchat", meta);
-      window.open(url, "_blank", "noopener,noreferrer");
-    }, "오픈채팅 연결");
+    openConnectModal(msg, function () { window.open(url, "_blank", "noopener,noreferrer"); }, "오픈채팅 연결");
     return false;
   }
 
@@ -4705,14 +4568,14 @@ window.nightApp = (function () {
     else openNoticeModal("홈 화면 추가", "브라우저 메뉴에서 '홈 화면에 추가'를 눌러 앱처럼 사용해 보세요.");
   }
 
-  /* ===== 하단 5탭 전환 (15초 쿨다운 + 뒤로가기 히스토리 + GA4 조회수) ===== */
+  /* ===== 하단 5탭 전환 (15초 쿨다운 + 뒤로가기 히스토리) ===== */
   function refreshTabData(tab, force) {
     var now = Date.now();
     if (tab === "jogak") {
       updateJogakNowMeta();
+      renderStoryBar();
       if (force || (now - lastTabFetchAt.jogak > 15000)) loadBoardPosts("jogak", true);
     } else if (tab === "feed") {
-      renderStoryBar();
       if (force || (now - lastTabFetchAt.feed > 15000)) loadBoardPosts("feed", true);
     } else if (tab === "profile") {
       renderProfileTab();
@@ -4726,13 +4589,15 @@ window.nightApp = (function () {
     var navMap = { guide: "navBtnGuide", jogak: "navBtnJogak", feed: "navBtnFeed", profile: "navBtnProfile" };
     MAIN_TABS.forEach(function (t) {
       var p = byId(map[t]), nb = byId(navMap[t]);
-      if (p) { if (t === "guide") p.style.display = (next === "guide") ? "block" : "none"; else p.classList.toggle("active", next === t); }
+      if (p) {
+        if (t === "guide") { p.style.display = ""; p.classList.toggle("is-hidden", next !== "guide"); }
+        else p.classList.toggle("active", next === t);
+      }
       if (nb) { nb.classList.toggle("active", next === t); nb.setAttribute("aria-selected", next === t ? "true" : "false"); }
     });
     if (!deferLoad) refreshTabData(next, false);
     if (!skipAnim) { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }
     syncStickySearchTop();
-    trackTabView(next);
   }
   function switchMainTab(tab) {
     if (tab && tab !== activeMainTab) pushBackStep({ type: "tab", prevTab: activeMainTab });
@@ -4774,13 +4639,14 @@ window.nightApp = (function () {
     });
   }
 
-  /* ===== 메인 탭 좌우 스와이프 ===== */
+  /* ===== 메인 탭 좌우 스와이프 (리플로우·블러 부하 제거) ===== */
   function initMainTabSwipe() {
     var mainEl = byId("swipeMain"); if (!mainEl) return;
     var drawerEl = byId("menuDrawer"), backdropEl = byId("menuBackdrop");
     var panelIds = { guide: "tabPanelGuide", jogak: "tabPanelJogak", feed: "tabPanelFeed", profile: "tabPanelProfile" };
     var sx = 0, sy = 0, dx = 0, startTime = 0, tracking = false, lockedAxis = "", pullingDrawer = false, rafId = 0;
     var peekEl = null, peekDir = 0, isFinishing = false;
+    var cachedW = 360, cachedDw = 300, cachedScrollY = 0;
 
     var isIgnoredTarget = function (el) {
       if (!el || !el.closest) return false;
@@ -4800,14 +4666,14 @@ window.nightApp = (function () {
       if (targetIdx < 0 || targetIdx >= MAIN_TABS.length) return;
       var el = byId(panelIds[MAIN_TABS[targetIdx]]); if (!el) return;
       peekEl = el; peekDir = dir;
-      var topOffset = Math.max(0, window.scrollY || 0);
       el.classList.add("swipe-peek-pane");
-      el.style.top = topOffset + "px";
-      el.style.transform = "translate3d(" + (dir > 0 ? "calc(100% + 16px)" : "calc(-100% - 16px)") + ",0,0)";
+      el.style.top = cachedScrollY + "px";
+      el.style.transform = "translate3d(" + (dir > 0 ? (cachedW + 16) : -(cachedW + 16)) + "px,0,0)";
     };
     var resetImmediate = function () {
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       tracking = false; lockedAxis = ""; dx = 0; isFinishing = false;
+      document.body.classList.remove("is-swiping");
       if (pullingDrawer && drawerEl) {
         pullingDrawer = false; drawerEl.classList.remove("dragging"); drawerEl.style.transform = "";
         if (backdropEl && !drawerEl.classList.contains("show")) backdropEl.classList.remove("show");
@@ -4817,22 +4683,26 @@ window.nightApp = (function () {
       mainEl.style.transform = "";
     };
 
-    document.addEventListener("touchstart", function (e) {
+    mainEl.addEventListener("touchstart", function (e) {
       if (isFinishing || isAnyModalOrDrawerOpen() || !e.touches || e.touches.length !== 1) return;
       if (isIgnoredTarget(e.target)) return;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       clearPeek();
       mainEl.classList.remove("swiping", "swipe-animating"); mainEl.style.transform = "";
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; startTime = Date.now();
+      cachedW = mainEl.offsetWidth || window.innerWidth || 360;
+      cachedDw = drawerEl ? (drawerEl.offsetWidth || 300) : 300;
+      cachedScrollY = Math.max(0, window.scrollY || 0);
       lockedAxis = ""; pullingDrawer = false; tracking = true;
     }, { passive: true });
 
-    document.addEventListener("touchmove", function (e) {
+    mainEl.addEventListener("touchmove", function (e) {
       if (!tracking || !e.touches || e.touches.length !== 1) return;
       var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
       if (!lockedAxis) {
         if (Math.abs(cx) < 10 && Math.abs(cy) < 10) return;
-        lockedAxis = Math.abs(cx) > Math.abs(cy) * 1.2 ? "x" : "y";
+        lockedAxis = Math.abs(cx) > Math.abs(cy) * 1.25 ? "x" : "y";
+        if (lockedAxis === "x") document.body.classList.add("is-swiping");
       }
       if (lockedAxis !== "x") { tracking = false; return; }
       if (e.cancelable) e.preventDefault();
@@ -4840,14 +4710,15 @@ window.nightApp = (function () {
       var curIdx = MAIN_TABS.indexOf(activeMainTab);
       dx = cx;
       if (curIdx === MAIN_TABS.length - 1 && cx < 0 && drawerEl) {
-        pullingDrawer = true; clearPeek(); mainEl.style.transform = "";
-        if (backdropEl) backdropEl.classList.add("show");
+        if (!pullingDrawer) {
+          pullingDrawer = true; clearPeek(); mainEl.style.transform = "";
+          drawerEl.classList.add("dragging");
+          if (backdropEl) backdropEl.classList.add("show");
+        }
         if (!rafId) {
           rafId = requestAnimationFrame(function () {
             rafId = 0; if (!tracking || !pullingDrawer) return;
-            var dw = drawerEl.offsetWidth || 300;
-            drawerEl.classList.add("dragging");
-            drawerEl.style.transform = "translate3d(" + Math.max(0, dw + dx) + "px,0,0)";
+            drawerEl.style.transform = "translate3d(" + Math.max(0, cachedDw + dx) + "px,0,0)";
           });
         }
         return;
@@ -4871,7 +4742,7 @@ window.nightApp = (function () {
       }
     }, { passive: false });
 
-    document.addEventListener("touchend", function () {
+    mainEl.addEventListener("touchend", function () {
       if (!tracking) return;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       var movedX = dx, axis = lockedAxis, elapsed = Math.max(1, Date.now() - startTime);
@@ -4880,72 +4751,102 @@ window.nightApp = (function () {
       mainEl.classList.remove("swiping");
 
       if (wasPullingDrawer && drawerEl) {
+        document.body.classList.remove("is-swiping");
         drawerEl.classList.remove("dragging"); drawerEl.style.transform = "";
         if (movedX <= -55 || (movedX <= -24 && velocity >= 0.32)) toggleMenuDrawer(true);
         else if (backdropEl) backdropEl.classList.remove("show");
         return;
       }
-      var curIdx = MAIN_TABS.indexOf(activeMainTab), w = mainEl.offsetWidth || window.innerWidth || 360;
-      var isFlick = Math.abs(movedX) >= 24 && velocity >= 0.32, isDragEnough = Math.abs(movedX) >= w * 0.22;
+      if (axis !== "x") { document.body.classList.remove("is-swiping"); return; }
 
-      if (axis === "x" && (isFlick || isDragEnough)) {
+      var finished = false;
+      var targetNextTab = null, targetPrevTab = activeMainTab;
+      var finish = function () {
+        if (finished) return;
+        finished = true;
+        clearTimeout(tabAnimTimer);
+        mainEl.removeEventListener("transitionend", onEnd);
+        clearPeek();
+        mainEl.classList.remove("swipe-animating");
+        mainEl.style.transform = "";
+        document.body.classList.remove("is-swiping");
+        isFinishing = false;
+        if (targetNextTab) {
+          document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
+          pushBackStep({ type: "tab", prevTab: targetPrevTab });
+          applyTabPanels(targetNextTab, true, true);
+          refreshTabData(targetNextTab, false);
+        }
+      };
+      var onEnd = function (ev) { if (ev.target === mainEl) finish(); };
+
+      if (Math.abs(movedX) < 1) { finish(); return; }
+
+      var curIdx = MAIN_TABS.indexOf(activeMainTab);
+      var isFlick = Math.abs(movedX) >= 24 && velocity >= 0.32, isDragEnough = Math.abs(movedX) >= cachedW * 0.22;
+
+      if (isFlick || isDragEnough) {
         var dir = movedX < 0 ? 1 : -1, nextIdx = curIdx + dir;
         if (nextIdx >= 0 && nextIdx < MAIN_TABS.length) {
-          var prevTab = activeMainTab, nextTab = MAIN_TABS[nextIdx];
-          isFinishing = true; mainEl.classList.add("swipe-animating");
-          mainEl.style.transform = "translate3d(" + (dir > 0 ? ("-" + (w + 16) + "px") : ((w + 16) + "px")) + ",0,0)";
-          clearTimeout(tabAnimTimer);
-          tabAnimTimer = setTimeout(function () {
-            clearPeek(); mainEl.classList.remove("swipe-animating"); mainEl.style.transform = "";
-            document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
-            pushBackStep({ type: "tab", prevTab: prevTab });
-            applyTabPanels(nextTab, true, true);
-            isFinishing = false;
-            refreshTabData(nextTab, false);
-          }, 240);
+          targetNextTab = MAIN_TABS[nextIdx];
+          isFinishing = true;
+          mainEl.addEventListener("transitionend", onEnd);
+          mainEl.classList.add("swipe-animating");
+          mainEl.style.transform = "translate3d(" + (dir > 0 ? -(cachedW + 16) : (cachedW + 16)) + "px,0,0)";
+          tabAnimTimer = setTimeout(finish, 260);
           return;
         }
       }
-      isFinishing = true; mainEl.classList.add("swipe-animating"); mainEl.style.transform = "translate3d(0,0,0)";
-      clearTimeout(tabAnimTimer);
-      tabAnimTimer = setTimeout(function () {
-        clearPeek(); mainEl.classList.remove("swipe-animating"); mainEl.style.transform = ""; isFinishing = false;
-      }, 240);
+      isFinishing = true;
+      mainEl.addEventListener("transitionend", onEnd);
+      mainEl.classList.add("swipe-animating");
+      mainEl.style.transform = "translate3d(0,0,0)";
+      tabAnimTimer = setTimeout(finish, 260);
     }, { passive: true });
-    document.addEventListener("touchcancel", resetImmediate, { passive: true });
+    mainEl.addEventListener("touchcancel", resetImmediate, { passive: true });
   }
 
   function initDrawerSwipe() {
-    var d = byId("menuDrawer"); if (!d) return;
-    var sx = 0, sy = 0, dx = 0, tracking = false, rafId = 0;
+    var d = byId("menuDrawer"), b = byId("menuBackdrop"); if (!d) return;
+    var sx = 0, sy = 0, dx = 0, tracking = false, lockedAxis = "", rafId = 0;
     var resetDrawer = function () {
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      tracking = false; dx = 0; d.classList.remove("dragging"); d.style.transform = "";
+      tracking = false; lockedAxis = ""; dx = 0;
+      d.classList.remove("dragging"); d.style.transform = "";
     };
-    document.addEventListener("touchstart", function (e) {
-      if (!d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; tracking = true;
-    }, { passive: true });
-    document.addEventListener("touchmove", function (e) {
-      if (!tracking || !d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
-      var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
-      if (cx > 10 && Math.abs(cx) > Math.abs(cy) * 1.15) {
+    var bindTarget = function (el) {
+      if (!el) return;
+      el.addEventListener("touchstart", function (e) {
+        if (!d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; lockedAxis = ""; tracking = true;
+      }, { passive: true });
+      el.addEventListener("touchmove", function (e) {
+        if (!tracking || !d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
+        var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
+        if (!lockedAxis) {
+          if (Math.abs(cx) < 10 && Math.abs(cy) < 10) return;
+          lockedAxis = (cx > 0 && Math.abs(cx) > Math.abs(cy) * 1.2) ? "x" : "y";
+        }
+        if (lockedAxis !== "x") { tracking = false; return; }
         if (e.cancelable) e.preventDefault();
-        dx = cx;
+        dx = Math.max(0, cx);
         if (!rafId) {
           rafId = requestAnimationFrame(function () {
             rafId = 0; if (!tracking) return;
-            d.classList.add("dragging"); d.style.transform = "translate3d(" + dx + "px,0,0)";
+            d.classList.add("dragging");
+            d.style.transform = "translate3d(" + dx + "px,0,0)";
           });
         }
-      }
-    }, { passive: false });
-    document.addEventListener("touchend", function () {
-      if (!tracking) return;
-      var moved = dx; resetDrawer();
-      if (moved > 55) toggleMenuDrawer(false);
-    }, { passive: true });
-    document.addEventListener("touchcancel", resetDrawer, { passive: true });
+      }, { passive: false });
+      el.addEventListener("touchend", function () {
+        if (!tracking) return;
+        var moved = dx, axis = lockedAxis; resetDrawer();
+        if (axis === "x" && moved > 55) toggleMenuDrawer(false);
+      }, { passive: true });
+      el.addEventListener("touchcancel", resetDrawer, { passive: true });
+    };
+    bindTarget(d);
+    bindTarget(b);
   }
 
   /* ===== 초기화 (게시판 초기 중복 다운로드 제거) ===== */
@@ -4963,8 +4864,7 @@ window.nightApp = (function () {
     var startTab = getSavedTab();
     syncJogakFilterUi();
     applyTabPanels(startTab, true, true);
-    if (startTab === "jogak") updateJogakNowMeta();
-    else if (startTab === "feed") renderStoryBar();
+    if (startTab === "jogak") { updateJogakNowMeta(); renderStoryBar(); }
     else if (startTab === "profile") { renderProfileTab(); loadDmInbox(); }
 
     loadBoardPosts("jogak", startTab !== "jogak");
