@@ -263,12 +263,11 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 .skeleton-line{height:14px;border-radius:8px;background:linear-gradient(90deg,var(--surface-3) 25%,var(--surface-2) 50%,var(--surface-3) 75%);background-size:200% 100%;animation:skShimmer 1.2s infinite linear}
 .skeleton-line.w-40{width:40%}.skeleton-line.w-70{width:70%}.skeleton-line.w-100{width:100%;height:42px}
 @keyframes skShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-/* === [PART 1/7 END] === */
-/* === [PART 2/7 START] === */
+
 .drawer-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,0.54);backdrop-filter:blur(4px);z-index:990;display:none;overscroll-behavior:contain;touch-action:none}
 .drawer-backdrop.show{display:block}
-.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);background-color:var(--surface);box-shadow:none;visibility:hidden;z-index:995;transform:translate3d(100%,0,0);transition:transform .22s cubic-bezier(.22,1,.36,1),visibility .22s;display:flex;flex-direction:column;padding:16px 14px calc(22px + env(safe-area-inset-bottom, 0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;will-change:transform}
-.drawer-panel.show,.drawer-panel.dragging{visibility:visible;box-shadow:-14px 0 38px rgba(0,0,0,0.32)}
+.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);background-color:var(--surface);box-shadow:none;visibility:hidden;z-index:995;transform:translate3d(100%,0,0);transition:transform .22s cubic-bezier(.22,1,.36,1),visibility .22s;display:flex;flex-direction:column;padding:16px 14px calc(22px + env(safe-area-inset-bottom, 0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;will-change:auto}
+.drawer-panel.show,.drawer-panel.dragging{visibility:visible;box-shadow:-14px 0 38px rgba(0,0,0,0.32);will-change:transform}
 .drawer-panel.show{transform:translate3d(0,0,0)}
 .drawer-panel.dragging{transition:none !important}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border-soft)}
@@ -333,7 +332,7 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 main{position:relative;min-height:calc(100dvh - 130px);touch-action:pan-y}
 main.swiping{transition:none !important;will-change:transform}
 main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-change:transform}
-.swipe-peek-pane{display:block !important;position:absolute !important;left:0;top:0;width:100%;pointer-events:none;z-index:2}
+.swipe-peek-pane{display:block !important;position:absolute !important;left:0;top:0;width:100%;height:100dvh;overflow:hidden;pointer-events:none;z-index:2;contain:layout paint style;will-change:transform}
 
 .panel{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:var(--card-shadow)}
 .panel.compact-board-panel{padding:12px 13px;margin:0 0 12px;border-radius:18px}
@@ -396,8 +395,9 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 #regionFilters .filter-chip.on{background-color:#111318;border-color:#111318;color:#ffffff}
 .filter-expand-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:30px;height:32px;padding:0;border-radius:9px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text-muted);font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:transform .16s}
 .filter-line.expanded .filter-expand-btn{transform:rotate(180deg);border-color:var(--ig-rose);color:var(--ig-rose-dark)}
-
-.venue-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--card-shadow);scroll-margin-top:calc(var(--sticky-header-h,58px) + 64px);transition:border-color .2s,box-shadow .2s;contain:layout style}
+/* === [PART 1/7 END] === */
+/* === [PART 2/7 START] === */
+.venue-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--card-shadow);scroll-margin-top:calc(var(--sticky-header-h,58px) + 64px);transition:border-color .2s,box-shadow .2s;contain:layout style;content-visibility:auto;contain-intrinsic-size:auto 320px}
 .venue-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.26),var(--card-shadow)}
 .venue-top{margin-bottom:12px}
 .badges-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:9px}
@@ -538,7 +538,7 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .jogak-modal-submit{display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:12px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
 .jogak-modal-submit:disabled{opacity:0.55;cursor:not-allowed}
 
-.post-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 15px 13px;box-shadow:var(--card-shadow);scroll-margin-top:80px;contain:layout style}
+.post-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 15px 13px;box-shadow:var(--card-shadow);scroll-margin-top:80px;contain:layout style;content-visibility:auto;contain-intrinsic-size:auto 300px}
 .post-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.25),var(--card-shadow)}
 .post-head{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border-soft)}
 .post-head-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
@@ -813,6 +813,14 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 .ig-sheet-card{max-height:92% !important;display:flex !important;flex-direction:column !important}
 .ig-sheet-body{flex:1 1 auto !important;min-height:0 !important;overflow-y:auto !important}
 #igReplyTargetBanner,#igReplySheetForm,#igDmForm{flex-shrink:0 !important}
+
+/* 스와이프·서랍 드래그 중 GPU 블러 재합성 일시 해제 */
+body.is-swiping .sticky-top,
+body.is-swiping .ig-bottom-nav,
+body.is-swiping .drawer-backdrop{
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
 </style>
 </head>
 <!-- === [PART 2/7 END] === -->
@@ -959,7 +967,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
           <input id="feedGuestPassword" class="board-input" type="password" maxlength="24" placeholder="비번 (4자+)">
         </div>
         <div class="feed-inline-form">
-          <textarea id="feedContent" class="board-textarea" rows="1" maxlength="500" autocomplete="off" placeholder="지금 어디야? 실시간 현장 공유..." oninput="nightApp.autoGrowTextarea(this)" required></textarea>
+          <textarea id="feedContent" class="board-textarea" rows="1" maxlength="500" autocomplete="off" placeholder="지금 어디야? 실시간 현장 공유..." oninput="nightApp.autoGrowTextarea(this)"></textarea>
           <button type="submit" id="feedSubmitBtn" class="board-submit-btn">등록</button>
         </div>
         <div class="feed-photo-stack">
@@ -1272,7 +1280,7 @@ html[data-theme="dark"] .venue-card.cat-partner .cat-badge{color:#5eead4}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <!-- === [PART 3/7 END] === -->
 <!-- === [PART 4/7 START] === -->
-<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
@@ -1296,6 +1304,7 @@ window.nightApp = (function () {
   var LIKE_STORAGE_KEY = "nightGuideLikedPostsV1";
   var FAV_STORAGE_KEY = "nightGuideFavoriteVenuesV1";
   var MY_POSTS_STORAGE_KEY = "nightGuideMyPostsV1";
+  var MY_REPLIES_STORAGE_KEY = "nightGuideMyRepliesV1";
   var MY_NICKNAMES_STORAGE_KEY = "nightGuideMyNicknamesV1";
   var PROFILE_STORAGE_KEY = "nightGuideProfileV1";
   var USER_STORAGE_KEY = "nightGuideRegisteredUserV1";
@@ -1411,8 +1420,8 @@ window.nightApp = (function () {
   var expandedClosedJogak = {}, replyTargetState = {};
   var activeReplySheet = null;
   var boardCache = { jogak: {}, feed: {} }, boardPageState = { jogak: 1, feed: 1 };
-  var feedPhotoDraft = { dataUrl: "", name: "" };
-  var toastTimer = null, hashFocusTimer = null, jogakTickTimer = null, tabAnimTimer = null, searchDebounceTimer = null;
+  var feedPhotoDraft = { dataUrl: "", file: null, objectUrl: "", name: "" };
+  var toastTimer = null, hashFocusTimer = null, jogakTickTimer = null, tabAnimTimer = null, searchDebounceTimer = null, renderRafId = 0;
   var deferredInstallPrompt = null, lockedScrollY = 0, isBodyScrollLocked = false;
   var memberModalTarget = null, isSubmittingJogak = false, submittingReplyMap = {};
 
@@ -1421,6 +1430,13 @@ window.nightApp = (function () {
   function valOrNoInfo(val) { return hasActualInfo(val) ? String(val).trim() : NO_INFO; }
   function compactText(val) { return String(val || "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim(); }
   function normalizeJogakSeat(val) { var t = String(val || "").trim(); return JOGAK_SEATS.indexOf(t) !== -1 ? t : ""; }
+  function scheduleRender() {
+    if (renderRafId) return;
+    renderRafId = requestAnimationFrame(function () {
+      renderRafId = 0;
+      render();
+    });
+  }
 
   /* ===== 기기 자동 다크모드 & 수동 전환/자동 복귀 ===== */
   var themeMediaQuery = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)")) || null;
@@ -1499,7 +1515,7 @@ window.nightApp = (function () {
     if (!isRealAdminAccount()) return;
     adminModeEnabled = Boolean(enabled);
     saveAdminModePref(adminModeEnabled);
-    syncAdminModeUi(); renderCommunityMenus(); render();
+    syncAdminModeUi(); renderCommunityMenus(); scheduleRender();
     if (adminModeEnabled) refreshAdminReportCount();
     ["jogak","feed"].forEach(function (t) { if (Object.keys(boardCache[t] || {}).length) renderBoardList(t, boardCache[t]); });
   }
@@ -1651,7 +1667,7 @@ window.nightApp = (function () {
     var photo = (prof && prof.photo) || (posts[0] && posts[0].photo) || "";
     st.photo = photo;
     var bio = (prof && prof.bio) ? String(prof.bio).trim() : "";
-    var avatarInner = photo ? ('<img src="' + escapeHtml(photo) + '" alt="프로필 사진">') : "";
+    var avatarInner = photo ? ('<img src="' + escapeHtml(photo) + '" alt="프로필 사진" decoding="async">') : "";
     var avatarClick = photo ? ' onclick="nightApp.openMemberAvatarLightbox()" title="눌러서 크게 보기" style="width:54px;height:54px;cursor:zoom-in;"' : ' style="width:54px;height:54px;cursor:default;"';
     var canDm = Boolean(st.uid && (!currentUser || String(currentUser.uid) !== st.uid));
     var dmBtnHtml = canDm ? '<button type="button" class="dm-send-profile-btn" onclick="nightApp.openMemberDm()">✉️ 1:1 쪽지 보내기</button>' : '';
@@ -1661,23 +1677,33 @@ window.nightApp = (function () {
     var totalPages = Math.max(1, Math.ceil(posts.length / MEMBER_POSTS_PAGE_SIZE));
     st.page = Math.max(1, Math.min(totalPages, st.page || 1));
     var slice = posts.slice((st.page - 1) * MEMBER_POSTS_PAGE_SIZE, st.page * MEMBER_POSTS_PAGE_SIZE);
-    html += '<div class="info-doc-sec"><div class="info-doc-sec-title">작성글 (' + posts.length + '건) · 누르면 이동</div>';
-    if (slice.length) {
-      slice.forEach(function (it) {
-        html += '<button type="button" class="member-post-jump-btn" onclick="nightApp.jumpFromMemberModal(\'' + escapeHtml(it.type) + '\',\'' + escapeHtml(it.key) + '\');">[' + escapeHtml(it.label) + '] ' + escapeHtml(String(it.title).slice(0, 60)) + '</button>';
-      });
-      if (totalPages > 1) {
-        html += '<div class="member-modal-pag">';
-        for (var i = 1; i <= totalPages; i++) {
-          html += '<button type="button" class="page-btn' + (i === st.page ? ' active' : '') + '" onclick="nightApp.setMemberModalPage(' + i + ')">' + i + '</button>';
-        }
-        html += '</div>';
+    html += '<div class="info-doc-sec"><div class="info-doc-sec-title">작성글 (' + posts.length + '건) · 누르면 이동</div><div id="memberModalPostsWrap"></div>';
+    if (totalPages > 1) {
+      html += '<div class="member-modal-pag">';
+      for (var i = 1; i <= totalPages; i++) {
+        html += '<button type="button" class="page-btn' + (i === st.page ? ' active' : '') + '" onclick="nightApp.setMemberModalPage(' + i + ')">' + i + '</button>';
       }
-    } else html += '<p class="info-doc-sec-desc">작성글이 없습니다.</p>';
+      html += '</div>';
+    }
     html += '</div>';
     body.innerHTML = html;
     var bioP = body.querySelector(".member-modal-bio");
     if (bioP && bio) appendLinkifiedText(bioP, bio);
+    var pWrap = byId("memberModalPostsWrap");
+    if (pWrap) {
+      if (!slice.length) {
+        pWrap.innerHTML = '<p class="info-doc-sec-desc">작성글이 없습니다.</p>';
+      } else {
+        slice.forEach(function (it) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "member-post-jump-btn";
+          b.textContent = "[" + it.label + "] " + String(it.title).slice(0, 60);
+          b.onclick = function () { jumpFromMemberModal(it.type, it.key); };
+          pWrap.appendChild(b);
+        });
+      }
+    }
   }
   function jumpFromMemberModal(boardType, postKey) {
     var prevTab = activeMainTab;
@@ -1785,8 +1811,7 @@ window.nightApp = (function () {
     });
   }
   function closeReportsModal() { byId("reportsModal").classList.remove("show"); syncBodyScrollLock(); }
-  /* === [PART 4/7 END] === */
-  /* === [PART 5/7 START] === */
+
   /* ===== 담당자 GUI 편집기 ===== */
   function addWaiterEditorRow(w) {
     var wrap = byId("veWaitersEditor"); if (!wrap) return;
@@ -1835,7 +1860,7 @@ window.nightApp = (function () {
     if (!listEl) return; listEl.innerHTML = "";
     arr.forEach(function (src, idx) {
       var box = document.createElement("div"); box.className = "ve-photo-thumb";
-      var img = document.createElement("img"); img.src = src; img.alt = "첨부 사진 " + (idx + 1); img.onclick = function () { openLightboxGallery(arr, idx); };
+      var img = document.createElement("img"); img.src = src; img.alt = "첨부 사진 " + (idx + 1); img.decoding = "async"; img.onclick = function () { openLightboxGallery(arr, idx); };
       var del = document.createElement("button"); del.type = "button"; del.className = "ve-photo-del"; del.textContent = "✕"; del.onclick = function () { removeVenueEditPhoto(field, idx); };
       box.appendChild(img); box.appendChild(del); listEl.appendChild(box);
     });
@@ -1860,7 +1885,8 @@ window.nightApp = (function () {
     }
     processNext();
   }
-
+  /* === [PART 4/7 END] === */
+  /* === [PART 5/7 START] === */
   /* ===== 업소 DB 통합 · 캐시 · 이관 · 백업 ===== */
   function getVenueOverrideEndpoint(id) { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideVenues/" + encodeURIComponent(id) + ".json"; }
   function getVenuesMetaEndpoint() { return String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideMeta/venuesMigrated.json"; }
@@ -1893,7 +1919,7 @@ window.nightApp = (function () {
     ]).then(function (res) {
       isVenuesDbMigrated = Boolean(res[0]);
       venueOverrides = (res[1] && typeof res[1] === "object") ? res[1] : {};
-      rebuildMergedVenues(); syncAdminModeUi(); render(); focusVenueFromQuery();
+      rebuildMergedVenues(); syncAdminModeUi(); scheduleRender(); focusVenueFromQuery();
       if (activeMainTab === "profile") renderProfileTab();
     }).catch(function () {});
   }
@@ -2013,7 +2039,7 @@ window.nightApp = (function () {
     sel.value = target;
   }
   function loadRegionsAndMenus() {
-    fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideRegions.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { extraRegions = (d && typeof d === "object") ? d : {}; syncVenueCategorySelect(); render(); }).catch(function () {});
+    fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideRegions.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { extraRegions = (d && typeof d === "object") ? d : {}; syncVenueCategorySelect(); scheduleRender(); }).catch(function () {});
     fetch(String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideMenuItems.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { menuOverrides = (d && typeof d === "object") ? d : {}; renderCommunityMenus(); }).catch(function () {});
   }
   function openRegionAdminModal() { if (!isAdminUser()) return; renderRegionAdminList(); byId("regionAdminModal").classList.add("show"); syncBodyScrollLock(); }
@@ -2231,8 +2257,7 @@ window.nightApp = (function () {
     });
     return false;
   }
-  /* === [PART 5/7 END] === */
-  /* === [PART 6/7 START] === */
+
   /* ===== 단골 찜하기 & 업소 공유 ===== */
   function readFavMap() { return readJsonStorage(FAV_STORAGE_KEY); }
   function toggleFavoriteVenue(id) {
@@ -2379,7 +2404,8 @@ window.nightApp = (function () {
 
     m.addEventListener("touchcancel", function () { mode = ""; }, { passive: true });
   }
-
+  /* === [PART 5/7 END] === */
+  /* === [PART 6/7 START] === */
   /* ===== 유틸 & 네비게이션 ===== */
   function getKstDateOffsetString(offsetDays) { return new Date(Date.now() + 9 * 3600000 + (Number(offsetDays) || 0) * 86400000).toISOString().slice(0, 10); }
   function autoGrowTextarea(el) { if (!el) return; var minH = el.id === "feedContent" ? 42 : (el.id === "profileBioInput" ? 60 : (el.id === "veHoliday" || el.id === "veParking" ? 46 : 76)); el.style.height = "auto"; el.style.height = Math.max(minH, el.scrollHeight) + "px"; }
@@ -2401,10 +2427,18 @@ window.nightApp = (function () {
     if (!searchTarget) { showToast("등록된 주소가 없습니다."); return; }
     if (!/android|iphone|ipad|ipod/i.test(navigator.userAgent || "")) { copyTextSilently(searchTarget); openNoticeModal("티맵 안내", "주소가 복사되었습니다.\n모바일에서 누르면 티맵 앱으로 바로 연결됩니다."); return; }
     var scheme = (lat && lng) ? ("tmap://route?goalname=" + encodeURIComponent(venueName || searchTarget) + "&goalx=" + encodeURIComponent(lng) + "&goaly=" + encodeURIComponent(lat)) : ("tmap://search?name=" + encodeURIComponent(searchTarget));
-    var timer = setTimeout(function () { copyTextSilently(searchTarget); showToast("티맵이 열리지 않으면 복사된 주소를 붙여넣어 주세요."); }, 1200);
-    var cancel = function () { clearTimeout(timer); };
-    window.addEventListener("pagehide", cancel, { once: true }); window.addEventListener("blur", cancel, { once: true });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) cancel(); }, { once: true });
+    var timer = null;
+    var onVis = function () { if (document.hidden) cancel(); };
+    var cancel = function () {
+      clearTimeout(timer);
+      window.removeEventListener("pagehide", cancel);
+      window.removeEventListener("blur", cancel);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+    timer = setTimeout(function () { cancel(); copyTextSilently(searchTarget); showToast("티맵이 열리지 않으면 복사된 주소를 붙여넣어 주세요."); }, 1200);
+    window.addEventListener("pagehide", cancel, { once: true });
+    window.addEventListener("blur", cancel, { once: true });
+    document.addEventListener("visibilitychange", onVis);
     window.location.href = scheme;
   }
   function toMobileNaverUrl(url) {
@@ -2444,7 +2478,8 @@ window.nightApp = (function () {
     if (fromStep) pushBackStep(fromStep);
     else pushBackStep({ type: "venueBack", prevTab: activeMainTab, prevPage: guidePageState, prevScrollY: window.scrollY || 0, prevCat: activeCategory, prevReg: activeRegion, prevFav: favFilterOnly });
     activeCategory = "전체"; activeRegion = "전체"; favFilterOnly = false;
-    byId("searchInput").value = ""; renderSearchSuggest("");
+    var sInp = byId("searchInput"); if (sInp) sInp.value = "";
+    renderSearchSuggest("");
     guidePageState = Math.floor(idx / GUIDE_PAGE_SIZE) + 1; applyTabPanels("guide", true); render();
     setTimeout(function () { var el = byId("venue-" + targetId); if (el) { el.classList.add("highlight-target"); el.scrollIntoView({ behavior: "smooth", block: "center" }); clearTimeout(hashFocusTimer); hashFocusTimer = setTimeout(function () { el.classList.remove("highlight-target"); }, 2200); } }, 60);
   }
@@ -2471,12 +2506,30 @@ window.nightApp = (function () {
   }
   function clearAuthorFilter(boardType) { var n = boardType === "talk" ? "feed" : boardType; authorFilterState[n] = null; boardPageState[n] = 1; if (n === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi(); } renderBoardList(n, boardCache[n]); }
 
-  /* ===== 통합 뒤로가기 히스토리 & 스크롤 락 ===== */
+  /* ===== 통합 뒤로가기 히스토리 & 동적 스크롤 락 ===== */
   function syncStickySearchTop() { var h = document.querySelector("header.sticky-top"); if (h) document.documentElement.style.setProperty("--sticky-header-h", Math.round(h.getBoundingClientRect().height || 58) + "px"); }
   var OVERLAY_IDS = ["lightboxModal","noticeModal","connectModal","exitModal","igDmSheet","igDmInboxSheet","igFavListSheet","igReplySheet","igCreateSheet","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","docAdminModal","reportsModal","priceModal","infoDocModal","menuDrawer"];
   var uiOverlayDepth = 0, isHandlingPopstate = false, backStepStack = [];
+  var pendingHistoryBack = 0, pendingBackTimer = null, ignorePopCount = 0;
+  function flushPendingOverlayHistory() {
+    clearTimeout(pendingBackTimer);
+    pendingBackTimer = null;
+    if (pendingHistoryBack > 0) {
+      var delta = pendingHistoryBack;
+      pendingHistoryBack = 0;
+      ignorePopCount += delta;
+      try { window.history.go(-delta); } catch (e) { ignorePopCount = Math.max(0, ignorePopCount - delta); }
+    } else if (pendingHistoryBack < 0) {
+      var pushCnt = -pendingHistoryBack;
+      pendingHistoryBack = 0;
+      for (var i = 0; i < pushCnt; i++) {
+        try { window.history.pushState({ uiStep: "overlay" }, "", window.location.href); } catch (e) {}
+      }
+    }
+  }
   function pushBackStep(step) {
     if (isHandlingPopstate || !step) return;
+    if (pendingHistoryBack !== 0) flushPendingOverlayHistory();
     backStepStack.push(step);
     if (backStepStack.length > 30) backStepStack.shift();
     try { window.history.pushState({ uiStep: step.type || "step" }, "", window.location.href); } catch (e) {}
@@ -2484,25 +2537,53 @@ window.nightApp = (function () {
   function getOpenOverlayIds() { return OVERLAY_IDS.filter(function (id) { var el = byId(id); return el && el.classList.contains("show"); }); }
   function isAnyModalOrDrawerOpen() { return getOpenOverlayIds().length > 0; }
   function restoreScrollImmediate(y) { var ty = Math.max(0, Number(y) || 0), he = document.documentElement, prev = he.style.scrollBehavior; he.style.scrollBehavior = "auto"; window.scrollTo(0, ty); requestAnimationFrame(function () { window.scrollTo(0, ty); he.style.scrollBehavior = prev || ""; syncStickySearchTop(); }); }
-  function syncBodyScrollLock() {
-    var openCount = getOpenOverlayIds().length;
-    if (!isHandlingPopstate && openCount > uiOverlayDepth) {
-      try { window.history.pushState({ uiStep: "overlay" }, "", window.location.href); } catch (e) {}
+
+  var scrollLockHandler = function (e) {
+    var d = byId("menuDrawer"); if (d && d.classList.contains("show") && d.contains(e.target)) return;
+    var mb = e.target && e.target.closest ? e.target.closest(".info-doc-body, .ig-sheet-body") : null;
+    if (mb && mb.scrollHeight > mb.clientHeight) return;
+    if (e.cancelable) e.preventDefault();
+  };
+  function setScrollLockListeners(enable) {
+    if (enable) {
+      window.addEventListener("wheel", scrollLockHandler, { passive: false });
+      window.addEventListener("touchmove", scrollLockHandler, { passive: false });
+    } else {
+      window.removeEventListener("wheel", scrollLockHandler);
+      window.removeEventListener("touchmove", scrollLockHandler);
     }
-    uiOverlayDepth = openCount;
-    if (openCount > 0) { if (!isBodyScrollLocked) { lockedScrollY = window.scrollY || 0; document.documentElement.classList.add("modal-locked"); document.body.style.top = "-" + lockedScrollY + "px"; document.body.classList.add("modal-locked"); isBodyScrollLocked = true; } return; }
-    var was = isBodyScrollLocked; document.documentElement.classList.remove("modal-locked"); document.body.classList.remove("modal-locked"); document.body.style.top = ""; isBodyScrollLocked = false;
-    if (was) restoreScrollImmediate(lockedScrollY); else syncStickySearchTop();
   }
   function initScrollLockGuards() {
-    var block = function (e) {
-      if (!isBodyScrollLocked && !isAnyModalOrDrawerOpen()) return;
-      var d = byId("menuDrawer"); if (d && d.classList.contains("show") && d.contains(e.target)) return;
-      var mb = e.target && e.target.closest ? e.target.closest(".info-doc-body, .ig-sheet-body") : null;
-      if (mb && mb.scrollHeight > mb.clientHeight) return;
-      e.preventDefault();
-    };
-    window.addEventListener("wheel", block, { passive: false }); window.addEventListener("touchmove", block, { passive: false });
+    /* 평소 스와이프·스크롤 성능 유지를 위해 모달 열릴 때만 리스너 동적 바인딩 */
+  }
+  function syncBodyScrollLock() {
+    var openCount = getOpenOverlayIds().length;
+    var diff = openCount - uiOverlayDepth;
+    if (!isHandlingPopstate && diff !== 0) {
+      pendingHistoryBack -= diff;
+      clearTimeout(pendingBackTimer);
+      pendingBackTimer = setTimeout(flushPendingOverlayHistory, 0);
+    }
+    uiOverlayDepth = openCount;
+    if (openCount > 0) {
+      if (!isBodyScrollLocked) {
+        lockedScrollY = window.scrollY || 0;
+        document.documentElement.classList.add("modal-locked");
+        document.body.style.top = "-" + lockedScrollY + "px";
+        document.body.classList.add("modal-locked");
+        isBodyScrollLocked = true;
+        setScrollLockListeners(true);
+      }
+      return;
+    }
+    var was = isBodyScrollLocked;
+    setScrollLockListeners(false);
+    document.documentElement.classList.remove("modal-locked");
+    document.body.classList.remove("modal-locked");
+    document.body.style.top = "";
+    isBodyScrollLocked = false;
+    if (was) restoreScrollImmediate(lockedScrollY);
+    else syncStickySearchTop();
   }
 
   function normalizeContactTarget(raw) {
@@ -2514,7 +2595,7 @@ window.nightApp = (function () {
   }
   function formatPhoneDisplay(raw) { var d = String(raw || "").replace(/^tel:/i, "").replace(/[^0-9]/g, ""); return d ? d.replace(/^(\d{2,3})(\d{3,4})(\d{4})$/, "$1-$2-$3") : String(raw || "").trim(); }
   function showToast(msg) { var el = byId("toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200); }
-  function escapeHtml(str) { return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function escapeHtml(str) { return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
   function norm(str) { return String(str || "").replace(/\s+/g, "").toLowerCase(); }
   function toChosung(str) { var s = norm(str), out = ""; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); out += (c >= 0xAC00 && c <= 0xD7A3) ? (CHOSUNG_LIST[Math.floor((c - 0xAC00) / 588)] || s.charAt(i)) : s.charAt(i); } return out; }
   function isChosungOnly(str) { var s = norm(str); return Boolean(s) && s.split("").every(function (ch) { return CHOSUNG_LIST.indexOf(ch) !== -1; }); }
@@ -2563,7 +2644,7 @@ window.nightApp = (function () {
     var file = ev && ev.target && ev.target.files && ev.target.files[0]; if (ev && ev.target) ev.target.value = "";
     if (!file || !/^image\//i.test(file.type || "")) return;
     compressImageFile(file, 260, 0.78, function (err, dataUrl) {
-      if (err || !dataUrl || dataUrl.length > 400000) { openNoticeModal("용량 안내", "프로필 사진 용량이 너무 큽니다."); return; }
+      if (err || !dataUrl || dataUrl.length > 400000) { openNoticeModal("용량 안내", err ? "이미지를 처리할 수 없는 형식입니다." : "프로필 사진 용량이 너무 큽니다."); return; }
       profilePhotoDraft = dataUrl;
       var av = byId("igProfileAvatar"); if (av) av.innerHTML = '<img src="' + escapeHtml(dataUrl) + '" alt="프로필 사진">';
       var clr = byId("profilePhotoClearBtn"); if (clr) clr.style.display = "inline-flex";
@@ -2623,11 +2704,19 @@ window.nightApp = (function () {
   function isMyPost(boardType, key) { var item = boardCache[boardType] && boardCache[boardType][key]; return isAuthorOwner(item) || Boolean(item && item.guestPassHash && getSavedGuestPassHash(boardType, key) === item.guestPassHash); }
   function markAsMyPost(boardType, key) { var m = readJsonStorage(MY_POSTS_STORAGE_KEY); m[getPostStorageId(boardType, key)] = Date.now(); writeJsonStorage(MY_POSTS_STORAGE_KEY, m); }
   function removeMyPost(boardType, key) { var m = readJsonStorage(MY_POSTS_STORAGE_KEY); delete m[getPostStorageId(boardType, key)]; writeJsonStorage(MY_POSTS_STORAGE_KEY, m); }
+  function markAsMyReply(boardType, postKey, replyKey) { if (!postKey || !replyKey) return; var m = readJsonStorage(MY_REPLIES_STORAGE_KEY); m[getReplyLikeStorageId(boardType, postKey, replyKey)] = Date.now(); writeJsonStorage(MY_REPLIES_STORAGE_KEY, m); }
+  function isMyReply(boardType, postKey, replyKey, replyObj) {
+    if (isAuthorOwner(replyObj)) return true;
+    var rMap = readJsonStorage(MY_REPLIES_STORAGE_KEY);
+    if (rMap[getReplyLikeStorageId(boardType, postKey, replyKey)]) return true;
+    var savedNick = getSavedProfile().nickname;
+    return Boolean(!isRegisteredMember() && savedNick && replyObj && !replyObj.authorUid && String(replyObj.author || "").trim() === savedNick);
+  }
   function rememberMyNickname(nick) { var t = String(nick || "").trim(); if (!t) return; var m = readJsonStorage(MY_NICKNAMES_STORAGE_KEY); m[t] = Date.now(); writeJsonStorage(MY_NICKNAMES_STORAGE_KEY, m); }
   function setSeenReplyCount(boardType, key, count) { var m = readJsonStorage(SEEN_REPLIES_STORAGE_KEY); m[getPostStorageId(boardType, key)] = Math.max(0, Number(count) || 0); writeJsonStorage(SEEN_REPLIES_STORAGE_KEY, m); }
 
   function triggerFeedPhotoSelect() { byId("feedPhotoInput").click(); }
-    var CLOUDINARY_CLOUD_NAME = "sbbbqltr";
+  var CLOUDINARY_CLOUD_NAME = "sbbbqltr";
   var CLOUDINARY_UPLOAD_PRESET = "ggulbam_feed";
 
   function uploadToCloudinary(file, cb) {
@@ -2659,7 +2748,6 @@ window.nightApp = (function () {
     }
   }
 
-
   function clearFeedPhoto() {
     if (feedPhotoDraft && feedPhotoDraft.objectUrl) { try { URL.revokeObjectURL(feedPhotoDraft.objectUrl); } catch (e) {} }
     feedPhotoDraft = { dataUrl: "", file: null, objectUrl: "", name: "" };
@@ -2669,7 +2757,33 @@ window.nightApp = (function () {
     byId("feedPhotoPreviewImg").removeAttribute("src");
   }
   function compressImageFile(file, maxSide, quality, cb) {
-    var r = new FileReader(); r.onload = function (e) { var img = new Image(); img.onload = function () { var w = img.width, h = img.height; if (w > maxSide || h > maxSide) { if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; } else { w = Math.round(w * (maxSide / h)); h = maxSide; } } var c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); cb(null, c.toDataURL("image/jpeg", quality)); }; img.src = e.target.result; }; r.readAsDataURL(file);
+    var objUrl = "";
+    try { objUrl = URL.createObjectURL(file); } catch (e) { cb(e, ""); return; }
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; }
+          else { w = Math.round(w * (maxSide / h)); h = maxSide; }
+        }
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        var out = c.toDataURL("image/jpeg", quality);
+        c.width = 0; c.height = 0;
+        URL.revokeObjectURL(objUrl);
+        cb(null, out);
+      } catch (err) {
+        URL.revokeObjectURL(objUrl);
+        cb(err, "");
+      }
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(objUrl);
+      cb(new Error("이미지를 불러올 수 없습니다."), "");
+    };
+    img.src = objUrl;
   }
   function handleFeedPhotoChange(ev) {
     var file = ev && ev.target && ev.target.files && ev.target.files[0]; if (!file) return;
@@ -2682,7 +2796,6 @@ window.nightApp = (function () {
     byId("feedPhotoPreviewBox").classList.add("show");
     byId("feedPhotoPreviewImg").src = objUrl;
   }
-
 
   function authedFetch(url, options, callback) {
     var proceed = function (token) {
@@ -2730,7 +2843,7 @@ window.nightApp = (function () {
     if (byId("jogakGuestFields")) byId("jogakGuestFields").style.display = isRegisteredMember() ? "none" : "grid";
     syncAdminModeUi(); renderCommunityMenus(); syncProfileUi();
     startDmInboxPolling();
-    if (activeMainTab === "guide") render();
+    if (activeMainTab === "guide") scheduleRender();
     else if (activeMainTab === "profile") renderProfileTab();
     else if (Object.keys(boardCache[activeMainTab] || {}).length) renderBoardList(activeMainTab, boardCache[activeMainTab]);
   }
@@ -3035,7 +3148,7 @@ window.nightApp = (function () {
     run();
   }
   /* === [PART 6/7 END] === */
-    /* === [PART 7/7 START] === */
+  /* === [PART 7/7 START] === */
   /* ===== 인스타 스토리 바 (실시간 모집중 조각 · +숫자 표시) ===== */
   function renderStoryBar() {
     var track = byId("igStoryTrack"); if (!track) return;
@@ -3156,7 +3269,7 @@ window.nightApp = (function () {
       aBtn.onclick = function () { closeReplySheet(); openMemberInfoModal(r.authorUid, r.author, r.authorGender, bt); };
       var tm = document.createElement("span"); tm.className = "reply-time"; tm.textContent = formatRelativeTime(r.createdAt);
       meta.appendChild(aBtn); meta.appendChild(tm);
-      if (isAuthorOwner(r)) { var mb = document.createElement("span"); mb.className = "mine-badge"; mb.textContent = "내 글"; meta.appendChild(mb); }
+      if (isMyReply(bt, pk, rk, r)) { var mb = document.createElement("span"); mb.className = "mine-badge"; mb.textContent = "내 글"; meta.appendChild(mb); }
       head.appendChild(meta);
 
       var acts = document.createElement("div"); acts.className = "reply-item-actions";
@@ -3226,7 +3339,15 @@ window.nightApp = (function () {
         if (inp) inp.value = ""; replyTargetState[lockKey] = null;
         if (boardCache[bt] && boardCache[bt][pk]) {
           boardCache[bt][pk].replies = boardCache[bt][pk].replies || {};
-          if (created && created.name) boardCache[bt][pk].replies[created.name] = payload;
+          if (created && created.name) {
+            boardCache[bt][pk].replies[created.name] = payload;
+            markAsMyReply(bt, pk, created.name);
+          }
+          if (isMyPost(bt, pk)) {
+            var rTotal = Object.keys(boardCache[bt][pk].replies).length;
+            setSeenReplyCount(bt, pk, rTotal);
+            replyNotifiedMap[getPostStorageId(bt, pk)] = rTotal;
+          }
         }
         renderReplySheet(); renderBoardList(bt, boardCache[bt]);
         if (activeMainTab === "profile") renderProfileTab();
@@ -3353,8 +3474,9 @@ window.nightApp = (function () {
       var lastNotified = Math.max(prev, Number(replyNotifiedMap[sid]) || 0);
       if (replyInitDone[boardType] && cnt > lastNotified) {
         replyNotifiedMap[sid] = cnt;
-        var lastR = rMap[rKeys[cnt - 1]] || {};
-        if (!isAuthorOwner(lastR)) {
+        var lastKey = rKeys[cnt - 1];
+        var lastR = rMap[lastKey] || {};
+        if (!isMyReply(boardType, k, lastKey, lastR)) {
           var rawPreview = boardType === "jogak" ? (p.title || "") : (p.content || "");
           var preview = String(rawPreview).replace(/\s+/g, " ").trim().slice(0, 18);
           notifyNewReply(boardType, k, preview, lastR.author || "회원", lastR.content || "새 댓글이 달렸습니다.");
@@ -3374,6 +3496,7 @@ window.nightApp = (function () {
     loadDmInbox();
     if (isRegisteredMember() && currentUser) {
       dmInboxPollTimer = setInterval(function () {
+        if (document.hidden) return;
         if (isRegisteredMember() && currentUser) loadDmInbox();
       }, 10000);
     }
@@ -3461,7 +3584,7 @@ window.nightApp = (function () {
         var av = document.createElement("div");
         av.className = "ig-avatar-sm";
         av.style.flexShrink = "0";
-        av.innerHTML = '<div class="ig-avatar-sm-in"><img src="' + escapeHtml(photo) + '" alt="프로필"></div>';
+        av.innerHTML = '<div class="ig-avatar-sm-in"><img src="' + escapeHtml(photo) + '" alt="프로필" decoding="async"></div>';
         row.appendChild(av);
       }
 
@@ -3585,7 +3708,7 @@ window.nightApp = (function () {
     }
     refreshDmRoom(true);
     clearInterval(dmPollTimer);
-    dmPollTimer = setInterval(function () { refreshDmRoom(false); }, 4000);
+    dmPollTimer = setInterval(function () { if (!document.hidden) refreshDmRoom(false); }, 4000);
   }
   function closeDmSheet() {
     clearInterval(dmPollTimer); dmPollTimer = null; activeDmTarget = null;
@@ -3626,7 +3749,7 @@ window.nightApp = (function () {
     var av = byId("igProfileAvatar");
     if (av) {
       var showPhoto = profilePhotoDraft !== null ? profilePhotoDraft : prof.photo;
-      if (showPhoto) av.innerHTML = '<img src="' + escapeHtml(showPhoto) + '" alt="내 프로필 사진">';
+      if (showPhoto) av.innerHTML = '<img src="' + escapeHtml(showPhoto) + '" alt="내 프로필 사진" decoding="async">';
       else av.innerHTML = "";
     }
     var bioEl = byId("igProfileBio");
@@ -3665,8 +3788,9 @@ window.nightApp = (function () {
           Object.keys(rMap).forEach(function (rk) {
             var r = rMap[rk] || {};
             var item = { bt: bt, pk: pk, postTitle: postTitle, author: r.author || "회원", content: r.content || "", parentAuthor: r.parentAuthor || "", createdAt: Number(r.createdAt) || 0 };
-            if (isAuthorOwner(r) || (!r.authorUid && r.author === getCurrentAuthorName())) myWritten.push(item);
-            if (isMinePost && !isAuthorOwner(r)) receivedOnMine.push(item);
+            var mineReply = isMyReply(bt, pk, rk, r);
+            if (mineReply) myWritten.push(item);
+            if (isMinePost && !mineReply) receivedOnMine.push(item);
           });
         });
       });
@@ -3743,6 +3867,15 @@ window.nightApp = (function () {
     return true;
   }
   window.addEventListener("popstate", function () {
+    if (ignorePopCount > 0) {
+      ignorePopCount--;
+      return;
+    }
+    if (pendingHistoryBack > 0) {
+      pendingHistoryBack--;
+      if (pendingHistoryBack === 0) { clearTimeout(pendingBackTimer); pendingBackTimer = null; }
+      return;
+    }
     isHandlingPopstate = true;
     try {
       if (closeTopmostOverlayByBack()) return;
@@ -3844,11 +3977,13 @@ window.nightApp = (function () {
   }
 
   var boardSignature = { jogak: "", feed: "" };
-  function getBoardSignature(map) {
+  function getBoardSignature(boardType, map) {
+    var nowMs = Date.now();
     return Object.keys(map || {}).sort().map(function (k) {
       var p = map[k] || {};
       var rCnt = (p.replies && typeof p.replies === "object") ? Object.keys(p.replies).length : 0;
-      return k + ":" + (p.updatedAt || p.createdAt || 0) + ":" + (p.likes || 0) + ":" + (p.closed ? 1 : 0) + ":" + rCnt;
+      var exp = (boardType === "jogak" && isJogakExpired(p, nowMs)) ? 1 : 0;
+      return k + ":" + (p.updatedAt || p.createdAt || 0) + ":" + (p.likes || 0) + ":" + (p.closed ? 1 : 0) + ":" + exp + ":" + rCnt;
     }).join("|");
   }
 
@@ -3861,7 +3996,7 @@ window.nightApp = (function () {
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (data) {
         var map = (data && typeof data === "object") ? data : {};
-        var nextSig = getBoardSignature(map);
+        var nextSig = getBoardSignature(boardType, map);
         var isUnchanged = silent && boardSignature[boardType] === nextSig && Object.keys(boardCache[boardType] || {}).length > 0;
         boardCache[boardType] = map;
         boardSignature[boardType] = nextSig;
@@ -3943,7 +4078,7 @@ window.nightApp = (function () {
       if (avatarPhoto) {
         var av = document.createElement("span"); av.className = "ig-avatar-sm" + (post.authorGender ? " " + post.authorGender : (isJogak ? " " + post.kind : ""));
         av.style.cursor = "pointer";
-        av.innerHTML = '<span class="ig-avatar-sm-in"><img src="' + escapeHtml(avatarPhoto) + '" alt="프로필"></span>';
+        av.innerHTML = '<span class="ig-avatar-sm-in"><img src="' + escapeHtml(avatarPhoto) + '" alt="프로필" decoding="async"></span>';
         av.onclick = function () { openMemberInfoModal(post.authorUid, post.author, post.authorGender, boardType); };
         authorWrap.appendChild(av);
       }
@@ -4010,7 +4145,7 @@ window.nightApp = (function () {
         var postPhoto = post.photoDataUrl || post.photoUrl || post.photo || post.imageDataUrl || post.image || "";
         if (postPhoto) {
           var pWrap = document.createElement("div"); pWrap.className = "ig-photo-wrap";
-          var img = document.createElement("img"); img.className = "post-photo-img"; img.src = postPhoto; img.alt = "피드 사진"; img.loading = "lazy";
+          var img = document.createElement("img"); img.className = "post-photo-img"; img.src = postPhoto; img.alt = "피드 사진"; img.loading = "lazy"; img.decoding = "async";
           var heartEl = document.createElement("span"); heartEl.className = "ig-dbl-heart"; heartEl.textContent = "♥";
           var lastTap = 0;
           pWrap.onclick = function () {
@@ -4053,7 +4188,10 @@ window.nightApp = (function () {
     if (ev && ev.preventDefault) ev.preventDefault();
     if (currentUser && isUserBanned(currentUser.uid)) { openNoticeModal("이용 제한", "차단된 계정입니다."); return false; }
     var contentEl = byId("feedContent"), content = compactText(contentEl && contentEl.value);
-    if (!content && !feedPhotoDraft.file && !feedPhotoDraft.dataUrl) return false;
+    if (!content && !feedPhotoDraft.file && !feedPhotoDraft.dataUrl) {
+      openNoticeModal("입력 안내", "내용을 입력하거나 사진을 첨부해 주세요.");
+      return false;
+    }
     var guestNick = (byId("feedGuestNickname") && byId("feedGuestNickname").value || "").trim();
     var guestPass = (byId("feedGuestPassword") && byId("feedGuestPassword").value || "").trim();
     if (!isRegisteredMember()) {
@@ -4243,9 +4381,17 @@ window.nightApp = (function () {
       var top = document.createElement("div"); top.className = "venue-top";
       top.innerHTML =
         '<div class="badges-row"><span class="region-badge">' + escapeHtml(v.region || "") + '</span><span class="cat-badge">' + escapeHtml(v.category || "") + '</span>' +
-        (isAdminUser() ? '<button type="button" class="venue-edit-btn" onclick="nightApp.openVenueEditModal(\'' + escapeHtml(v.id) + '\')">수정</button>' : '') +
-        '<span class="venue-top-right"><button type="button" class="venue-share-btn" onclick="nightApp.shareVenue(\'' + escapeHtml(v.id) + '\')" aria-label="공유">🔗</button><button type="button" class="venue-fav-btn' + (isFav ? " on" : "") + '" onclick="nightApp.toggleFavoriteVenue(\'' + escapeHtml(v.id) + '\')" aria-label="찜하기">' + (isFav ? "★" : "☆") + '</button></span></div>' +
-        '<div class="venue-title-row"><h2 class="venue-name">' + escapeHtml(v.name || "") + '</h2>' + (pJump ? '<button type="button" class="partner-jump-btn" onclick="nightApp.jumpToPartnerVenue(\'' + escapeHtml(pJump.targetId) + '\')">' + escapeHtml(pJump.label) + '</button>' : '') + '</div>';
+        (isAdminUser() ? '<button type="button" class="venue-edit-btn">수정</button>' : '') +
+        '<span class="venue-top-right"><button type="button" class="venue-share-btn" aria-label="공유">🔗</button><button type="button" class="venue-fav-btn' + (isFav ? " on" : "") + '" aria-label="찜하기">' + (isFav ? "★" : "☆") + '</button></span></div>' +
+        '<div class="venue-title-row"><h2 class="venue-name">' + escapeHtml(v.name || "") + '</h2>' + (pJump ? '<button type="button" class="partner-jump-btn">' + escapeHtml(pJump.label) + '</button>' : '') + '</div>';
+      var editBtn = top.querySelector(".venue-edit-btn");
+      if (editBtn) editBtn.onclick = function () { openVenueEditModal(v.id); };
+      var shareBtn = top.querySelector(".venue-share-btn");
+      if (shareBtn) shareBtn.onclick = function () { shareVenue(v.id); };
+      var favBtn = top.querySelector(".venue-fav-btn");
+      if (favBtn) favBtn.onclick = function () { toggleFavoriteVenue(v.id); };
+      var jumpBtn = top.querySelector(".partner-jump-btn");
+      if (jumpBtn && pJump) jumpBtn.onclick = function () { jumpToPartnerVenue(pJump.targetId); };
       card.appendChild(top);
 
       var wl = document.createElement("div"); wl.className = "waiter-list";
@@ -4339,7 +4485,7 @@ window.nightApp = (function () {
         var tr = gWrap.querySelector(".info-gallery-track"), cnt = gWrap.querySelector(".info-gallery-counter");
         arr.forEach(function (src, i) {
           var sl = document.createElement("div"); sl.className = "info-gallery-slide";
-          var im = document.createElement("img"); im.src = src; im.alt = label + " 사진 " + (i + 1);
+          var im = document.createElement("img"); im.src = src; im.alt = label + " 사진 " + (i + 1); im.decoding = "async"; im.loading = "lazy";
           sl.onclick = function () { openLightboxGallery(arr, i); }; sl.appendChild(im); tr.appendChild(sl);
         });
         tr.addEventListener("scroll", function () { var idx = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth * 0.88)) + 1; if (cnt) cnt.textContent = Math.min(arr.length, Math.max(1, idx)) + " / " + arr.length; }, { passive: true });
@@ -4498,7 +4644,6 @@ window.nightApp = (function () {
         loadBoardPosts("jogak", true);
       }
     } else if (tab === "feed") {
-      renderStoryBar();
       if (force || (now - lastTabFetchAt.feed > 15000)) {
         lastTabFetchAt.feed = now;
         loadBoardPosts("feed", true);
@@ -4529,37 +4674,46 @@ window.nightApp = (function () {
     applyTabPanels(tab, false, false);
   }
 
-  /* ===== 방문자 통계 (천단위 콤마) ===== */
+  /* ===== 방문자 통계 (Firebase 원자적 increment · 오류 시 초기화 방지) ===== */
   function formatCount(n) { return (Number(n) || 0).toLocaleString("ko-KR"); }
   function initVisitorStats() {
-    var todayKey = getKstDateString(), base = String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideStats";
-    var apply = function (today, total) { if (byId("todayCount")) byId("todayCount").textContent = formatCount(today); if (byId("totalCount")) byId("totalCount").textContent = formatCount(total); };
-    Promise.all([
-      fetch(base + "/daily/" + todayKey + ".json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : 0; }).catch(function () { return 0; }),
-      fetch(base + "/total.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : 0; }).catch(function () { return 0; })
-    ]).then(function (res) {
-      var td = (Number(res[0]) || 0) + 1, tt = (Number(res[1]) || 0) + 1;
-      var flagKey = "ngVisited_" + todayKey;
-      if (!sessionStorage.getItem(flagKey)) {
-        sessionStorage.setItem(flagKey, "1");
-        fetch(base + "/daily/" + todayKey + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(td) }).catch(function () {});
-        fetch(base + "/total.json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(tt) }).catch(function () {});
-        apply(td, tt);
-      } else apply(Number(res[0]) || 0, Number(res[1]) || 0);
-    });
+    var todayKey = getKstDateString();
+    var base = String(FIREBASE_DB_URL).replace(/\/+$/, "") + "/nightGuideStats";
+    var apply = function (today, total) {
+      if (byId("todayCount") && today !== null) byId("todayCount").textContent = formatCount(today);
+      if (byId("totalCount") && total !== null) byId("totalCount").textContent = formatCount(total);
+    };
+    var flagKey = "ngVisited_" + todayKey;
+    if (!sessionStorage.getItem(flagKey)) {
+      var incBody = JSON.stringify({ ".sv": { "increment": 1 } });
+      Promise.all([
+        fetch(base + "/daily/" + todayKey + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: incBody }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch(base + "/total.json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: incBody }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (res) {
+        if (res[0] !== null || res[1] !== null) {
+          try { sessionStorage.setItem(flagKey, "1"); } catch (e) {}
+          apply(res[0], res[1]);
+        }
+      });
+    } else {
+      Promise.all([
+        fetch(base + "/daily/" + todayKey + ".json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch(base + "/total.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (res) { apply(res[0], res[1]); });
+    }
   }
 
-  /* ===== 메인 탭 좌우 스와이프 (수직 흔들림 없이 수평 일정 이동) ===== */
+  /* ===== 메인 탭 좌우 스와이프 (GPU 블러 해제 + 사전 측정 + 클리핑 피크) ===== */
   function initMainTabSwipe() {
     var mainEl = byId("swipeMain"); if (!mainEl) return;
     var drawerEl = byId("menuDrawer"), backdropEl = byId("menuBackdrop");
     var panelIds = { guide: "tabPanelGuide", jogak: "tabPanelJogak", feed: "tabPanelFeed", profile: "tabPanelProfile" };
-    var sx = 0, sy = 0, dx = 0, startTime = 0, tracking = false, lockedAxis = "", pullingDrawer = false, rafId = 0;
-    var peekEl = null, peekDir = 0, isFinishing = false;
+    var sx = 0, sy = 0, dx = 0, startTime = 0, tracking = false, lockedAxis = "";
+    var pullingDrawer = false, rafId = 0, peekEl = null, peekDir = 0, isFinishing = false;
+    var cachedMainW = 360, cachedDrawerW = 300, swipingClassApplied = false;
 
     var isIgnoredTarget = function (el) {
-      if (!el || !el.closest) return false;
-      return Boolean(el.closest("header, .ig-bottom-nav, input, textarea, select, .ig-story-track, .filter-row.is-scroll, .info-gallery-track"));
+      return Boolean(el && el.closest && el.closest("header, .ig-bottom-nav, input, textarea, select, .ig-story-track, .filter-row.is-scroll, .info-gallery-track"));
     };
 
     var clearPeek = function () {
@@ -4581,33 +4735,42 @@ window.nightApp = (function () {
       if (!el) return;
       peekEl = el;
       peekDir = dir;
-      var topOffset = Math.max(0, window.scrollY || 0);
       el.classList.add("swipe-peek-pane");
-      el.style.top = topOffset + "px";
-      el.style.transform = "translate3d(" + (dir > 0 ? "calc(100% + 16px)" : "calc(-100% - 16px)") + ",0,0)";
+      el.style.top = Math.max(0, window.scrollY || 0) + "px";
+      el.style.transform = "translate3d(" + (dir > 0 ? (cachedMainW + 16) : -(cachedMainW + 16)) + "px,0,0)";
+    };
+
+    var endSwipeVisuals = function () {
+      document.body.classList.remove("is-swiping");
+      swipingClassApplied = false;
+      clearPeek();
+      mainEl.classList.remove("swiping", "swipe-animating");
+      mainEl.style.transform = "";
     };
 
     var resetImmediate = function () {
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      clearTimeout(tabAnimTimer);
       tracking = false; lockedAxis = ""; dx = 0; isFinishing = false;
       if (pullingDrawer && drawerEl) {
         pullingDrawer = false;
         drawerEl.classList.remove("dragging");
         drawerEl.style.transform = "";
-        if (backdropEl && !drawerEl.classList.contains("show")) backdropEl.classList.remove("show");
+        if (backdropEl && !drawerEl.classList.contains("show")) {
+          backdropEl.classList.remove("show");
+          backdropEl.style.opacity = "";
+        }
       }
-      clearPeek();
-      mainEl.classList.remove("swiping", "swipe-animating");
-      mainEl.style.transform = "";
+      endSwipeVisuals();
     };
 
-    document.addEventListener("touchstart", function (e) {
+    mainEl.addEventListener("touchstart", function (e) {
       if (isFinishing || isAnyModalOrDrawerOpen() || !e.touches || e.touches.length !== 1) return;
       if (isIgnoredTarget(e.target)) return;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      clearPeek();
-      mainEl.classList.remove("swiping", "swipe-animating");
-      mainEl.style.transform = "";
+      endSwipeVisuals();
+      cachedMainW = mainEl.offsetWidth || window.innerWidth || 360;
+      cachedDrawerW = (drawerEl && drawerEl.offsetWidth) || Math.min(310, Math.round(window.innerWidth * 0.86));
       sx = e.touches[0].clientX;
       sy = e.touches[0].clientY;
       dx = 0;
@@ -4617,12 +4780,17 @@ window.nightApp = (function () {
       tracking = true;
     }, { passive: true });
 
-    document.addEventListener("touchmove", function (e) {
+    mainEl.addEventListener("touchmove", function (e) {
       if (!tracking || !e.touches || e.touches.length !== 1) return;
       var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
       if (!lockedAxis) {
         if (Math.abs(cx) < 10 && Math.abs(cy) < 10) return;
-        lockedAxis = Math.abs(cx) > Math.abs(cy) * 1.2 ? "x" : "y";
+        lockedAxis = Math.abs(cx) > Math.abs(cy) * 1.25 ? "x" : "y";
+        if (lockedAxis === "x" && !swipingClassApplied) {
+          swipingClassApplied = true;
+          document.body.classList.add("is-swiping");
+          mainEl.classList.add("swiping");
+        }
       }
       if (lockedAxis !== "x") { tracking = false; return; }
       if (e.cancelable) e.preventDefault();
@@ -4631,17 +4799,20 @@ window.nightApp = (function () {
       dx = cx;
 
       if (curIdx === MAIN_TABS.length - 1 && cx < 0 && drawerEl) {
-        pullingDrawer = true;
-        clearPeek();
-        mainEl.style.transform = "";
-        if (backdropEl) backdropEl.classList.add("show");
+        if (!pullingDrawer) {
+          pullingDrawer = true;
+          clearPeek();
+          mainEl.style.transform = "";
+          drawerEl.classList.add("dragging");
+          if (backdropEl) { backdropEl.classList.add("show"); backdropEl.style.opacity = "0"; }
+        }
         if (!rafId) {
           rafId = requestAnimationFrame(function () {
             rafId = 0;
             if (!tracking || !pullingDrawer) return;
-            var dw = drawerEl.offsetWidth || 300;
-            drawerEl.classList.add("dragging");
-            drawerEl.style.transform = "translate3d(" + Math.max(0, dw + dx) + "px,0,0)";
+            var pos = Math.max(0, cachedDrawerW + dx);
+            drawerEl.style.transform = "translate3d(" + pos + "px,0,0)";
+            if (backdropEl) backdropEl.style.opacity = String(Math.min(1, Math.max(0, 1 - pos / cachedDrawerW)));
           });
         }
         return;
@@ -4650,28 +4821,24 @@ window.nightApp = (function () {
       if (pullingDrawer) {
         pullingDrawer = false;
         if (drawerEl) { drawerEl.classList.remove("dragging"); drawerEl.style.transform = ""; }
-        if (backdropEl) backdropEl.classList.remove("show");
+        if (backdropEl) { backdropEl.classList.remove("show"); backdropEl.style.opacity = ""; }
       }
 
       var dir = cx < 0 ? 1 : -1;
-      if ((curIdx === 0 && dir < 0) || (curIdx === MAIN_TABS.length - 1 && dir > 0)) {
-        clearPeek();
-      } else {
-        setupPeek(dir);
-      }
+      if ((curIdx === 0 && dir < 0) || (curIdx === MAIN_TABS.length - 1 && dir > 0)) clearPeek();
+      else setupPeek(dir);
 
       if (!rafId) {
         rafId = requestAnimationFrame(function () {
           rafId = 0;
           if (!tracking) return;
           var moveX = (curIdx === 0 && dx > 0) ? dx * 0.2 : dx;
-          mainEl.classList.add("swiping");
           mainEl.style.transform = "translate3d(" + moveX + "px,0,0)";
         });
       }
     }, { passive: false });
 
-    document.addEventListener("touchend", function () {
+    mainEl.addEventListener("touchend", function () {
       if (!tracking) return;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       var movedX = dx, axis = lockedAxis, elapsed = Math.max(1, Date.now() - startTime);
@@ -4681,91 +4848,100 @@ window.nightApp = (function () {
       mainEl.classList.remove("swiping");
 
       if (wasPullingDrawer && drawerEl) {
+        document.body.classList.remove("is-swiping");
+        swipingClassApplied = false;
         drawerEl.classList.remove("dragging");
         drawerEl.style.transform = "";
+        if (backdropEl) backdropEl.style.opacity = "";
         if (movedX <= -55 || (movedX <= -24 && velocity >= 0.32)) toggleMenuDrawer(true);
         else if (backdropEl) backdropEl.classList.remove("show");
         return;
       }
 
-      var curIdx = MAIN_TABS.indexOf(activeMainTab);
-      var w = mainEl.offsetWidth || window.innerWidth || 360;
-      var isFlick = Math.abs(movedX) >= 24 && velocity >= 0.32;
-      var isDragEnough = Math.abs(movedX) >= w * 0.22;
+      if (axis !== "x") { endSwipeVisuals(); return; }
 
-      if (axis === "x" && (isFlick || isDragEnough)) {
-        var dir = movedX < 0 ? 1 : -1;
-        var nextIdx = curIdx + dir;
-        if (nextIdx >= 0 && nextIdx < MAIN_TABS.length) {
-          var prevTab = activeMainTab;
-          var nextTab = MAIN_TABS[nextIdx];
-          isFinishing = true;
-          mainEl.classList.add("swipe-animating");
-          mainEl.style.transform = "translate3d(" + (dir > 0 ? ("-" + (w + 16) + "px") : ((w + 16) + "px")) + ",0,0)";
-          clearTimeout(tabAnimTimer);
-          tabAnimTimer = setTimeout(function () {
-            clearPeek();
-            mainEl.classList.remove("swipe-animating");
-            mainEl.style.transform = "";
-            document.documentElement.scrollTop = 0;
-            document.body.scrollTop = 0;
-            pushBackStep({ type: "tab", prevTab: prevTab });
-            applyTabPanels(nextTab, true, true);
-            isFinishing = false;
-            refreshTabData(nextTab, false);
-          }, 240);
-          return;
-        }
-      }
+      var curIdx = MAIN_TABS.indexOf(activeMainTab);
+      var isFlick = Math.abs(movedX) >= 24 && velocity >= 0.32;
+      var isDragEnough = Math.abs(movedX) >= cachedMainW * 0.22;
+      var dir = movedX < 0 ? 1 : -1;
+      var nextIdx = curIdx + dir;
+      var shouldSwitch = (isFlick || isDragEnough) && nextIdx >= 0 && nextIdx < MAIN_TABS.length;
 
       isFinishing = true;
       mainEl.classList.add("swipe-animating");
-      mainEl.style.transform = "translate3d(0,0,0)";
-      clearTimeout(tabAnimTimer);
-      tabAnimTimer = setTimeout(function () {
-        clearPeek();
-        mainEl.classList.remove("swipe-animating");
-        mainEl.style.transform = "";
+      var targetX = shouldSwitch ? (dir > 0 ? -(cachedMainW + 16) : (cachedMainW + 16)) : 0;
+      mainEl.style.transform = "translate3d(" + targetX + "px,0,0)";
+
+      var prevTab = activeMainTab;
+      var nextTab = shouldSwitch ? MAIN_TABS[nextIdx] : activeMainTab;
+      var doneCalled = false;
+      var finishTransition = function () {
+        if (doneCalled) return;
+        doneCalled = true;
+        clearTimeout(tabAnimTimer);
+        mainEl.removeEventListener("transitionend", onEnd);
+        endSwipeVisuals();
         isFinishing = false;
-      }, 240);
+        if (shouldSwitch) {
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+          pushBackStep({ type: "tab", prevTab: prevTab });
+          applyTabPanels(nextTab, true, true);
+          requestAnimationFrame(function () { refreshTabData(nextTab, false); });
+        }
+      };
+      var onEnd = function (ev) { if (ev.target === mainEl) finishTransition(); };
+      mainEl.addEventListener("transitionend", onEnd);
+      tabAnimTimer = setTimeout(finishTransition, 260);
     }, { passive: true });
 
-    document.addEventListener("touchcancel", resetImmediate, { passive: true });
+    mainEl.addEventListener("touchcancel", resetImmediate, { passive: true });
   }
 
   function initDrawerSwipe() {
-    var d = byId("menuDrawer"); if (!d) return;
-    var sx = 0, sy = 0, dx = 0, tracking = false, rafId = 0;
+    var d = byId("menuDrawer"), b = byId("menuBackdrop"); if (!d) return;
+    var sx = 0, sy = 0, dx = 0, tracking = false, lockedAxis = "", rafId = 0, drawerW = 300;
     var resetDrawer = function () {
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      tracking = false; dx = 0; d.classList.remove("dragging"); d.style.transform = "";
+      tracking = false; lockedAxis = ""; dx = 0;
+      document.body.classList.remove("is-swiping");
+      d.classList.remove("dragging"); d.style.transform = "";
+      if (b) b.style.opacity = "";
     };
-    document.addEventListener("touchstart", function (e) {
+    d.addEventListener("touchstart", function (e) {
       if (!d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; tracking = true;
+      drawerW = d.offsetWidth || 300;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; lockedAxis = ""; tracking = true;
     }, { passive: true });
-    document.addEventListener("touchmove", function (e) {
-      if (!tracking || !d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
+    d.addEventListener("touchmove", function (e) {
+      if (!tracking || !e.touches || e.touches.length !== 1) return;
       var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
-      if (cx > 10 && Math.abs(cx) > Math.abs(cy) * 1.15) {
-        if (e.cancelable) e.preventDefault();
-        dx = cx;
-        if (!rafId) {
-          rafId = requestAnimationFrame(function () {
-            rafId = 0;
-            if (!tracking) return;
-            d.classList.add("dragging");
-            d.style.transform = "translate3d(" + dx + "px,0,0)";
-          });
+      if (!lockedAxis) {
+        if (Math.abs(cx) < 10 && Math.abs(cy) < 10) return;
+        lockedAxis = (cx > 0 && Math.abs(cx) > Math.abs(cy) * 1.2) ? "x" : "y";
+        if (lockedAxis === "x") {
+          document.body.classList.add("is-swiping");
+          d.classList.add("dragging");
         }
       }
+      if (lockedAxis !== "x") { tracking = false; return; }
+      if (e.cancelable) e.preventDefault();
+      dx = Math.max(0, cx);
+      if (!rafId) {
+        rafId = requestAnimationFrame(function () {
+          rafId = 0;
+          if (!tracking) return;
+          d.style.transform = "translate3d(" + dx + "px,0,0)";
+          if (b) b.style.opacity = String(Math.max(0, 1 - dx / drawerW));
+        });
+      }
     }, { passive: false });
-    document.addEventListener("touchend", function () {
+    d.addEventListener("touchend", function () {
       if (!tracking) return;
       var moved = dx; resetDrawer();
       if (moved > 55) toggleMenuDrawer(false);
     }, { passive: true });
-    document.addEventListener("touchcancel", resetDrawer, { passive: true });
+    d.addEventListener("touchcancel", resetDrawer, { passive: true });
   }
 
   /* ===== 초기화 ===== */
@@ -4782,7 +4958,9 @@ window.nightApp = (function () {
 
     var startTab = getSavedTab();
     syncJogakFilterUi();
-    applyTabPanels(startTab, true, false);
+    applyTabPanels(startTab, true, true);
+    if (startTab === "jogak") updateJogakNowMeta();
+    else if (startTab === "profile") renderProfileTab();
     loadBoardPosts("jogak", true);
     loadBoardPosts("feed", true);
     render();
@@ -4794,12 +4972,15 @@ window.nightApp = (function () {
     if (window.visualViewport) {
       var lastVh = 0, lastVt = -1;
       var syncSheetKeyboard = function () {
+        var replyEl = byId("igReplySheet"), dmEl = byId("igDmSheet");
+        var isReplyOpen = replyEl && replyEl.classList.contains("show");
+        var isDmOpen = dmEl && dmEl.classList.contains("show");
+        if (!isReplyOpen && !isDmOpen) return;
         var vh = Math.round(window.visualViewport.height);
         var vt = Math.round(window.visualViewport.offsetTop || 0);
         if (vh === lastVh && vt === lastVt) return;
         lastVh = vh; lastVt = vt;
-        ["igReplySheet", "igDmSheet"].forEach(function (id) {
-          var el = byId(id);
+        [isReplyOpen ? replyEl : null, isDmOpen ? dmEl : null].forEach(function (el) {
           if (!el) return;
           el.style.setProperty("height", vh + "px", "important");
           el.style.setProperty("top", vt + "px", "important");
@@ -4808,7 +4989,6 @@ window.nightApp = (function () {
       };
       window.visualViewport.addEventListener("resize", syncSheetKeyboard);
       window.visualViewport.addEventListener("scroll", syncSheetKeyboard);
-      syncSheetKeyboard();
     }
   }
   document.addEventListener("DOMContentLoaded", init);
