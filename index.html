@@ -2269,11 +2269,29 @@ window.nightApp = (function () {
     if (navigator.share) navigator.share({ title: v.name, text: txt }).catch(function () {});
   }
 
-  /* ===== 라이트박스 ===== */
+  /* ===== 라이트박스 (핀치 줌 · 더블탭 확대 · 드래그 이동) ===== */
+  var lbScale = 1, lbTx = 0, lbTy = 0;
+  function applyLightboxTransform(animate) {
+    var img = byId("lightboxImg"); if (!img) return;
+    img.style.transition = animate ? "transform 0.18s ease" : "none";
+    img.style.transform = "translate3d(" + lbTx + "px," + lbTy + "px,0) scale(" + lbScale + ")";
+  }
+  function clampLightboxPan() {
+    var img = byId("lightboxImg"); if (!img || lbScale <= 1) { lbTx = 0; lbTy = 0; return; }
+    var maxX = Math.max(0, (img.offsetWidth * (lbScale - 1)) / 2 + 40);
+    var maxY = Math.max(0, (img.offsetHeight * (lbScale - 1)) / 2 + 40);
+    lbTx = Math.max(-maxX, Math.min(maxX, lbTx));
+    lbTy = Math.max(-maxY, Math.min(maxY, lbTy));
+  }
+  function resetLightboxZoom(animate) {
+    lbScale = 1; lbTx = 0; lbTy = 0;
+    applyLightboxTransform(Boolean(animate));
+  }
   function renderLightboxView() {
     var img = byId("lightboxImg"), cnt = byId("lightboxCounter"), prev = byId("lightboxPrevBtn"), next = byId("lightboxNextBtn");
     if (!img || !lightboxImages.length) return;
     lightboxIndex = (lightboxIndex + lightboxImages.length) % lightboxImages.length;
+    resetLightboxZoom(false);
     img.src = lightboxImages[lightboxIndex];
     var multi = lightboxImages.length > 1;
     if (cnt) { cnt.textContent = (lightboxIndex + 1) + " / " + lightboxImages.length; cnt.classList.toggle("show", multi); }
@@ -2288,12 +2306,78 @@ window.nightApp = (function () {
   }
   function openLightbox(src) { openLightboxGallery([src], 0); }
   function stepLightbox(dir) { if (lightboxImages.length <= 1) return; lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length; renderLightboxView(); }
-  function closeLightbox() { var m = byId("lightboxModal"), img = byId("lightboxImg"); if (m) m.classList.remove("show"); if (img) img.removeAttribute("src"); lightboxImages = []; lightboxIndex = 0; syncBodyScrollLock(); }
+  function closeLightbox() {
+    var m = byId("lightboxModal"), img = byId("lightboxImg");
+    resetLightboxZoom(false);
+    if (m) m.classList.remove("show");
+    if (img) img.removeAttribute("src");
+    lightboxImages = []; lightboxIndex = 0; syncBodyScrollLock();
+  }
   function initLightboxSwipe() {
-    var m = byId("lightboxModal"); if (!m) return; var sx = 0, sy = 0, tracking = false;
-    m.addEventListener("touchstart", function (e) { if (!m.classList.contains("show") || lightboxImages.length <= 1 || !e.touches || e.touches.length !== 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true; }, { passive: true });
-    m.addEventListener("touchend", function (e) { if (!tracking || !e.changedTouches || !e.changedTouches.length) return; tracking = false; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) stepLightbox(dx < 0 ? 1 : -1); }, { passive: true });
-    m.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+    var m = byId("lightboxModal"); if (!m) return;
+    var mode = "", sx = 0, sy = 0, startTx = 0, startTy = 0, startDist = 0, startScale = 1, moved = false, lastTap = 0;
+    var getDist = function (t1, t2) { return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY); };
+
+    m.addEventListener("touchstart", function (e) {
+      if (!m.classList.contains("show")) return;
+      if (e.target && e.target.closest && e.target.closest("button")) return;
+      if (e.touches.length === 2) {
+        mode = "pinch"; moved = true;
+        startDist = getDist(e.touches[0], e.touches[1]) || 1;
+        startScale = lbScale;
+      } else if (e.touches.length === 1) {
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        startTx = lbTx; startTy = lbTy; moved = false;
+        mode = lbScale > 1 ? "pan" : "swipe";
+      }
+    }, { passive: true });
+
+    m.addEventListener("touchmove", function (e) {
+      if (!m.classList.contains("show") || !mode) return;
+      if (mode === "pinch" && e.touches.length === 2) {
+        if (e.cancelable) e.preventDefault();
+        var dist = getDist(e.touches[0], e.touches[1]);
+        lbScale = Math.max(1, Math.min(4, startScale * (dist / startDist)));
+        clampLightboxPan();
+        applyLightboxTransform(false);
+      } else if (mode === "pan" && e.touches.length === 1) {
+        if (e.cancelable) e.preventDefault();
+        var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        lbTx = startTx + dx; lbTy = startTy + dy;
+        clampLightboxPan();
+        applyLightboxTransform(false);
+      } else if (mode === "swipe" && e.touches.length === 1) {
+        if (Math.abs(e.touches[0].clientX - sx) > 8 || Math.abs(e.touches[0].clientY - sy) > 8) moved = true;
+      }
+    }, { passive: false });
+
+    m.addEventListener("touchend", function (e) {
+      if (!m.classList.contains("show") || !mode) return;
+      if (mode === "pinch") {
+        if (lbScale < 1.05) resetLightboxZoom(true);
+        mode = "";
+        return;
+      }
+      if (!moved && e.touches.length === 0 && e.changedTouches && e.changedTouches.length === 1) {
+        var now = Date.now();
+        if (now - lastTap < 280) {
+          lastTap = 0;
+          if (lbScale > 1) resetLightboxZoom(true);
+          else { lbScale = 2.5; lbTx = 0; lbTy = 0; applyLightboxTransform(true); }
+          mode = "";
+          return;
+        }
+        lastTap = now;
+      }
+      if (mode === "swipe" && lightboxImages.length > 1 && e.changedTouches && e.changedTouches.length) {
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) stepLightbox(dx < 0 ? 1 : -1);
+      }
+      mode = "";
+    }, { passive: true });
+
+    m.addEventListener("touchcancel", function () { mode = ""; }, { passive: true });
   }
 
   /* ===== 유틸 & 네비게이션 ===== */
@@ -2543,19 +2627,52 @@ window.nightApp = (function () {
   function setSeenReplyCount(boardType, key, count) { var m = readJsonStorage(SEEN_REPLIES_STORAGE_KEY); m[getPostStorageId(boardType, key)] = Math.max(0, Number(count) || 0); writeJsonStorage(SEEN_REPLIES_STORAGE_KEY, m); }
 
   function triggerFeedPhotoSelect() { byId("feedPhotoInput").click(); }
-  function clearFeedPhoto() { feedPhotoDraft = { dataUrl: "", name: "" }; byId("feedPhotoInput").value = ""; byId("feedPhotoName").textContent = "선택"; byId("feedPhotoPreviewBox").classList.remove("show"); byId("feedPhotoPreviewImg").removeAttribute("src"); }
+    var CLOUDINARY_CLOUD_NAME = "sbbbqltr";
+  var CLOUDINARY_UPLOAD_PRESET = "ggulbam_feed";
+
+  function uploadToCloudinary(file, cb) {
+    var fd = new FormData();
+    fd.append("file", file);
+    fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+    fetch("https://api.cloudinary.com/v1_1/" + CLOUDINARY_CLOUD_NAME + "/image/upload", {
+      method: "POST",
+      body: fd
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.secure_url) {
+          var optUrl = d.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
+          cb(null, optUrl);
+        } else {
+          cb(new Error((d && d.error && d.error.message) || "업로드 실패"), "");
+        }
+      })
+      .catch(function (e) { cb(e, ""); });
+  }
+
+  function clearFeedPhoto() {
+    if (feedPhotoDraft && feedPhotoDraft.objectUrl) { try { URL.revokeObjectURL(feedPhotoDraft.objectUrl); } catch (e) {} }
+    feedPhotoDraft = { dataUrl: "", file: null, objectUrl: "", name: "" };
+    byId("feedPhotoInput").value = "";
+    byId("feedPhotoName").textContent = "선택";
+    byId("feedPhotoPreviewBox").classList.remove("show");
+    byId("feedPhotoPreviewImg").removeAttribute("src");
+  }
   function compressImageFile(file, maxSide, quality, cb) {
     var r = new FileReader(); r.onload = function (e) { var img = new Image(); img.onload = function () { var w = img.width, h = img.height; if (w > maxSide || h > maxSide) { if (w >= h) { h = Math.round(h * (maxSide / w)); w = maxSide; } else { w = Math.round(w * (maxSide / h)); h = maxSide; } } var c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h); cb(null, c.toDataURL("image/jpeg", quality)); }; img.src = e.target.result; }; r.readAsDataURL(file);
   }
   function handleFeedPhotoChange(ev) {
     var file = ev && ev.target && ev.target.files && ev.target.files[0]; if (!file) return;
     if (!/^image\//i.test(file.type || "")) { openNoticeModal("파일 안내", "이미지 파일만 첨부할 수 있습니다."); return; }
-    compressImageFile(file, 1024, 0.78, function (err, dataUrl) {
-      if (err || !dataUrl || dataUrl.length > 2600000) { openNoticeModal("용량 안내", "사진 용량이 너무 큽니다."); return; }
-      feedPhotoDraft = { dataUrl: dataUrl, name: file.name || "사진" };
-      byId("feedPhotoName").textContent = feedPhotoDraft.name; byId("feedPhotoPreviewBox").classList.add("show"); byId("feedPhotoPreviewImg").src = dataUrl;
-    });
+    if (file.size > 10 * 1024 * 1024) { openNoticeModal("용량 안내", "10MB 이하의 사진만 올릴 수 있습니다."); return; }
+    if (feedPhotoDraft && feedPhotoDraft.objectUrl) { try { URL.revokeObjectURL(feedPhotoDraft.objectUrl); } catch (e) {} }
+    var objUrl = URL.createObjectURL(file);
+    feedPhotoDraft = { dataUrl: objUrl, file: file, objectUrl: objUrl, name: file.name || "사진" };
+    byId("feedPhotoName").textContent = feedPhotoDraft.name;
+    byId("feedPhotoPreviewBox").classList.add("show");
+    byId("feedPhotoPreviewImg").src = objUrl;
   }
+
 
   function authedFetch(url, options, callback) {
     var proceed = function (token) {
