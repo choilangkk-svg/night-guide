@@ -221,7 +221,6 @@ body{
   transition:background-color .22s ease,color .22s ease;
 }
 body.modal-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
-body.is-swiping .sticky-top,body.is-swiping .ig-bottom-nav{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;background-color:var(--bg)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ig-rose);outline-offset:2px}
 
 .sticky-top{position:sticky;top:0;z-index:120;margin:0 -12px 10px;padding:8px 12px;background-color:var(--bg-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border-soft)}
@@ -322,10 +321,10 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 .skeleton-line.w-40{width:40%}.skeleton-line.w-70{width:70%}.skeleton-line.w-100{width:100%;height:42px}
 @keyframes skShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-.drawer-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,0.56);z-index:990;display:none;overscroll-behavior:contain;touch-action:none}
+.drawer-backdrop{position:fixed;inset:0;background-color:rgba(0,0,0,0.54);backdrop-filter:blur(4px);z-index:990;display:none;overscroll-behavior:contain;touch-action:none}
 .drawer-backdrop.show{display:block}
-.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);background-color:var(--surface);box-shadow:none;visibility:hidden;z-index:995;transform:translate3d(100%,0,0);transition:transform .22s cubic-bezier(.22,1,.36,1),visibility .22s;display:flex;flex-direction:column;padding:16px 14px calc(22px + env(safe-area-inset-bottom, 0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
-.drawer-panel.show,.drawer-panel.dragging{visibility:visible;box-shadow:-14px 0 38px rgba(0,0,0,0.32);will-change:transform}
+.drawer-panel{position:fixed;top:0;right:0;bottom:0;width:min(310px,86vw);background-color:var(--surface);box-shadow:none;visibility:hidden;z-index:995;transform:translate3d(100%,0,0);transition:transform .22s cubic-bezier(.22,1,.36,1),visibility .22s;display:flex;flex-direction:column;padding:16px 14px calc(22px + env(safe-area-inset-bottom, 0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;will-change:transform}
+.drawer-panel.show,.drawer-panel.dragging{visibility:visible;box-shadow:-14px 0 38px rgba(0,0,0,0.32)}
 .drawer-panel.show{transform:translate3d(0,0,0)}
 .drawer-panel.dragging{transition:none !important}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border-soft)}
@@ -384,8 +383,7 @@ h1{font-size:18px;margin:0;line-height:1.2;display:flex;align-items:center;flex-
 main{position:relative;min-height:calc(100dvh - 130px);touch-action:pan-y}
 main.swiping{transition:none !important;will-change:transform}
 main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-change:transform}
-#tabPanelGuide.is-hidden:not(.swipe-peek-pane){display:none}
-.swipe-peek-pane{display:block !important;position:absolute !important;left:0;top:0;width:100%;pointer-events:none;z-index:2;contain:layout style}
+.swipe-peek-pane{display:block !important;position:absolute !important;left:0;top:0;width:100%;pointer-events:none;z-index:2}
 
 .panel{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:var(--card-shadow)}
 .panel.compact-board-panel{padding:12px 13px;margin:0 0 12px;border-radius:18px}
@@ -460,7 +458,7 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 #jogakStatusFilters .filter-chip.jogak-open.on{background:#059669;color:#fff}
 #jogakStatusFilters .filter-chip.jogak-closed.on{background:#64748b;color:#fff}
 
-.venue-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--card-shadow);scroll-margin-top:calc(var(--sticky-header-h,58px) + 64px);transition:border-color .2s,box-shadow .2s;contain:layout style;content-visibility:auto;contain-intrinsic-size:auto 320px}
+.venue-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--card-shadow);scroll-margin-top:calc(var(--sticky-header-h,58px) + 64px);transition:border-color .2s,box-shadow .2s;contain:layout style}
 .venue-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.26),var(--card-shadow)}
 .venue-top{margin-bottom:12px}
 .badges-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:9px}
@@ -582,7 +580,7 @@ main.swipe-animating{transition:transform .24s cubic-bezier(.22,1,.36,1);will-ch
 .jogak-modal-submit{display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:12px;border:0;background:var(--ig-grad);color:#ffffff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
 .jogak-modal-submit:disabled{opacity:0.55;cursor:not-allowed}
 
-.post-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 15px 13px;box-shadow:var(--card-shadow);scroll-margin-top:80px;contain:layout style;content-visibility:auto;contain-intrinsic-size:auto 240px}
+.post-card{background-color:var(--surface);border:1px solid var(--border);border-radius:20px;padding:14px 15px 13px;box-shadow:var(--card-shadow);scroll-margin-top:80px;contain:layout style}
 .post-card.highlight-target{border-color:var(--ig-rose);box-shadow:0 0 0 3px rgba(225,48,108,0.25),var(--card-shadow)}
 .post-head{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid var(--border-soft)}
 .post-head-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
@@ -1703,7 +1701,7 @@ window.nightApp = (function () {
     });
   }
   function closeReportsModal() { byId("reportsModal").classList.remove("show"); syncBodyScrollLock(); }
-  /* === [PART 3/7 END] === */
+  /* === [PART 3/7 END] === -->
 /* === [PART 4/7 START] === */
   /* ===== 공용 이미지 압축 · Cloudinary 업로드 ===== */
   function compressImageFile(file, maxSide, quality, cb) {
@@ -2507,23 +2505,11 @@ window.nightApp = (function () {
     return Boolean(filter.name) && String((item && item.author) || "").trim().toLowerCase() === String(filter.name).toLowerCase();
   }
   function renderAuthorFilterBanner(boardType) {
-    var banner = byId(boardType === "jogak" ? "jogakAuthorFilterBanner" : "feedAuthorFilterBanner"), filter = authorFilterState[boardType], mineOnly = Boolean(boardMineOnly[boardType]);
-    if (!banner) return;
-    if (!filter && !mineOnly) { banner.style.display = "none"; banner.innerHTML = ""; return; }
+    var banner = byId(boardType === "jogak" ? "jogakAuthorFilterBanner" : "feedAuthorFilterBanner"), filter = authorFilterState[boardType];
+    if (!banner) return; if (!filter) { banner.style.display = "none"; banner.innerHTML = ""; return; }
     banner.style.display = "flex";
-    if (filter) {
-      banner.innerHTML = '<span class="author-filter-banner-text">👤 ' + escapeHtml(filter.display || filter.name) + ' 작성 글 모아보기</span><button type="button" class="author-filter-clear-btn">전체 보기 ✕</button>';
-      banner.querySelector("button").onclick = function () { clearAuthorFilter(boardType); };
-    } else {
-      banner.innerHTML = '<span class="author-filter-banner-text">📌 내가 작성한 ' + (boardType === "jogak" ? "조각" : "피드") + ' 모아보기</span><button type="button" class="author-filter-clear-btn">전체 보기 ✕</button>';
-      banner.querySelector("button").onclick = function () { clearBoardMineFilter(boardType); };
-    }
-  }
-  function clearBoardMineFilter(boardType) {
-    var n = boardType === "talk" ? "feed" : boardType;
-    boardMineOnly[n] = false; boardPageState[n] = 1;
-    if (n === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi(); }
-    renderBoardList(n, boardCache[n]);
+    banner.innerHTML = '<span class="author-filter-banner-text">👤 ' + escapeHtml(filter.display || filter.name) + ' 작성 글 모아보기</span><button type="button" class="author-filter-clear-btn">전체 보기 ✕</button>';
+    banner.querySelector("button").onclick = function () { clearAuthorFilter(boardType); };
   }
   function filterByAuthor(boardType, authorUid, authorName, authorDisplay) {
     var n = boardType === "talk" ? "feed" : boardType;
@@ -2535,28 +2521,10 @@ window.nightApp = (function () {
   }
   function clearAuthorFilter(boardType) { var n = boardType === "talk" ? "feed" : boardType; authorFilterState[n] = null; boardPageState[n] = 1; if (n === "jogak") { jogakFilter = "open"; jogakGenderFilter = "all"; jogakTypeFilter = "all"; jogakRegionFilter = "전체"; jogakRegionDropdownOpen = false; syncJogakFilterUi(); } renderBoardList(n, boardCache[n]); }
 
-  /* ===== 통합 뒤로가기 히스토리 & 스크롤 락 (온디맨드 가드) ===== */
+  /* ===== 통합 뒤로가기 히스토리 & 스크롤 락 ===== */
   function syncStickySearchTop() { var h = document.querySelector("header.sticky-top"); if (h) document.documentElement.style.setProperty("--sticky-header-h", Math.round(h.getBoundingClientRect().height || 58) + "px"); }
   var OVERLAY_IDS = ["lightboxModal","noticeModal","connectModal","igDmSheet","igDmInboxSheet","igFavListSheet","igReplySheet","igCreateSheet","signupModal","memberInfoModal","feedEditModal","jogakCreateModal","venueEditModal","regionAdminModal","categoryAdminModal","menuAdminModal","noticeAdminModal","docAdminModal","reportsModal","priceModal","infoDocModal","menuDrawer"];
-  var uiOverlayDepth = 0, isHandlingPopstate = false, backStepStack = [], scrollLockGuardActive = false;
-  function scrollLockBlockHandler(e) {
-    if (!isBodyScrollLocked && !isAnyModalOrDrawerOpen()) return;
-    var d = byId("menuDrawer"); if (d && d.classList.contains("show") && d.contains(e.target)) return;
-    var mb = e.target && e.target.closest ? e.target.closest(".info-doc-body, .ig-sheet-body") : null;
-    if (mb && mb.scrollHeight > mb.clientHeight) return;
-    if (e.cancelable) e.preventDefault();
-  }
-  function setScrollLockGuardActive(on) {
-    if (on && !scrollLockGuardActive) {
-      window.addEventListener("wheel", scrollLockBlockHandler, { passive: false });
-      window.addEventListener("touchmove", scrollLockBlockHandler, { passive: false });
-      scrollLockGuardActive = true;
-    } else if (!on && scrollLockGuardActive) {
-      window.removeEventListener("wheel", scrollLockBlockHandler);
-      window.removeEventListener("touchmove", scrollLockBlockHandler);
-      scrollLockGuardActive = false;
-    }
-  }
+  var uiOverlayDepth = 0, isHandlingPopstate = false, backStepStack = [];
   function pushBackStep(step) {
     if (isHandlingPopstate || !step) return;
     backStepStack.push(step);
@@ -2572,16 +2540,20 @@ window.nightApp = (function () {
       try { window.history.pushState({ uiStep: "overlay" }, "", window.location.href); } catch (e) {}
     }
     uiOverlayDepth = openCount;
-    if (openCount > 0) {
-      setScrollLockGuardActive(true);
-      if (!isBodyScrollLocked) { lockedScrollY = window.scrollY || 0; document.documentElement.classList.add("modal-locked"); document.body.style.top = "-" + lockedScrollY + "px"; document.body.classList.add("modal-locked"); isBodyScrollLocked = true; }
-      return;
-    }
-    setScrollLockGuardActive(false);
+    if (openCount > 0) { if (!isBodyScrollLocked) { lockedScrollY = window.scrollY || 0; document.documentElement.classList.add("modal-locked"); document.body.style.top = "-" + lockedScrollY + "px"; document.body.classList.add("modal-locked"); isBodyScrollLocked = true; } return; }
     var was = isBodyScrollLocked; document.documentElement.classList.remove("modal-locked"); document.body.classList.remove("modal-locked"); document.body.style.top = ""; isBodyScrollLocked = false;
     if (was) restoreScrollImmediate(lockedScrollY); else syncStickySearchTop();
   }
-  function initScrollLockGuards() {}
+  function initScrollLockGuards() {
+    var block = function (e) {
+      if (!isBodyScrollLocked && !isAnyModalOrDrawerOpen()) return;
+      var d = byId("menuDrawer"); if (d && d.classList.contains("show") && d.contains(e.target)) return;
+      var mb = e.target && e.target.closest ? e.target.closest(".info-doc-body, .ig-sheet-body") : null;
+      if (mb && mb.scrollHeight > mb.clientHeight) return;
+      e.preventDefault();
+    };
+    window.addEventListener("wheel", block, { passive: false }); window.addEventListener("touchmove", block, { passive: false });
+  }
 
   function normalizeContactTarget(raw) {
     var t = String(raw || "").trim(); if (!t) return null;
@@ -3058,7 +3030,6 @@ window.nightApp = (function () {
     run();
   }
 /* === [PART 5/7 END] === */
-
 /* === [PART 6/7 START] === */
   /* ===== 인스타 스토리 바 (실시간 모집중 조각 · +숫자 표시) ===== */
   function renderStoryBar() {
@@ -4573,9 +4544,9 @@ window.nightApp = (function () {
     var now = Date.now();
     if (tab === "jogak") {
       updateJogakNowMeta();
-      renderStoryBar();
       if (force || (now - lastTabFetchAt.jogak > 15000)) loadBoardPosts("jogak", true);
     } else if (tab === "feed") {
+      renderStoryBar();
       if (force || (now - lastTabFetchAt.feed > 15000)) loadBoardPosts("feed", true);
     } else if (tab === "profile") {
       renderProfileTab();
@@ -4589,10 +4560,7 @@ window.nightApp = (function () {
     var navMap = { guide: "navBtnGuide", jogak: "navBtnJogak", feed: "navBtnFeed", profile: "navBtnProfile" };
     MAIN_TABS.forEach(function (t) {
       var p = byId(map[t]), nb = byId(navMap[t]);
-      if (p) {
-        if (t === "guide") { p.style.display = ""; p.classList.toggle("is-hidden", next !== "guide"); }
-        else p.classList.toggle("active", next === t);
-      }
+      if (p) { if (t === "guide") p.style.display = (next === "guide") ? "block" : "none"; else p.classList.toggle("active", next === t); }
       if (nb) { nb.classList.toggle("active", next === t); nb.setAttribute("aria-selected", next === t ? "true" : "false"); }
     });
     if (!deferLoad) refreshTabData(next, false);
@@ -4639,14 +4607,13 @@ window.nightApp = (function () {
     });
   }
 
-  /* ===== 메인 탭 좌우 스와이프 (리플로우·블러 부하 제거) ===== */
+  /* ===== 메인 탭 좌우 스와이프 ===== */
   function initMainTabSwipe() {
     var mainEl = byId("swipeMain"); if (!mainEl) return;
     var drawerEl = byId("menuDrawer"), backdropEl = byId("menuBackdrop");
     var panelIds = { guide: "tabPanelGuide", jogak: "tabPanelJogak", feed: "tabPanelFeed", profile: "tabPanelProfile" };
     var sx = 0, sy = 0, dx = 0, startTime = 0, tracking = false, lockedAxis = "", pullingDrawer = false, rafId = 0;
     var peekEl = null, peekDir = 0, isFinishing = false;
-    var cachedW = 360, cachedDw = 300, cachedScrollY = 0;
 
     var isIgnoredTarget = function (el) {
       if (!el || !el.closest) return false;
@@ -4666,14 +4633,14 @@ window.nightApp = (function () {
       if (targetIdx < 0 || targetIdx >= MAIN_TABS.length) return;
       var el = byId(panelIds[MAIN_TABS[targetIdx]]); if (!el) return;
       peekEl = el; peekDir = dir;
+      var topOffset = Math.max(0, window.scrollY || 0);
       el.classList.add("swipe-peek-pane");
-      el.style.top = cachedScrollY + "px";
-      el.style.transform = "translate3d(" + (dir > 0 ? (cachedW + 16) : -(cachedW + 16)) + "px,0,0)";
+      el.style.top = topOffset + "px";
+      el.style.transform = "translate3d(" + (dir > 0 ? "calc(100% + 16px)" : "calc(-100% - 16px)") + ",0,0)";
     };
     var resetImmediate = function () {
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       tracking = false; lockedAxis = ""; dx = 0; isFinishing = false;
-      document.body.classList.remove("is-swiping");
       if (pullingDrawer && drawerEl) {
         pullingDrawer = false; drawerEl.classList.remove("dragging"); drawerEl.style.transform = "";
         if (backdropEl && !drawerEl.classList.contains("show")) backdropEl.classList.remove("show");
@@ -4683,26 +4650,22 @@ window.nightApp = (function () {
       mainEl.style.transform = "";
     };
 
-    mainEl.addEventListener("touchstart", function (e) {
+    document.addEventListener("touchstart", function (e) {
       if (isFinishing || isAnyModalOrDrawerOpen() || !e.touches || e.touches.length !== 1) return;
       if (isIgnoredTarget(e.target)) return;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       clearPeek();
       mainEl.classList.remove("swiping", "swipe-animating"); mainEl.style.transform = "";
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; startTime = Date.now();
-      cachedW = mainEl.offsetWidth || window.innerWidth || 360;
-      cachedDw = drawerEl ? (drawerEl.offsetWidth || 300) : 300;
-      cachedScrollY = Math.max(0, window.scrollY || 0);
       lockedAxis = ""; pullingDrawer = false; tracking = true;
     }, { passive: true });
 
-    mainEl.addEventListener("touchmove", function (e) {
+    document.addEventListener("touchmove", function (e) {
       if (!tracking || !e.touches || e.touches.length !== 1) return;
       var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
       if (!lockedAxis) {
         if (Math.abs(cx) < 10 && Math.abs(cy) < 10) return;
-        lockedAxis = Math.abs(cx) > Math.abs(cy) * 1.25 ? "x" : "y";
-        if (lockedAxis === "x") document.body.classList.add("is-swiping");
+        lockedAxis = Math.abs(cx) > Math.abs(cy) * 1.2 ? "x" : "y";
       }
       if (lockedAxis !== "x") { tracking = false; return; }
       if (e.cancelable) e.preventDefault();
@@ -4710,15 +4673,14 @@ window.nightApp = (function () {
       var curIdx = MAIN_TABS.indexOf(activeMainTab);
       dx = cx;
       if (curIdx === MAIN_TABS.length - 1 && cx < 0 && drawerEl) {
-        if (!pullingDrawer) {
-          pullingDrawer = true; clearPeek(); mainEl.style.transform = "";
-          drawerEl.classList.add("dragging");
-          if (backdropEl) backdropEl.classList.add("show");
-        }
+        pullingDrawer = true; clearPeek(); mainEl.style.transform = "";
+        if (backdropEl) backdropEl.classList.add("show");
         if (!rafId) {
           rafId = requestAnimationFrame(function () {
             rafId = 0; if (!tracking || !pullingDrawer) return;
-            drawerEl.style.transform = "translate3d(" + Math.max(0, cachedDw + dx) + "px,0,0)";
+            var dw = drawerEl.offsetWidth || 300;
+            drawerEl.classList.add("dragging");
+            drawerEl.style.transform = "translate3d(" + Math.max(0, dw + dx) + "px,0,0)";
           });
         }
         return;
@@ -4742,7 +4704,7 @@ window.nightApp = (function () {
       }
     }, { passive: false });
 
-    mainEl.addEventListener("touchend", function () {
+    document.addEventListener("touchend", function () {
       if (!tracking) return;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       var movedX = dx, axis = lockedAxis, elapsed = Math.max(1, Date.now() - startTime);
@@ -4751,102 +4713,72 @@ window.nightApp = (function () {
       mainEl.classList.remove("swiping");
 
       if (wasPullingDrawer && drawerEl) {
-        document.body.classList.remove("is-swiping");
         drawerEl.classList.remove("dragging"); drawerEl.style.transform = "";
         if (movedX <= -55 || (movedX <= -24 && velocity >= 0.32)) toggleMenuDrawer(true);
         else if (backdropEl) backdropEl.classList.remove("show");
         return;
       }
-      if (axis !== "x") { document.body.classList.remove("is-swiping"); return; }
+      var curIdx = MAIN_TABS.indexOf(activeMainTab), w = mainEl.offsetWidth || window.innerWidth || 360;
+      var isFlick = Math.abs(movedX) >= 24 && velocity >= 0.32, isDragEnough = Math.abs(movedX) >= w * 0.22;
 
-      var finished = false;
-      var targetNextTab = null, targetPrevTab = activeMainTab;
-      var finish = function () {
-        if (finished) return;
-        finished = true;
-        clearTimeout(tabAnimTimer);
-        mainEl.removeEventListener("transitionend", onEnd);
-        clearPeek();
-        mainEl.classList.remove("swipe-animating");
-        mainEl.style.transform = "";
-        document.body.classList.remove("is-swiping");
-        isFinishing = false;
-        if (targetNextTab) {
-          document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
-          pushBackStep({ type: "tab", prevTab: targetPrevTab });
-          applyTabPanels(targetNextTab, true, true);
-          refreshTabData(targetNextTab, false);
-        }
-      };
-      var onEnd = function (ev) { if (ev.target === mainEl) finish(); };
-
-      if (Math.abs(movedX) < 1) { finish(); return; }
-
-      var curIdx = MAIN_TABS.indexOf(activeMainTab);
-      var isFlick = Math.abs(movedX) >= 24 && velocity >= 0.32, isDragEnough = Math.abs(movedX) >= cachedW * 0.22;
-
-      if (isFlick || isDragEnough) {
+      if (axis === "x" && (isFlick || isDragEnough)) {
         var dir = movedX < 0 ? 1 : -1, nextIdx = curIdx + dir;
         if (nextIdx >= 0 && nextIdx < MAIN_TABS.length) {
-          targetNextTab = MAIN_TABS[nextIdx];
-          isFinishing = true;
-          mainEl.addEventListener("transitionend", onEnd);
-          mainEl.classList.add("swipe-animating");
-          mainEl.style.transform = "translate3d(" + (dir > 0 ? -(cachedW + 16) : (cachedW + 16)) + "px,0,0)";
-          tabAnimTimer = setTimeout(finish, 260);
+          var prevTab = activeMainTab, nextTab = MAIN_TABS[nextIdx];
+          isFinishing = true; mainEl.classList.add("swipe-animating");
+          mainEl.style.transform = "translate3d(" + (dir > 0 ? ("-" + (w + 16) + "px") : ((w + 16) + "px")) + ",0,0)";
+          clearTimeout(tabAnimTimer);
+          tabAnimTimer = setTimeout(function () {
+            clearPeek(); mainEl.classList.remove("swipe-animating"); mainEl.style.transform = "";
+            document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
+            pushBackStep({ type: "tab", prevTab: prevTab });
+            applyTabPanels(nextTab, true, true);
+            isFinishing = false;
+            refreshTabData(nextTab, false);
+          }, 240);
           return;
         }
       }
-      isFinishing = true;
-      mainEl.addEventListener("transitionend", onEnd);
-      mainEl.classList.add("swipe-animating");
-      mainEl.style.transform = "translate3d(0,0,0)";
-      tabAnimTimer = setTimeout(finish, 260);
+      isFinishing = true; mainEl.classList.add("swipe-animating"); mainEl.style.transform = "translate3d(0,0,0)";
+      clearTimeout(tabAnimTimer);
+      tabAnimTimer = setTimeout(function () {
+        clearPeek(); mainEl.classList.remove("swipe-animating"); mainEl.style.transform = ""; isFinishing = false;
+      }, 240);
     }, { passive: true });
-    mainEl.addEventListener("touchcancel", resetImmediate, { passive: true });
+    document.addEventListener("touchcancel", resetImmediate, { passive: true });
   }
 
   function initDrawerSwipe() {
-    var d = byId("menuDrawer"), b = byId("menuBackdrop"); if (!d) return;
-    var sx = 0, sy = 0, dx = 0, tracking = false, lockedAxis = "", rafId = 0;
+    var d = byId("menuDrawer"); if (!d) return;
+    var sx = 0, sy = 0, dx = 0, tracking = false, rafId = 0;
     var resetDrawer = function () {
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      tracking = false; lockedAxis = ""; dx = 0;
-      d.classList.remove("dragging"); d.style.transform = "";
+      tracking = false; dx = 0; d.classList.remove("dragging"); d.style.transform = "";
     };
-    var bindTarget = function (el) {
-      if (!el) return;
-      el.addEventListener("touchstart", function (e) {
-        if (!d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
-        sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; lockedAxis = ""; tracking = true;
-      }, { passive: true });
-      el.addEventListener("touchmove", function (e) {
-        if (!tracking || !d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
-        var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
-        if (!lockedAxis) {
-          if (Math.abs(cx) < 10 && Math.abs(cy) < 10) return;
-          lockedAxis = (cx > 0 && Math.abs(cx) > Math.abs(cy) * 1.2) ? "x" : "y";
-        }
-        if (lockedAxis !== "x") { tracking = false; return; }
+    document.addEventListener("touchstart", function (e) {
+      if (!d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; tracking = true;
+    }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (!tracking || !d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
+      var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
+      if (cx > 10 && Math.abs(cx) > Math.abs(cy) * 1.15) {
         if (e.cancelable) e.preventDefault();
-        dx = Math.max(0, cx);
+        dx = cx;
         if (!rafId) {
           rafId = requestAnimationFrame(function () {
             rafId = 0; if (!tracking) return;
-            d.classList.add("dragging");
-            d.style.transform = "translate3d(" + dx + "px,0,0)";
+            d.classList.add("dragging"); d.style.transform = "translate3d(" + dx + "px,0,0)";
           });
         }
-      }, { passive: false });
-      el.addEventListener("touchend", function () {
-        if (!tracking) return;
-        var moved = dx, axis = lockedAxis; resetDrawer();
-        if (axis === "x" && moved > 55) toggleMenuDrawer(false);
-      }, { passive: true });
-      el.addEventListener("touchcancel", resetDrawer, { passive: true });
-    };
-    bindTarget(d);
-    bindTarget(b);
+      }
+    }, { passive: false });
+    document.addEventListener("touchend", function () {
+      if (!tracking) return;
+      var moved = dx; resetDrawer();
+      if (moved > 55) toggleMenuDrawer(false);
+    }, { passive: true });
+    document.addEventListener("touchcancel", resetDrawer, { passive: true });
   }
 
   /* ===== 초기화 (게시판 초기 중복 다운로드 제거) ===== */
@@ -4864,7 +4796,8 @@ window.nightApp = (function () {
     var startTab = getSavedTab();
     syncJogakFilterUi();
     applyTabPanels(startTab, true, true);
-    if (startTab === "jogak") { updateJogakNowMeta(); renderStoryBar(); }
+    if (startTab === "jogak") updateJogakNowMeta();
+    else if (startTab === "feed") renderStoryBar();
     else if (startTab === "profile") { renderProfileTab(); loadDmInbox(); }
 
     loadBoardPosts("jogak", startTab !== "jogak");
