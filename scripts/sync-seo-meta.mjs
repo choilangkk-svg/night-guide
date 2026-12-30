@@ -111,10 +111,11 @@ if (!appNode) {
 const mergedNames = [];
 const seen = new Set();
 for (const rawName of [...BASE_NAMES, ...fbNames]) {
-  const key = rawName.replace(/\s+/g, "").toLowerCase();
+  const formatted = rawName.replace(/\s+나이트(?=\s|$)/g, "나이트");
+  const key = formatted.replace(/\s+/g, "").toLowerCase();
   if (!seen.has(key)) {
     seen.add(key);
-    mergedNames.push(rawName);
+    mergedNames.push(formatted);
   }
 }
 
