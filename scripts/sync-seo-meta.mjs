@@ -10,26 +10,24 @@ const BASE_NAMES = [
   "강남",
   "인계동",
   "구디별밤",
-  "아리랑",
   "토토가",
-  "수유샴푸",
-  "노원 호박",
-  "강서 호박",
+  "강서 호박나이트",
   "대전 세븐나이트",
   "대전 원나이트",
   "부산 물나이트",
   "부산 아시아드나이트",
-  "대구 룰루랄라 나이트",
+  "대구 룰루랄라나이트",
   "대구 바밤바나이트",
   "영등포 터미널나이트",
   "부천 고래나이트",
   "천안 스타나이트",
-  "천안코리아나이트",
-  "청주 돈텔마마 나이트",
+  "천안 코리아나이트",
+  "청주 돈텔마마나이트",
   "충주 호박나이트",
-  "평택 호박나이트",
-  "포항 런투유나이트"
+  "평택 호박나이트"
 ];
+
+const REGION_ONLY = new Set(["홍대", "이태원", "강남", "인계동"]);
 
 function pickVenueName(item) {
   if (!item || typeof item !== "object") return "";
@@ -66,6 +64,16 @@ function extractNames(data) {
     return list.map((s) => s.trim()).filter(Boolean);
   }
   return [];
+}
+
+function formatVenueName(name) {
+  return name.replace(/\s+/g, " ").trim().replace(/\s+나이트(?=\s|$)/g, "나이트");
+}
+
+function makeCoreKey(name) {
+  const compact = name.replace(/\s+/g, "").toLowerCase();
+  const stripped = compact.replace(/^클럽|클럽$/g, "").replace(/나이트$/g, "");
+  return stripped.length >= 2 && !REGION_ONLY.has(stripped) ? stripped : compact;
 }
 
 const url = `${DB_URL}/${NODE_PATH}.json`;
@@ -110,9 +118,9 @@ if (!appNode) {
 
 const mergedNames = [];
 const seen = new Set();
-for (const rawName of [...BASE_NAMES, ...fbNames]) {
-  const formatted = rawName.replace(/\s+나이트(?=\s|$)/g, "나이트");
-  const key = formatted.replace(/\s+/g, "").toLowerCase();
+for (const rawName of [...fbNames, ...BASE_NAMES]) {
+  const formatted = formatVenueName(rawName);
+  const key = makeCoreKey(formatted);
   if (!seen.has(key)) {
     seen.add(key);
     mergedNames.push(formatted);
@@ -125,4 +133,4 @@ const nextJsonText = JSON.stringify(jsonLd, null, 2);
 const nextHtml = html.replace(ldRe, (_, open, _old, close) => `${open}${nextJsonText}${close}`);
 
 fs.writeFileSync(HTML_PATH, nextHtml, "utf8");
-console.log(`반영 완료 (고정 ${BASE_NAMES.length}개 + DB ${fbNames.length}개 → 중복제거 ${mergedNames.length}개)`);
+console.log(`반영 완료 (DB ${fbNames.length}개 + 고정 ${BASE_NAMES.length}개 → 중복제거 ${mergedNames.length}개)`);
