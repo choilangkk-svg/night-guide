@@ -4759,7 +4759,7 @@ window.nightApp = (function () {
       } else {
         var tb = document.createElement("div"); tb.className = "triple-info-box";
         var tBtns = document.createElement("div"); tBtns.className = "triple-info-btns";
-        [["prices","주대"], ["entry","입장"], ["events","이벤트"]].forEach(function (pair) {
+        [["prices","주대정보"], ["entry","입장정보"], ["events","이벤트"]].forEach(function (pair) {
           var f = pair[0], lbl = pair[1], hasTxt = hasActualInfo(v[f]), hasPic = (Number(v[f + "PhotoCount"]) || 0) > 0;
           var btn = document.createElement("button"); btn.type = "button"; btn.className = "triple-info-btn" + ((!hasTxt && !hasPic) ? " is-empty" : "");
           btn.textContent = lbl + (hasPic ? " 📷" : "");
@@ -4792,8 +4792,7 @@ window.nightApp = (function () {
 
   function openPriceModal(v, field, label) {
     var session = ++priceModalSessionId;
-    byId("priceModalTitle").textContent = (v.name || "") + " · " + label + " 정보";
-    byId("priceModalContent").textContent = valOrNoInfo(v[field]);
+byId("priceModalTitle").textContent = (v.name || "") + " · " + label;    byId("priceModalContent").textContent = valOrNoInfo(v[field]);
     byId("priceModalNotice").textContent = PRICE_NOTICE;
     var gWrap = byId("priceModalGalleryWrap");
     if (gWrap) {
