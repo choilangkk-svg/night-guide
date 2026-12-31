@@ -5165,38 +5165,54 @@ byId("priceModalTitle").textContent = (v.name || "") + " · " + label;    byId("
     document.addEventListener("touchcancel", resetImmediate, { passive: true });
   }
 
-  function initDrawerSwipe() {
-    var d = byId("menuDrawer"); if (!d) return;
-    var sx = 0, sy = 0, dx = 0, tracking = false, rafId = 0;
+   function initDrawerSwipe() {
+    var d = byId("menuDrawer"), b = byId("menuBackdrop");
+    if (!d) return;
+    var sx = 0, sy = 0, dx = 0, startTime = 0, tracking = false, lockedAxis = "", rafId = 0;
     var resetDrawer = function () {
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      tracking = false; dx = 0; d.classList.remove("dragging"); d.style.transform = "";
+      tracking = false; lockedAxis = ""; dx = 0;
+      d.classList.remove("dragging"); d.style.transform = "";
     };
-    d.addEventListener("touchstart", function (e) {
+    var onStart = function (e) {
       if (!d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; tracking = true;
-    }, { passive: true });
-    d.addEventListener("touchmove", function (e) {
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      dx = 0; startTime = Date.now(); lockedAxis = ""; tracking = true;
+    };
+    var onMove = function (e) {
       if (!tracking || !d.classList.contains("show") || !e.touches || e.touches.length !== 1) return;
       var cx = e.touches[0].clientX - sx, cy = e.touches[0].clientY - sy;
-      if (cx > 10 && Math.abs(cx) > Math.abs(cy) * 1.15) {
-        if (e.cancelable) e.preventDefault();
-        dx = cx;
-        if (!rafId) {
-          rafId = requestAnimationFrame(function () {
-            rafId = 0; if (!tracking) return;
-            d.classList.add("dragging"); d.style.transform = "translate3d(" + dx + "px,0,0)";
-          });
-        }
+      if (!lockedAxis) {
+        if (Math.abs(cx) < 8 && Math.abs(cy) < 8) return;
+        lockedAxis = (cx > 0 && Math.abs(cx) > Math.abs(cy) * 1.15) ? "x" : "y";
       }
-    }, { passive: false });
-    d.addEventListener("touchend", function () {
+      if (lockedAxis !== "x") { tracking = false; return; }
+      if (e.cancelable) e.preventDefault();
+      dx = Math.max(0, cx);
+      if (!rafId) {
+        rafId = requestAnimationFrame(function () {
+          rafId = 0; if (!tracking) return;
+          d.classList.add("dragging");
+          d.style.transform = "translate3d(" + dx + "px,0,0)";
+        });
+      }
+    };
+    var onEnd = function () {
       if (!tracking) return;
-      var moved = dx; resetDrawer();
-      if (moved > 50) toggleMenuDrawer(false);
-    }, { passive: true });
-    d.addEventListener("touchcancel", resetDrawer, { passive: true });
+      var moved = dx, elapsed = Math.max(1, Date.now() - startTime);
+      var velocity = moved / elapsed;
+      resetDrawer();
+      if (moved > 45 || (moved > 18 && velocity >= 0.25)) toggleMenuDrawer(false);
+    };
+    [d, b].forEach(function (target) {
+      if (!target) return;
+      target.addEventListener("touchstart", onStart, { passive: true });
+      target.addEventListener("touchmove", onMove, { passive: false });
+      target.addEventListener("touchend", onEnd, { passive: true });
+      target.addEventListener("touchcancel", resetDrawer, { passive: true });
+    });
   }
+
 
   /* ===== 첫 진입 좌·우 스와이프 중앙 팝업 (세션당 1회) ===== */
   function playSwipeHintOnce() {
