@@ -5199,8 +5199,13 @@ window.nightApp = (function () {
     d.addEventListener("touchcancel", resetDrawer, { passive: true });
   }
 
-  /* ===== 첫 진입 좌·우 스와이프 중앙 팝업 ===== */
+  /* ===== 첫 진입 좌·우 스와이프 중앙 팝업 (세션당 1회) ===== */
   function playSwipeHintOnce() {
+    var HINT_KEY = "ngSwipeHintPopupV1";
+    try {
+      if (sessionStorage.getItem(HINT_KEY)) return;
+    } catch (e) {}
+
     var wrap = document.createElement("div");
     wrap.className = "swipe-hint-wrap";
     wrap.innerHTML =
@@ -5224,12 +5229,14 @@ window.nightApp = (function () {
 
     setTimeout(function () {
       if (cleaned || isAnyModalOrDrawerOpen() || activeMainTab !== "guide") { cleanup(); return; }
+      try { sessionStorage.setItem(HINT_KEY, "1"); } catch (e) {}
       document.addEventListener("touchstart", onUserTouch, { passive: true });
       document.addEventListener("mousedown", onUserTouch, { passive: true });
       wrap.classList.add("show");
       setTimeout(cleanup, 2300);
     }, 400);
   }
+
 
   /* ===== 초기화 (게시판 초기 중복 다운로드 제거 · 스크롤 감지 경량화) ===== */
   function init() {
