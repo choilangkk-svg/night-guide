@@ -2663,7 +2663,7 @@ window.nightApp = (function () {
     var url = DEFAULT_SHARE_BASE_URL + "?venue=" + encodeURIComponent(v.id), txt = "[" + v.region + " · " + v.category + "] " + v.name + "\n" + url;
     if (tryKakaoSdkShare(v.name, txt, url)) return;
     copyTextSilently(txt);
-    if (navigator.share) navigator.share({ title: v.name, text: txt }).catch(function () {});
+    if (navigator.share) navigator.share({ text: txt }).catch(function () {});
   }
 
   /* ===== 라이트박스 (핀치 줌 · 더블탭 확대 · 드래그 이동 · 스와이프 오닫힘 방지) ===== */
