@@ -4669,8 +4669,7 @@ window.nightApp = (function () {
     matched.forEach(function (v) {
       var b = document.createElement("button"); b.type = "button"; b.className = "search-suggest-item";
       b.innerHTML = '<span>' + escapeHtml(v.name) + '</span><span class="search-suggest-meta">' + escapeHtml(v.region + " · " + v.category) + '</span>';
-      b.onclick = function () { byId("searchInput").value = v.name; box.classList.remove("show"); guidePageState = 1; renderVenueList(); };
-      box.appendChild(b);
+      b.onclick = function () { var inp = byId("searchInput"); if (inp) inp.blur(); box.classList.remove("show"); jumpToPartnerVenue(v.id); };      box.appendChild(b);
     });
     box.classList.add("show");
   }
