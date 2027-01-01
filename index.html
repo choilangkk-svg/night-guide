@@ -2660,7 +2660,7 @@ window.nightApp = (function () {
   }
   function shareVenue(venueId) {
     var v = VENUES.filter(function (x) { return x.id === venueId; })[0]; if (!v) return;
-    var url = DEFAULT_SHARE_BASE_URL + "?venue=" + encodeURIComponent(v.id), txt = "[" + v.region + " · " + v.category + "] " + v.name + (hasActualInfo(v.address) ? ("\n주소: " + v.address) : "") + "\n" + url;
+    var url = DEFAULT_SHARE_BASE_URL + "?venue=" + encodeURIComponent(v.id), txt = "[" + v.region + " · " + v.category + "] " + v.name + "\n" + url;
     if (tryKakaoSdkShare(v.name, txt, url)) return;
     copyTextSilently(txt);
     if (navigator.share) navigator.share({ title: v.name, text: txt }).catch(function () {});
