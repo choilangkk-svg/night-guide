@@ -4557,7 +4557,25 @@ window.nightApp = (function () {
     } catch (e) {}
     return false;
   }
-  function getTargetJogakKey() { try { return new URLSearchParams(window.location.search || "").get("jogak") || ""; } catch (e) { return ""; } }
+  function getTargetVenueId() {
+    try {
+      var q = new URLSearchParams(window.location.search || "").get("venue");
+      if (q) return q.trim();
+      var h = decodeURIComponent(String(window.location.hash || "").replace(/^#/, "")).trim();
+      if (/^venue-/i.test(h)) return h.replace(/^venue-/i, "").trim();
+    } catch (e) {}
+    return "";
+  }
+  function getTargetJogakKey() {
+    try {
+      var q = new URLSearchParams(window.location.search || "").get("jogak");
+      if (q) return q.trim();
+      var h = decodeURIComponent(String(window.location.hash || "").replace(/^#/, "")).trim();
+      if (/^jogak-/i.test(h)) return h.replace(/^jogak-/i, "").trim();
+    } catch (e) {}
+    return "";
+  }
+
   function shareJogakPost(key) {
     var p = boardCache.jogak && boardCache.jogak[key]; if (!p) return;
     var url = DEFAULT_SHARE_BASE_URL + "?tab=jogak&jogak=" + encodeURIComponent(key);
@@ -5226,14 +5244,25 @@ window.nightApp = (function () {
     applyTabPanels(startTab, true, true);
     if (startTab === "jogak") updateJogakNowMeta();
     else if (startTab === "profile") { renderProfileTab(); loadDmInbox(); }
-
-    loadBoardPosts("jogak", startTab !== "jogak");
+    var tJogak = getTargetJogakKey();
+    var jogakReq = loadBoardPosts("jogak", startTab !== "jogak");
     loadBoardPosts("feed", startTab !== "feed");
     render();
-    if (startTab === "guide" && !getTargetVenueId()) playSwipeHintOnce();
+    if (startTab === "guide") {
+      if (getTargetVenueId()) {
+        if (VENUES.length) focusVenueFromQuery();
+      } else {
+        playSwipeHintOnce();
+      }
+    }
 
-    var tJogak = getTargetJogakKey();
-    if (tJogak) setTimeout(function () { jumpToBoardPost("jogak", tJogak); }, 600);
+    if (tJogak) {
+      jogakReq.then(function () {
+        if (boardCache.jogak && boardCache.jogak[tJogak]) jumpToBoardPost("jogak", tJogak);
+        else showToast("이미 삭제된 글입니다.");
+      });
+    }
+
     jogakTickTimer = setInterval(updateJogakNowMeta, 60000);
     setInterval(function () { if (!document.hidden) { loadBoardPosts("jogak", true); loadBoardPosts("feed", true); } }, 60000);
 
