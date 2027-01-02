@@ -3001,10 +3001,11 @@ window.nightApp = (function () {
     var n = tab === "talk" ? "feed" : tab;
     try { sessionStorage.setItem(ACTIVE_TAB_STORAGE_KEY, n); } catch (e) {}
   }
-  function getSavedTab() {
+    function getSavedTab() {
     if (getTargetVenueId()) return "guide";
     if (getTargetJogakKey()) return "jogak";
-    try {
+    if (getTargetFeedKey()) return "feed";
+  try {
       var q = new URLSearchParams(window.location.search || "").get("tab");
       if (q && MAIN_TABS.indexOf(q === "talk" ? "feed" : q) !== -1) return q === "talk" ? "feed" : q;
     } catch (e) {}
@@ -4451,15 +4452,12 @@ window.nightApp = (function () {
       var repBtn = document.createElement("button"); repBtn.type = "button"; repBtn.className = "report-btn";
       repBtn.innerHTML = ICO_FLAG + '<span>신고</span>';
       repBtn.onclick = function () { reportContent(boardType, key, "", post.author); };
-      eng.appendChild(lBtn); eng.appendChild(rBtn);
-      if (isJogak) {
-        var shb = document.createElement("button"); shb.type = "button"; shb.className = "post-share-btn";
-        shb.setAttribute("aria-label", "카톡 공유"); shb.title = "카톡 공유";
-        shb.innerHTML = ICO_SHARE;
-        shb.onclick = function () { shareJogakPost(key); };
-        eng.appendChild(shb);
-      }
-      eng.appendChild(repBtn);
+      var shb = document.createElement("button"); shb.type = "button"; shb.className = "post-share-btn";
+      shb.setAttribute("aria-label", "카톡 공유"); shb.title = "카톡 공유";
+      shb.innerHTML = ICO_SHARE;
+      shb.onclick = function () { if (isJogak) shareJogakPost(key); else shareFeedPost(key); };
+      eng.appendChild(lBtn); eng.appendChild(rBtn); eng.appendChild(shb); eng.appendChild(repBtn);
+
       card.appendChild(eng);
 
       frag.appendChild(card);
@@ -4585,6 +4583,15 @@ window.nightApp = (function () {
     return "";
   }
 
+  function getTargetFeedKey() {
+    try {
+      var q = new URLSearchParams(window.location.search || "").get("feed");
+      if (q) return q.trim();
+      var h = decodeURIComponent(String(window.location.hash || "").replace(/^#/, "")).trim();
+      if (/^feed-/i.test(h)) return h.replace(/^feed-/i, "").trim();
+    } catch (e) {}
+    return "";
+  }
   function shareJogakPost(key) {
     var p = boardCache.jogak && boardCache.jogak[key]; if (!p) return;
     var url = DEFAULT_SHARE_BASE_URL + "?tab=jogak&jogak=" + encodeURIComponent(key);
@@ -4592,6 +4599,15 @@ window.nightApp = (function () {
     if (tryKakaoSdkShare(p.title || "조각모임", txt, url)) return;
     copyTextSilently(txt);
     if (navigator.share) navigator.share({ title: p.title || "조각모임", text: txt }).catch(function () {});
+  }
+  function shareFeedPost(key) {
+    var p = boardCache.feed && boardCache.feed[key]; if (!p) return;
+    var url = DEFAULT_SHARE_BASE_URL + "?tab=feed&feed=" + encodeURIComponent(key);
+    var preview = String(p.content || "실시간 피드").replace(/\s+/g, " ").trim().slice(0, 60);
+    var txt = "[실시간 피드] " + preview + "\n" + url;
+    if (tryKakaoSdkShare("실시간 피드", txt, url)) return;
+    copyTextSilently(txt);
+    if (navigator.share) navigator.share({ title: "실시간 피드", text: txt }).catch(function () {});
   }
 
   /* ===== 업소 목록 · 필터 · 검색(필터 재생성 분리) · 주대 모달(레이스컨디션 방지) ===== */
@@ -5254,8 +5270,9 @@ window.nightApp = (function () {
     if (startTab === "jogak") updateJogakNowMeta();
     else if (startTab === "profile") { renderProfileTab(); loadDmInbox(); }
     var tJogak = getTargetJogakKey();
+    var tFeed = getTargetFeedKey();
     var jogakReq = loadBoardPosts("jogak", startTab !== "jogak");
-    loadBoardPosts("feed", startTab !== "feed");
+    var feedReq = loadBoardPosts("feed", startTab !== "feed");
     render();
     if (startTab === "guide") {
       if (getTargetVenueId()) {
@@ -5268,6 +5285,11 @@ window.nightApp = (function () {
     if (tJogak) {
       jogakReq.then(function () {
         if (boardCache.jogak && boardCache.jogak[tJogak]) jumpToBoardPost("jogak", tJogak);
+        else showToast("이미 삭제된 글입니다.");
+      });
+    } else if (tFeed) {
+      feedReq.then(function () {
+        if (boardCache.feed && boardCache.feed[tFeed]) jumpToBoardPost("feed", tFeed);
         else showToast("이미 삭제된 글입니다.");
       });
     }
