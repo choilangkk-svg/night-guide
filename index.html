@@ -2996,13 +2996,21 @@ window.nightApp = (function () {
   function getKstDateString() { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
   function resetBadgesIfNewKstDay() { var t = getKstDateString(), s = ""; try { s = localStorage.getItem(BADGE_DAY_STORAGE_KEY) || ""; } catch (e) {} if (s === t) return false; try { localStorage.setItem(BADGE_DAY_STORAGE_KEY, t); } catch (e) {} updateBoardCountBadge("jogak", 0); updateBoardCountBadge("feed", 0); return true; }
   function countTodayBoardPosts(boardType, mapData) { var t = getKstDateString(); return Object.keys(mapData || {}).filter(function (k) { var p = mapData[k] || {}, d = new Date((Number(p.createdAt) || 0) + 9 * 3600000).toISOString().slice(0, 10); return boardType === "jogak" ? (d === t && !getJogakStatus(p).isClosed) : (d === t); }).length; }
-  function saveActiveTab(tab) { var n = tab === "talk" ? "feed" : tab; try { localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, n); } catch (e) {} }
+  function saveActiveTab(tab) {
+    var n = tab === "talk" ? "feed" : tab;
+    try { sessionStorage.setItem(ACTIVE_TAB_STORAGE_KEY, n); } catch (e) {}
+  }
   function getSavedTab() {
     if (getTargetVenueId()) return "guide";
     if (getTargetJogakKey()) return "jogak";
     try {
       var q = new URLSearchParams(window.location.search || "").get("tab");
       if (q && MAIN_TABS.indexOf(q === "talk" ? "feed" : q) !== -1) return q === "talk" ? "feed" : q;
+    } catch (e) {}
+    try {
+      var saved = sessionStorage.getItem(ACTIVE_TAB_STORAGE_KEY) || "";
+      if (saved === "talk") saved = "feed";
+      if (MAIN_TABS.indexOf(saved) !== -1) return saved;
     } catch (e) {}
     return "guide";
   }
