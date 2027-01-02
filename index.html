@@ -771,7 +771,7 @@ main.swipe-animating{transition:transform .18s cubic-bezier(.22,1,.36,1);will-ch
 .post-actions{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
 .post-share-btn,.post-edit-btn,.post-del-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:27px;padding:0 9px;border-radius:8px;border:1px solid var(--border);background-color:var(--surface-2);color:var(--text-body);font:inherit;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
 .post-head-sub .post-edit-btn,.post-head-sub .post-del-btn{height:22px;padding:0 7px;font-size:10.5px;border-radius:6px}
-.post-share-btn{background-color:var(--share-bg);border-color:var(--share-bd);color:var(--share-fg)}
+.post-share-btn{width:27px;padding:0;background-color:var(--share-bg);border-color:var(--share-bd);color:var(--text-muted)}
 .post-content{font-size:14px;color:var(--text-body);line-height:1.6;margin:0;white-space:pre-wrap;word-break:break-word}
 .post-engage-bar{display:flex;align-items:center;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-soft)}
 .post-engage-bar .report-btn{margin-left:auto}
@@ -4332,12 +4332,14 @@ window.nightApp = (function () {
         cb.textContent = post.closed ? "재개" : "마감"; cb.onclick = function () { toggleJogakClose(key); };
         actions.appendChild(cb);
       }
-      if (isJogak) {
+            if (isJogak) {
         var shb = document.createElement("button"); shb.type = "button"; shb.className = "post-share-btn";
-        shb.innerHTML = ICO_SHARE + '<span>카톡 공유</span>';
+        shb.setAttribute("aria-label", "카톡 공유"); shb.title = "카톡 공유";
+        shb.innerHTML = ICO_SHARE;
         shb.onclick = function () { shareJogakPost(key); };
         actions.appendChild(shb);
       }
+
       headTop.appendChild(actions); head.appendChild(headTop);
 
       var headSub = document.createElement("div"); headSub.className = "post-head-sub";
