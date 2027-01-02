@@ -2558,8 +2558,18 @@ window.nightApp = (function () {
     if (icon) icon.innerHTML = favFilterOnly ? ICO_STAR_XS_ON : ICO_STAR_XS_OFF;
     if (badge) { badge.textContent = String(cnt); badge.classList.toggle("show", cnt > 0); }
   }
-  function toggleFavFilter() { favFilterOnly = !favFilterOnly; guidePageState = 1; render(); showToast(favFilterOnly ? "찜한 업소만 모아봅니다." : "전체 업소 보기로 전환되었습니다."); }
-  function getTargetVenueId() { try { return new URLSearchParams(window.location.search || "").get("venue") || ""; } catch (e) { return ""; } }
+  function toggleFavFilter() {
+    favFilterOnly = !favFilterOnly;
+    if (favFilterOnly) {
+      activeCategory = "전체";
+      activeRegion = "전체";
+      if (byId("searchInput")) byId("searchInput").value = "";
+      renderSearchSuggest("");
+    }
+    guidePageState = 1;
+    render();
+    showToast(favFilterOnly ? "찜한 업소만 모아봅니다." : "전체 업소 보기로 전환되었습니다.");
+  }
   function scrollToVenueCard(venueId, highlightMs) {
     var move = function () {
       var el = byId("venue-" + venueId);
